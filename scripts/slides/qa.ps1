@@ -47,8 +47,10 @@ try {
       }
       if ($sh.HasTextFrame -and $sh.TextFrame.HasText) {
         $t = $sh.TextFrame.TextRange.Text
-        $fonts[$sh.TextFrame.TextRange.Font.Name] = $true
-        $fonts[$sh.TextFrame.TextRange.Font.NameFarEast] = $true
+        # Font names come back empty when a text range mixes fonts; skip those
+        foreach ($fn in @($sh.TextFrame.TextRange.Font.Name, $sh.TextFrame.TextRange.Font.NameFarEast)) {
+          if ($fn) { $fonts[$fn] = $true }
+        }
         $bh = $sh.TextFrame.TextRange.BoundHeight
         if ($bh -gt $sh.Height + 2 -and $t -notmatch '^\d+$') {
           if ($t.Length -gt 30) { $t = $t.Substring(0, 30) }
