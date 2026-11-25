@@ -25,7 +25,7 @@
     "check:note": "node scripts/lint/check-note.mjs",
     "check:variants": "node scripts/lint/check-variants.mjs",
     "lint:test": "node --test test/lint/*.test.mjs",
-    "test": "npm run social:test && npm run lint:test && npm run derive:test",
+    "test": "npm run social:test && npm run lint:test && npm run derive:test && npm run slides:test",
     "note:build": "node scripts/build-note.mjs",
     "social:validate": "node scripts/social/cli.mjs validate",
     "social:render": "node scripts/social/cli.mjs render",
@@ -49,7 +49,8 @@
     "slides:check": "node scripts/slides/check.mjs",
     "slides:text": "node scripts/slides/text.mjs",
     "slides:meta": "node scripts/slides/meta.mjs",
-    "slides:pick": "node scripts/slides/pick.mjs"
+    "slides:pick": "node scripts/slides/pick.mjs",
+    "slides:test": "node --test test/slides/*.test.mjs"
   },
   "devDependencies": {
     "@atproto/api": "^0.20.44",
