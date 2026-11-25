@@ -44,7 +44,12 @@
     "figures:svg:check": "node scripts/figures/render-svg.mjs --check",
     "brand:sync": "node scripts/brand-sync.mjs",
     "brand:check": "node scripts/brand-sync.mjs --check",
-    "check:diagrams": "node scripts/lint/check-diagrams.mjs"
+    "check:diagrams": "node scripts/lint/check-diagrams.mjs",
+    "slides:build": "node scripts/slides/build.mjs",
+    "slides:check": "node scripts/slides/check.mjs",
+    "slides:text": "node scripts/slides/text.mjs",
+    "slides:meta": "node scripts/slides/meta.mjs",
+    "slides:pick": "node scripts/slides/pick.mjs"
   },
   "devDependencies": {
     "@atproto/api": "^0.20.44",

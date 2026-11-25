@@ -10,3 +10,8 @@ social/ledger/
 platforms/note/exports/
 # Qiita CLI が同期のたびに書く「Qiita 上の記事の写し」。原稿ではないので main には入れない
 platforms/qiita/public/.remote/
+# スライド(付録)の出力物はコミットしない(docs/slides.md 2 章)。置くのは原稿・道具・メタ情報(meta.json)だけ。
+# 書き出しは .tmp/slides/<題材>/ に出る。記事・SNS で使う数枚の画像は images/slides/<題材>/ に置く
+*.pptx
+slides/**/dist/
+slides/**/*.pdf
