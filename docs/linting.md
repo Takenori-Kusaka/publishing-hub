@@ -6,7 +6,7 @@
 
 ## 1. 全体像
 
-`npm run check`（[scripts/lint/check-all.mjs](../scripts/lint/check-all.mjs)）が 12 の段階を順に実行し、途中で失敗しても最後まで走って全体像を 1 回で見せます。結果は `.tmp/lint/report.md` にまとまり、CI の Step Summary に貼られます。
+`npm run check`（[scripts/lint/check-all.mjs](../scripts/lint/check-all.mjs)）が 15 の段階を順に実行し、途中で失敗しても最後まで走って全体像を 1 回で見せます。結果は `.tmp/lint/report.md` にまとまり、CI の Step Summary に貼られます。
 
 | 段階 | 何を見るか | 実装 | 規則の置き場 |
 | --- | --- | --- | --- |
@@ -22,10 +22,11 @@
 | `note` | note バリアントの構造（生コード禁止、物語の要素） | `scripts/lint/check-note.mjs` | `lint/policies/note.json` |
 | `variants` | 媒体間の非対称（重複率、節構成、タイトル、導線） | `scripts/lint/check-variants.mjs` | `lint/policies/variants.json` |
 | `social` | SNS 原稿のスキーマ・意味検査・編集規則 | `scripts/social/validate.mjs` + `editorial.mjs` | `social/schema/`, `lint/policies/social.json` |
+| `slides` | スライド(付録)の原稿（SL1〜SL11。作業環境のパス、表現、題の長さ、根拠の行、発表者ノート、色と斜体、メタ情報、表紙の開示。[slides.md](slides.md) 12 章） | `scripts/slides/check.mjs` | `slides/<題材>/deck.json`, `lint/policies/expressions.json`, `brand/dist/tokens.flat.json` |
 | `review` | 公開前のセルフレビューの記録（R1〜R8。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
 
-媒体と対象ファイルの対応は [lint/channels.json](../lint/channels.json) にあります。
+媒体と対象ファイルの対応は [lint/channels.json](../lint/channels.json) にあります。スライドの原稿（`slides/`）は媒体の台帳に入れていません。校正と用語の検査はかからず、`slides` の段階が原稿を検査します。
 
 ```text
 lint/
@@ -253,8 +254,8 @@ node scripts/lint/check-terms.mjs --fix              # T1 を置換（Markdown �
 ### コマンド
 
 ```bash
-npm run check          # 12 段階すべて。レポートは .tmp/lint/report.md（--only terms,zenn で段階を絞れる）
-npm test               # SNS とlinter のユニットテスト
+npm run check          # 15 段階すべて。レポートは .tmp/lint/report.md（--only terms,zenn で段階を絞れる）
+npm test               # SNS・linter・derive・スライドの道具のユニットテスト
 npm run lint           # 校正だけ（lint:zenn / lint:qiita / lint:note / lint:social / lint:docs）
 npm run check:terms    # 用語統一
 npm run check:zenn     # 正本の構造
@@ -262,6 +263,7 @@ npm run check:qiita    # Qiita バリアント
 npm run check:note     # note バリアント
 npm run check:variants # 媒体間の非対称
 npm run social:validate
+npm run slides:check   # スライドの原稿（題材を渡すと 1 つだけ。--human で丹を使った箇所の一覧）
 ```
 
 各スクリプトは `--report out.json` で JSON を書き、`--strict` で警告も失敗にします。
@@ -293,16 +295,20 @@ publish-qiita・publish-note・social-publish は、公開の直前に `scripts/
 - **note 派生物を追加した**: `platforms/note/public/<id>.md` に frontmatter（source、canonical_url、status: draft）を書く。
 - **SNS 原稿を追加した**: `status: draft` で作り、`npm run social:validate` を通す。
 - **表記を決めた**: 該当スコープの辞書に `rules` を足す。T2 / T3 の警告が消える。
+- **スライド(付録)を追加した**: `slides/<題材>/` に `deck.json`・`deck/pNN.mjs`・`AUTHORING.md`・`outline.md` を置き、`npm run slides:meta -- <題材>` で `meta.json` を作る。`slides` の段階が自動で拾う。出力物（pptx・PDF・画像）はコミットしない。記事・SNS に貼る数枚は `npm run slides:pick` で `images/slides/<題材>/` に写す（`images/pit-in-process/` などの `svg_dirs` に置くと S1 で止まる）。手順は [slides.md](slides.md)。
 
 ### 例外
 
 - `.textlintignore`: `articles/srb-appendix-bibliography.md`、`articles/srb-appendix-bibliography-2.md`（外国語の書誌が並ぶため校正から除外。用語統一と Zenn 構造の検査は受ける）
 - Qiita CLI が同期した過去記事（20 桁 hex）: 歴史的な投稿として校正・構造・用語の検査から除外（Q19 の frontmatter の型だけは見る）
 - `platforms/note/public/README.md`、`articles/README.md`: 説明用の占位
+- `slides/`（スライドの原稿と、その題材の文書）: 媒体の台帳の対象外。校正・用語・構造の検査は受けず、`slides` の段階（SL1〜SL11）だけを受ける
+- `images/slides/`（スライドから写した数枚の画像）: 図の検査（S1〜S6、D1〜D6）の対象外。ソースは `slides/<題材>/deck/` の原稿で、`picked.json` が元の原稿のハッシュを記録する
 
 ## 6. 既知の限界
 
 - 「物語になっているか」「1 投稿目だけで主張が成立するか」は語彙と構造の近似です。最終判断は人がします。
+- スライドの検査（SL1〜SL11）は、形しか見ません。内容が正本に支えられているか、丹が人の触る場所だけに使われているか、文字がはみ出していないかは、別の担当の照合・人の確認・PowerPoint を使う手元の検査で確かめます（[slides.md](slides.md)）。
 - 重複率は文単位の同一性です。段落を丸ごと言い換えた複製は 8-gram の警告でしか捉えられません。
 - 自動検出（T2 / T3）は同一スコープ内の併存しか見ません。スコープをまたぐ不統一は共通辞書で扱います。
 - textlint の `preset-ja-technical-writing` は形態素解析に依存するため、固有名詞の切り方によっては誤検出が起きます。その場合は辞書ではなくプロファイルの `allow` に足します。
