@@ -74,7 +74,7 @@ export default (L) => {
     ];
     layers.forEach((c, i) => {
       const x = 0.8 + i * 3.95;
-      L.box(s, c[0], { x, y: 2.6, w: 3.75, h: 0.7, kind: 'human', fontSize: 16 });
+      L.box(s, c[0], { x, y: 2.6, w: 3.75, h: 0.7, kind: 'humanSoft', fontSize: 16 });
       L.box(s, c[1], { x, y: 3.38, w: 3.75, h: 2.02, kind: 'soft', fontSize: 12, align: 'left', bold: false, margin: 8 });
     });
     qa(s, 'QA 部は品質方針(層1)を起案し、保証しない対象と受け入れない条件を前もって書ける。記名はトップなので組織の線になる');

@@ -16,8 +16,7 @@ export default (L) => {
     '読み切れない量の正しさまで、QA に背負わせない。代わりに、止める線を出荷の前に QA が引き、反対意見は必ず一段上へ届く形にしたい',
     [
       'QA は、何を前もって止められるのか',
-      '出荷判定で、QA は何を見るのか',
-      'QA の署名は、何を約束するのか',
+      '出荷判定で、QA は何を見て、何を約束するのか',
       '品質が悪いと思ったら、QA は止められるのか',
       '出荷の後に欠陥が出たら、QA の責任になるのか',
     ],
@@ -32,15 +31,15 @@ export default (L) => {
       refs: { std: '第 6 章 テンプレ11(受容しない条件)、第 7 章 7.3・7.9・7.11', annex: '附属書 H H.5、H.12(語の対応・時点ごとに行うこと)' },
     });
     const rows = [
-      ['受け入れない条件を起案', 'human', 'QA 部が起案し、トップが記名。当たる出荷は出荷判定で差し戻す(印を付けた条件は機械でも照らす)'],
-      ['出荷判定での差し戻し', 'human', '基準を満たさない・記録の抜け・回収の期限を過ぎた例外承認'],
-      ['承認の権限の一時制限', 'human', '品質保証の役割が記録(QA 部が担う想定)。見逃しが続いた範囲は確認者 2 名'],
-      ['「止めて」の申し立て', 'human', '誰でも記名で(QA も)。その時点でマージと出荷を保留'],
+      ['受け入れない条件を起案', 'humanSoft', 'QA 部が起案し、トップが記名。当たる出荷は出荷判定で差し戻す(印を付けた条件は機械でも照らす)'],
+      ['出荷判定での差し戻し', 'humanSoft', '基準を満たさない・記録の抜け・回収の期限を過ぎた例外承認'],
+      ['承認の権限の一時制限', 'humanSoft', '品質保証の役割が記録(QA 部が担う想定)。見逃しが続いた範囲は確認者 2 名'],
+      ['「止めて」の申し立て', 'humanSoft', '誰でも記名で(QA も)。その時点でマージと出荷を保留'],
       ['反対意見(異議)', 'soft', '止めはしない。退けられたら、事実と理由が一段上へ必ず届く'],
     ];
     rows.forEach((r, i) => {
       const y = 1.95 + i * 0.68;
-      L.box(s, r[0], { x: 0.6, y, w: 3.9, h: 0.58, kind: r[1], fontSize: r[1] === 'human' ? 16 : 14 });
+      L.box(s, r[0], { x: 0.6, y, w: 3.9, h: 0.58, kind: r[1], fontSize: r[1] === 'humanSoft' ? 15 : 14 });
       L.arrow(s, 4.55, y + 0.29, 0.3, 'r', HEX.muted);
       L.box(s, r[2], { x: 4.95, y, w: 7.75, h: 0.58, kind: 'soft', fontSize: 12.5, align: 'left', bold: false, margin: 10 });
     });
@@ -118,7 +117,7 @@ export default (L) => {
     ];
     cols.forEach((c, i) => {
       const x = 0.6 + i * 4.1;
-      L.box(s, [{ text: c[0], options: { breakLine: true } }, { text: c[1], options: { fontSize: 13 } }], { x, y: 1.95, w: 3.9, h: 0.85, kind: 'human', fontSize: 16 });
+      L.box(s, [{ text: c[0], options: { breakLine: true } }, { text: c[1], options: { fontSize: 13 } }], { x, y: 1.95, w: 3.9, h: 0.85, kind: 'humanSoft', fontSize: 16 });
       L.box(s, [{ text: '約束する: ', options: { bold: true } }, { text: c[2] }], { x, y: 2.95, w: 3.9, h: 1.05, kind: 'soft', fontSize: 12.5, align: 'left', bold: false, margin: 8 });
       L.box(s, [{ text: '約束しない: ', options: { bold: true } }, { text: c[3] }], { x, y: 4.1, w: 3.9, h: 0.75, kind: 'outline', fontSize: 12.5, align: 'left', bold: false, margin: 8 });
     });
@@ -229,15 +228,15 @@ export default (L) => {
       refs: { std: '第 7 章 7.9・7.11、第 3 章 3.12.10、第 5 章 5.4.6', annex: '附属書 H H.5「停止の申し立てとの関係」' },
     });
     const rows = [
-      ['差し戻し(人)', 'human', '各節目の判定者。出荷判定では QA。基準を満たさない・記録の抜け'],
-      ['「止めて」の申し立て(人)', 'human', '誰でも記名で(QA も)。その時点でマージと出荷を保留'],
-      ['承認の権限の一時制限(人)', 'human', '品質保証の役割が記録(QA 部が担う想定)。機械は発動しない'],
+      ['差し戻し(人)', 'humanSoft', '各節目の判定者。出荷判定では QA。基準を満たさない・記録の抜け'],
+      ['「止めて」の申し立て(人)', 'humanSoft', '誰でも記名で(QA も)。その時点でマージと出荷を保留'],
+      ['承認の権限の一時制限(人)', 'humanSoft', '品質保証の役割が記録(QA 部が担う想定)。機械は発動しない'],
       ['AI の実行の強制停止(機械)', 'machine', '停止条件に当たれば止め、人へ返す。自動で再開しない'],
       ['数えない: 反対意見(異議)', 'soft', '止めはしない。退けられたら一段上へ必ず届く'],
     ];
     rows.forEach((r, i) => {
       const y = 1.95 + i * 0.64;
-      L.box(s, r[0], { x: 0.6, y, w: 4.2, h: 0.54, kind: r[1], fontSize: r[1] === 'human' ? 16 : 14 });
+      L.box(s, r[0], { x: 0.6, y, w: 4.2, h: 0.54, kind: r[1], fontSize: r[1] === 'humanSoft' ? 15 : 14 });
       L.arrow(s, 4.85, y + 0.27, 0.3, 'r', HEX.muted);
       L.box(s, r[2], { x: 5.25, y, w: 7.45, h: 0.54, kind: 'soft', fontSize: 13, align: 'left', bold: false, margin: 10 });
     });
@@ -254,10 +253,10 @@ export default (L) => {
       refs: { std: '第 7 章 7.11 停止の申し立て(要求事項 1〜8、保留の範囲と強制の方法)', rec: 'EV-0075(暫定、根拠は単一事例、見直し 2027-04)' },
     });
     L.flow(s, [
-      { t: '人が気づく', d: '誰でも', kind: 'human' },
-      { t: '人が申し立てる', d: '記名。匿名不可', kind: 'human' },
+      { t: '人が気づく', d: '誰でも', kind: 'humanSoft' },
+      { t: '人が申し立てる', d: '記名。匿名不可', kind: 'humanSoft' },
       { t: '機械が保留', d: 'マージと出荷が止まる', kind: 'machine' },
-      { t: '人が解除', d: '権限者の記名と理由', kind: 'human' },
+      { t: '人が解除', d: '権限者の記名と理由', kind: 'humanSoft' },
     ], { x: 0.6, y: 1.95, w: 12.1, h: 1.3, tSize: 16, dSize: 12 }); // flow
     L.card(s, { x: 0.6, y: 3.5, w: 12.1, h: 1.75, title: '止まり方', titleSize: 14, bodySize: 13, body: [
       'ラベルを外す・名前を書くだけでは解けない。出荷は QA の署名や決裁者の受け入れでも解けない',
