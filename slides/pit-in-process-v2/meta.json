@@ -1,0 +1,137 @@
+{
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
+  "topic": "pit-in-process-v2",
+  "title": "ピットイン方式の提案",
+  "status": "draft",
+  "slides": 205,
+  "parts": [
+    {
+      "file": "deck/p00.mjs",
+      "section": "Part 0 開く",
+      "slides": 5
+    },
+    {
+      "file": "deck/p01.mjs",
+      "section": "Part 1 なぜ今か",
+      "slides": 10
+    },
+    {
+      "file": "deck/p02.mjs",
+      "section": "Part 2 ピットイン方式を一言で",
+      "slides": 8
+    },
+    {
+      "file": "deck/p03.mjs",
+      "section": "Part 3 QA の仕事：変わらないこと、変わること",
+      "slides": 16
+    },
+    {
+      "file": "deck/p04.mjs",
+      "section": "Part 4 誰が何を決めるか",
+      "slides": 13
+    },
+    {
+      "file": "deck/p05.mjs",
+      "section": "Part 5 検証の仕組み：量に負けないレビュー",
+      "slides": 17
+    },
+    {
+      "file": "deck/p06.mjs",
+      "section": "Part 6 出荷判定と止める権限",
+      "slides": 16
+    },
+    {
+      "file": "deck/p07.mjs",
+      "section": "Part 7 保証の主張と開示",
+      "slides": 11
+    },
+    {
+      "file": "deck/p08.mjs",
+      "section": "Part 8 形骸化を防ぐ",
+      "slides": 12
+    },
+    {
+      "file": "deck/p09.mjs",
+      "section": "Part 9 記録と監査",
+      "slides": 12
+    },
+    {
+      "file": "deck/p10.mjs",
+      "section": "Part 10 例外・緊急時・AI が止まったとき",
+      "slides": 12
+    },
+    {
+      "file": "deck/p11.mjs",
+      "section": "Part 11 規模と対象に合わせる",
+      "slides": 11
+    },
+    {
+      "file": "deck/p12.mjs",
+      "section": "Part 12 導入の段取り",
+      "slides": 14
+    },
+    {
+      "file": "deck/p13.mjs",
+      "section": "Part 13 限界と未解決",
+      "slides": 11
+    },
+    {
+      "file": "deck/p14.mjs",
+      "section": "Part 14 よくある質問",
+      "slides": 26
+    },
+    {
+      "file": "deck/p15.mjs",
+      "section": "Part 15 提案にそのまま使うページ",
+      "slides": 11
+    }
+  ],
+  "source": {
+    "sha256": "8e2fe3c2394c37b1bb7bd958e08a87c5a37c58ea60c563e53b5ec0524f83af80",
+    "files": [
+      "deck.json",
+      "deck/p00.mjs",
+      "deck/p01.mjs",
+      "deck/p02.mjs",
+      "deck/p03.mjs",
+      "deck/p04.mjs",
+      "deck/p05.mjs",
+      "deck/p06.mjs",
+      "deck/p07.mjs",
+      "deck/p08.mjs",
+      "deck/p09.mjs",
+      "deck/p10.mjs",
+      "deck/p11.mjs",
+      "deck/p12.mjs",
+      "deck/p13.mjs",
+      "deck/p14.mjs",
+      "deck/p15.mjs"
+    ]
+  },
+  "tokensSha256": "f9ae72fc76ada4ef0f34d4494b8f101be0397e91cf5307fde4c2cef41897e8ad",
+  "canon": {
+    "name": "",
+    "repository": "",
+    "path": "",
+    "commit": "",
+    "version": "",
+    "confirmedAt": ""
+  },
+  "license": {
+    "canon": "",
+    "attribution": "",
+    "changes": ""
+  },
+  "docswell": {
+    "url": null,
+    "id": null,
+    "publishedAt": null,
+    "replacedAt": null
+  },
+  "export": {
+    "at": null,
+    "sourceSha256": null,
+    "slides": null,
+    "pdfSha256": null
+  }
+}
