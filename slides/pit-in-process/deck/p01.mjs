@@ -71,8 +71,8 @@ export default (L) => {
     items.forEach((it, i) => L.box(s, [
       { text: it.t, options: { bold: true, fontSize: 15, breakLine: true } },
       { text: it.d, options: { bold: false, fontSize: 13 } },
-    ], { x: 0.6 + i * (bw + 0.25), y: 1.95, w: bw, h: 2.75, kind: it.kind, align: 'left', valign: 'top', margin: 0.15 }));
-    L.note(s, 'warn', '附属書 A は参考。値と手順の正本は本文にある。各ゲートの期限は第 4 章(Part 5)、帯域が不足したときの手段は第 4 章「帯域を理由に判定を省略しない」(Part 6)', { x: 0.6, y: 4.95, w: 12.1, h: 1.2, size: 13.5, label: '参考の附属書の記述' });
+    ], { x: 0.6 + i * (bw + 0.25), y: 1.95, w: bw, h: 2.3, kind: it.kind, align: 'left', valign: 'top', margin: 8 }));
+    L.note(s, 'warn', '附属書 A は参考。値と手順の正本は本文にある。各ゲートの期限は第 4 章(Part 5)、帯域が不足したときの手段は第 4 章「帯域を理由に判定を省略しない」(Part 6)', { x: 0.6, y: 4.5, w: 12.1, h: 1.2, size: 13.5, label: '参考の附属書の記述' });
   }
 
   // 5. the name (ADR-0027)
@@ -120,7 +120,7 @@ export default (L) => {
       notes: '1.9 は、本標準そのものは品質を保証する主体にならない、と太字で書いています。品質を保証すると主張し、その責任を負うのは、本標準を適用した組織で、最終責任はトップマネジメントにあります。本標準は、組織が保証を主張するための要求事項であり、その主張の拠り所です。組織が主張できる文は、上の箱のとおりで、3 つの部分から成ります。確実にするは、約束する品質を生成より前に人が定め、AI と独立な検証で確かめる仕組みを確立することです。確認するは、出荷ごとに、開発ラインの外の記名の自然人が突合することです。開発ラインは、同じ案件の開発者と独立レビュアの席を指す語です。実証するは、確かめていない範囲と残存リスクを、出荷ごとの 1 枚の記録である保証の開示で示すことです。',
       refs: { std: '第 1 章 1.9、1.4 開発ライン・保証の開示', rec: 'ADR-0057' },
     });
-    L.box(s, '主張: 本標準を適用した組織は、トップマネジメントが記名した品質保証の方針と受容の基準のもとで、宣言した保証範囲について、顧客と社会に対し、品質を保証する', { x: 0.6, y: 1.95, w: 12.1, h: 0.85, kind: 'soft', fontSize: 13.5, bold: false, align: 'left', margin: 0.15 });
+    L.box(s, '主張: 本標準を適用した組織は、トップマネジメントが記名した品質保証の方針と受容の基準のもとで、宣言した保証範囲について、顧客と社会に対し、品質を保証する', { x: 0.6, y: 1.95, w: 12.1, h: 0.85, kind: 'soft', fontSize: 13.5, bold: false, align: 'left', margin: 8 });
     const bw = (12.1 - 0.5) / 3;
     [
       { kind: 'soft', t: '確実にする', d: '約束する品質を生成より前に人が定め、AI と独立な検証で確かめる仕組みを確立する' },
@@ -129,7 +129,7 @@ export default (L) => {
     ].forEach((it, i) => L.box(s, [
       { text: it.t, options: { bold: true, fontSize: 16, breakLine: true } },
       { text: it.d, options: { bold: false, fontSize: 13.5 } },
-    ], { x: 0.6 + i * (bw + 0.25), y: 3.0, w: bw, h: 1.85, kind: it.kind, align: 'left', valign: 'top', margin: 0.15 }));
+    ], { x: 0.6 + i * (bw + 0.25), y: 3.0, w: bw, h: 1.85, kind: it.kind, align: 'left', valign: 'top', margin: 8 }));
     L.note(s, 'key', '本標準そのものは、品質を保証する主体にならない。主張し責任を負うのは適用した組織で、最終責任はトップマネジメントにある', { x: 0.6, y: 5.1, w: 12.1, h: 1.15, size: 14 });
   }
 
