@@ -3,17 +3,22 @@
   "topic": "pit-in-process-v2",
   "title": "ピットイン方式の提案",
   "status": "draft",
-  "slides": 220,
+  "slides": 250,
   "parts": [
+    {
+      "file": "deck/m00.mjs",
+      "section": "本編 決裁のための説明",
+      "slides": 20
+    },
     {
       "file": "deck/p00.mjs",
       "section": "Part 0 開く",
-      "slides": 6
+      "slides": 5
     },
     {
       "file": "deck/p01.mjs",
       "section": "Part 1 なぜ今か",
-      "slides": 10
+      "slides": 11
     },
     {
       "file": "deck/p02.mjs",
@@ -33,27 +38,27 @@
     {
       "file": "deck/p05.mjs",
       "section": "Part 5 検証の仕組み：量に負けないレビュー",
-      "slides": 17
+      "slides": 18
     },
     {
       "file": "deck/p06.mjs",
       "section": "Part 6 出荷判定と止める権限",
-      "slides": 17
+      "slides": 18
     },
     {
       "file": "deck/p07.mjs",
       "section": "Part 7 保証の主張と開示",
-      "slides": 11
+      "slides": 12
     },
     {
       "file": "deck/p08.mjs",
       "section": "Part 8 形骸化を防ぐ",
-      "slides": 12
+      "slides": 13
     },
     {
       "file": "deck/p09.mjs",
       "section": "Part 9 記録と監査",
-      "slides": 14
+      "slides": 16
     },
     {
       "file": "deck/p10.mjs",
@@ -68,7 +73,7 @@
     {
       "file": "deck/p12.mjs",
       "section": "Part 12 導入の段取り",
-      "slides": 17
+      "slides": 19
     },
     {
       "file": "deck/p13.mjs",
@@ -83,13 +88,14 @@
     {
       "file": "deck/p15.mjs",
       "section": "Part 15 提案にそのまま使うページ",
-      "slides": 15
+      "slides": 17
     }
   ],
   "source": {
-    "sha256": "5978f398ee1374c13b13686f89eeef306f69f991688ee6124eb3ef11d5b8eb34",
+    "sha256": "3e0679a3f309e8ea4ab68db83fbfd728a4d74543e0b2a1c3dc2d4788972ba3f4",
     "files": [
       "deck.json",
+      "deck/m00.mjs",
       "deck/p00.mjs",
       "deck/p01.mjs",
       "deck/p02.mjs",
