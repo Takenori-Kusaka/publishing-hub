@@ -5,10 +5,11 @@
 //   const L = makeLib(config);            // config は slides/<題材>/deck.json
 //   L.section('Part 1 …'); L.divider(…); const s = L.content('題', { lead, tag, notes, refs }); L.table(s, …);
 //
-// 色は brand/dist/tokens.flat.json から読みます(値を写して埋め込みません)。色の意味は docs/slides.md 5 章:
-//   藍(machine)= 機械・AI の面と見出し / 丹(human)= 人が判定する・触る場所だけ / 千歳緑(success)= 成立・採用
-//   黄土(warn)= 注意・暫定・未検証 / 弁柄(danger)= 禁止・却下・差し戻し / 墨(ink)= 本文と補足 / 生成り(paper)= 地
-// 丹を強調や注意に使いません。純白と純黒、斜体も使いません(check.mjs の SL6 が止めます)。
+// 見た目の正本は kusaka-brand の brand/08-slides.md(BDR-0006 改訂 2)と brand/09-calm.md。値は brand/dist/tokens.flat.json の
+// slide.* と color.* から読みます(値を写して埋め込みません)。色の文法はキービジュアルと同じです:
+//   地は全スライド生成り / 囲み・注記・札は象牙 / 藍の塗りは図の機械・AI の箱だけ / 丹(human.500)の塗りは人が判定する箱だけ
+//   (人の記号を添え、生成りの文字は太字 18pt 以上) / 千歳緑 = 成立 / 黄土 = 注意・暫定 / 弁柄 = 禁止 / 墨 = 本文と補足
+// 表紙・扉・最終ページも藍の全面・柱・帯を使いません。丹を強調や注意に使いません。純白と純黒、斜体も使いません(check.mjs の SL6)。
 //
 // 配置の数値(LAYOUT)は docs/slides-authoring.md の表と同じ値です。変えるときは両方を直します。
 
@@ -23,7 +24,10 @@ const pptxgen = require('pptxgenjs');
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const TOKENS_PATH = 'brand/dist/tokens.flat.json';
 
-/** Slide geometry in inches (LAYOUT_WIDE). The authoring guide quotes these numbers. */
+/**
+ * Slide geometry in inches (LAYOUT_WIDE). The authoring guide quotes these numbers. The zones equal the brand's
+ * slide.zone.* / slide.grid.* tokens (test/slides/lib.test.mjs checks that they agree); Part files import LAYOUT.
+ */
 export const LAYOUT = Object.freeze({
   W: 13.333,
   H: 7.5,
@@ -73,23 +77,40 @@ export function tokenHex(name, tokens = loadTokens()) {
   return v.slice(1).toUpperCase();
 }
 
-/** Semantic palette (hex). Every value comes from the brand tokens. */
+/**
+ * Semantic palette (hex). Every value comes from the brand tokens: the slide roles from slide.color.*
+ * (brand/08-slides.md 4.2), the other meanings (success, warn, danger, tints) from color.*.
+ */
 export function brandPalette(tokens = loadTokens()) {
   const t = (n) => tokenHex(n, tokens);
   return {
-    paper: t('color.paper.100'), // page ground (never pure white)
-    card: t('color.paper.200'),
+    // slide roles (slide.color.*)
+    ground: t('slide.color.ground'), // every slide's ground (paper.100)
+    paper: t('slide.color.ground'), // the ground, and the text on machine / human faces
+    card: t('slide.color.enclosure'), // enclosures, notes, cards (paper.200)
+    title: t('slide.color.title'),
+    lead: t('slide.color.lead'),
+    ink: t('slide.color.text'), // body text (never pure black)
+    chrome: t('slide.color.chrome'), // kicker, refs line, footer, signature
+    muted: t('slide.color.chrome'),
+    rule: t('slide.color.rule'),
+    line: t('slide.color.rule'),
+    headText: t('slide.color.tableHeadText'),
+    headRule: t('slide.color.tableHeadRule'),
+    machine: t('slide.color.machineFace'), // machine / AI faces, headings
+    machineLine: t('slide.color.machineLine'), // thin frame of a container (ai.300)
+    human: t('slide.color.humanFace'), // where a person judges. Nothing else.
+    humanFace: t('slide.color.humanFace'),
+    humanText: t('slide.color.humanText'),
+    humanMark: t('slide.color.humanMark'),
+    ring: t('slide.color.ring'), // dotted ring of the outer frame (ink.300)
+    gate: t('slide.color.gate'), // gates on the ring and the Part map dots
+    // other meanings (color.*)
     codeBg: t('color.paper.300'),
-    line: t('color.paper.400'),
-    ink: t('color.ink.900'), // body text (never pure black)
-    muted: t('color.ink.600'), // supporting text
     faint: t('color.ink.300'), // supporting lines
-    machine: t('color.ai.800'), // machine / AI faces, headings
     machineMid: t('color.ai.500'),
     machineSoft: t('color.ai.100'),
     link: t('color.ai.700'),
-    human: t('color.human.500'), // where a person judges or touches. Nothing else.
-    humanText: t('color.human.600'),
     humanSoft: t('color.human.100'),
     success: t('color.growth.700'),
     successSoft: t('color.growth.100'),
@@ -134,14 +155,16 @@ export function brandTheme(fonts = DEFAULT_FONTS, tokens = loadTokens()) {
  *   add 補足(墨) / human 人が判定する(丹) / ok 成立(千歳緑)
  * tip and decide are accepted as aliases so that Part files ported from the guide decks keep working.
  */
+// rule = left rule colour, fill = face, text = label colour (AA on the face). No icons: the label word carries
+// the meaning together with the colour (brand/08-slides.md 6.2; BDR-0005 does not use external icon sets).
 export const NOTE_KINDS = Object.freeze({
-  key: { icon: 'MdLightbulb', color: 'machine', fill: 'machineSoft', label: '要点' },
-  warn: { icon: 'MdWarning', color: 'warn', fill: 'warnSoft', label: '注意' },
-  provisional: { icon: 'MdHourglassEmpty', color: 'warn', fill: 'warnSoft', label: '暫定・未検証' },
-  danger: { icon: 'MdBlock', color: 'danger', fill: 'card', label: '禁止' },
-  add: { icon: 'MdLibraryAdd', color: 'muted', fill: 'card', label: '補足' },
-  human: { icon: 'MdPerson', color: 'human', fill: 'humanSoft', label: '人が判定する' },
-  ok: { icon: 'MdCheckCircle', color: 'success', fill: 'successSoft', label: '成立' },
+  key: { icon: 'MdLightbulb', rule: 'machine', fill: 'card', text: 'machine', label: '要点' },
+  warn: { icon: 'MdWarning', rule: 'warn', fill: 'card', text: 'warnText', label: '注意' },
+  provisional: { icon: 'MdHourglassEmpty', rule: 'warn', fill: 'card', text: 'warnText', label: '暫定・未検証' },
+  danger: { icon: 'MdBlock', rule: 'dangerText', fill: 'card', text: 'dangerText', label: '禁止' },
+  add: { icon: 'MdLibraryAdd', rule: 'faint', fill: 'card', text: 'chrome', label: '補足' },
+  human: { icon: 'MdPerson', rule: 'humanMark', fill: 'card', text: 'humanText', label: '人が判定する' },
+  ok: { icon: 'MdCheckCircle', rule: 'success', fill: 'card', text: 'success', label: '成立' },
 });
 const NOTE_ALIASES = { tip: 'key', decide: 'human' };
 export function noteKind(kind) {
@@ -153,11 +176,11 @@ export function noteKind(kind) {
 /** Box kinds for diagrams: fill / line / text colour by meaning. */
 const BOX_KINDS = {
   machine: { fill: 'machine', color: 'paper' },
-  human: { fill: 'human', color: 'paper' }, // white-ish text on 丹 needs bold and 16pt or larger (brand contrast rule)
-  humanSoft: { fill: 'humanSoft', line: 'human', color: 'ink' },
+  human: { fill: 'human', color: 'paper', person: true }, // human.500 face: paper text bold 18pt or larger (brand/01 3)
+  humanSoft: { fill: 'card', line: 'humanMark', color: 'ink', person: true },
   success: { fill: 'success', color: 'paper' },
-  soft: { fill: 'card', line: 'line', color: 'ink' },
-  machineSoft: { fill: 'machineSoft', line: 'machine', color: 'ink' },
+  soft: { fill: 'card', color: 'ink' },
+  machineSoft: { fill: 'card', line: 'machineLine', color: 'ink' },
   outline: { fill: 'paper', line: 'faint', color: 'ink' },
 };
 
@@ -193,6 +216,18 @@ export async function prepIcons(names, tokens = loadTokens()) {
   }
 }
 
+/**
+ * Rough width of a line of text in inches (full-width characters 1 em, the rest 0.55 em). Used to lay out the
+ * divider and the closing slide before PowerPoint measures anything; qa.ps1 is the real check.
+ */
+export function textWidth(text, pt) {
+  let em = 0;
+  for (const ch of String(text || '')) em += ch.codePointAt(0) < 0x2000 || (ch >= '\uff61' && ch <= '\uff9f') ? 0.55 : 1;
+  return (em * pt) / 72;
+}
+/** Lines a text takes in a box w inches wide (at least 1). */
+export const textLines = (text, pt, w) => Math.max(1, Math.ceil(textWidth(text, pt) / w - 0.02));
+
 function flatten(text) {
   if (text == null) return '';
   if (typeof text === 'string') return text;
@@ -210,7 +245,25 @@ function flatten(text) {
 }
 
 /**
- * @param {object} config deck.json of the topic: { title, subtitle, subject, footer, refs: [{key,label,color}], stages: [..]|null, titleMax, fonts }
+ * deck.json "coverFigure": the condensed key visual on the cover and the closing slide. The tool owns the shape;
+ * the topic names the four steps of the inner loop, clockwise from the top-left, and their kinds.
+ *   { "steps": [{ "t": "仕様承認", "kind": "human" }, …4], "gates": 3 }   (absent: no figure, the title runs full width)
+ */
+export function checkCoverFigure(fig) {
+  if (fig == null) return null;
+  const steps = fig.steps;
+  if (!Array.isArray(steps) || steps.length !== 4) throw new Error('deck.json の coverFigure.steps は 4 つの工程にします(左上から時計回り)');
+  for (const st of steps) {
+    if (!st || typeof st.t !== 'string' || !st.t.trim()) throw new Error('deck.json の coverFigure.steps の各工程に t(名前)を書きます');
+    if (st.kind !== 'human' && st.kind !== 'machine') throw new Error(`deck.json の coverFigure.steps の kind は human か machine にします(受け取った値: ${st.kind})`);
+  }
+  const gates = fig.gates ?? 3;
+  if (!Number.isInteger(gates) || gates < 0 || gates > 3) throw new Error('deck.json の coverFigure.gates は 0〜3 にします');
+  return { steps: steps.map((st) => ({ t: st.t, kind: st.kind })), gates };
+}
+
+/**
+ * @param {object} config deck.json of the topic: { title, subtitle, subject, footer, refs: [{key,label,color}], stages: [..]|null, titleMax, fonts, signature, coverFigure }
  * @param {object} [opt] { icons: false } skips icon images (structure-only build for check.mjs and text.mjs)
  */
 export function makeLib(config = {}, opt = {}) {
@@ -236,7 +289,18 @@ export function makeLib(config = {}, opt = {}) {
     line: P.line, faint: P.faint, codeBg: P.codeBg, link: P.link,
     machineSoft: P.machineSoft, machineMid: P.machineMid, humanSoft: P.humanSoft, humanText: P.humanText,
     successSoft: P.successSoft, warnSoft: P.warnSoft, warnText: P.warnText, dangerText: P.dangerText,
+    chrome: P.chrome, lead: P.lead, rule: P.rule, humanFace: P.humanFace, humanMark: P.humanMark, machineLine: P.machineLine,
+    ring: P.ring, gate: P.gate,
   };
+  const FS = { // slide.fontSize.* (pt)
+    coverTitle: tokens['slide.fontSize.coverTitle'], dividerNumber: tokens['slide.fontSize.dividerNumber'],
+    dividerTitle: tokens['slide.fontSize.dividerTitle'], title: tokens['slide.fontSize.title'], lead: tokens['slide.fontSize.lead'],
+    body: tokens['slide.fontSize.body'], note: tokens['slide.fontSize.note'], table: tokens['slide.fontSize.table'],
+    label: tokens['slide.fontSize.label'], kicker: tokens['slide.fontSize.kicker'], chrome: tokens['slide.fontSize.chrome'],
+  };
+  const HUMAN_MIN_PT = tokens['slide.fontSize.onHumanFaceMin']; // paper text on human.500: bold, this size or larger
+  for (const [k, v] of Object.entries(FS)) if (typeof v !== 'number') throw new Error(`brand token slide.fontSize.${k} is missing`);
+  if (typeof HUMAN_MIN_PT !== 'number') throw new Error('brand token slide.fontSize.onHumanFaceMin is missing');
   // Hex for places that do not take scheme colours (chart series, arrows). Scheme slot names are kept
   // (accent1..6) so that Part files ported from the guide decks resolve, now to brand colours.
   const HEX = Object.assign({}, theme.colors, P);
@@ -245,27 +309,34 @@ export function makeLib(config = {}, opt = {}) {
   const footer = config.footer || config.title || '';
   const { x: X, w: WB } = LAYOUT;
 
-  pres.defineSlideMaster({ title: 'COVER', background: { color: C.background1 }, objects: [] });
+  // Per-topic identity (deck.json): the monospaced signature line and the condensed key visual of the cover.
+  const signature = config.signature ? String(config.signature) : '';
+  const coverFigure = checkCoverFigure(config.coverFigure);
+  pres.defineSlideMaster({ title: 'COVER', background: { color: P.ground }, objects: [] });
   pres.defineSlideMaster({
-    title: 'SECTION', background: { color: C.background1 },
-    objects: [{ placeholder: { options: { name: 'title', type: 'title', x: 0.8, y: 2.55, w: 6.0, h: 1.9, fontSize: 36, bold: true, color: C.text2, valign: 'top', align: 'left', margin: 0 }, text: '' } }],
-    slideNumber: { x: 11.9, y: 7.0, w: 0.8, h: 0.4, fontSize: 10, color: P.muted, align: 'right' },
-  });
-  pres.defineSlideMaster({
-    title: 'CONTENT', background: { color: C.background1 },
+    title: 'SECTION', background: { color: P.ground },
     objects: [
-      { placeholder: { options: { name: 'title', type: 'title', x: X, y: LAYOUT.titleY, w: WB, h: LAYOUT.titleH, fontSize: 28, bold: true, color: C.text2, align: 'left', valign: 'middle', margin: 0 }, text: '' } },
-      { text: { text: footer, options: { x: X, y: LAYOUT.footerY, w: 9, h: 0.3, fontSize: 10, color: P.muted, margin: 0 } } },
+      { placeholder: { options: { name: 'title', type: 'title', x: 0.9, y: 3.0, w: 6.4, h: 1.3, fontSize: FS.dividerTitle, bold: true, color: P.title, valign: 'top', align: 'left', margin: 0 }, text: '' } },
     ],
-    slideNumber: { x: 11.9, y: 7.0, w: 0.8, h: 0.4, fontSize: 10, color: P.muted, align: 'right' },
+    slideNumber: { x: 11.9, y: 7.0, w: 0.8, h: 0.4, fontSize: FS.chrome, color: P.chrome, align: 'right' },
   });
-  pres.defineSlideMaster({ title: 'CLOSING', background: { color: C.background1 }, objects: [] });
+  pres.defineSlideMaster({
+    title: 'CONTENT', background: { color: P.ground },
+    objects: [
+      { placeholder: { options: { name: 'title', type: 'title', x: X, y: LAYOUT.titleY, w: WB, h: LAYOUT.titleH, fontSize: FS.title, bold: true, color: P.title, align: 'left', valign: 'middle', margin: 0 }, text: '' } },
+      { line: { x: X, y: 6.56, w: WB, h: 0, line: { color: P.rule, width: 0.75 } } },
+      { text: { text: footer, options: { x: X, y: LAYOUT.footerY, w: 8.2, h: 0.3, fontSize: FS.chrome, color: P.chrome, margin: 0 } } },
+      ...(signature ? [{ text: { text: signature, options: { x: 8.9, y: LAYOUT.footerY, w: 2.9, h: 0.3, fontSize: FS.chrome, fontFace: MONO, color: P.chrome, align: 'right', margin: 0 } } }] : []),
+    ],
+    slideNumber: { x: 11.9, y: 7.0, w: 0.8, h: 0.4, fontSize: FS.chrome, color: P.chrome, align: 'right' },
+  });
+  pres.defineSlideMaster({ title: 'CLOSING', background: { color: P.ground }, objects: [] });
 
   let curSection = null;
   let role = 'body';
   const withRole = (r, fn) => { const prev = role; role = r; try { return fn(); } finally { role = prev; } };
 
-  const L = { pres, C, SH, K, HEX, MONO, MUTED: P.muted, BORDER: P.line, LAYOUT, config, theme, fonts, slides: [], part: null };
+  const L = { pres, C, SH, K, HEX, MONO, MUTED: P.muted, BORDER: P.line, LAYOUT, FS, HUMAN_MIN_PT, config, theme, fonts, slides: [], part: null };
 
   // Every slide records its text so that text.mjs and check.mjs can read the deck without PowerPoint.
   const rawAddSlide = pres.addSlide.bind(pres);
@@ -290,7 +361,8 @@ export function makeLib(config = {}, opt = {}) {
   // Part files that call pres.addSlide directly are recorded too (kind "raw").
   pres.addSlide = (o = {}) => newSlide(o.masterName || 'CONTENT', 'raw', '');
 
-  L.section = (title) => { pres.addSection({ title }); curSection = title; };
+  const sections = []; // every Part in build order (L.section), for the Part map on the dividers
+  L.section = (title) => { pres.addSection({ title }); curSection = title; sections.push(title); };
 
   L.T = (s, text, o = {}) => {
     s.addText(text, Object.assign({ isTextBox: true, fontSize: 14, color: C.text1, margin: 0.04, valign: 'top', lang: 'ja-JP' }, o));
@@ -305,8 +377,9 @@ export function makeLib(config = {}, opt = {}) {
     let x = X;
     const w = (WB - (used.length - 1) * 0.12) / Math.max(1, used.length);
     withRole('refs', () => used.forEach((d) => {
-      s.addText([{ text: `${d.label}  `, options: { bold: true, color: K[d.color || 'machine'] || K.machine } }, { text: String(r[d.key]), options: { color: P.muted } }],
-        { isTextBox: true, x, y: LAYOUT.refsY, w, h: LAYOUT.refsH, fontSize: 9.5, margin: 0, valign: 'middle', fit: 'shrink', lang: 'ja-JP' });
+      // The label is a word, not a colour: ink bold label, chrome text. 10.5pt is the floor (no shrink).
+      s.addText([{ text: `${d.label}  `, options: { bold: true, color: P.ink } }, { text: String(r[d.key]), options: { color: P.chrome } }],
+        { isTextBox: true, x, y: LAYOUT.refsY, w, h: LAYOUT.refsH, fontSize: FS.chrome, margin: 0, valign: 'top', lang: 'ja-JP', lineSpacingMultiple: 0.95 });
       x += w + 0.12;
     }));
   };
@@ -334,14 +407,49 @@ export function makeLib(config = {}, opt = {}) {
   };
 
   // color: a K.* value (default machine). The glyph is drawn in the paper colour, or in the machine colour when dark is true.
-  L.icon = (s, name, x, y, d, color, dark) => {
-    const col = color || K.machine;
-    s.addShape(SH.OVAL, { x, y, w: d, h: d, fill: { color: col }, line: { color: col }, objectName: `icon-bg-${name}` });
-    const p = d * 0.22;
-    const data = useIcons ? ICONS[`${name}:${dark ? P.machine : P.paper}`] : PLACEHOLDER_PNG;
+  // The glyph alone in the machine colour, no coloured disc (a disc is a second, louder shape).
+  // color and dark are accepted and ignored so that existing calls keep working.
+  L.icon = (s, name, x, y, d) => {
+    const p = d * 0.08;
+    const data = useIcons ? ICONS[`${name}:${P.machine}`] : PLACEHOLDER_PNG;
     if (!data) throw new Error(`icon ${name} was not prepared (prepIcons)`);
     s.addImage({ data, x: x + p, y: y + p, w: d - 2 * p, h: d - 2 * p, altText: `${name.replace(/^Md/, '')} icon` });
     if (s.rec) s.rec.images -= 1; // icons are decoration, not figures
+  };
+
+  // The person mark of the key visuals (brand/05 R9: one set of own line symbols). d is the height in inches.
+  L.person = (s, x, y, d, color) => {
+    const head = d * 0.42, bodyW = d * 0.78, bodyH = d * 0.42;
+    s.addShape(SH.OVAL, { x: x + (bodyW - head) / 2, y, w: head, h: head, fill: { color }, line: { color, width: 0 }, objectName: 'person-head' });
+    s.addShape(SH.ROUND_2_SAME_RECTANGLE, { x, y: y + d - bodyH, w: bodyW, h: bodyH, fill: { color }, line: { color, width: 0 }, objectName: 'person-body' });
+  };
+
+  // The condensed key visual: four steps in a clockwise loop inside the dotted ring of the outer frame.
+  // fig = { steps: [{ t, kind: 'human' | 'machine' }] x4 (clockwise from top-left), gates: 3 } ; box = { x, y, w, h }
+  L.loop = (s, fig, b) => {
+    const ring = P.ring, ink = P.gate;
+    s.addShape(SH.ROUNDED_RECTANGLE, { x: b.x, y: b.y, w: b.w, h: b.h, rectRadius: b.h / 2, fill: { type: 'none' }, line: { color: ring, width: Math.max(2, b.h * 1.1), dashType: 'sysDot' }, objectName: 'loop-ring' });
+    const gw = b.w * 0.33, gh = b.h * 0.24, gx = b.w * 0.1, gy = b.h * 0.08;
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    const pos = [[cx - gx / 2 - gw, cy - gy / 2 - gh], [cx + gx / 2, cy - gy / 2 - gh], [cx + gx / 2, cy + gy / 2], [cx - gx / 2 - gw, cy + gy / 2]];
+    fig.steps.forEach((st, i) => {
+      const [x, y] = pos[i];
+      const human = st.kind === 'human';
+      const face = human ? P.humanFace : P.machine;
+      s.addShape(SH.ROUNDED_RECTANGLE, { x, y, w: gw, h: gh, rectRadius: 0.08, fill: { color: face }, line: { color: face, width: 0 }, objectName: `loop-${st.kind}` });
+      const icon = gh * 0.3;
+      if (human) L.person(s, x + (gw - icon * 0.78) / 2, y + gh * 0.1, icon, P.paper);
+      if (fig.labels !== false) s.addText(st.t, { x, y: y + (human ? gh * 0.38 : 0), w: gw, h: gh * (human ? 0.58 : 1), color: P.paper, bold: true, fontSize: HUMAN_MIN_PT, align: 'center', valign: 'middle', margin: 0, lang: 'ja-JP', fit: 'none' });
+    });
+    const a = Math.max(1.5, b.h * 0.9); // arrows, clockwise
+    L.arrow(s, pos[0][0] + gw + 0.03, pos[0][1] + gh / 2, gx - 0.06, 'r', ink, a);
+    L.arrow(s, pos[1][0] + gw / 2, pos[1][1] + gh + 0.03, gy - 0.06, 'd', ink, a);
+    L.arrow(s, pos[2][0] - 0.03, pos[2][1] + gh / 2, gx - 0.06, 'l', ink, a);
+    L.arrow(s, pos[3][0] + gw / 2, pos[3][1] - 0.03, gy - 0.06, 'u', ink, a);
+    // gates on the ring (the outer frame's milestones): rings of the machine colour
+    const r = Math.max(0.06, b.h * 0.022);
+    [[cx, b.y], [b.x + b.w * 0.86, b.y + b.h * 0.17], [b.x + b.w * 0.86, b.y + b.h * 0.83]].slice(0, fig.gates ?? 3).forEach(([gx_, gy_], i) =>
+      s.addShape(SH.OVAL, { x: gx_ - r, y: gy_ - r, w: 2 * r, h: 2 * r, fill: { color: P.ground }, line: { color: ink, width: Math.max(1.25, b.h * 0.6) }, objectName: `loop-gate-${i}` }));
   };
 
   // Breadcrumb: where this slide sits in the whole. Drawn only when deck.json defines "stages".
@@ -359,46 +467,96 @@ export function makeLib(config = {}, opt = {}) {
     const s = newSlide('CONTENT', 'content', title);
     s.addText(title, { placeholder: 'title', lang: 'ja-JP' });
     L.crumb(s, o.stages);
-    if (o.tag) {
-      s.rec.tag = o.tag;
-      withRole('tag', () => s.addText(o.tag, { shape: SH.ROUNDED_RECTANGLE, rectRadius: 0.14, x: X, y: 0.18, w: o.tagW || 1.5, h: 0.28, fill: { color: K.card }, line: { color: P.muted }, fontSize: 10, color: P.muted, bold: true, align: 'center', valign: 'middle', margin: 0, lang: 'ja-JP' }));
-    }
+    // Kicker: where this slide sits (Part, then the tag such as the chapter). Plain text, no pill.
+    if (o.tag) s.rec.tag = o.tag;
+    // A tag that only repeats the Part ("Part 3 QA の仕事" under "Part 3 QA の仕事:…") is not printed twice.
+    const partNo = (t) => (String(t || '').match(/^part\s*\d+/i) || [''])[0].toLowerCase().replace(/\s+/g, '');
+    const dup = o.tag && curSection && (curSection.includes(o.tag) || (partNo(o.tag) && partNo(o.tag) === partNo(curSection)));
+    const kick = [curSection, dup ? null : o.tag].filter(Boolean).join('　｜　');
+    if (kick) withRole('tag', () => L.T(s, kick, { x: X, y: 0.3, w: WB, h: 0.28, fontSize: FS.kicker, bold: true, color: P.chrome, charSpacing: 1, valign: 'middle', margin: 0 }));
     if (o.lead) {
       s.rec.lead = o.lead;
-      withRole('lead', () => L.T(s, o.lead, { x: X, y: LAYOUT.leadY, w: WB, h: LAYOUT.leadH, fontSize: 17, color: K.machine, bold: true, valign: 'middle', margin: 0 }));
+      // The lead is not a second title: regular weight, ink, one step smaller.
+      withRole('lead', () => L.T(s, o.lead, { x: X, y: LAYOUT.leadY, w: WB, h: LAYOUT.leadH, fontSize: FS.lead, color: P.lead, valign: 'middle', margin: 0 }));
     }
     if (o.refs) L.refs(s, o.refs);
-    if (o.src) { s.rec.refs = Object.assign(s.rec.refs || {}, { 出典: o.src }); withRole('refs', () => L.T(s, `出典: ${o.src}`, { x: X, y: 6.68, w: 11.4, h: 0.32, fontSize: 10, color: P.muted, valign: 'middle', margin: 0 })); }
+    if (o.src) { s.rec.refs = Object.assign(s.rec.refs || {}, { 出典: o.src }); withRole('refs', () => L.T(s, `出典: ${o.src}`, { x: X, y: LAYOUT.refsY, w: WB, h: 0.32, fontSize: FS.chrome, color: P.chrome, valign: 'top', margin: 0 })); }
     if (o.notes) s.addNotes(o.notes);
     return s;
   };
 
-  // Part divider: number, title, subtitle (the conclusion first) and the questions the Part answers.
+  // Divider (brand/08 5): paper ground, no faces. The Part number is the largest mark (ai.800 type), the conclusion
+  // under the title, the questions on a thin rule, and at the foot the Part map drawn as the gate dots of the
+  // key visuals (fig-two-layer / fig-gates): rings joined by a line, only the current Part filled.
+  const dividers = [];
   L.divider = (no, title, sub, qs, notes) => {
     const s = newSlide('SECTION', 'divider', title);
-    L.T(s, no, { x: 0.8, y: 1.85, w: 4, h: 0.55, fontSize: 20, bold: true, color: P.muted, margin: 0, charSpacing: 4 });
+    const num = String(no).replace(/^part\s*/i, '');
+    withRole('kicker', () => L.T(s, 'PART', { x: 0.9, y: 1.0, w: 3, h: 0.35, fontSize: 14, fontFace: MONO, bold: true, color: P.chrome, charSpacing: 6, margin: 0, valign: 'middle' }));
+    L.T(s, num, { x: 0.9, y: 1.3, w: 4, h: 1.6, fontSize: FS.dividerNumber, bold: true, color: P.title, margin: 0, valign: 'top' });
     s.addText(title, { placeholder: 'title', lang: 'ja-JP' });
-    L.T(s, sub, { x: 0.8, y: 4.55, w: 5.9, h: 1.2, fontSize: 16, color: C.text1, margin: 0 });
-    s.addShape(SH.ROUNDED_RECTANGLE, { x: 7.3, y: 1.6, w: 5.4, h: 4.4, rectRadius: 0.1, fill: { color: K.card }, line: { color: K.line, width: 0.75 }, objectName: 'questions' });
-    L.T(s, 'この Part で答える問い', { x: 7.6, y: 1.85, w: 4.9, h: 0.45, fontSize: 15, bold: true, color: K.machine, margin: 0 });
-    L.T(s, L.runs(qs || [], { space: 10 }), { x: 7.6, y: 2.45, w: 4.9, h: 3.4, fontSize: 15, margin: 0 });
+    // The title placeholder holds two lines; the conclusion follows the title's last line.
+    const subY = textLines(title, FS.dividerTitle, 6.4) > 1 ? 4.4 : 3.8;
+    L.T(s, sub, { x: 0.9, y: subY, w: 6.4, h: 5.6 - subY, fontSize: FS.lead, color: P.lead, margin: 0, lineSpacingMultiple: 1.15 });
+    s.addShape(SH.LINE, { x: 7.55, y: 1.35, w: 0, h: 4.25, line: { color: P.title, width: 1.25 } });
+    L.T(s, 'この Part で答える問い', { x: 7.8, y: 1.35, w: 4.9, h: 0.35, fontSize: FS.label, bold: true, color: P.chrome, margin: 0, valign: 'middle' });
+    const qRuns = [];
+    (qs || []).forEach((q, i) => {
+      qRuns.push({ text: `${i + 1}　`, options: { bold: true, color: P.title, paraSpaceAfter: 16, indentLevel: 0 } });
+      qRuns.push({ text: q, options: { color: P.ink, breakLine: i < qs.length - 1 } });
+    });
+    L.T(s, qRuns, { x: 7.8, y: 1.9, w: 4.9, h: 3.7, fontSize: 17, margin: 0 });
+    dividers.push({ s, num, title, section: curSection });
     if (notes) s.addNotes(notes);
     return s;
+  };
+
+  // Draw what needs the whole deck: the Part map on each divider. assemble() calls this once, after the last Part.
+  // The dots are the Parts (L.section), so a Part without a divider (an opening Part 0) still has its place;
+  // without sections, the dividers themselves. The number under a dot is the one in "Part N", else the divider's.
+  L.finish = () => {
+    if (dividers.length < 1) return;
+    const useSections = sections.length >= dividers.length && dividers.every((d) => d.section);
+    const parts = useSections
+      ? sections.map((t, i) => { const d = dividers.find((x) => x.section === t); const m = String(t).match(/^part\s*(\d+)/i); return { key: t, num: m ? m[1] : d ? d.num : String(i + 1) }; })
+      : dividers.map((d) => ({ key: d, num: d.num }));
+    const n = parts.length;
+    if (n < 2) return;
+    const x0 = 1.0, x1 = 12.4, y = 6.25;
+    const step = (x1 - x0) / (n - 1);
+    dividers.forEach((d) => {
+      const cur = parts.findIndex((p) => p.key === (useSections ? d.section : d));
+      withRole('crumb', () => L.T(d.s, `全体の中の位置(全 ${n} Part)`, { x: 0.9, y: 5.7, w: 6, h: 0.3, fontSize: FS.chrome, color: P.chrome, margin: 0, valign: 'middle' }));
+      d.s.addShape(SH.LINE, { x: x0, y, w: x1 - x0, h: 0, line: { color: P.ring, width: 1.5 }, objectName: 'part-map-line' });
+      withRole('crumb', () => parts.forEach((o, i) => {
+        const on = i === cur, cx = x0 + i * step, r = on ? 0.15 : 0.09;
+        d.s.addShape(SH.OVAL, { x: cx - r, y: y - r, w: 2 * r, h: 2 * r, fill: { color: on ? P.gate : P.ground }, line: { color: P.gate, width: on ? 0 : 1.75 }, objectName: `part-map-${i}` });
+        d.s.addText(o.num, { x: cx - 0.3, y: y + 0.2, w: 0.6, h: 0.3, fontSize: on ? 13 : FS.chrome, bold: on, color: on ? P.title : P.chrome, align: 'center', valign: 'top', margin: 0, lang: 'ja-JP' });
+      }));
+    });
   };
 
   // Cover. o: { kicker, title, subtitle, lines: [..], date, disclosure, notes }. The AI disclosure is printed unless disclosure is false.
   L.cover = (o = {}) => {
     const title = o.title || config.title || '';
     const s = newSlide('COVER', 'cover', title);
-    s.addShape(SH.RECTANGLE, { x: 0.8, y: 1.2, w: 0.12, h: 2.35, fill: { color: K.machine }, line: { color: K.machine }, objectName: 'cover-rule' });
-    if (o.kicker) L.T(s, o.kicker, { x: 1.15, y: 1.15, w: 11, h: 0.5, fontSize: 16, bold: true, color: P.muted, charSpacing: 6, margin: 0 });
-    L.T(s, title, { x: 1.15, y: 1.7, w: 11.4, h: 1.0, fontSize: 38, bold: true, color: K.machine, margin: 0, valign: 'middle' });
+    // Cover (brand/08 5): the key visual moved to 16:9. Left: the title in the "A ── B" form of the key visuals
+    // (ai.800 type), the edition facts. Right: the condensed loop (config.coverFigure). Foot: the author line and
+    // the monospaced signature line (brand/06 3). No faces other than the machine and human boxes.
+    const fig = coverFigure;
+    const lw = fig ? 6.4 : 11.8;
+    if (o.kicker) L.T(s, o.kicker, { x: 0.9, y: 1.0, w: lw, h: 0.35, fontSize: 14, fontFace: MONO, bold: true, color: P.link, charSpacing: 6, margin: 0, valign: 'middle' });
+    L.T(s, title, { x: 0.9, y: 1.4, w: lw, h: 1.0, fontSize: FS.coverTitle, bold: true, color: P.title, margin: 0, valign: 'middle' });
     const sub = o.subtitle === undefined ? config.subtitle : o.subtitle;
-    if (sub) L.T(s, sub, { x: 1.15, y: 2.8, w: 11.4, h: 0.7, fontSize: 20, color: C.text1, margin: 0, valign: 'middle' });
-    (o.lines || []).forEach((t, i) => L.T(s, t, { x: 1.15, y: 4.2 + i * 0.48, w: 11.4, h: 0.42, fontSize: 14, color: i === 0 ? C.text1 : P.muted, margin: 0, valign: 'middle' }));
-    if (o.date) L.T(s, o.date, { x: 1.15, y: 6.2, w: 8, h: 0.4, fontSize: 14, bold: true, color: C.text1, margin: 0 });
+    if (sub) L.T(s, [{ text: '── ', options: { color: P.title, bold: true } }, { text: sub, options: { color: P.lead } }], { x: 0.9, y: 2.45, w: lw, h: 0.95, fontSize: 18, margin: 0, valign: 'top', lineSpacingMultiple: 1.1 });
+    (o.lines || []).forEach((t, i) => L.T(s, t, { x: 0.9, y: 3.65 + i * 0.6, w: lw, h: 0.55, fontSize: 12, color: i === 0 ? P.ink : P.chrome, margin: 0, valign: 'top' }));
+    if (fig) L.loop(s, fig, { x: 7.7, y: 0.95, w: 5.0, h: 4.4 });
+    s.addShape(SH.LINE, { x: 0.9, y: 5.95, w: 11.8, h: 0, line: { color: P.rule, width: 0.75 } });
+    L.T(s, AUTHOR_LINE, { x: 0.9, y: 6.12, w: 7, h: 0.45, fontSize: 18, bold: true, color: P.ink, margin: 0, valign: 'middle' });
+    if (signature) L.T(s, signature, { x: 8.2, y: 6.12, w: 4.5, h: 0.45, fontSize: FS.chrome, fontFace: MONO, color: P.chrome, margin: 0, valign: 'middle', align: 'right' });
+    if (o.date) L.T(s, o.date, { x: 8.2, y: 6.55, w: 4.5, h: 0.3, fontSize: 12, color: P.ink, margin: 0, valign: 'middle', align: 'right' });
     const disclosure = o.disclosure === undefined ? AI_DISCLOSURE : o.disclosure;
-    if (disclosure) L.T(s, disclosure, { x: 1.15, y: 6.75, w: 11.4, h: 0.32, fontSize: 10.5, color: P.muted, margin: 0, valign: 'middle' });
+    if (disclosure) L.T(s, disclosure, { x: 0.9, y: 6.7, w: 11.8, h: 0.32, fontSize: FS.chrome, color: P.chrome, margin: 0, valign: 'middle' });
     if (o.notes) s.addNotes(o.notes);
     return s;
   };
@@ -408,15 +566,31 @@ export function makeLib(config = {}, opt = {}) {
     const links = o.links || DEFAULT_LINKS;
     if (links.length > 3) throw new Error('the closing slide takes at most three links (brand identity rule)');
     const s = newSlide('CLOSING', 'closing', o.title || '');
-    if (o.title) L.T(s, o.title, { x: 0.8, y: 1.0, w: 11.7, h: 0.8, fontSize: 28, bold: true, color: K.machine, margin: 0, valign: 'middle' });
-    (o.lines || []).forEach((t, i) => L.T(s, t, { x: 0.8, y: 2.0 + i * 0.5, w: 11.7, h: 0.45, fontSize: 15, margin: 0, valign: 'middle' }));
-    s.addShape(SH.LINE, { x: 0.8, y: 4.35, w: 11.7, h: 0, line: { color: K.line, width: 1.5 } });
-    L.T(s, AUTHOR_LINE, { x: 0.8, y: 4.55, w: 11.7, h: 0.6, fontSize: 22, bold: true, margin: 0, valign: 'middle' });
+    // Closing (brand/08 5): the pair of the cover. Paper ground; the conclusion; a thin rule; the author line, three links
+    // and the licence; the condensed loop again, small and without labels (its meaning was given on the cover).
+    const fig = coverFigure;
+    if (o.title) L.T(s, o.title, { x: 0.9, y: 0.9, w: 11.8, h: 0.8, fontSize: FS.title, bold: true, color: P.title, margin: 0, valign: 'middle' });
+    const lines = o.lines || [];
+    lines.forEach((t, i) => L.T(s, t, { x: 0.9, y: 1.95 + i * 0.5, w: 11.8, h: 0.45, fontSize: 15, color: P.ink, margin: 0, valign: 'middle' }));
+    // Below the lines the page flows: rule, author line, links, licence. The rule sits under the last line (4.1 at most).
+    const ruleY = Math.min(4.1, Math.max(3.2, 1.95 + lines.length * 0.5 + 0.25));
+    s.addShape(SH.LINE, { x: 0.9, y: ruleY, w: 11.8, h: 0, line: { color: P.rule, width: 0.75 } });
+    L.T(s, AUTHOR_LINE, { x: 0.9, y: ruleY + 0.25, w: 8.5, h: 0.55, fontSize: 24, bold: true, color: P.ink, margin: 0, valign: 'middle' });
+    // Label column as wide as the longest label (up to 2.6in; a longer label wraps to two lines), so that the URLs align.
+    const lsz = 12;
+    const lw = Math.min(2.6, Math.max(1.0, ...links.map((l) => textWidth(l.label, lsz) + 0.25)));
+    const twoLine = links.some((l) => textWidth(l.label, lsz) + 0.25 > lw);
+    const pitch = twoLine ? 0.5 : 0.38, lh = twoLine ? 0.46 : 0.34;
+    const rw = fig ? 9.2 : 11.8;
+    const linksY = ruleY + 0.95;
     links.forEach((l, i) => {
-      L.T(s, [{ text: `${l.label}  `, options: { bold: true, color: P.muted } }, { text: l.url, options: { color: K.link, hyperlink: { url: l.url } } }],
-        { x: 0.8, y: 5.25 + i * 0.4, w: 11.7, h: 0.36, fontSize: 13, margin: 0, valign: 'middle' });
+      L.T(s, l.label, { x: 0.9, y: linksY + i * pitch, w: lw - 0.15, h: lh, fontSize: lsz, bold: true, color: P.chrome, margin: 0, valign: 'middle' });
+      L.T(s, [{ text: l.url, options: { color: K.link, hyperlink: { url: l.url } } }], { x: 0.9 + lw, y: linksY + i * pitch, w: rw - lw, h: lh, fontSize: 12, margin: 0, valign: 'middle' });
     });
-    if (o.license) L.T(s, o.license, { x: 0.8, y: 6.55, w: 11.7, h: 0.6, fontSize: 10.5, color: P.muted, margin: 0, valign: 'top' });
+    const licY = Math.max(6.3, linksY + links.length * pitch + 0.1);
+    if (o.license) L.T(s, o.license, { x: 0.9, y: licY, w: rw, h: 7.15 - licY, fontSize: FS.chrome, color: P.chrome, margin: 0, valign: 'top' });
+    if (fig) L.loop(s, Object.assign({}, fig, { labels: false }), { x: 10.25, y: 4.4, w: 2.45, h: 2.0 });
+    if (signature) L.T(s, signature, { x: 9.6, y: 6.85, w: 3.1, h: 0.3, fontSize: FS.chrome, fontFace: MONO, color: P.chrome, margin: 0, valign: 'middle', align: 'right' });
     if (o.notes) s.addNotes(o.notes);
     return s;
   };
@@ -424,10 +598,11 @@ export function makeLib(config = {}, opt = {}) {
   L.card = (s, o) => {
     const { x, y, w, h } = o;
     const fill = o.fill || K.card;
-    s.addShape(SH.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: fill }, line: { color: o.line || K.line, width: 0.75 }, objectName: 'card' });
+    // The face alone groups (no outline), square corners with a small radius.
+    s.addShape(SH.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.04, fill: { color: fill }, line: o.line ? { color: o.line, width: 0.75 } : { color: fill, width: 0 }, objectName: 'card' });
     let tx = x + 0.2;
     const top = y + (o.pad || 0.18);
-    if (o.icon) { L.icon(s, o.icon, x + 0.2, top, 0.52, o.color); tx = x + 0.88; }
+    if (o.icon) { L.icon(s, o.icon, x + 0.2, top + 0.06, 0.4); tx = x + 0.72; }
     const th = o.titleH || 0.52;
     L.T(s, o.title, { x: tx, y: top, w: x + w - tx - 0.12, h: th, fontSize: o.titleSize || 16, bold: true, color: o.titleColor || C.text1, valign: 'middle', margin: 0 });
     if (o.body) {
@@ -442,22 +617,27 @@ export function makeLib(config = {}, opt = {}) {
   L.note = (s, kind, text, o) => {
     const k = noteKind(kind);
     const { x, y, w, h } = o;
-    s.addShape(SH.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: K[k.fill] }, line: { color: K[k.color], width: 1 }, objectName: `note-${NOTE_ALIASES[kind] || kind}` });
-    const d = Math.min(0.46, h - 0.2);
-    L.icon(s, k.icon, x + 0.16, h < 0.8 ? y + (h - d) / 2 : y + 0.16, d, K[k.color]);
+    // An ivory face without outline and a 0.06in rule on the left in the kind's colour. The label is a
+    // word in the kind's text colour (meaning is carried by the word as well as the colour). No icon.
+    const name = `note-${NOTE_ALIASES[kind] || kind}`;
+    if (k.fill) s.addShape(SH.RECTANGLE, { x, y, w, h, fill: { color: K[k.fill] }, line: { color: K[k.fill], width: 0 }, objectName: name });
+    s.addShape(SH.RECTANGLE, { x, y, w: 0.06, h, fill: { color: K[k.rule] }, line: { color: K[k.rule], width: 0 }, objectName: k.fill ? `${name}-rule` : name });
     const label = o.label !== undefined ? o.label : k.label;
     const body = Array.isArray(text) ? text : [{ text, options: {} }];
-    L.T(s, (label ? [{ text: label, options: { bold: true, fontSize: 12, color: C.text1, breakLine: true } }] : []).concat(body), { x: x + 0.78, y: y + 0.12, w: w - 0.95, h: h - 0.2, fontSize: o.size || 14, margin: 0, valign: o.valign || 'top', paraSpaceAfter: 2 });
+    L.T(s, (label ? [{ text: label, options: { bold: true, fontSize: FS.label, color: K[k.text], breakLine: true } }] : []).concat(body), { x: x + 0.26, y: y + 0.07, w: w - 0.4, h: h - 0.12, fontSize: o.size || FS.note, color: P.ink, margin: 0, valign: o.valign || 'top', paraSpaceAfter: 1 });
   };
 
   // rows[0] = header. o: { x, y, w, colW, fontSize, rowH, headFill, firstBold, colColor }
   L.table = (s, rows, o) => {
     const fs_ = o.fontSize || 12;
     const data = rows.map((r, ri) => r.map((c, ci) => {
-      const opt = { fontSize: fs_, valign: 'middle', lang: 'ja-JP', margin: [0.04, 0.08, 0.04, 0.08], border: { type: 'solid', pt: 0.75, color: P.line } };
-      if (ri === 0) Object.assign(opt, { bold: true, color: C.background1, fill: { color: o.headFill || C.text2 } });
+      // Horizontal rules only (brand/08 6.1). The header is not filled: ink bold on paper over a machine-colour rule.
+      // Body rows are separated by hairlines; no zebra, no vertical lines. (headFill is accepted and ignored.)
+      const none = { type: 'none' };
+      const opt = { fontSize: fs_, valign: 'middle', lang: 'ja-JP', margin: [0.04, 0.1, 0.04, 0.1] };
+      if (ri === 0) Object.assign(opt, { bold: true, color: P.headText, fill: { color: P.ground }, border: [none, none, { type: 'solid', pt: 1.75, color: P.headRule }, none] });
       else {
-        Object.assign(opt, { color: C.text1, fill: { color: ri % 2 === 0 ? C.background2 : C.background1 } });
+        Object.assign(opt, { color: P.ink, fill: { color: P.ground }, border: [none, none, { type: 'solid', pt: 0.75, color: P.rule }, none] });
         if (ci === 0 && o.firstBold !== false) opt.bold = true;
         if (o.colColor && o.colColor[ci]) opt.color = o.colColor[ci];
       }
@@ -478,8 +658,11 @@ export function makeLib(config = {}, opt = {}) {
     const rest = Object.assign({}, o);
     delete rest.kind; delete rest.lineColor;
     // transparency belongs to the fill; left at the top level it would make the text transparent too
-    const size = o.kind === 'human' ? Math.max(o.fontSize || 16, 16) : o.fontSize || 14; // paper-coloured text on 丹: bold, 16pt or larger
-    s.addText(text, Object.assign({ lang: 'ja-JP', shape: SH.ROUNDED_RECTANGLE, rectRadius: 0.08, line: { color: lineColor, width: 1 }, color: o.color || K[bk.color], bold: o.kind === 'human' || o.bold === undefined ? true : o.bold, align: o.align || 'center', valign: 'middle', margin: 0.06 }, rest, { fontSize: size, transparency: undefined, fill: { color: fill, transparency: o.transparency || 0 } }));
+    const size = o.kind === 'human' ? Math.max(o.fontSize || 16, HUMAN_MIN_PT) : o.fontSize || 14; // paper text on human.500: bold 18pt+
+    s.addText(text, Object.assign({ lang: 'ja-JP', shape: SH.ROUNDED_RECTANGLE, rectRadius: 0.08, line: { color: lineColor, width: 1 }, color: o.color || K[bk.color], bold: o.kind === 'human' || o.bold === undefined ? true : o.bold, align: o.align || 'center', valign: 'middle', margin: 0.06 }, rest, { fontSize: size, transparency: undefined, fill: { color: fill, transparency: o.transparency || 0 } },
+      // keep the text clear of the person mark: a right inset as wide as the mark (margins in pt: left, right, bottom, top)
+      bk.person ? { margin: ((m) => [m, m + 22, m, m])(typeof o.margin === 'number' ? o.margin : 4) } : {}));
+    if (bk.person) L.person(s, o.x + o.w - 0.3, o.y + o.h - 0.3, 0.2, bk.fill === 'human' ? P.paper : P.humanMark); // the mark sits on top of the face
   };
 
   // straight arrows; dir: r, l, d, u. color is hex (HEX.*)
@@ -502,10 +685,11 @@ export function makeLib(config = {}, opt = {}) {
       const fill = st.fill || o.fill || K[bk.fill];
       s.addShape(SH.ROUNDED_RECTANGLE, { x, y: o.y, w: bw, h: o.h, rectRadius: 0.08, fill: { color: fill, transparency: st.tr || 0 }, line: { color: bk.line ? K[bk.line] : fill }, objectName: 'flow-step' });
       const tc = st.tc || K[bk.color];
-      const tr = [{ text: st.t, options: { bold: true, fontSize: (st.kind || o.kind) === 'human' ? Math.max(o.tSize || 15, 16) : o.tSize || 15, color: tc, breakLine: !!st.d } }];
-      const onHuman = (st.kind || o.kind) === 'human'; // paper-coloured text on 丹: bold, 16pt or larger
-      if (st.d) tr.push({ text: st.d, options: { fontSize: onHuman ? Math.max(o.dSize || 12, 16) : o.dSize || 12, bold: onHuman, color: tc } });
-      L.T(s, tr, { x: x + 0.08, y: o.y + 0.08, w: bw - 0.16, h: o.h - 0.16, align: o.align || 'center', valign: o.valign || 'middle', margin: 0, paraSpaceAfter: 4 });
+      const onHuman = (st.kind || o.kind) === 'human'; // paper text on human.500: bold 18pt or larger
+      const tr = [{ text: st.t, options: { bold: true, fontSize: onHuman ? Math.max(o.tSize || 15, HUMAN_MIN_PT) : o.tSize || 15, color: tc, breakLine: !!st.d } }];
+      if (st.d) tr.push({ text: st.d, options: { fontSize: onHuman ? Math.max(o.dSize || 12, HUMAN_MIN_PT) : o.dSize || 12, bold: onHuman, color: tc } });
+      if (bk.person) L.person(s, x + bw - 0.27, o.y + o.h - 0.27, 0.19, bk.fill === 'human' ? P.paper : P.humanMark);
+      L.T(s, tr, { x: x + 0.08, y: o.y + 0.08, w: bw - 0.16 - (bk.person ? 0.22 : 0), h: o.h - 0.16, align: o.align || 'center', valign: o.valign || 'middle', margin: 0, paraSpaceAfter: 4 });
       if (i < n - 1) L.arrow(s, x + bw + 0.05, o.y + o.h / 2, gap - 0.1, 'r', o.arrowColor);
     });
   };
@@ -559,7 +743,7 @@ export function makeLib(config = {}, opt = {}) {
     const p = path.join(ROOT, relPath);
     if (!fs.existsSync(p)) throw new Error(`image not found: ${relPath}`);
     s.addImage({ path: p, x: o.x, y: o.y, w: o.w, h: o.h, altText: o.alt || '', sizing: { type: 'contain', w: o.w, h: o.h } });
-    if (o.credit) L.T(s, o.credit, { x: o.x, y: o.y + o.h + 0.03, w: o.w, h: 0.26, fontSize: 9.5, color: P.muted, margin: 0, valign: 'middle' });
+    if (o.credit) L.T(s, o.credit, { x: o.x, y: o.y + o.h + 0.03, w: o.w, h: 0.26, fontSize: FS.chrome, color: P.chrome, margin: 0, valign: 'middle' });
   };
 
   return L;

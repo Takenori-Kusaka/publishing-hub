@@ -99,6 +99,7 @@ export async function assemble(topic, { only = null, icons = true } = {}) {
     const mine = L.slides.slice(from - 1);
     map.push({ part: p.name, file: posix(p.rel), from, to: L.slides.length, slides: mine.length, section: mine.find((s) => s.section)?.section || null });
   }
+  L.finish?.(); // what needs the whole deck: the Part map on each divider (its dots follow the number of Parts)
   return { topic, config, parts, L, map };
 }
 

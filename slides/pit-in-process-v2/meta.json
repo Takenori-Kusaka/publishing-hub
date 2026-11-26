@@ -87,7 +87,7 @@
     }
   ],
   "source": {
-    "sha256": "b3521521c7f42ca73470d55011c5b31d341b84927df2cdae1b815bb8925a69d3",
+    "sha256": "6f31b525453d5e77af330d9ef1fa6c5077b3f1051e218b2cd5a041f98cbcd99d",
     "files": [
       "deck.json",
       "deck/p00.mjs",
@@ -108,7 +108,7 @@
       "deck/p15.mjs"
     ]
   },
-  "tokensSha256": "f9ae72fc76ada4ef0f34d4494b8f101be0397e91cf5307fde4c2cef41897e8ad",
+  "tokensSha256": "b93cbe81cd66a26a592f8650cfdbae3c4137f39adf016fac00c2aeb6fb7b7c4e",
   "canon": {
     "name": "",
     "repository": "",

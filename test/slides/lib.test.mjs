@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ROOT, LAYOUT, AUTHOR_LINE, AI_DISCLOSURE, NOTE_KINDS, loadTokens, tokenHex, brandPalette, brandTheme, brandHexes, humanHexes, iconNames, noteKind, makeLib } from '../../scripts/slides/lib.mjs';
+import { ROOT, LAYOUT, AUTHOR_LINE, AI_DISCLOSURE, NOTE_KINDS, loadTokens, tokenHex, brandPalette, brandTheme, brandHexes, humanHexes, iconNames, noteKind, makeLib, checkCoverFigure, textLines } from '../../scripts/slides/lib.mjs';
 import { themeXml } from '../../scripts/slides/theme.mjs';
 import { renderText, pptxText } from '../../scripts/slides/text.mjs';
 import { findProblems, cli } from '../../scripts/slides/deck.mjs';
@@ -39,10 +39,22 @@ test('the theme maps scheme slots to brand meanings: ground is paper, accent2 is
   assert.ok(!humanHexes().includes(P.warn) && !humanHexes().includes(P.machine));
 });
 
-test('note kinds separate meaning by colour: human is the only kind in the human colour, warn is not', () => {
-  assert.strictEqual(NOTE_KINDS.human.color, 'human');
-  for (const [name, k] of Object.entries(NOTE_KINDS)) if (name !== 'human') assert.notStrictEqual(k.color, 'human', name);
-  assert.strictEqual(NOTE_KINDS.warn.color, 'warn');
+test('the slide roles come from slide.color.* and the zones agree with slide.zone.* (brand/08-slides.md)', () => {
+  const tokens = loadTokens();
+  const P = brandPalette();
+  const hex = (k) => tokens[`slide.color.${k}`].slice(1).toUpperCase();
+  const roles = { ground: 'ground', card: 'enclosure', title: 'title', lead: 'lead', ink: 'text', chrome: 'chrome', rule: 'rule', headRule: 'tableHeadRule', machine: 'machineFace', machineLine: 'machineLine', human: 'humanFace', humanMark: 'humanMark', humanText: 'humanText', ring: 'ring', gate: 'gate' };
+  for (const [p, t] of Object.entries(roles)) assert.strictEqual(P[p], hex(t), `${p} = slide.color.${t}`);
+  const zones = { W: 'slide.canvas.width', H: 'slide.canvas.height', x: 'slide.grid.marginX', w: 'slide.grid.contentWidth', titleY: 'slide.zone.titleY', leadY: 'slide.zone.leadY', bodyTop: 'slide.zone.bodyTop', bodyTopNoLead: 'slide.zone.bodyTopNoLead', bodyBottom: 'slide.zone.bodyBottom', refsY: 'slide.zone.refsY', footerY: 'slide.zone.footerY', minFont: 'slide.fontSize.min', titleMax: 'slide.density.titleChars', leadMax: 'slide.density.leadChars' };
+  for (const [l, t] of Object.entries(zones)) assert.strictEqual(LAYOUT[l], tokens[t], `LAYOUT.${l} = ${t}`);
+});
+
+test('note kinds: one ivory face, the meaning in the left rule and the label word; only human uses the human colour', () => {
+  for (const k of Object.values(NOTE_KINDS)) assert.strictEqual(k.fill, 'card');
+  assert.strictEqual(NOTE_KINDS.human.rule, 'humanMark');
+  assert.strictEqual(NOTE_KINDS.human.text, 'humanText');
+  for (const [name, k] of Object.entries(NOTE_KINDS)) if (name !== 'human') assert.ok(!/^human/.test(k.rule) && !/^human/.test(k.text), name);
+  assert.strictEqual(NOTE_KINDS.warn.rule, 'warn');
   assert.strictEqual(noteKind('tip'), NOTE_KINDS.key);
   assert.strictEqual(noteKind('decide'), NOTE_KINDS.human);
   assert.throws(() => noteKind('leader'), /unknown note kind/);
@@ -106,6 +118,69 @@ test('cover, divider and closing are recorded; the closing page carries the auth
   assert.ok(L.slides[2].texts.some((t) => t.text === AUTHOR_LINE));
   assert.throws(() => L.closing({ links: [1, 2, 3, 4].map((i) => ({ label: String(i), url: `https://example.com/${i}` })) }), /at most three links/);
   assert.throws(() => L.box(L.content('題', { refs: { std: 'x' } }), 'x', { x: 1, y: 2, w: 1, h: 1, kind: 'accent' }), /unknown box kind/);
+});
+
+test('deck.json signature and coverFigure: the loop is drawn on the cover and the closing, and a bad figure fails the build', () => {
+  const fig = { steps: [{ t: '仕様承認', kind: 'human' }, { t: 'AI 実装', kind: 'machine' }, { t: '自動検証', kind: 'machine' }, { t: '独立レビュー', kind: 'human' }], gates: 3 };
+  const L = lib({ ...CONFIG, signature: 'process-compass / PIT-IN', coverFigure: fig });
+  const cover = L.cover({});
+  const closing = L.closing({ title: '終わり' });
+  const names = (s) => s._slideObjects.map((o) => o.options?.objectName).filter(Boolean);
+  for (const s of [cover, closing]) {
+    assert.ok(names(s).includes('loop-ring'));
+    assert.strictEqual(names(s).filter((n) => n === 'loop-human').length, 2);
+    assert.strictEqual(names(s).filter((n) => /^loop-gate-/.test(n)).length, 3);
+  }
+  assert.ok(L.slides[0].texts.some((t) => t.text === '仕様承認'), 'the cover names the steps');
+  assert.ok(!L.slides[1].texts.some((t) => t.text === '仕様承認'), 'the closing draws the loop without labels');
+  assert.ok(L.slides[0].texts.some((t) => t.text === 'process-compass / PIT-IN'));
+  assert.ok(L.slides[1].texts.some((t) => t.text === 'process-compass / PIT-IN'));
+  const plain = lib();
+  assert.ok(!plain.cover({})._slideObjects.some((o) => o.options?.objectName === 'loop-ring'), 'no coverFigure, no loop');
+  assert.strictEqual(checkCoverFigure(undefined), null);
+  assert.throws(() => checkCoverFigure({ steps: fig.steps.slice(0, 3) }), /4 つ/);
+  assert.throws(() => checkCoverFigure({ steps: fig.steps.map((s) => ({ ...s, kind: 'success' })) }), /human か machine/);
+  assert.throws(() => lib({ ...CONFIG, coverFigure: { steps: [] } }), /coverFigure/);
+});
+
+test('the Part map on every divider has one dot per Part (a Part without a divider included); only the current one is filled', () => {
+  const L = lib();
+  L.section('Part 0 開く');
+  L.content('題', { refs: { std: 'x' } });
+  const dividers = [];
+  for (const i of [1, 2, 3]) { L.section(`Part ${i} 第 ${i}`); dividers.push(L.divider(`PART ${i}`, `扉 ${i}`, '結論', ['問い'], 'ノート')); }
+  L.finish();
+  dividers.forEach((s, cur) => {
+    const dots = s._slideObjects.filter((o) => /^part-map-\d+$/.test(o.options?.objectName || ''));
+    assert.strictEqual(dots.length, 4);
+    const filled = dots.filter((o) => o.options.fill?.color === brandPalette().gate).map((o) => o.options.objectName);
+    assert.deepStrictEqual(filled, [`part-map-${cur + 1}`]);
+  });
+  assert.ok(L.slides[1].texts.some((t) => t.text.includes('全 4 Part')));
+});
+
+test('the kicker names the Part once; a tag that repeats the Part is not printed twice', () => {
+  const L = lib();
+  L.section('Part 3 QA の仕事：変わらないこと、変わること');
+  L.content('題', { tag: 'Part 3 QA の仕事', refs: { std: 'x' } });
+  L.content('題', { tag: '第 4 章', refs: { std: 'x' } });
+  const kick = (n) => L.slides[n].texts.find((t) => t.role === 'tag').text;
+  assert.strictEqual(kick(0), 'Part 3 QA の仕事：変わらないこと、変わること');
+  assert.strictEqual(kick(1), 'Part 3 QA の仕事：変わらないこと、変わること　｜　第 4 章');
+});
+
+test('text on a human face is bold and at least slide.fontSize.onHumanFaceMin, with the person mark', () => {
+  const min = loadTokens()['slide.fontSize.onHumanFaceMin'];
+  const L = lib();
+  const s = L.content('題', { refs: { std: 'x' } });
+  L.box(s, '人が判定', { x: 1, y: 2, w: 3, h: 1, kind: 'human', fontSize: 12 });
+  L.flow(s, [{ t: '人', d: '説明', kind: 'human' }, { t: '機械', kind: 'machine' }], { x: 1, y: 4, w: 8, h: 1, tSize: 12, dSize: 10 });
+  const box = s._slideObjects.find((o) => JSON.stringify(o.text || '').includes('人が判定'));
+  assert.ok(box.options.fontSize >= min && box.options.bold, 'box');
+  const runs = s._slideObjects.flatMap((o) => (Array.isArray(o.text) ? o.text : [])).filter((r) => r.text === '人' || r.text === '説明');
+  assert.ok(runs.length === 2 && runs.every((r) => r.options.fontSize >= min && r.options.bold), 'flow');
+  assert.strictEqual(s._slideObjects.filter((o) => o.options?.objectName === 'person-head').length, 2);
+  assert.ok(textLines('あ'.repeat(30), 36, 6.4) === 3 && textLines('abc', 36, 6.4) === 1);
 });
 
 test('findProblems reports long titles, missing refs and missing notes, and nothing for a complete slide', () => {
