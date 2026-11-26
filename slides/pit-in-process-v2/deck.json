@@ -1,13 +1,22 @@
 {
   "//": "題材ごとの設定。scripts/slides/lib.mjs が読む。書式は docs/slides.md 4 章。枚数やハッシュなどのメタ情報は meta.json(npm run slides:meta が書く)",
   "title": "ピットイン方式の提案",
-  "subtitle": "AI と一緒に開発するやり方を、品質保証部と小さく試すために",
-  "subject": "開発リーダーが品質保証部へ持ち込む提案資料。根拠は Process Compass の標準本文(作業中の版)",
-  "footer": "ピットイン方式の提案｜根拠は標準本文(作業中の版・未発行、コミット 9b6bc67、2026-11-20 時点)",
+  "subtitle": "AI の速さを使いながら、決めた場所で必ず人が確かめ、組織として品質を保証できる開発のやり方",
+  "subject": "開発リーダーが品質保証部長などの決裁者に説明し、試行の承認を得るための資料。本編(決裁用)と参照資料。根拠は Process Compass の標準本文(作業中の版)",
+  "footer": "ピットイン方式の提案｜根拠は標準本文(作業中の版、2026-11-20 時点)",
   "refs": [
-    { "key": "std", "label": "標準本文" },
-    { "key": "annex", "label": "附属書" },
-    { "key": "rec", "label": "記録" }
+    {
+      "key": "std",
+      "label": "標準本文"
+    },
+    {
+      "key": "annex",
+      "label": "附属書"
+    },
+    {
+      "key": "rec",
+      "label": "記録"
+    }
   ],
   "//refs": "根拠の行のラベル。std = 標準本文の章・節、annex = 附属書と手引き、rec = 暫定の印(EV-NNNN)と根拠の水準",
   "stages": null,
@@ -16,12 +25,44 @@
   "//signature": "等幅の署名の行(表紙・内容のスライドの右下・最終ページ)。kusaka-brand の brand/06 3 章・08 6.6",
   "coverFigure": {
     "steps": [
-      { "t": "仕様承認", "kind": "human" },
-      { "t": "AI 実装", "kind": "machine" },
-      { "t": "自動検証", "kind": "machine" },
-      { "t": "独立レビュー", "kind": "human" }
+      {
+        "t": "仕様承認",
+        "kind": "human"
+      },
+      {
+        "t": "AI 実装",
+        "kind": "machine"
+      },
+      {
+        "t": "自動検証",
+        "kind": "machine"
+      },
+      {
+        "t": "別の人の確認",
+        "kind": "human"
+      }
     ],
     "gates": 3
   },
-  "//coverFigure": "表紙と最終ページのキービジュアルの縮約。内側のループの 4 工程を左上から時計回りに(kv-overview・fig-two-layer と同じ名前と種類)。kusaka-brand の brand/08 5 章"
+  "//coverFigure": "表紙と最終ページのキービジュアルの縮約。内側のループの 4 工程を左上から時計回りに(kv-overview・fig-two-layer と同じ名前と種類)。kusaka-brand の brand/08 5 章",
+  "parts": [
+    "m00",
+    "p00",
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15"
+  ],
+  "//parts": "組み立ての順。m00 = 本編(決裁用。説明の場で話す枚)、p00〜p15 = 参照資料(前もって配り、質疑で引く)"
 }
