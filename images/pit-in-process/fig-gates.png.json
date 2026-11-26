@@ -1,7 +1,7 @@
 {
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/pit-in-process/fig-gates.svg",
-  "sourceSha256": "518802cb2f17cd15851f6350c2debbf624f224b28f4c709dc8f814b7e3b6df5b",
+  "sourceSha256": "b7e937869278ebec35d967132af14c54e7dcd32fa970e34ac3246a8f64e795df",
   "tokensSha256": "88db017b8e185fc844798c30fbd7c099d3e64104a4a61157e1aff958551b47e8",
   "renderer": {
     "brand": "@kusaka/brand@0.1.0",
@@ -26,7 +26,7 @@
   "output": {
     "width": 1440,
     "height": 1600,
-    "sha256": "cff4613806f49f7a2f42012536bf5771733a5f35524a475f17bc4716fdae58c3"
+    "sha256": "7d5915ac1210d7e72233b0db4e32f74ae7e6f12eca880ba95e9ef2347f64d780"
   },
   "warnings": []
 }

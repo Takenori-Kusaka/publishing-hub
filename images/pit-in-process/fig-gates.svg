@@ -27,7 +27,7 @@
     <circle cx="96" cy="384" r="16" fill="{{color.human.500}}"/>
     <text x="136" y="376" font-family="{{font.code}}" font-size="20" fill="{{color.human.600}}" data-tier="secondary">G-4</text>
     <text x="136" y="406" font-weight="700" font-size="24" fill="{{color.human.700}}">機能仕様承認</text>
-    <text x="440" y="378" font-size="20" fill="{{color.human.600}}" data-tier="secondary">価値責任者</text>
+    <text x="440" y="378" font-size="20" fill="{{color.human.600}}" data-tier="secondary">価値責任者または委譲先</text>
     <text x="440" y="406" font-weight="700" font-size="23" fill="{{color.human.600}}">省略できない</text>
     <!-- G-5 省略不可(機械) -->
     <rect x="60" y="436" width="620" height="88" rx="14" fill="{{color.ai.100}}"/>
@@ -52,5 +52,5 @@
     <text x="136" y="746" font-weight="700" font-size="24" fill="{{color.ink.900}}">リリース決裁</text>
     <text x="440" y="746" font-size="20" fill="{{color.ink.600}}" data-tier="secondary">事業決裁者</text>
   </g>
-  <text x="40" y="786" font-family="{{font.body}}" font-size="18" fill="{{color.ink.600}}" data-tier="secondary">それ以外は、規模とステージに応じて簡略化・省略する(宣言を伴う)。</text>
+  <text x="40" y="786" font-family="{{font.body}}" font-size="18" fill="{{color.ink.600}}" data-tier="secondary">ほかのゲートは調整で変わる。S0 でも G-3 と G-8 は適用する。</text>
 </svg>
