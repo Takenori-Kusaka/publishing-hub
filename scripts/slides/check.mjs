@@ -1,4 +1,4 @@
-// スライド(付録)の原稿を検査する(npm run check の slides 段階。PowerPoint は要らない)。
+// スライドの原稿を検査する(npm run check の slides 段階。PowerPoint は要らない)。
 //
 //   node scripts/slides/check.mjs [<題材>…] [--strict] [--report out.json] [--human]
 //
@@ -15,6 +15,10 @@
 //   SL9  最初が表紙、最後が最終ページ(著者の行)。draft のあいだは警告
 //   SL10 pptxgenjs を直接呼ばない(lib のヘルパーを通らない文字には日本語の禁則の指定が付かない)
 //   SL11 生成AIの利用の開示が表紙にある(文の型は lint/policies/disclosure.json の notice。draft のあいだは警告)
+//   SL12 本文が参照だけのスライド(本文の文が「〜を参照」「詳しくは〜」「(Part 9)」で終わる。面の文が根拠の行より短い)。警告
+//   SL13 説明がノートにしか無いスライド(面の文が短く、ノートが長い。表だけを置いて「なぜ・だから何か」が面に無い)。警告
+//   SL14 初出で定義していない記号・略号(G-3、SG-0、EV-0149、ADR、RACI など)。記号の系統ごとに、最初に出たスライドで警告
+//   SL12〜SL14 は「読者に伝わるか」の機械で見られる一部です(docs/slides.md 6 章)。残りは読者役の点検が見ます(docs/slides-review.md)
 //
 // 見た目(はみ出し・重なり)は機械では PowerPoint が要るので、qa.ps1 で検査します(docs/slides-layout-qa.md)。
 // 内容が正本に支えられているかは、別の担当の照合で確かめます(docs/slides-factcheck.md)。
@@ -74,6 +78,122 @@ export function checkSource(text, { brand = brandHexes(), human = humanHexes() }
   return { items, human: humanUses };
 }
 
+// ---- SL12〜SL14: 読者に伝わるか(機械で見られる部分だけ) ----
+
+/** Thresholds. A topic may override any of them with deck.json "reader": { … }. */
+export const READER_DEFAULTS = {
+  faceMin: 60, // SL12: face text (lead, body, tables) shorter than this, and shorter than the evidence line, is "reference only"
+  proseMin: 40, // SL13: sentences on the face (lead and body, tables excluded) shorter than this …
+  notesExplain: 200, // … while the speaker notes are at least this long
+  knownTerms: ['AI', 'API', 'PR', 'CI', 'CD', 'OSS', 'PDF', 'URL', 'ID', 'IT', 'QA', 'LLM', 'SNS', 'KPI', 'UI', 'UX', 'DB', 'OK', 'JSON', 'YAML', 'HTTP', 'HTTPS', 'SQL', 'OS', 'PC', 'ISO', 'IEC', 'JIS', 'CC', 'BY', 'NG', 'FAQ', 'Q', 'A', 'PoC', 'SaaS', 'GPU', 'CPU', 'PART', 'YYYY', 'MM', 'DD'],
+};
+
+const chars = (s) => [...String(s || '')].length;
+const strip = (s) => String(s || '').replace(/\s+/g, '');
+
+/** What the reader reads on the face of the slide, without the title and the evidence line. */
+export function faceParts(rec) {
+  const prose = [rec.lead, ...rec.texts.filter((t) => t.role === 'body').map((t) => t.text)].filter(Boolean);
+  const cells = rec.tables.flat(2).filter(Boolean);
+  return { prose, cells, refs: Object.values(rec.refs || {}).join(' ') };
+}
+
+// A sentence that sends the reader elsewhere instead of saying something.
+const REFERRAL_END = /(?:参照(?:のこと|する|してください|します)?|詳しくは[^。]*|詳細は[^。]*|に譲る|に譲ります|を見る|を見てください|で扱う|で扱います|[(（→]\s*Part\s*\d+[^)）]*[)）]?|(?:は|で)\s*Part\s*\d+(?:\s*[(（][^)）]*[)）])?)\s*[。．]?\s*$/;
+const LABEL_MAX = 8; // short labels such as 「第 1 章」「Part 0」 are not sentences
+
+/** SL12 on one slide record. Returns [{ severity, message }]. */
+export function checkReferralOnly(rec, opt = READER_DEFAULTS) {
+  if (rec.kind !== 'content') return [];
+  const out = [];
+  const { prose, cells, refs } = faceParts(rec);
+  const sentences = prose.flatMap((p) => p.split(/\n+/)).map((s) => s.trim()).filter((s) => chars(strip(s)) > LABEL_MAX);
+  const hit = sentences.find((s) => REFERRAL_END.test(s));
+  if (hit) out.push({ severity: 'warning', message: `本文が参照で終わっています(「${hit.length > 40 ? `…${hit.slice(-40)}` : hit}」)。参照の先に書いてあることを、このスライドの主張として 1 文で書きます。参照は根拠の行に置きます` });
+  const face = chars(strip(prose.join('') + cells.join('')));
+  const ref = chars(strip(refs));
+  if (face < (opt.faceMin ?? READER_DEFAULTS.faceMin) && ref > face) out.push({ severity: 'warning', message: `面の文が ${face} 字で、根拠の行(${ref} 字)より短い。参照だけのスライドになっていないか。主張・なぜ・だから何かを面に書きます` });
+  return out;
+}
+
+/** SL13 on one slide record. */
+export function checkNotesOnly(rec, opt = READER_DEFAULTS) {
+  if (rec.kind !== 'content') return [];
+  const { prose } = faceParts(rec);
+  const p = chars(strip(prose.join('')));
+  const n = chars(strip(rec.notes));
+  if (p < (opt.proseMin ?? READER_DEFAULTS.proseMin) && n >= (opt.notesExplain ?? READER_DEFAULTS.notesExplain)) {
+    return [{ severity: 'warning', message: `面の文(リードと本文、表を除く)が ${p} 字で、ノートが ${n} 字です。説明がノートにしか無いと、配布した資料だけを読む人には「なぜ・だから何か」が伝わりません。要点を 1〜2 文、面に書きます` }];
+  }
+  return [];
+}
+
+// Symbols such as G-3, SG-0, SC-M, EV-0149, ADR-0072, R1, E0, Sev1, and bare acronyms such as ADR, RACI.
+const SYMBOL_RE = /(?<![A-Za-z0-9_.@/-])([A-Z][A-Za-z]{0,4})(?:-(\d{1,4}|[A-Z]{1,2})|(\d{1,2}))(?![A-Za-z0-9_])/g;
+const ACRONYM_RE = /(?<![A-Za-z0-9_.@/-])([A-Z]{2,6})(?![A-Za-z0-9_-])/g;
+
+/** Symbol families in a text: "G-" for G-3, "EV-" for EV-0149, "R" for R1, "ADR" for ADR. Returns [{ family, token, index }]. */
+export function symbolsIn(text, known = READER_DEFAULTS.knownTerms) {
+  const knownSet = new Set(known);
+  const out = [];
+  for (const m of String(text || '').matchAll(SYMBOL_RE)) {
+    const family = m[2] !== undefined ? `${m[1]}-` : m[1];
+    if (knownSet.has(m[1]) || knownSet.has(m[0])) continue;
+    out.push({ family, token: m[0], index: m.index });
+  }
+  for (const m of String(text || '').matchAll(ACRONYM_RE)) {
+    if (knownSet.has(m[1])) continue;
+    out.push({ family: m[1], token: m[0], index: m.index });
+  }
+  return out;
+}
+
+// After the token: (…), ：, =, は, とは, って. Before the token: 「名前(」. A range G-1〜G-8 counts as the token.
+const DEF_AFTER = /^(?:\s*[〜~～]\s*[A-Z][A-Za-z]{0,4}-?[0-9A-Z]{1,4})?\s*(?:[(（:：=＝]|とは|は|って|=)/;
+const DEF_BEFORE = /[぀-ヿ㐀-鿿A-Za-z]\s*[(（]\s*$/;
+
+/** Is the family explained on this slide? Text only; the reader cannot see the notes or follow the evidence line. */
+export function definesSymbol(rec, family, known) {
+  const { prose, cells } = faceParts(rec);
+  const texts = [rec.title, ...prose, ...cells].filter(Boolean);
+  for (const t of texts) {
+    for (const s of symbolsIn(t, known).filter((x) => x.family === family)) {
+      if (DEF_AFTER.test(t.slice(s.index + s.token.length))) return true;
+      if (DEF_BEFORE.test(t.slice(0, s.index))) return true;
+    }
+  }
+  // A glossary row: one cell holds the symbol (and little else), another cell in the row explains it.
+  for (const table of rec.tables) {
+    for (const row of table) {
+      const i = row.findIndex((c) => symbolsIn(c, known).some((x) => x.family === family) && chars(strip(c)) <= 16);
+      if (i >= 0 && row.some((c, j) => j !== i && chars(strip(c)) >= 3 && !/^[\d\s.,〜~-]+$/.test(c) && !symbolsIn(c, known).length)) return true;
+    }
+  }
+  return false;
+}
+
+/** SL14 over a whole deck. Returns [{ severity, rec, family, message }], one per undefined family at its first slide. */
+export function checkSymbols(slides, opt = READER_DEFAULTS) {
+  const known = [...READER_DEFAULTS.knownTerms, ...(opt.knownTerms || [])];
+  const seen = new Map(); // family -> { rec, defined, uses }
+  for (const rec of slides) {
+    if (rec.kind !== 'content' && rec.kind !== 'divider') continue;
+    const { prose, cells } = faceParts(rec);
+    const families = new Set(symbolsIn([rec.title, ...prose, ...cells].join('\n'), known).map((s) => s.family));
+    for (const f of families) {
+      const st = seen.get(f);
+      if (st) { st.uses += 1; continue; }
+      seen.set(f, { rec, defined: definesSymbol(rec, f, known), uses: 1, token: symbolsIn([rec.title, ...prose, ...cells].join('\n'), known).find((s) => s.family === f).token });
+    }
+  }
+  const out = [];
+  for (const [family, st] of seen) {
+    if (st.defined) continue;
+    out.push({ severity: 'warning', rec: st.rec, family, message: `記号「${st.token}」(系統 ${family}、${st.uses} 枚で使用)を、初めて出るこのスライドで説明していません。「${st.token}(意味)」のように面で 1 行説明するか、用語の表のスライドを先に置きます。広く知られた略語なら deck.json の reader.knownTerms に足します` });
+  }
+  return out;
+}
+
 const lineOfTitle = (src, title) => {
   if (!title) return null;
   const i = src.indexOf(title);
@@ -103,6 +223,7 @@ export async function checkTopic(topic, report = new Report('slides'), { rules =
     return { report, human: humanList };
   }
   const { L, config, map } = built;
+  const reader = { ...READER_DEFAULTS, ...(config.reader || {}) };
   const fileOf = (rec) => map.find((m) => m.part === rec.part)?.file || `${SLIDES_DIR}/${topic}/deck`;
   const where = (rec) => `S${rec.n}「${rec.title}」`;
   for (const p of findProblems(L.slides, config)) {
@@ -114,6 +235,12 @@ export async function checkTopic(topic, report = new Report('slides'), { rules =
     const text = slideText(rec);
     const line = lineOfTitle(sources.get(f) || '', rec.title);
     for (const e of checkExpressions(text, rules)) report.add(e.severity, f, 'SL2', `${where(rec)} ${e.message}`, line);
+    for (const e of checkReferralOnly(rec, reader)) report.add(e.severity, f, 'SL12', `${where(rec)} ${e.message}`, line);
+    for (const e of checkNotesOnly(rec, reader)) report.add(e.severity, f, 'SL13', `${where(rec)} ${e.message}`, line);
+  }
+  for (const e of checkSymbols(L.slides, reader)) {
+    const f = fileOf(e.rec);
+    report.add(e.severity, f, 'SL14', `${where(e.rec)} ${e.message}`, lineOfTitle(sources.get(f) || '', e.rec.title));
   }
 
   const meta = readMeta(topic);

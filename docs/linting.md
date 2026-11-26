@@ -22,7 +22,7 @@
 | `note` | note バリアントの構造（生コード禁止、物語の要素） | `scripts/lint/check-note.mjs` | `lint/policies/note.json` |
 | `variants` | 媒体間の非対称（重複率、節構成、タイトル、導線） | `scripts/lint/check-variants.mjs` | `lint/policies/variants.json` |
 | `social` | SNS 原稿のスキーマ・意味検査・編集規則 | `scripts/social/validate.mjs` + `editorial.mjs` | `social/schema/`, `lint/policies/social.json` |
-| `slides` | スライド(付録)の原稿（SL1〜SL11。作業環境のパス、表現、題の長さ、根拠の行、発表者ノート、色と斜体、メタ情報、表紙の開示。[slides.md](slides.md) 12 章） | `scripts/slides/check.mjs` | `slides/<題材>/deck.json`, `lint/policies/expressions.json`, `brand/dist/tokens.flat.json` |
+| `slides` | スライドの原稿（SL1〜SL14。作業環境のパス、表現、題の長さ、根拠の行、発表者ノート、色と斜体、メタ情報、表紙の開示、参照だけ・ノートだけ・未説明の記号。[slides.md](slides.md) 12 章） | `scripts/slides/check.mjs` | `slides/<題材>/deck.json`, `lint/policies/expressions.json`, `brand/dist/tokens.flat.json` |
 | `review` | 公開前のセルフレビューの記録（R1〜R8。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
 
@@ -302,13 +302,13 @@ publish-qiita・publish-note・social-publish は、公開の直前に `scripts/
 - `.textlintignore`: `articles/srb-appendix-bibliography.md`、`articles/srb-appendix-bibliography-2.md`（外国語の書誌が並ぶため校正から除外。用語統一と Zenn 構造の検査は受ける）
 - Qiita CLI が同期した過去記事（20 桁 hex）: 歴史的な投稿として校正・構造・用語の検査から除外（Q19 の frontmatter の型だけは見る）
 - `platforms/note/public/README.md`、`articles/README.md`: 説明用の占位
-- `slides/`（スライドの原稿と、その題材の文書）: 媒体の台帳の対象外。校正・用語・構造の検査は受けず、`slides` の段階（SL1〜SL11）だけを受ける
+- `slides/`（スライドの原稿と、その題材の文書）: 媒体の台帳の対象外。校正・用語・構造の検査は受けず、`slides` の段階（SL1〜SL14）だけを受ける
 - `images/slides/`（スライドから写した数枚の画像）: 図の検査（S1〜S6、D1〜D6）の対象外。ソースは `slides/<題材>/deck/` の原稿で、`picked.json` が元の原稿のハッシュを記録する
 
 ## 6. 既知の限界
 
 - 「物語になっているか」「1 投稿目だけで主張が成立するか」は語彙と構造の近似です。最終判断は人がします。
-- スライドの検査（SL1〜SL11）は、形しか見ません。内容が正本に支えられているか、丹が人の触る場所だけに使われているか、文字がはみ出していないかは、別の担当の照合・人の確認・PowerPoint を使う手元の検査で確かめます（[slides.md](slides.md)）。
+- スライドの検査（SL1〜SL14）は、形しか見ません。読者に伝わるか、内容が正本に支えられているか、丹が人の触る場所だけに使われているか、文字がはみ出していないかは、読者役の点検・別の担当の照合・人の確認・PowerPoint を使う手元の検査で確かめます（[slides.md](slides.md)）。
 - 重複率は文単位の同一性です。段落を丸ごと言い換えた複製は 8-gram の警告でしか捉えられません。
 - 自動検出（T2 / T3）は同一スコープ内の併存しか見ません。スコープをまたぐ不統一は共通辞書で扱います。
 - textlint の `preset-ja-technical-writing` は形態素解析に依存するため、固有名詞の切り方によっては誤検出が起きます。その場合は辞書ではなくプロファイルの `allow` に足します。

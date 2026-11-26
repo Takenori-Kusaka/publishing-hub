@@ -56,7 +56,7 @@ GitHub を「企画・原稿・自動検証・公開履歴」の信頼できる�
 │   └── publish-note.yml        # note 投稿（マージで変わった ready / published の原稿。手動の起動は main だけ）
 ├── articles/                   # Zenn 単発記事 (slug.md) ―― 正本
 ├── books/                      # Zenn Books ―― 正本
-├── slides/                     # 本・標準の付録としてのスライドの原稿（docs/slides.md）。出力物（pptx・PDF）はコミットしない
+├── slides/                     # 読者と用途を持つ解説・提案のスライドの原稿（docs/slides.md）。出力物（pptx・PDF）はコミットしない
 ├── platforms/
 │   ├── qiita/public/           # Qiita バリアント（課題解決レシピ）。Qiita CLI が同期
 │   └── note/public/            # note バリアント（意思決定の物語）。正本とは別に書く
@@ -69,7 +69,7 @@ GitHub を「企画・原稿・自動検証・公開履歴」の信頼できる�
 │   ├── publishing-model.md     # 配信アーキテクチャモデル（ADR）
 │   ├── linting.md              # 媒体別 linter と検査機構の設計
 │   ├── ai-disclosure.md        # 生成AIの利用の開示（文言・置き場所・検査）
-│   ├── slides.md               # スライド（付録）の手順と規則（書き手・見た目の点検・照合の指示は slides-*.md）
+│   ├── slides.md               # スライドの手順と規則（書き手・読者役の点検・照合・見た目の点検・題材の共通ファイルは slides-*.md）
 │   ├── social-editorial-guide.md # 媒体別SNS配信・編集ガイドライン
 │   ├── linkedin-setup.md       # LinkedIn API認証・トークン更新マニュアル
 │   └── bluesky-setup.md        # Blueskyアプリパスワード作成・失効マニュアル
@@ -157,7 +157,7 @@ npm run social:validate     # SNS原稿（YAML）のスキーマ・意味・編�
 npm run social:test         # SNSテスト（Ajv、grapheme、mockアダプター）の実行
 npm run social:render       # SNSプレビューMarkdownファイルの書き出し
 npm run note:build -- <id>  # note 配信パッケージ（WXR / HTML）の生成
-npm run slides:build -- <題材>  # スライド（付録）の pptx を .tmp/slides/<題材>/ に組み立てる（docs/slides.md）
+npm run slides:build -- <題材>  # スライドの pptx を .tmp/slides/<題材>/ に組み立てる（docs/slides.md）
 npm run slides:check        # スライドの原稿の検査（npm run check にも含まれる）
 ```
 

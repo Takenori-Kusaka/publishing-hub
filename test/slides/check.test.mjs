@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { Report } from '../../scripts/lint/lib.mjs';
 import { STAGES } from '../../scripts/lint/check-all.mjs';
 import { brandPalette } from '../../scripts/slides/lib.mjs';
-import { checkExpressions, checkSource, checkTopic } from '../../scripts/slides/check.mjs';
+import { checkExpressions, checkSource, checkTopic, checkReferralOnly, checkNotesOnly, checkSymbols, symbolsIn } from '../../scripts/slides/check.mjs';
 import { listTopics } from '../../scripts/slides/deck.mjs';
 
 test('SL2: corporate pronouns are errors, hype is a warning, plain text passes', () => {
@@ -47,6 +47,55 @@ test('SL8: every use of the human colour is listed with its line', () => {
 test('SL10: direct pptxgenjs calls in a Part file are reported', () => {
   const r = checkSource("s.addText('x', { x: 1 });\ns.addShape(SH.LINE, { x: 1 });\nL.T(s, 'x', {});");
   assert.deepStrictEqual(r.items.map((i) => [i.line, i.code, i.severity]), [[1, 'SL10', 'warning']]);
+});
+
+const rec = (o) => Object.assign({ n: 1, part: 'p01', kind: 'content', title: '題', lead: null, texts: [], tables: [], refs: {}, notes: '' }, o);
+const body = (...t) => t.map((text) => ({ role: 'body', text }));
+
+test('SL12: a body that only points elsewhere is reported, a sentence that says something passes', () => {
+  const referral = [
+    '例外とエスカレーション・予算の統制は Part 9',
+    '詳しくは第 4 章の判定基準を参照',
+    '会議体の運用は第 3 章 3.9 を参照してください',
+    'ゲートの判定基準は第 4 章(Part 5)',
+  ];
+  for (const t of referral) assert.deepStrictEqual(checkReferralOnly(rec({ texts: body(t), lead: '判定が詰まったら、代理の人を指名して期限内に決める' })).length, 1, t);
+  // a full claim with a citation in brackets, short labels, and the evidence line itself are not referrals
+  assert.deepStrictEqual(checkReferralOnly(rec({
+    lead: '判定が期限を過ぎても、自動で承認にはしない',
+    texts: body('第 1 章', 'Part 0', '表の割当は既定値で、組織が置き換えてよい(第 1 章 1.7.7)'),
+    refs: { 標準本文: '第 7 章 7.5 判定の滞留に対する措置を参照' },
+  })), []);
+  // the face is shorter than the evidence line
+  const thin = checkReferralOnly(rec({ texts: body('6 節の一覧'), refs: { 標準本文: '第 3 章 3.1 本章が達成すべき成果、3.7〜3.12 の見出し、附属書 H H.6' } }));
+  assert.ok(thin.some((e) => /根拠の行/.test(e.message)));
+  assert.deepStrictEqual(checkReferralOnly(rec({ kind: 'divider', texts: body('詳しくは Part 9') })), []);
+});
+
+test('SL13: explanation that lives only in the speaker notes is reported', () => {
+  const notes = 'ノートの説明。'.repeat(40);
+  assert.strictEqual(checkNotesOnly(rec({ lead: '席ごとの兼務の可否', tables: [[['席', '兼務'], ['価値責任者', '不可']]], notes })).length, 1);
+  assert.deepStrictEqual(checkNotesOnly(rec({ lead: '席ごとの兼務の可否', texts: body('同じ人が作って確かめると、見落としが同じ向きにそろう。だから作る人と確かめる人を分ける'), notes })), []);
+  assert.deepStrictEqual(checkNotesOnly(rec({ lead: '短い', notes: '短いノート' })), []);
+});
+
+test('SL14: symbols and acronyms must be explained on the slide where they first appear', () => {
+  assert.deepStrictEqual(symbolsIn('G-3 と SG-0、EV-0149、R1〜R3、Sev2、ADR と RACI。AI と PDF と Part 9 は数えない').map((s) => s.family), ['G-', 'SG-', 'EV-', 'R', 'R', 'Sev', 'ADR', 'RACI']);
+  const slides = [
+    rec({ n: 1, title: 'G-3 で選択を記録する', texts: body('判断記録(ADR)を残す。SC-M を動かすなら上げる') }),
+    rec({ n: 2, title: 'ほかのスライド', texts: body('G-3 と SC-M と ADR がまた出る。B-2 も出る') }),
+    rec({ n: 3, title: '用語', tables: [[['記号', '意味'], ['B-1〜B-4', '会議体。案件の決定をする場']]] }),
+  ];
+  const r = checkSymbols(slides);
+  assert.deepStrictEqual(r.map((e) => [e.rec.n, e.family]).sort(), [[1, 'G-'], [1, 'SC-'], [2, 'B-']]);
+  assert.match(r.find((e) => e.family === 'G-').message, /2 枚で使用/);
+  // defined at first use: "G-3(設計の判定)" / "SC-M は …" / a glossary row before use
+  assert.deepStrictEqual(checkSymbols([
+    rec({ n: 1, tables: [[['記号', '意味'], ['B-1〜B-4', '会議体']]] }),
+    rec({ n: 2, texts: body('G-3(設計のゲート)で、SC-M は範囲の中核。B-2 で決める') }),
+  ]), []);
+  // a topic may declare widely known terms
+  assert.deepStrictEqual(checkSymbols([rec({ texts: body('RACI の表で責任を割り当てる') })], { knownTerms: ['RACI'] }), []);
 });
 
 test('every topic in the repository passes the manuscript check without errors', async () => {

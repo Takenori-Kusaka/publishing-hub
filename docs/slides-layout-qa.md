@@ -1,6 +1,6 @@
 # スライドの見た目の点検 ― 担当への指示
 
-付録のスライドの見た目を点検する担当への指示です。全体の手順は [slides.md](slides.md) の ⑤、配置の数値は [slides-authoring.md](slides-authoring.md) 5 章にあります。
+スライドの見た目を点検する担当への指示です。全体の手順は [slides.md](slides.md) の ⑨、配置の数値は [slides-authoring.md](slides-authoring.md) 5 章にあります。
 
 ## 渡されるもの
 
