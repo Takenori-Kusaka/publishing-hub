@@ -34,12 +34,15 @@ agreed_posting_campaign_term: false
 - 概要(Zenn): [ピットイン方式とは — AI が実装する時代の開発プロセスを、一枚の図で理解する](https://zenn.dev/takenori_kusaka/articles/pit-in-process-overview)
 - テンプレート: [Takenori-Kusaka/pit-in-template](https://github.com/Takenori-Kusaka/pit-in-template)
 - 標準本文: [Takenori-Kusaka/process-compass](https://github.com/Takenori-Kusaka/process-compass)
+- 標準本文の章ごとの付録スライド(171枚): [Docswell](https://www.docswell.com/s/takenori_kusaka/SLIDES_TBD)
+
+この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。
 
 # 技術選定理由
 
 ## 規約ではなく、ブランチ保護(ルールセット)で止める
 
-「作成者は承認しない」は、規約に書くだけでは守られません。ピットイン方式は、遵守が必須の規則を、AI への指示ファイルではなく実行環境の設定に置きます。指示ファイルの遵守は保証されないためです。GitHub では、ブランチ保護規則とリポジトリルールセットのどちらでもブランチを保護できます([GitHub Docs](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets))。テンプレートは、ルールセットの JSON を同梱しています。以下、この設定を「ブランチ保護(ルールセット)」と呼びます。
+「作成者は承認しない」は、規約に書くだけでは守られません。ピットイン方式は、違反を許容できない規則を、AI への指示ファイルだけに置かず、権限設定・実行前フック・CI の必須検査に置きます。指示ファイルの遵守は保証されないためです。GitHub では、ブランチ保護規則とリポジトリルールセットのどちらでもブランチを保護できます([GitHub Docs](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets))。テンプレートは、ルールセットの JSON を同梱しています。以下、この設定を「ブランチ保護(ルールセット)」と呼びます。
 
 要点は `require_last_push_approval` です。これが `true` でないと、承認を得たあとに作成者が push して内容を変えられます。GitHub の[プルリクエストのルールの説明](https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging)にあるとおり、最後の push を行った人以外の承認が要るようになります。
 
@@ -159,8 +162,8 @@ jobs:
 
 # 落とし穴
 
-- **1人 + AI の体制では、独立レビュー(G-6)の判定者を置けません。** 作成を指示した本人以外が確認する、という条件が1人では成立しないためです。テンプレートはこの構成に対して承認を強制しない `checks-only.json` を提示し、G-6 を省略ではなく「未達」として、構成書と `/pit` の出力に表示し続けます。省略は規則により外した状態、未達は目的を達成する構成を示せていない状態です。
-- **ルールセットが止めるのは、変更の作成者本人による承認です。** 作成者が AI や bot のとき、作成を指示した人は作成者ではありません。指示した人の承認は、ルールセットでは止まりません。標準は、この承認を独立した確認に数えません。出荷判定(G-7)で差し戻します。証跡の集約は出荷の時点で働くため、マージの時点では止まりません。
+- **1人 + AI の体制では、独立レビュー(G-6)の判定者を置けません。** 作成を指示した本人以外が確認する、という条件が1人では成立しないためです。テンプレートはこの構成に対して承認を強制しない `checks-only.json` を提示し、G-6 を省略ではなく「未達」として、構成書と `/pit` の出力に表示し続けます。省略は適用しないと決めた状態、未達は目的を達成する構成を示せていない状態です。外部の確認者を置いて G-6 を満たしても、1名の体制で述べられるのは「適用の表明」までです。
+- **ルールセットが止めるのは、変更の作成者本人による承認です。** 作成者が AI や bot のとき、作成を指示した人は作成者ではありません。指示した人の承認は、ルールセットでは止まりません。標準は、この承認を独立した確認に数えません。G-6 を適用する体制では、記録の欠落として出荷判定(G-7)で差し戻します。証跡の集約は出荷の時点で働くため、マージの時点では止まりません。
 - `main` 以外を既定ブランチにしている場合は、`gate-g5.yml` の `push.branches` を改めます。このファイルは強制層であり、変更には AI 維持管理者(AI への指示資産と実際の挙動の一致を検証する席)の承認を要します。
 
 # まとめ
