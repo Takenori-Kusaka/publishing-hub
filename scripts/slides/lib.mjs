@@ -512,13 +512,16 @@ export function makeLib(config = {}, opt = {}) {
   };
 
   // Draw what needs the whole deck: the Part map on each divider. assemble() calls this once, after the last Part.
-  // The dots are the Parts (L.section), so a Part without a divider (an opening Part 0) still has its place;
-  // without sections, the dividers themselves. The number under a dot is the one in "Part N", else the divider's.
+  // The dots are the sections named "Part N" (L.section), numbered N, so a Part without a divider (an opening
+  // Part 0) still has its place and a section without a Part number (a main deck "本編 …") is left out.
+  // A deck without "Part N" sections maps its dividers instead.
   L.finish = () => {
     if (dividers.length < 1) return;
-    const useSections = sections.length >= dividers.length && dividers.every((d) => d.section);
+    const partNum = (t) => (String(t || '').match(/^part\s*(\d+)/i) || [])[1];
+    const partSections = sections.filter((t, i) => partNum(t) && sections.indexOf(t) === i);
+    const useSections = partSections.length > 0;
     const parts = useSections
-      ? sections.map((t, i) => { const d = dividers.find((x) => x.section === t); const m = String(t).match(/^part\s*(\d+)/i); return { key: t, num: m ? m[1] : d ? d.num : String(i + 1) }; })
+      ? partSections.map((t) => ({ key: t, num: partNum(t) }))
       : dividers.map((d) => ({ key: d, num: d.num }));
     const n = parts.length;
     if (n < 2) return;

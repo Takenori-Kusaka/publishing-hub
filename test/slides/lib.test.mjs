@@ -145,6 +145,8 @@ test('deck.json signature and coverFigure: the loop is drawn on the cover and th
 
 test('the Part map on every divider has one dot per Part (a Part without a divider included); only the current one is filled', () => {
   const L = lib();
+  L.section('本編 決裁のための説明'); // a section without a Part number is not a dot
+  L.content('本編', { refs: { std: 'x' } });
   L.section('Part 0 開く');
   L.content('題', { refs: { std: 'x' } });
   const dividers = [];
@@ -156,7 +158,10 @@ test('the Part map on every divider has one dot per Part (a Part without a divid
     const filled = dots.filter((o) => o.options.fill?.color === brandPalette().gate).map((o) => o.options.objectName);
     assert.deepStrictEqual(filled, [`part-map-${cur + 1}`]);
   });
-  assert.ok(L.slides[1].texts.some((t) => t.text.includes('全 4 Part')));
+  assert.ok(L.slides[2].texts.some((t) => t.text.includes('全 4 Part')));
+  const txt = (o) => (Array.isArray(o.text) ? o.text.map((r) => r.text).join('') : String(o.text ?? ''));
+  const nums = dividers[0]._slideObjects.filter((o) => /^\d+$/.test(txt(o)) && o.options?.y > 6.3).map(txt);
+  assert.deepStrictEqual(nums.slice(-4), ['0', '1', '2', '3']);
 });
 
 test('the kicker names the Part once; a tag that repeats the Part is not printed twice', () => {
