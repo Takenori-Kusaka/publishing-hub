@@ -2,9 +2,9 @@
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/genai-evaluation-blueprint/07-hallucination-measurement.svg",
   "sourceSha256": "e5cd1b40def258e9416b34f5953b2651a5b553407c4c6b8022ba3482e8ba2b58",
-  "tokensSha256": "88db017b8e185fc844798c30fbd7c099d3e64104a4a61157e1aff958551b47e8",
+  "tokensSha256": "395916fec01be0eefdaf43ac2baee436b8582e8cbcf360e1a335263ee2296833",
   "renderer": {
-    "brand": "@kusaka/brand@0.1.0",
+    "brand": "@kusaka/brand@0.2.0",
     "rasterizer": "@resvg/resvg-js@2.6.2"
   },
   "fonts": [
