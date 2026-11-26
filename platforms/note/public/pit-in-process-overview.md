@@ -71,7 +71,7 @@ AI が実装を主導する開発でも、この形は変わらないと私は�
 
 全体を早くつかむための付録として、標準の文書の章ごとに171枚のスライドも用意しました(Docswell)。
 
-https://www.docswell.com/s/takenori_kusaka/SLIDES_TBD
+https://www.docswell.com/s/takenori_kusaka/ZN7D3V-pit-in-process-appendix
 
 標準の文書そのものは、次の場所で公開しています。
 

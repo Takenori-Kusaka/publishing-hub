@@ -20,7 +20,7 @@ published: true
 
 全体像を早くつかむための付録として、標準本文(本文8章と附属書9編)の章ごとに、171枚のスライドを用意しました。スライドも、同じ作業中の版(コミット 9b6bc67、2026-11-20 時点)に基づきます。
 
-@[docswell](https://www.docswell.com/s/takenori_kusaka/SLIDES_TBD)
+@[docswell](https://www.docswell.com/s/takenori_kusaka/ZN7D3V-pit-in-process-appendix)
 
 ## 1. ピットイン方式とは
 

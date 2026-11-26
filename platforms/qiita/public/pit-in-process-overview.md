@@ -34,7 +34,7 @@ agreed_posting_campaign_term: false
 - 概要(Zenn): [ピットイン方式とは — AI が実装する時代の開発プロセスを、一枚の図で理解する](https://zenn.dev/takenori_kusaka/articles/pit-in-process-overview)
 - テンプレート: [Takenori-Kusaka/pit-in-template](https://github.com/Takenori-Kusaka/pit-in-template)
 - 標準本文: [Takenori-Kusaka/process-compass](https://github.com/Takenori-Kusaka/process-compass)
-- 標準本文の章ごとの付録スライド(171枚): [Docswell](https://www.docswell.com/s/takenori_kusaka/SLIDES_TBD)
+- 標準本文の章ごとの付録スライド(171枚): [Docswell](https://www.docswell.com/s/takenori_kusaka/ZN7D3V-pit-in-process-appendix)
 
 この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。
 
