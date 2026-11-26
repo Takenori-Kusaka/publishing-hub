@@ -3,12 +3,12 @@
   "topic": "pit-in-process-v2",
   "title": "ピットイン方式の提案",
   "status": "draft",
-  "slides": 205,
+  "slides": 218,
   "parts": [
     {
       "file": "deck/p00.mjs",
       "section": "Part 0 開く",
-      "slides": 5
+      "slides": 6
     },
     {
       "file": "deck/p01.mjs",
@@ -23,7 +23,7 @@
     {
       "file": "deck/p03.mjs",
       "section": "Part 3 QA の仕事：変わらないこと、変わること",
-      "slides": 16
+      "slides": 19
     },
     {
       "file": "deck/p04.mjs",
@@ -38,7 +38,7 @@
     {
       "file": "deck/p06.mjs",
       "section": "Part 6 出荷判定と止める権限",
-      "slides": 16
+      "slides": 17
     },
     {
       "file": "deck/p07.mjs",
@@ -53,7 +53,7 @@
     {
       "file": "deck/p09.mjs",
       "section": "Part 9 記録と監査",
-      "slides": 12
+      "slides": 14
     },
     {
       "file": "deck/p10.mjs",
@@ -68,7 +68,7 @@
     {
       "file": "deck/p12.mjs",
       "section": "Part 12 導入の段取り",
-      "slides": 14
+      "slides": 16
     },
     {
       "file": "deck/p13.mjs",
@@ -78,16 +78,16 @@
     {
       "file": "deck/p14.mjs",
       "section": "Part 14 よくある質問",
-      "slides": 26
+      "slides": 27
     },
     {
       "file": "deck/p15.mjs",
       "section": "Part 15 提案にそのまま使うページ",
-      "slides": 11
+      "slides": 14
     }
   ],
   "source": {
-    "sha256": "8e2fe3c2394c37b1bb7bd958e08a87c5a37c58ea60c563e53b5ec0524f83af80",
+    "sha256": "0b7b549e250a9e79d5b4c1a31b92c39c279aab22c651756789b2e302785d70ce",
     "files": [
       "deck.json",
       "deck/p00.mjs",
