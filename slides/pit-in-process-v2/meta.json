@@ -3,7 +3,7 @@
   "topic": "pit-in-process-v2",
   "title": "ピットイン方式の提案",
   "status": "draft",
-  "slides": 250,
+  "slides": 251,
   "parts": [
     {
       "file": "deck/m00.mjs",
@@ -88,11 +88,11 @@
     {
       "file": "deck/p15.mjs",
       "section": "Part 15 提案にそのまま使うページ",
-      "slides": 17
+      "slides": 18
     }
   ],
   "source": {
-    "sha256": "3e0679a3f309e8ea4ab68db83fbfd728a4d74543e0b2a1c3dc2d4788972ba3f4",
+    "sha256": "2f32d9e17b7f4ef47c1643d362266a49329cbc7cb12d2070c059bda2c65da13f",
     "files": [
       "deck.json",
       "deck/m00.mjs",
