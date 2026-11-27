@@ -3,7 +3,7 @@
   "topic": "pit-in-process-v2",
   "title": "ピットイン方式の提案",
   "status": "draft",
-  "slides": 252,
+  "slides": 253,
   "parts": [
     {
       "file": "deck/m00.mjs",
@@ -38,7 +38,7 @@
     {
       "file": "deck/p05.mjs",
       "section": "Part 5 検証の仕組み：量に負けないレビュー",
-      "slides": 18
+      "slides": 19
     },
     {
       "file": "deck/p06.mjs",
@@ -92,7 +92,7 @@
     }
   ],
   "source": {
-    "sha256": "395836a072964265131ac5a488959d423009db8eef81016fef2bc15dd80d547a",
+    "sha256": "a3f8fdfb200b3a24076ecc619a51285eeb10df134cf5b24b250e1f47c26440ce",
     "files": [
       "deck.json",
       "deck/m00.mjs",
