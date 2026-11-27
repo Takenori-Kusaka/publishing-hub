@@ -1,8 +1,8 @@
 {
   "//": "複製の台帳。手で編集しない。scripts/brand-sync.mjs が書く。正本は https://github.com/Takenori-Kusaka/kusaka-brand",
   "version": "0.2.0",
-  "sourceCommit": "3d3bee17c4042996d6057884988fa0036eb7697b",
-  "syncedAt": "2026-11-27T11:40:14.488Z",
+  "sourceCommit": "baccc9d7d7e630121b011c31d1c1e92fae77298b",
+  "syncedAt": "2026-11-27T12:13:06.771Z",
   "files": {
     "LICENSE.md": "b3a781d00768632d7ac5663a18cec5f024797df565f0123be6e8cfa4ea8607cc",
     "dist/css/brand.css": "d44855ddbf1ecebfa056e637622d93686f855a7bc8060dcf1226dedb9ca07848",
