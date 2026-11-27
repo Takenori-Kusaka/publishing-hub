@@ -114,3 +114,35 @@ test('the manuscript check is a stage of npm run check and writes a JSON report'
   assert.deepStrictEqual(stage.cmd, ['scripts/slides/check.mjs']);
   assert.strictEqual(stage.report, true);
 });
+
+test('SL15: a face over the density limits gets one finding that lists every limit', async () => {
+  const { checkDensity, densityLimits } = await import('../../scripts/slides/check.mjs');
+  const lim = densityLimits();
+  const base = { kind: 'content', title: '題', lead: null, refs: {}, notes: '', tables: [], images: 0 };
+  const ok = { ...base, texts: [{ role: 'body', text: 'あ'.repeat(200) }], built: [{ h: 'flow', n: 4 }, { h: 'note', w: 5.6, size: 13, chars: 80 }] };
+  assert.deepStrictEqual(checkDensity(ok, lim), []);
+  const dense = { ...base, texts: [{ role: 'body', text: 'あ'.repeat(lim.charsMax + 1) }], built: [{ h: 'note', w: 12.1, size: 13, chars: 120 }, { h: 'note' }, { h: 'note' }, { h: 'bullets', n: 6, w: 5, size: 14, chars: 10 }] };
+  const r = checkDensity(dense, lim, 'error');
+  assert.strictEqual(r.length, 1);
+  assert.strictEqual(r[0].severity, 'error');
+  for (const word of ['表を除く文字', '1 行が約', '注記が 3 つ', '並べた項目が 6 つ']) assert.ok(r[0].message.includes(word), word);
+  const table = { ...base, texts: [], tables: [Array.from({ length: 9 }, () => ['a', 'b'])], built: [{ h: 'table' }] };
+  assert.ok(checkDensity(table, lim)[0].message.includes('表が 9 行'));
+  assert.deepStrictEqual(checkDensity({ ...dense, kind: 'divider' }, lim), []);
+});
+
+test('SL16: a run of one layout longer than the limit is reported once, at the first slide over the limit', async () => {
+  const { checkLayoutVariety, layoutSignature, densityLimits } = await import('../../scripts/slides/check.mjs');
+  const lim = densityLimits();
+  const mk = (n, hs, kind = 'content') => ({ n, kind, title: `S${n}`, images: 0, built: hs.map((h) => ({ h })) });
+  assert.strictEqual(layoutSignature(mk(1, ['T', 'table', 'note', 'arrow', 'note'])), 'note+table');
+  assert.strictEqual(layoutSignature(mk(1, ['T'])), 'text');
+  const same = [1, 2, 3, 4, 5].map((n) => mk(n, ['table', 'note']));
+  const r = checkLayoutVariety(same, lim);
+  assert.strictEqual(r.length, 1);
+  assert.strictEqual(r[0].rec.n, lim.sameLayoutRunMax + 1);
+  const mixed = [mk(1, ['table']), mk(2, ['flow']), mk(3, ['table']), mk(4, ['stat']), mk(5, ['table'])];
+  assert.deepStrictEqual(checkLayoutVariety(mixed, lim), []);
+  const broken = [mk(1, ['table']), mk(2, ['table']), mk(3, ['table']), mk(4, [], 'divider'), mk(5, ['table'])];
+  assert.deepStrictEqual(checkLayoutVariety(broken, lim), []);
+});

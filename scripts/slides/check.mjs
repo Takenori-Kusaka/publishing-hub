@@ -18,6 +18,8 @@
 //   SL12 本文が参照だけのスライド(本文の文が「〜を参照」「詳しくは〜」「(Part 9)」で終わる。面の文が根拠の行より短い)。警告
 //   SL13 説明がノートにしか無いスライド(面の文が短く、ノートが長い。表だけを置いて「なぜ・だから何か」が面に無い)。警告
 //   SL14 初出で定義していない記号・略号(G-3、SG-0、EV-0149、ADR、RACI など)。記号の系統ごとに、最初に出たスライドで警告
+//   SL15 密度の上限(brand/08-slides.md 7 章。面の文字数、1 行の字数、並べる項目、注記、表)。draft のあいだは警告、ready 以降はエラー
+//   SL16 型の偏り(同じ型の内容のスライドが 4 枚以上続く、1 つの型が 4 割を超える、図の無い枚が半分を超える。brand/08-slides.md 5.2)。警告
 //   SL12〜SL14 は「読者に伝わるか」の機械で見られる一部です(docs/slides.md 6 章)。残りは読者役の点検が見ます(docs/slides-review.md)
 //
 // 見た目(はみ出し・重なり)は機械では PowerPoint が要るので、qa.ps1 で検査します(docs/slides-layout-qa.md)。
@@ -126,6 +128,77 @@ export function checkNotesOnly(rec, opt = READER_DEFAULTS) {
     return [{ severity: 'warning', message: `面の文(リードと本文、表を除く)が ${p} 字で、ノートが ${n} 字です。説明がノートにしか無いと、配布した資料だけを読む人には「なぜ・だから何か」が伝わりません。要点を 1〜2 文、面に書きます` }];
   }
   return [];
+}
+
+// ---- SL15 / SL16: 密度と型の偏り(brand/08-slides.md 5.2・7 章。値は brand/dist/tokens.flat.json の slide.density.*) ----
+
+/** Density limits from the brand tokens; deck.json `density` overrides single values. */
+export function densityLimits(over = {}) {
+  const flat = readJson('brand/dist/tokens.flat.json');
+  const d = Object.fromEntries(Object.entries(flat).filter(([k]) => k.startsWith('slide.density.')).map(([k, v]) => [k.slice('slide.density.'.length), v]));
+  return { ...d, ...over };
+}
+
+// Decks published before SL15 existed: their overruns stay warnings (the rewritten deck is pit-in-process-v2).
+const DENSITY_LEGACY = new Set(['pit-in-process']);
+const FIGURES = new Set(['flow', 'box', 'image', 'loop', 'bar', 'line', 'stat']);
+
+/** The layout of a content slide as the set of helpers that built it (text boxes and arrows do not count). */
+export function layoutSignature(rec) {
+  const names = [...new Set((rec.built || []).map((b) => b.h).filter((h) => h !== 'T' && h !== 'arrow'))].sort();
+  return names.length ? names.join('+') : 'text';
+}
+
+/** SL15 on one slide record: one finding that lists every limit the face exceeds. */
+export function checkDensity(rec, lim = densityLimits(), severity = 'warning') {
+  if (rec.kind !== 'content') return [];
+  const { cells } = faceParts(rec);
+  const body = rec.texts.filter((t) => t.role === 'body').map((t) => t.text);
+  const p = chars(strip(body.join('')));
+  const total = p + chars(strip(cells.join('')));
+  const built = rec.built || [];
+  const over = [];
+  if (total > lim.charsTotalMax) over.push(`面の文字が ${total} 字(表を含めて ${lim.charsTotalMax} 字まで)`);
+  else if (p > lim.charsMax) over.push(`表を除く文字が ${p} 字(${lim.charsMax} 字まで)`);
+  const wide = built.map((b) => ({ ...b, per: b.w && b.size ? Math.floor((b.w * 72) / b.size) : 0 })).filter((b) => b.per > lim.lineCharsMax && b.chars > b.per).sort((x, y) => y.per - x.per)[0];
+  if (wide) over.push(`1 行が約 ${wide.per} 字の文がある(${lim.lineCharsMax} 字まで。2 段に組むか、図にします)`);
+  const notes = built.filter((b) => b.h === 'note').length;
+  if (notes > lim.notesMax) over.push(`注記が ${notes} つ(${lim.notesMax} つまで)`);
+  const cards = built.filter((b) => b.h === 'card').length;
+  const items = Math.max(cards, ...built.filter((b) => b.n).map((b) => b.n), 0);
+  if (items > lim.itemsMax) over.push(`並べた項目が ${items} つ(${lim.itemsMax} つまで)`);
+  for (const t of rec.tables) {
+    const cols = Math.max(0, ...t.map((r) => r.length));
+    if (t.length > lim.tableRowsMax || cols > lim.tableColsMax) over.push(`表が ${t.length} 行 × ${cols} 列(${lim.tableRowsMax} 行 × ${lim.tableColsMax} 列まで)`);
+  }
+  if (!over.length) return [];
+  return [{ severity, message: `密度の上限を超えています: ${over.join('、')}。文字を小さくして収めず、削る → 図にする → 分ける → 参照資料へ移す、の順に直します(brand/08-slides.md 7.1)` }];
+}
+
+/** SL16 over a whole deck: runs of one layout, the share of one layout, and the share of slides without a figure. */
+export function checkLayoutVariety(slides, lim = densityLimits()) {
+  const out = [];
+  const content = slides.filter((r) => r.kind === 'content');
+  let run = [];
+  const flush = () => {
+    if (run.length > lim.sameLayoutRunMax) out.push({ severity: 'warning', rec: run[lim.sameLayoutRunMax], message: `同じ型(${layoutSignature(run[0])})の内容のスライドが ${run.length} 枚続いています(S${run[0].n}〜S${run.at(-1).n}。${lim.sameLayoutRunMax} 枚まで)。伝えることの種類(流れ・階層・層・部分と全体・比較・数・要旨)を枚ごとに決め、合う型を選びます(brand/08-slides.md 5.1)` });
+    run = [];
+  };
+  for (const rec of slides) {
+    if (rec.kind !== 'content') { flush(); continue; }
+    if (run.length && layoutSignature(run[0]) !== layoutSignature(rec)) flush();
+    run.push(rec);
+  }
+  flush();
+  if (content.length >= 10) {
+    const count = new Map();
+    for (const r of content) count.set(layoutSignature(r), (count.get(layoutSignature(r)) || 0) + 1);
+    const [sig, n] = [...count].sort((x, y) => y[1] - x[1])[0];
+    if (n / content.length > lim.sameLayoutShareMax) out.push({ severity: 'warning', rec: content[0], message: `内容のスライド ${content.length} 枚のうち ${n} 枚(${Math.round((n / content.length) * 100)}%)が同じ型(${sig})です(${Math.round(lim.sameLayoutShareMax * 100)}% まで)。全枚を縮小して並べて見ます(brand/08-slides.md 5.2)` });
+    const noFigure = content.filter((r) => !(r.built || []).some((b) => FIGURES.has(b.h)) && !r.images).length;
+    if (noFigure / content.length > 0.5) out.push({ severity: 'warning', rec: content[0], message: `内容のスライド ${content.length} 枚のうち ${noFigure} 枚に図・グラフ・数がありません(文と表とカードだけ)。関係・順序・構造を文で書いていないかを確かめます(brand/08-slides.md 8 章)` });
+  }
+  return out;
 }
 
 // Symbols such as G-3, SG-0, SC-M, EV-0149, ADR-0072, R1, E0, Sev1, and bare acronyms such as ADR, RACI.
@@ -237,6 +310,16 @@ export async function checkTopic(topic, report = new Report('slides'), { rules =
     for (const e of checkExpressions(text, rules)) report.add(e.severity, f, 'SL2', `${where(rec)} ${e.message}`, line);
     for (const e of checkReferralOnly(rec, reader)) report.add(e.severity, f, 'SL12', `${where(rec)} ${e.message}`, line);
     for (const e of checkNotesOnly(rec, reader)) report.add(e.severity, f, 'SL13', `${where(rec)} ${e.message}`, line);
+  }
+  const draftNow = (() => { const m = readMeta(topic); return !m || m.status === 'draft'; })();
+  const limits = densityLimits(config.density || {});
+  for (const rec of L.slides) {
+    const f = fileOf(rec);
+    for (const e of checkDensity(rec, limits, draftNow || DENSITY_LEGACY.has(topic) ? 'warning' : 'error')) report.add(e.severity, f, 'SL15', `${where(rec)} ${e.message}`, lineOfTitle(sources.get(f) || '', rec.title));
+  }
+  for (const e of checkLayoutVariety(L.slides, limits)) {
+    const f = fileOf(e.rec);
+    report.add(e.severity, f, 'SL16', `${where(e.rec)} ${e.message}`, lineOfTitle(sources.get(f) || '', e.rec.title));
   }
   for (const e of checkSymbols(L.slides, reader)) {
     const f = fileOf(e.rec);

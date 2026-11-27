@@ -342,7 +342,7 @@ export function makeLib(config = {}, opt = {}) {
   const rawAddSlide = pres.addSlide.bind(pres);
   const newSlide = (masterName, kind, title) => {
     const s = rawAddSlide({ masterName, sectionTitle: curSection || undefined });
-    const rec = { n: L.slides.length + 1, part: L.part, section: curSection, kind, title: title || '', lead: null, tag: null, stages: null, refs: null, notes: null, texts: [], tables: [], images: 0 };
+    const rec = { n: L.slides.length + 1, part: L.part, section: curSection, kind, title: title || '', lead: null, tag: null, stages: null, refs: null, notes: null, texts: [], tables: [], images: 0, built: [] };
     const addText = s.addText.bind(s);
     s.addText = (text, o = {}) => {
       if (!(o && o.placeholder === 'title')) { const t = flatten(text); if (t) rec.texts.push({ role, text: t }); }
@@ -748,6 +748,33 @@ export function makeLib(config = {}, opt = {}) {
     s.addImage({ path: p, x: o.x, y: o.y, w: o.w, h: o.h, altText: o.alt || '', sizing: { type: 'contain', w: o.w, h: o.h } });
     if (o.credit) L.T(s, o.credit, { x: o.x, y: o.y + o.h + 0.03, w: o.w, h: 0.26, fontSize: FS.chrome, color: P.chrome, margin: 0, valign: 'middle' });
   };
+
+  // Record which helpers the Part file called to build each slide: rec.built = [{ h, w, size, n, chars }].
+  // check.mjs reads it for the density of the face (SL15) and for the variety of layouts (SL16).
+  // Only calls made by the Part file are recorded; calls a helper makes to another helper are not.
+  const plain = (v) => (v == null ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v.map(plain).join('') : typeof v === 'object' ? plain(v.text) : String(v));
+  const longest = (v) => Math.max(0, ...(Array.isArray(v) && v.every((i) => typeof i === 'string' || Array.isArray(i)) ? v.map(plain) : plain(v).split('\n')).map((t) => [...t.replace(/\s+/g, '')].length));
+  const MEASURE = {
+    T: (text, o = {}) => ({ w: o.w, size: o.fontSize || FS.body || 14, chars: longest(text) }),
+    note: (kind, text, o = {}) => ({ w: (o.w || 0) - 0.4, size: o.size || FS.note || 13, chars: longest(text) }),
+    bullets: (items, o = {}) => ({ w: o.w, size: o.fontSize || 14, n: items.length, chars: longest(items) }),
+    card: (o = {}) => ({ w: (o.w || 0) - 0.4, size: o.bodySize || 14, chars: longest(o.body) }),
+    flow: (steps) => ({ n: steps.length }),
+  };
+  let depth = 0;
+  for (const h of ['T', 'note', 'bullets', 'card', 'table', 'flow', 'box', 'arrow', 'stat', 'bar', 'line', 'code', 'image', 'loop']) {
+    const fn = L[h];
+    L[h] = (s, ...a) => {
+      if (depth === 0 && s && s.rec) s.rec.built.push({ h, ...(MEASURE[h] ? MEASURE[h](...a) : {}) });
+      depth += 1;
+      try { return fn(s, ...a); } finally { depth -= 1; }
+    };
+  }
+  for (const h of ['content', 'divider', 'cover', 'closing', 'finish', 'refs', 'crumb']) {
+    const fn = L[h];
+    if (typeof fn !== 'function') continue;
+    L[h] = (...a) => { depth += 1; try { return fn(...a); } finally { depth -= 1; } };
+  }
 
   return L;
 }

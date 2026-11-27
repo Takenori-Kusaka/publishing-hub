@@ -124,6 +124,12 @@
   --kb-slide-density-tableColsMax: 6;
   --kb-slide-density-titleChars: 34;
   --kb-slide-density-leadChars: 46;
+  --kb-slide-density-charsTotalMax: 500;
+  --kb-slide-density-lineCharsMax: 40;
+  --kb-slide-density-itemsMax: 4;
+  --kb-slide-density-itemLinesMax: 2;
+  --kb-slide-density-sameLayoutRunMax: 3;
+  --kb-slide-density-sameLayoutShareMax: 0.4;
   --kb-slide-color-ground: #fbfaf5;
   --kb-slide-color-enclosure: #f8f4e6;
   --kb-slide-color-title: #253d73;
