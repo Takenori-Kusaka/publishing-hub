@@ -1,6 +1,6 @@
 schema_version: 1
 id: agent-orchestration-2026-12
-status: ready
+status: draft
 source:
   type: article
   path: articles/agent-orchestration-guide.md

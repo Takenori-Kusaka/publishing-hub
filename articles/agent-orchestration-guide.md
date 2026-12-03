@@ -3,7 +3,7 @@ title: "任せて、確かめる ― 並列の AI コーディングセッショ
 emoji: "🧭"
 type: "tech"
 topics: ["claudecode", "kiro", "aiagent", "llm", "生成ai"]
-published: true
+published: false
 ---
 
 :::message
