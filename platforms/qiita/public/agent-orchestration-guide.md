@@ -5,13 +5,15 @@ tags:
   - Kiro
   - AIエージェント
   - CLI
-  - GitBash
+  - gitbash
 private: false
-updated_at: ''
-id: null
+updated_at: '2026-12-03T19:14:59+09:00'
+id: 8493a700e65250ba41d3
 organization_url_name: null
 slide: false
 ignorePublish: false
+posting_campaign_uuid: null
+agreed_posting_campaign_term: false
 ---
 
 :::note info
