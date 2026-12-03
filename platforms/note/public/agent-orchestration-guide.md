@@ -1,8 +1,8 @@
 ---
 title: "任せても、確かめる仕事は残る ―― AI の並列作業を組み替えるガイドを書き、結論を点検に直された話"
-status: ready
-source: articles/agent-orchestration-guide.md
-canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide
+status: published
+source: articles/ai-coding-agent-orchestration-guide.md
+canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-coding-agent-orchestration-guide
 tags: ["AIエージェント", "テックリード", "開発組織", "意思決定", "検証"]
 ---
 
@@ -88,7 +88,7 @@ Anthropic は、利用者が承認の求めの 93% を受け入れている、�
 
 技術記事(Zenn):
 
-https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide
+https://zenn.dev/takenori_kusaka/articles/ai-coding-agent-orchestration-guide
 
 スライド(Web 版、発表者ノートつき):
 

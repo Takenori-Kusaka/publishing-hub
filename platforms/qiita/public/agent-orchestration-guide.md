@@ -24,7 +24,7 @@ agreed_posting_campaign_term: false
 
 Claude Code のセッションから、Kiro CLI(`kiro-cli`)をシェルで起動して実作業をさせ、返ってきた成果物を Claude Code の側で確かめる。この記事は、そのためのコマンドと、公式文書と小さな試運転で確かめた落とし穴のまとめです。非対話の起動は、端末で人が見ていません。何もしなかったことと失敗を、リーダーがログから見分ける必要があります。
 
-- 正本(Zenn): [任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える](https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide)
+- 正本(Zenn): [任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える](https://zenn.dev/takenori_kusaka/articles/ai-coding-agent-orchestration-guide)
 - コマンドの出どころ(指示書、版 0.5): [appendix/A_leader-member-instructions.md](https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md)
 - 試した記録: [research/notes/01a_kiro-cli-local-check.md](https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md)
 - スライド: [Web スライド](https://takenori-kusaka.github.io/agent-orchestration-guide/)、[Docswell](https://www.docswell.com/s/takenori_kusaka/58NXNY-2026-12-03-090834)
@@ -281,4 +281,4 @@ timeout 1800 kiro-cli chat --v3 --no-interactive --resume-id <会話 ID> --trust
 - Git Bash では、指示を `/` で始めない
 - 合否は、リーダーが検証コマンドを自分で実行して決める
 
-オプションの名前は変わりやすいので、手元の `--help` と公式の文書で確かめ、小さな課題で 1 回試してから使ってください。なぜこの形にするのか、何を任せないのかは、正本の [Zenn の記事](https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide) にまとめています。
+オプションの名前は変わりやすいので、手元の `--help` と公式の文書で確かめ、小さな課題で 1 回試してから使ってください。なぜこの形にするのか、何を任せないのかは、正本の [Zenn の記事](https://zenn.dev/takenori_kusaka/articles/ai-coding-agent-orchestration-guide) にまとめています。
