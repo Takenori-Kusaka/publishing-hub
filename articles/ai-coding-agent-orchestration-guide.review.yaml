@@ -2,7 +2,7 @@
 # 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
 schema: review-record/1
 subject:
-  path: articles/agent-orchestration-guide.md
+  path: articles/ai-coding-agent-orchestration-guide.md
   sha256: c841bfa36939db28c9e03f9725bce73978359c43aafaf8e295d7bfe12ca82d77
   reviewed_commit: 8b664c67b10f9c91794684b9a4c11547cae92593
   reviewed_snapshot: docs/records/reviews/zenn--agent-orchestration-guide/c841bfa.txt

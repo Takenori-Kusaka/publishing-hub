@@ -3,10 +3,10 @@ id: agent-orchestration-2026-12
 status: ready
 source:
   type: article
-  path: articles/agent-orchestration-guide.md
-  canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide
+  path: articles/ai-coding-agent-orchestration-guide.md
+  canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-coding-agent-orchestration-guide
   title: "任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える"
-  revision: "7475278be7770700e5ae1023669d3eea0009e67c"
+  revision: "4de2f9680eef0f30129c9b148c8d93fe523b3e99"
   subject_terms:
     - AI コーディングエージェント
     - Claude Code
@@ -42,7 +42,7 @@ linkedin:
 
     記事には、任せない作業の境目、依頼書に書く 8 つの欄、リーダーの検証の最低線、点検で直した 4 つの点をまとめています。
   article:
-    url: https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide
+    url: https://zenn.dev/takenori_kusaka/articles/ai-coding-agent-orchestration-guide
     title: "任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える"
     description: "並列の AI コーディングセッションを、リーダー(依頼・検証・引き渡し)とメンバー(別の契約の利用枠で実作業)に組み替えるガイド 113 枚の要点と、点検で直した点、限界。"
     thumbnail: images/agent-orchestration/hierarchy.png
@@ -64,6 +64,6 @@ bluesky:
     - text: |-
         試算では、リーダーの利用枠に載る量は 5〜10 分の 1 で、全体のトークンが減るかは条件しだいです。スライドの初稿は、任せても「全体は減らない」と言い切っていて、点検の計算で直しました。効果は測っておらず、試算は API の単価の比を重みに使った例示です。記事に、試算の仮定、任せない作業の境目、検証の最低線をまとめています。
       external:
-        url: https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide
+        url: https://zenn.dev/takenori_kusaka/articles/ai-coding-agent-orchestration-guide
         title: "任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える"
         description: "リーダーとメンバーの階層に組み替えるガイド 113 枚の要点と、点検で直した点、限界。"
