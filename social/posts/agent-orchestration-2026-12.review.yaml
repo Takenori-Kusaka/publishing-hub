@@ -12,7 +12,7 @@ subject:
     - 利用枠
 canonical:
   - path: articles/agent-orchestration-guide.md
-    sha256: 14462cb49fb3c4bfad1fc18af6342ebc4a3092a360fdc774b6923c496bea7aee
+    sha256: 565200cf724bb7ff4d2f2385d5b51eaad7fb9b197e95dcb2cb44c59d3597403f
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/README.md
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p03.mjs
 reviewer:
@@ -196,12 +196,12 @@ adoption:
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 「同じモデルに任せても、答えは賢くならない(Claude Code の公式の手引き。同じ製品のサブエージェントについての記述)。任せること自体は質を上げないので…」
-    fixed_in_sha256: 1692a19dd796fc88f32edfa521c2c27a23ab81b66e29caa22567712c930c63bb
+    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
   - finding: F01
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 「高くつく」を「リーダーの枠に載る量が増える」に（金額の話に読める言い過ぎ）
-    fixed_in_sha256: 1692a19dd796fc88f32edfa521c2c27a23ab81b66e29caa22567712c930c63bb
+    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
   - finding: F02
     decision: 不採用
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
@@ -218,7 +218,7 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「今回のガイドでは」
-    fixed_in_sha256: 1692a19dd796fc88f32edfa521c2c27a23ab81b66e29caa22567712c930c63bb
+    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
   - finding: cold.unintelligible[1]
     decision: 不採用
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
@@ -227,22 +227,22 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「利用枠での数え方は公表されていないので」を足した
-    fixed_in_sha256: 1692a19dd796fc88f32edfa521c2c27a23ab81b66e29caa22567712c930c63bb
+    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「同じ契約なら使う利用枠は 1 つです」
-    fixed_in_sha256: 1692a19dd796fc88f32edfa521c2c27a23ab81b66e29caa22567712c930c63bb
+    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「スライドの初稿は、任せても「全体は減らない」と…」
-    fixed_in_sha256: 1692a19dd796fc88f32edfa521c2c27a23ab81b66e29caa22567712c930c63bb
+    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「メンバー」の CLI(例は Kiro CLI)
-    fixed_in_sha256: 1692a19dd796fc88f32edfa521c2c27a23ab81b66e29caa22567712c930c63bb
+    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
   - finding: cold.bounce_points[0]
     decision: 不採用
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
@@ -255,7 +255,7 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: LinkedIn の最後に、記事で読めるもの（任せない作業の境目、依頼書の 8 つの欄、検証の最低線、点検で直した 4 つの点）を 1 文。Bluesky の 2 投稿とも、リンク先で読めるものの文で終える
-    fixed_in_sha256: 1692a19dd796fc88f32edfa521c2c27a23ab81b66e29caa22567712c930c63bb
+    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
 summary:
   verdict: go-with-fixes
   top_risks:
