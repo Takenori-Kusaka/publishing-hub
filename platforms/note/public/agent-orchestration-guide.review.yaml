@@ -3,16 +3,16 @@
 schema: review-record/1
 subject:
   path: platforms/note/public/agent-orchestration-guide.md
-  sha256: 3404d301e218bd26a431a3ec2628210d4dffcc22d2fcda18e4450e61ca46e7cd
-  reviewed_commit: 775fdbf0d083f92a69ce40a4c44ded2552e53db7
-  reviewed_snapshot: docs/records/reviews/note--agent-orchestration-guide/3404d30.txt
+  sha256: 13d51fa853aa8d580c01ed5a4a63db7b34e0e7168fc2e55f0c5b97a34261ddb8
+  reviewed_commit: c5a39b1d7b809058dc4444eab463bc6bb3c11991
+  reviewed_snapshot: docs/records/reviews/note--agent-orchestration-guide/13d51fa.txt
   medium: note
   terms:
     - 利用枠
     - Claude Code
 canonical:
   - path: articles/ai-coding-agent-orchestration-guide.md
-    sha256: 565200cf724bb7ff4d2f2385d5b51eaad7fb9b197e95dcb2cb44c59d3597403f
+    sha256: 6b6da886d9ebb66c0d7ac65e0133cdc816f6494fcf33de8a30319f204af364fe
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/README.md
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p02.mjs
@@ -22,11 +22,12 @@ canonical:
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p11.mjs
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/reviews/recheck-a-2026-12-03.md
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/reviews/REVIEW_BRIEF.md
+  - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/plain-terms.md
 reviewer:
   kind: agent
-  fact_session_id: fact-note-agent-orchestration-guide-20261203-02
-  cold_session_id: cold-note-agent-orchestration-20261203-02
-  writer_session_id: writer-agent-orchestration-20261203-01
+  fact_session_id: fact-note-agent-orchestration-20261204-v3
+  cold_session_id: cold-note-agent-orchestration-20261204-v3
+  writer_session_id: writer-agent-orchestration-20261204-v3
   allowed_inputs:
     fact:
       - subject
@@ -36,106 +37,106 @@ reviewer:
       - subject_body_only
   persona_cold: プログラムは書かない管理職。部下のチームが AI のコーディング支援を複数同時に使い始め、費用と品質の判断を求められている
 premortem: |
-  (1) 別の契約(Kiro)の費用の段落。付録 A に書かれていない一般化や比較(費用がかかる、倍率が上がる、総額は分からない)を足すと、料金という外部製品の性質について正本に無い主張になる。
-  (2) 「初稿 → 点検 → 直し」の順序と回。どの点検(1 回目か 2 回目か)が何を見つけたか、直す前後の数字(約 10 分の 1 → 5〜10 分の 1、350 超 → 71 と 349)が点検の記録とずれると、物語そのものが訂正の対象になる。
-  (3) 研究の数字の条件落ち。約 60% と 42.3% の偶然の値、すべての組の平均、選択式という条件、17.2 が推定の係数で有意でないこと、93% が自社の値であること、研究の対象の範囲(推論型でないモデルなど)が物語の文で落ちる。
+  (1) 点検の経緯を 3 版の語で書き直したために、初稿の題や当時の記述が、実際と違う言葉で「初稿はこう書いていた」と伝わる（経緯の記述が事実でなくなる）。
+  (2) 試算の数字（約 10 分の 1、5〜10 分の 1、5 分の 1 から 7 分の 1、約 4 倍）の条件（何と比べたか、やり取りが何回の場合か、試算か実測か）が、エッセイの文に移す途中で落ちる、または入れ替わる。
+  (3) 研究の数字（約 60% と 71、42.3% と 349、68%、93%、14 のモデル）の主語や母数が、語の置き換え（モデル → AI、集中型 → 確かめる役を置く構成）で、正本より広い主張になる。
 fact_review:
   claims:
     - id: C01
-      quote: 私がこの主題を調べたきっかけは、そういう環境で、1 週間ぶんの利用枠が 2 日で尽きたことでした。
+      quote: 1 週間ぶんの利用枠が 2 日で尽きたことでした
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 1 週間分の利用枠が 2 日で尽きました。どの環境でも 2 日で尽きる、という意味ではありません。
+      source_quote: 1 週間分の利用枠が 2 日で尽きました
       severity: 任意
-      reason: 数と但し書き(どの環境でも、ではない)がそろっている。
+      reason: 「どの環境でも 2 日で尽きる、という話ではありません」の断りも正本どおり。
       rule: AGENTS-2.3-2
     - id: C02
-      quote: ガイドの例では、リーダーが Claude Code、メンバーが Kiro CLI という別の会社の道具です。
+      quote: 新しくテックリーダーになった人へ向けたものです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/README.md
+      source_quote: 新任のテックリーダーに向けた、根拠つきのスライド資料（114 枚、2026 年 12 月時点）
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: ガイドの例では、リーダーが Claude Code、メンバーが Kiro CLI という別の会社のツールです。
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: ガイドの例では、リーダーは Claude Code、メンバーは Kiro CLI です。
       severity: 任意
-      reason: 「別の会社」は正本 10 章の「リーダーとメンバーで提供元が違えば」と付録 A の「別の事業者のサービス」で裏付く。
-      rule: AGENTS-2.3-2
-    - id: C03
-      quote: ガイドは生成AIを使って書き、書き手とは別の生成AIの担当に 2 回点検させ、私が確認しています。
-      status: supported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: による点検を 2 回と、最終の確認を経ています。
-      severity: 任意
-      reason: 回数 2 が一致。著者の確認はガイドの README「著者の確認を経ている」にもある。
+      reason: 「別の会社」は、正本 9 章の「メンバーを別の会社のモデルにする理由は、品質ではなく利用枠に置く」と 10 章の「製品の会社が違えば」で支えられる。語の置き換えで意味は変わっていない。
       rule: AGENTS-2.3-2
     - id: C04
-      quote: Claude Code の提供元である Anthropic は、複数の AI を組み合わせる構成が、チャットでのやり取りの約 15 倍の量を使うと書いています。
+      quote: 書き手とは別の生成AIの担当に 2 回点検させ、私が確認しています
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 複数のエージェントの構成は約 15 倍のトークンを使うと書いています。基準はチャットで、調査用の仕組みについての値です。
+      source_quote: スライドは、書き手とは別の担当(生成AI)による点検を 2 回と、最終の確認を経ています。
       severity: 任意
-      reason: 数・基準(チャット)・調査用の仕組み・自社の値・2025 年 6 月が、次の文と合わせてそろっている。
+      reason: Zenn の正本とは一致。3 版の README は、2 回と最終確認のほかに、3 版への書き直しの点検も記録に挙げる（F04）。
       rule: AGENTS-2.3-2
     - id: C05
-      quote: Claude Code の公式の手引きには、同じ課題を同じ製品の中の配下の AI に渡しても答えは良くならない、とあります。
+      quote: チャットでのやり取りの約 15 倍の量を使うと書いています
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: この記述の範囲は、同じ製品の中のサブエージェントです。
+      source_quote: 単独のエージェントはチャットでのやり取りの約 4 倍、複数のエージェントの構成は約 15 倍のトークンを使うと書いています
       severity: 任意
-      reason: 範囲(同じ製品の中の配下の AI)が入っている。正本は手引きの文と範囲の注記を 2 文に分けており、note は範囲を手引きの文の中に入れているが、意味は変わらない。理由の文(既定では同じモデルか、より小さいモデル)も正本と一致。
+      reason: 基準（チャット）、用途（調査用の仕組み）、自社の値、の 3 つの条件が原稿にある。
       rule: AGENTS-2.3-2
     - id: C06
-      quote: 同じ契約の中でいくら分けても、使う枠は 1 つのままだからです。
+      quote: 調査用の仕組みを説明する 2025 年 6 月の記事の、自社の値です。
       status: supported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 同じ契約で動かすかぎり、枠は 1 つです。
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p02.mjs
+      source_quote: Anthropic が、自社のデータとして示した値（2025 年 6 月）
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
     - id: C07
-      quote: 別の契約には、その契約の費用がかかります。
-      status: unsupported
-      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
-      source_quote: 無料プランは追加購入ができず、上限に達すると翌月まで止まる（請求は出ない）
-      severity: 止める
-      reason: 正本にも付録 A にも、別の契約に費用がかかるという一般の文は無い。付録 A が書くのは、無料プランの上限と請求が出ないこと、Opus 5.5 は有料プランのみで倍率 2.0 倍であること、消費は未実測であることだけ。直後の文(無料プランは請求が出ない)とも食い違って読める。文を削り、付録 A の事実の文から段落を始める。
+      quote: 同じ課題を同じ製品の中の配下の AI に渡しても答えは良くならない、とあります
+      status: supported
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: 同じ課題をサブエージェントへ渡しても答えは良くならない、と書いています
+      severity: 任意
+      reason: 範囲（同じ製品の中）と理由（同じモデルか、より小さいモデル）も正本どおり。
       rule: AGENTS-2.3-2
     - id: C08
-      quote: 例にした Kiro の無料プランは月 50 クレジットで、上限に達すると翌月まで止まり、請求は出ません。
+      quote: 私は、狙いを、全体を減らすことではなく、利用枠を分けることに決めました。
       status: supported
-      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
-      source_quote: 無料プラン（月 50 クレジット）で選べるのは Auto、Claude Sonnet 4.5、Claude Haiku 4.5、オープンウェイトのモデル
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: 狙いは、全体を減らすことでなく、利用枠を分けることです。
       severity: 任意
-      reason: 月 50 クレジット、翌月まで止まる、請求は出ない、の 3 点とも付録 A 1.2 節の 4 にある。正本(Zenn)には無い数なので、出典は付録 A。
+      reason: 「利用枠を分ける」への置き換えは、正本と plain-terms.md の言い方どおり。
       rule: AGENTS-2.3-2
     - id: C09
-      quote: 強いモデルに固定するには有料プランが要り、クレジットの倍率も上がります。
-      status: unsupported
+      quote: 無料プランは月 50 クレジットで、追加購入ができず、上限に達すると翌月まで止まります。
+      status: supported
       source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
-      source_quote: Opus 5.5 は有料プランのみで、クレジットの倍率は 2.0 倍。
-      severity: 止める
-      reason: 前半(有料プランが要る)は裏付く。後半の「倍率も上がります」は比較で、付録 A は Opus 5.5 の倍率が 2.0 倍と書くだけ。何と比べて上がるのか(無料プランで選べるモデルの倍率)は付録 A に無い。「強いモデル」という一般化も付録 A には無く、書かれているのは Opus 5.5 の 1 例。付録 A の事実(Opus 5.5 は有料プランのみで、倍率は 2.0 倍)に書き直す。
+      source_quote: 無料プランは追加購入ができず、上限に達すると翌月まで止まる（請求は出ない）
+      severity: 任意
+      reason: 月 50 クレジットは同じ項の「無料プラン（月 50 クレジット）」。
       rule: AGENTS-2.3-2
     - id: C10
-      quote: メンバーの側の消費は、今回は実測できていません。
+      quote: Opus 5.5 というモデルは有料プランだけで選べ、クレジットの倍率は 2.0 倍です。
       status: supported
       source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
-      source_quote: 未実測。公式には、消費は依頼の複雑さで変わる
+      source_quote: Opus 5.5 は有料プランのみで、クレジットの倍率は 2.0 倍。
       severity: 任意
-      reason: 正本 9 章の「確かめていないことは、クレジットの消費」とも一致。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C11
-      quote: 支払う総額がどうなるかは、分かっていません。
-      status: unsupported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 実際のメンバーは別の契約なので、同じ物差しでは足せません。
-      severity: 止める
-      reason: 正本と付録 A が書くのは、トークンの合計が仮の足し算で同じ物差しでは足せないことと、クレジットの消費が未実測であることまで。支払いの総額についての文はどちらにも無い。前の文(消費は実測できていない)で足りるので、削るか、正本の「同じ物差しでは足せません」の事実に置き換える。
-      rule: AGENTS-2.3-2
-    - id: C12
-      quote: 付録の指示書は、消費を試運転で実測してからプランを決める、としています。
+      quote: 1 課題あたりの Kiro のクレジットの消費は、未実測です。
       status: supported
       source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
-      source_quote: 消費は試運転で実測してから決める
+      source_quote: 1 課題あたりの Kiro のクレジットの消費 | 未実測。公式には、消費は依頼の複雑さで変わる
       severity: 任意
-      reason: 付録 A 1.3 節の表「Kiro のプランとモデル」の行。
+      reason: 次の文（Claude の利用枠がどれだけ減るかも未実測）も、同じ表の次の行にある。
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: そのあと 1 週間数えて、移行前の値と課題 1 件あたりで比べる。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 手順 0 で取った移行前の値と、課題 1 件あたりで比べる（週で仕事量が違うため）
+      severity: 任意
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C13
       quote: ガイドの初稿は、任せても「全体は減らない」と言い切っていました。
@@ -143,377 +144,451 @@ fact_review:
       source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 任せても「全体は減らない」と言い切っていた
       severity: 任意
-      reason: 「」の引用は正本と逐語で一致(V11)。点検の記録(p02-review の A10)でも初稿の文は「全体は減らない」。
-      rule: V11
+      reason: 「」の引用は正本と同じ。recheck-a の A10（誤り）全体は減らない、とも合う。
+      rule: AGENTS-2.3-2
     - id: C14
-      quote: 点検の担当は、同じ計算式で、リーダーが抱える会話の長さだけを変えて計算し直しました。
+      quote: 会話が短い条件では、全体は少し増えました。長い条件では、減りました。
       status: supported
-      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/reviews/p02-review-2026-12-03.md
-      source_quote: 同じ式で、リーダーの文脈だけを変えて計算した。6 万：313 → 326（増える）。
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: 同じ式でリーダーのコンテキストだけを変えて計算し直すと、6 万では 313 から 326 に増え、10 万と 15 万では減った
       severity: 任意
-      reason: 続く「短い条件では少し増え、長い条件では減った」も、6 万で 313 → 326、10 万と 15 万で減る、という記録と一致。これが最初の直し(Part 2 の点検。量産の前)であることも、ガイドの research/plan.md の進捗と合う。
+      reason: コンテキストを「抱える会話の長さ」と言い換えている。plain-terms.md の説明（毎回モデルに送り直す会話の全体）の範囲で、向きも合う。試算である旨は 2 文あとにある。
       rule: AGENTS-2.3-2
     - id: C15
-      quote: 2 回目の点検は、その試算の前提と、私が決めた最低線との食い違いを見つけました。
+      quote: リーダーが自分で作業すると、抱えた会話の全体を、やり取りのたびに読み直すからです。
       status: supported
-      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/reviews/recheck-a-2026-12-03.md
-      source_quote: Part 3 の「往復 4 回」と、Part 5 の最低線・Part 4 のファイルでの受け渡しが合っていない。
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p02.mjs
+      source_quote: リーダーが自分でやると、大きなコンテキストをターンのたびに読み直すからです。
       severity: 任意
-      reason: 記録の題は「2 回目の点検 A」。回(2 回目)と見つけた内容が一致。「約 10 分の 1」という題は 1 回目の点検(A10)の対応で付いたもので、2 回目で直された、という順序も合う。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C16
-      quote: 最低線どおりに検査を別々に動かし、記録を書くと、5 分の 1 から 7 分の 1 になります。
+      quote: 手引きは、人が AI に頼む場面について、AI に出力を出させて読むほうが、自分で再実行するより速いと書いています。
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 最低線どおりに別々に実行すると、往復は 6〜8 回になり、5 分の 1 から 7 分の 1 です。
+      source_quote: 手引きは、人が Claude に頼む場面について、出力を出させて読むほうが自分で再実行するより速い、と書いています。
       severity: 任意
-      reason: 前の文の条件(約 10 分の 1 は検査を 1 本にまとめて末尾だけ読む場合)も正本 6 章と一致。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C17
-      quote: 私は数字を 5〜10 分の 1 に直し、スライドの題に「試算では」を足しました。
+      quote: 要約を評価する AI が、自分の書いた要約を他より高く評価した、という研究があります。
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 題に「試算では」を足し、体験談の実測 1 件を並べた
+      source_quote: 要約を評価するモデルが、自分の書いた要約を、他のモデルや人の要約より高く評価しました
       severity: 任意
-      reason: 直した後の数(5〜10 分の 1)は正本 12 章の表と一致。
+      reason: 今回の直し（評価役の AI → 要約を評価する AI）は、正本の語に近づいた。意味は変わっていない。
       rule: AGENTS-2.3-2
     - id: C18
+      quote: 誤りが自分の発言にあると、相手の入力にあるときより正解にたどり着きにくかった
+      status: supported
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: 推論型でない 14 のモデルで、自分の誤りから正解にたどり着く割合が、相手の誤りのときより相対で平均 64.5% 低くなりました
+      severity: 任意
+      reason: 主語（推論型でない 14 のモデル）と条件（誤りを人が入れた設定）が原稿にある。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: 人が書いて実際にマージされた変更を見せても、通ったのは 68% でした。
+      status: supported
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: 人が書いて実際にマージされた変更 47 件をもう一度見せても、保守者が通したのは 68% でした。
+      severity: 任意
+      reason: 保守者 4 人、仮の判定、「およそ半分」は比で数え直した値、の 3 つも正本どおり。
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: ガイドは当初、リーダーの側の消費は約 10 分の 1 になる、と書いていました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/reviews/recheck-a-2026-12-03.md
+      source_quote: リーダーの枠に載る量は「約 10 分の 1」でなく、約 7 分の 1〜5 分の 1（式と値は b）。
+      severity: 任意
+      reason: 2 回目の点検（recheck-a の「必ず直す 2」）が、往復 4 回の仮定と最低線の食い違いを見つけた、という経緯と合う。
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: この場合、任せるたびのリーダーのやり取りは 4 回です。
+      status: supported
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: 任せる(検証を 1 本のコマンドにまとめ、結果の末尾だけ読む。リーダーのターンは 4 回)
+      severity: 任意
+      reason: 数は合う。「やり取り」の語は F02。
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: やり取りは 6〜8 回に増え、5 分の 1 から 7 分の 1 になります。
+      status: supported
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: ターンが 6〜8 回の幅では、5 分の 1 から 7 分の 1 になります。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C23
+      quote: 私は数字を 5〜10 分の 1 に直し、スライドの題に「試算では」を足しました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p02.mjs
+      source_quote: 試算では、リーダーの側の消費は 5〜10 分の 1 になる
+      severity: 任意
+      reason: 3 版の題にも「試算では」が残っている。recheck-a の「必ず直す 3」（2-4 の題に「試算では」が無い）とも合う。
+      rule: AGENTS-2.3-2
+    - id: C24
+      quote: 定額の契約の枠が、何をどの重みで数えるかは公表されていません。
+      status: supported
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: 定額の契約の利用枠が何をどの重みで数えるかは公表されていないので、重みに API の単価の比を代わりに使っています
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C25
       quote: 初稿は、互いに確かめない並列は誤りの増幅が最大だった、という題を付け、誤りの増幅を表す 17.2 という係数を大きな棒グラフにしていました。
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 「確かめる関門のない並列は、誤りの増幅が最大だった」という題で、係数 17.2 の棒グラフを主役にした
-      severity: 任意
-      reason: 題は「」を付けない言い換えで、数は一致。「誤りの増幅を表す」は F02 を参照。
-      rule: AGENTS-2.3-2
-    - id: C19
-      quote: 点検の担当が論文を読むと、この係数は実行の記録から推定した値でした。著者自身の分析でも、有意ではありませんでした。
+      severity: 直す
+      reason: 係数と棒グラフは合う。初稿の題の言葉が正本と違う。正本は初稿の題を「確かめる関門のない並列は、…」と引く。原稿は 3 版の呼び名（互いに確かめない並列）で書いている。F01。
+      rule: V11
+    - id: C26
+      quote: 著者自身の分析でも、有意ではありませんでした。
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 係数は実行の記録からの推定で、著者の回帰では有意でない。
       severity: 任意
-      reason: 点検の記録(p05-p06-review の A12)とも一致。17.2 を「推定の係数で、有意でない」と書いており、条件は落ちていない。
+      reason: ""
       rule: AGENTS-2.3-2
-    - id: C20
-      quote: 同じ表の成績を見ると、まとめ役が確かめる構成は、1 つの AI で解く場合とほぼ同じ成績を、約 4 倍のやり取りで出していました。
+    - id: C27
+      quote: 確かめる役を置く構成は、1 つの AI で解く場合とほぼ同じ成績を、約 4 倍のやり取りで出していました。
       status: supported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 中央集権は、1 つで解く場合とほぼ同じ成績を、約 4 倍の往復で出しています。
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p05.mjs
+      source_quote: 集中型は、単独と同じ成績に、約 4 倍のターンを使った
       severity: 任意
-      reason: 係数と成績が同じ表(表 5)にあることは recheck-a の記録で確かめた。
+      reason: 値（0.463 対 0.466、27.7 対 7.2）と合う。正本の主語は集中型の 1 つ（F05）。
       rule: AGENTS-2.3-2
-    - id: C21
+    - id: C28
+      quote: 確かめる役を置けば成績が上がる、という理由は立ちません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p05.mjs
+      source_quote: 成績を上げるために確かめる役を置く、という理由は立ちません。
+      severity: 任意
+      reason: 今回の直し（まとめ役 → 確かめる役）は 3 版の語どおりで、意味は変わっていない。
+      rule: AGENTS-2.3-2
+    - id: C29
       quote: 初稿は、350 を超える AI を比べた結果として、約 60% と書いていました。
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 「350 を超えるモデルの誤りを比べた結果」として約 60%
       severity: 任意
-      reason: 点検の記録(p09-review の A1、判定は誤り。数とモデル数の組が違う)と一致。
+      reason: ""
       rule: AGENTS-2.3-2
-    - id: C22
+    - id: C30
       quote: 約 60% は、71 の AI を比べた問題集の値でした。でたらめに選べば約 33% になる問題です。
       status: supported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 71 モデルの組の平均で約 60%(でたらめなら約 33%)
-      severity: 任意
-      reason: 数と偶然の値がそろっている。
-      rule: AGENTS-2.3-2
-    - id: C23
-      quote: 349 の AI を比べた問題集のほうは 42.3% で、でたらめなら 12.7% です。
-      status: supported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 349 モデルの組で 42.3%(でたらめなら 12.7%)でした。
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p09.mjs
+      source_quote: 71 のモデルを比べた問題集では、平均で約 60% でした。
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
-    - id: C24
-      quote: どちらも、すべての AI の組の平均です。別々の会社の組だけの値ではありません。
+    - id: C31
+      quote: 349 の AI を比べた問題集のほうは 42.3% で、でたらめなら 12.7% です。
       status: supported
       source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p09.mjs
-      source_quote: 別の提供元の組だけの値ではない。
+      source_quote: 349 のモデルを比べた別の問題集では 42.3% で、でたらめなら 12.7% です。
       severity: 任意
-      reason: 同じ枚の箇条に「全ての組の平均。」とある。正本 9 章の表にも「別の提供元の組だけの値ではない」。続く「選択式の問題での値で、コードの欠陥の見落としを数えたものでもありません」も正本と一致。
+      reason: 「すべての AI の組の平均」「別々の会社の組だけの値ではありません」も p09 のノートどおり。
       rule: AGENTS-2.3-2
-    - id: C25
+    - id: C32
       quote: Anthropic は、利用者が承認の求めの 93% を受け入れている、と書いています。
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 利用者は承認の求めの 93% を受け入れている、と書いています。
+      source_quote: 利用者は承認の求めの 93% を受け入れている、と書いています
       severity: 任意
-      reason: 2026 年 3 月、自社の値、丁寧な承認に意味がないという値ではない、の 3 点も正本 10 章と一致。
+      reason: 2026 年 3 月、自社の値、丁寧な承認に意味がないという値ではない、の条件も正本どおり。
       rule: AGENTS-2.3-2
-    - id: C26
-      quote: 完了条件を緩めることと、やり直しが上限に達したあとの次の手も、人が決めます。
+    - id: C33
+      quote: 承認を押し続けると中身をよく見なくなる、というのが記事の説明です。
       status: supported
-      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
-      source_quote: 完了条件を緩めること。上限に達して見直しても通らないときの次の手（引き取り、課題を小さくする、やめる）。
+      source: articles/ai-coding-agent-orchestration-guide.md
+      source_quote: 記事は、承認を押し続けるうちに中身をよく見なくなることを、承認疲れと呼んでいます。
       severity: 任意
-      reason: 正本 3 つの結論(入口、大きな課題の計画、取り消しにくい操作、お金と認証)に無い 2 点だが、付録 A とスライド 10 章の「4 つの場合」にある。
+      reason: ""
       rule: AGENTS-2.3-2
-    - id: C27
+    - id: C34
+      quote: 完了条件を緩めることと、上限に達したあとの次の手も、人が決めます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p10.mjs
+      source_quote: 完了条件を緩めること、やり直しの上限のあとの次の手
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C35
       quote: AI への指示文に書くだけでは、従わなかったときに止めるものがないからです。
       status: supported
       source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p10.mjs
-      source_quote: 指示文のお願いだけ：AI が従わなければ、止めるものが無い
+      source_quote: 指示文に書くだけのやり方では、AI が従わなかったとき、止めるものがありません。
       severity: 任意
-      reason: 正本には無い文で、スライドの原稿にある。
+      reason: ""
       rule: AGENTS-2.3-2
-    - id: C28
-      quote: 公開された事故には、作業中の AI が、端末にあった認証情報で本番のデータを消した例があります。
+    - id: C36
+      quote: 2026 年 4 月の、基盤を提供する Railway という会社の報告です。データは、その後に Railway が復旧しました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p10.mjs
+      source_quote: 2026 年 4 月、別の作業をしていた AI が、本番のデータを消した（基盤を提供する Railway 社の報告）
+      severity: 任意
+      reason: 復旧は同じ枚の「データは Railway が復旧した。」。会社の名前への置き換えで意味は変わっていない。
+      rule: AGENTS-2.3-2
+    - id: C37
+      quote: リーダーとメンバーで製品の会社が違えば、ソースコードは 2 つの会社へ送られます。
       status: supported
       source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 2026 年 4 月、別の問題を直そうとしていた AI が、端末に置かれていたアカウント全体に効くトークンで、本番のデータを削除した
+      source_quote: リーダーとメンバーで製品の会社が違えば、ソースコードと指示は 2 社へ送られます。
       severity: 任意
-      reason: 年月と報告者(基盤の提供元)が一致。正本にある「データは提供元が復旧した」は落ちている(F03)。
+      reason: ""
       rule: AGENTS-2.3-2
-    - id: C29
-      quote: テストを通った AI の変更のおよそ半分に、保守する人が修正を求めた、という報告もあります。
+    - id: C38
+      quote: この 3 つは、直接確かめた研究が、調べた範囲では見つかっていません。
       status: supported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: おおよそ半分は、このままではマージせず修正を求める、という判定でした。
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/README.md
+      source_quote: 「リーダーが黙って作業を引き取る」「メンバーだから雑になる」「人に聞きすぎる」を直接測った研究も見つかっていない
       severity: 任意
-      reason: 保守者 4 人、仮の判定、人が書いた変更との比で数え直した値、の条件が続く文にそろっている。
+      reason: ""
       rule: AGENTS-2.3-2
-    - id: C30
-      quote: AI は、相手の誤りより自分の誤りのほうが直しにくかった、という研究もあります。
-      status: supported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 推論型でない 14 のモデルで、自分の誤りから正解にたどり着く割合が、相手の誤りのときより相対で平均 64.5% 低くなりました。誤りを人が入れた設定の値で、コードの検証の測定ではありません
-      severity: 直す
-      reason: 向きは一致。ただし正本は対象を「推論型でない 14 のモデル」「誤りを人が入れた設定」に限っており、note の主語「AI は」は範囲を広げている。段落の末尾の「どれも、この構成を直接確かめた研究ではありません」は、この範囲の違いを補わない。主語を「推論型でないモデルでは」のように正本の範囲に合わせる。
-      rule: AGENTS-2.3-4
-    - id: C31
+    - id: C39
       quote: メンバーの例にした Kiro CLI で、誤字を直す小さな課題 1 件を使い、起動や再開などを 1 回ずつ確かめました。
       status: supported
-      source: articles/ai-coding-agent-orchestration-guide.md
-      source_quote: 起動・再開・禁止の規則・打ち切りを 1 回ずつ試しました
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/README.md
+      source_quote: 小さな課題 1 件（README の誤字 4 か所の修正）を使い、起動・再開・禁止の規則・打ち切りを 1 回ずつ。
       severity: 任意
-      reason: 件数 1、回数 1 が一致。
+      reason: ""
       rule: AGENTS-2.3-2
-    - id: C32
+    - id: C40
       quote: 1 週間数えて、続けるか、直すか、やめるかを人が決める。
       status: supported
       source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p11.mjs
-      source_quote: やめる基準を決めること。基準に当たったとき、直して続けるか、やめるかを決めること
+      source_quote: 直して続けるか、やめるかを人が決めます。
       severity: 任意
-      reason: 人が決める点は一致。スライドは「基準に当たったとき」という条件つきで、note は条件を省いている。意味は変わらないと判断した。
+      reason: 「移行前の消費を記録し、やめる基準を決める」も p11 の 11-1 と 11-3 にある。
       rule: AGENTS-2.3-2
   findings:
     - id: F01
-      quote: そのため、従量で課金される API の単価の比を代わりに使っています。
+      quote: 初稿は、互いに確かめない並列は誤りの増幅が最大だった、という題を付け
       severity: 直す
-      reason: 「従量で課金される」は直前の版に無く、今回足された語。正本・README・付録 A は「API の単価の比」とだけ書き、API の課金の形を説明していない。外部サービスの仕様の説明を派生物で足した形になる。「API の単価の比」に戻すか、正本の語(重みに API の単価の比を代わりに使っている)に合わせる。
-      rule: AGENTS-2.3-2
+      reason: "初稿の題を、3 版の呼び名で書いている。Zenn の正本は、初稿の題を「確かめる関門のない並列は、誤りの増幅が最大だった」と引く。「互いに確かめない並列」は 3 版で決めた呼び名で、3 版の 5-4 の題（互いに確かめない並列は、単独より成績が大きく低かった）の語である。「初稿はこういう題を付けた」という経緯の文としては、当時の題の言葉でなくなっている。直し方の案: 正本の「」の引用をそのまま使う（確かめる関門のない並列は、誤りの増幅が最大だった）。初稿の実物は読める範囲に無いので、正本の引用を基準にした。"
+      rule: V11
     - id: F02
-      quote: 誤りの増幅を表す 17.2 という係数
-      severity: 任意
-      reason: 点検の記録(p05-p06-review の A12)は、この係数を「誤りの個数ではなく、余分な計算の量の推定」と読んでいる。スライドは「誤りの増幅の係数(著者の推定)」と呼んでおり、note の呼び名は論文の列名に沿うので誤りではない。次の段落で推定の値・有意でないことを書いているので、止めない。
-      rule: AGENTS-2.3-4
+      quote: この場合、任せるたびのリーダーのやり取りは 4 回です。
+      severity: 直す
+      reason: "「やり取り」が 2 つの意味で使われている。23 行目の「チャットでのやり取りの約 15 倍」は比べる基準（チャットの利用）で、39・51・61 行目の「やり取りのたびに」「やり取りは 4 回」「6〜8 回」「約 4 倍のやり取り」は、正本の「ターン（モデルがツールを 1 回使って結果を受け取る 1 回）」に当たる。原稿にこの説明が無いので、プログラムを書かない読み手は「メンバーとの受け答えが 4 回」と読み、数の意味が正本と変わる。直し方の案: 39 行目の最初の出現に、正本の説明（AI がツールを 1 回使って結果を受け取る 1 回）を 1 度添える。"
+      rule: fact-review 手順 4（呼び名の揺れ）、plain-terms.md（ターンの説明）
     - id: F03
-      quote: 2026 年 4 月の、基盤の提供元の報告です。
+      quote: 約 60% は、71 の AI を比べた問題集の値でした。
       severity: 任意
-      reason: 正本は同じ事故に「データは提供元が復旧した」を添えている。note では落ちており、被害が残ったように読める余地がある。物語の粒度としては省いてよいが、足すなら 1 句。
-      rule: AGENTS-2.3-4
+      reason: 研究が比べた対象の呼び名が、段落で違う。49 行目は「14 のモデル」、63 行目は「350 を超える AI」「71 の AI」「349 の AI」。正本はどれも「モデル」。23 行目では「配下の AI」と「同じモデル」を別のものとして書いているので、63 行目の「AI」は製品や担当の数とも読める。値と母数は正本と合う。
+      rule: fact-review 手順 4（呼び名の揺れ）
     - id: F04
-      quote: テスト、品質保証といった役割ごとに分けて、同時に動かす使い方があります。
+      quote: 書き手とは別の生成AIの担当に 2 回点検させ、私が確認しています
       severity: 任意
-      reason: 退けた候補。直前の版との差分を見た。消えた文は言い換え(「補正した値」→ 比で数え直した値、「回帰分析」→ 分析、「同じ成績」→ ほぼ同じ成績、「別々の会社の AI」→ 別々の AI)で、どれも正本の側へ寄せる直し。接続の語だけが残った文(V13)は見つからなかった。
-      rule: V13
-    - id: F05
-      quote: この構成の効果そのものは、まだ測っていません。
-      severity: 任意
-      reason: 退けた候補。但し書きの定型文の繰り返し(N13)を疑った。lint/policies/note.json の pattern に当たるのはこの 1 か所で、上限 1 の内。「実測できていません」「分かっていません」「見つかっていません」は pattern の外。ただし「分かっていません」(C11)は正本に無い主張として別に止めた。
-      rule: N13
-    - id: F06
-      quote: ここに 2 つ目の直しがあります。
-      severity: 任意
-      reason: 退けた候補。直しの番号と時系列のずれを疑った。「全体は減らない」は Part 2 の 1 回目の点検(量産の前)、「約 10 分の 1」は 2 回目の点検 A で、番号の順は記録と合う。17.2 と約 60% の直し(1 回目の点検)には番号を振っておらず、「2 つ手放した」は順序の主張ではないので、矛盾しない。
+      reason: Zenn の正本（点検を 2 回と、最終の確認）とは合う。3 版の README は、点検の記録を「2 回と最終確認」のほかに「3 版への書き直しの記録と、その点検」と書く。3 版を指す文としては、点検の回数が 1 段階ぶん少ない。記事が語るのは 2 回目までの直しなので、止めない。Zenn の正本の側も同じ書き方である。
       rule: AGENTS-2.3-2
+    - id: F05
+      quote: 確かめる役を置く構成は、1 つの AI で解く場合とほぼ同じ成績を、約 4 倍のやり取りで出していました。
+      severity: 任意
+      reason: 正本でこの値（0.463、ターン 27.7 対 7.2）を持つのは集中型の 1 つ。3 版の表では、混合型（集中型＋互いのやり取り）にも確かめる役がいて、成績は 0.452。「確かめる役を置く構成」は 2 つを含む言い方になった（直前の版は「まとめ役が確かめる構成」）。3 版のリード（確かめる役を置いても、成績は単独並み）の範囲なので、向きは変わらない。
+      rule: AGENTS-2.3-2
+    - id: F06
+      quote: ガイドがリーダーとメンバーの階層を勧める理由は、成績ではなく、利用枠を分けることです。
+      severity: 任意
+      reason: "退けた候補。正本の同じ箇所は「手を動かす作業を別の利用枠へ移すこと」。plain-terms.md が「短く言うときは『利用枠を分ける』」と決めており、25 行目で「別の契約で動く AI に手を動かす作業を移せば」と中身を先に書いているので、意味は変わっていない。指摘しない。ほかに退けた候補: (a)「別の会社のツール」（C03。正本に支えがある）、(b)「質 → 品質」（正本の結論の語と同じ）、(c)「2 回目の点検は…食い違いを見つけました」（recheck-a の必ず直す 2 と合う）、(d) 約 60% の誤りをどの回の点検が見つけたか（原稿は回を名指ししていない。recheck-a は当時「一致」としており、名指ししていれば誤りになった）。"
+      rule: fact-review 手順 7
   not_checked:
-    - Anthropic の 2 本の記事、Claude Code の手引き、Kim ほか・Kim・Garg ほか・Panickssery ほか・Tsui・METR の原典、Railway の報告、Kiro の料金ページ。正本とガイドのリポジトリ(点検の記録を含む)に書かれた値との一致だけを見た。原典の最新版との差は見ていない
-    - 本文末尾の 5 つのリンク先(Zenn、Web 版、Docswell、GitHub、付録 A)が開けるか。URL の文字列が正本・README と同じことだけ確かめた
-    - ガイドの初稿そのもの(直す前の deck の版)。初稿の文面は、点検の記録と対応の記録の引用から確かめた。git の履歴はたどっていない
-    - 1 週間ぶんの利用枠が 2 日で尽きた、という著者の体験の事実。正本の記述との一致だけを見た
-    - frontmatter の tags、題名の長さ、禁止の記法(表・コード・脚注)などの構造の検査。npm run check は実行していない
-    - 初見の読者に語が通じるか(読者役の範囲)。用語辞書(lint/terms)との照合もしていない
+    - 外部の一次資料（Anthropic の 2 本の記事、Claude Code の手引き、Kiro の料金の文書、Kim ほか・Tsui・Panickssery・METR・Kim と Garg ほかの原文、Railway の報告）。開いていない。正本との一致だけを見た
+    - 初稿と 2 版のスライドの実物、1 回目の点検の記録、最終確認の記録。読んでよい範囲に無い。初稿の題と記述は、Zenn の正本の 12 章と recheck-a からの間接の確認
+    - スライドの p00・p01・p03・p04・p06〜p08 と、p02・p05・p09・p10・p11 のうち原稿が触れない枚。付録 A は、1.2 節、1.3 節、手順 5・6、第 7 部の該当行だけを読んだ
+    - 重点に挙がった「約 27% 減」「84%」は原稿に出てこない。原稿に無いことだけ確かめた
+    - 末尾のリンク 5 本の到達と、Docswell・Web 版が 3 版（114 枚）になっているか
+    - front matter、冒頭の告知の文例、lint（npm run check）の結果、note の書式の規則（N 系）
+    - 文脈ゼロの読み（cold read）と、管理職の読み手にとっての読みやすさの全体。語の揺れは、事実の意味が変わる所だけを見た
 cold_read:
   first_lines_given: 8
-  subject_identified: AIコーディング支援の並列利用(Claude Code のような道具を役割ごとに分けて同時に動かす使い方)と、その利用枠の消費の話。冒頭 8 行では、誰向けかは書かれていない
+  subject_identified: Claude Code など AI にコードを書かせるツールを役割ごとに同時に動かしたら利用枠が早く尽きた、という体験談(管理職向けとは冒頭では分からない)
   subject_is_named_in_first_lines: true
+  first_lines_note: 製品名 Claude Code は 7 行目で言える。利用枠もその場で説明がある。ただし題の「結論を点検に直された話」は、誰の何の点検かが冒頭 8 行では分からない。題の「ガイド」が何かも 9 行目まで出ない。誰向けの記事かは冒頭 8 行に書かれていない
   unintelligible:
-    - quote: 新しくテックリーダーになった人へ向けたものです。
-      why: 「テックリーダー」の説明がない。管理職の自分がこの記事の読者に入るのか、ここで判断できない。直後に AI の役割も「リーダー」と呼ぶので、人の役職と AI の呼び名が同じ段落で重なる
-    - quote: 強いモデルに固定するには有料プランが要り、クレジットの倍率も上がります。
-      why: 「クレジット」が何の単位か、「倍率」が何に対する何倍かが書かれていない。「強いモデルに固定する」が何をすることかも分からない。費用の判断に使いたい箇所なのに金額へ換算できない
-    - quote: 点検の担当は、同じ計算式で、リーダーが抱える会話の長さだけを変えて計算し直しました。
-      why: 「同じ計算式」がどの式か本文に出てこない。「会話の長さ」がなぜ全体の量を左右するのか説明がなく、短い・長いの目安もないので、自分のチームがどちらの条件か分からない
-    - quote: リーダーは、変更の差分を読み、テストなどの検査を自分で動かし、頼んだときの完了条件と 1 つずつ照らします。
-      why: 「差分」「完了条件」の説明がない。プログラムを書かない読者には、リーダーの AI が具体的に何をするのか像が結べない
-    - quote: 人が書いた変更でも通らないものがあったので、その比で数え直した値です。
-      why: 何を何で割った比なのか、数え直す前後で何が変わったのかが取れない。「およそ半分」という数字をどの程度信じてよいか判断できない
-    - quote: 約 10 分の 1 は、検査を 1 本にまとめて、結果の末尾だけを読む場合の値でした。
-      why: 「検査を 1 本にまとめる」「結果の末尾だけを読む」が何を指す作業か分からない。なぜそれで載る量が変わるのかも書かれていない
-    - quote: そのため、従量で課金される API の単価の比を代わりに使っています。
-      why: 「API」の説明がなく、何と何の単価の比なのかも書かれていない。試算の土台がここなのに、中身が確かめられない
-    - quote: この係数は実行の記録から推定した値でした。著者自身の分析でも、有意ではありませんでした。
-      why: 17.2 という係数が何を 1 としたときの値か説明がない。「有意ではない」は統計の語で、言い換えがない。結局この数字を捨てたのか残したのかが一読で取れない
-    - quote: ガイドが階層を勧める理由は、成績ではなく、置き場所です。
-      why: 「階層」がここで初めて出る。リーダーとメンバーの形のことだと推測はできるが、そうだとは書かれていない。「置き場所」も、利用枠を別の契約へ移すことの言い換えだと自分でつなぐ必要がある
-    - quote: 数と、比べた対象の組が違っていました。
-      why: 直前に 350、71、349、約 60%、42.3%、約 33%、12.7% と数字が続き、どの数とどの組が食い違っていたのかを追えない
-    - quote: 完了条件を緩めることと、やり直しが上限に達したあとの次の手も、人が決めます。
-      why: 「やり直しの上限」は本文のここまでに出てこない。何回で誰が決める上限なのか分からない
-    - quote: マージや公開や削除のような、取り消しにくい操作。
-      why: 「マージ」の説明がない。あとの「リポジトリの側で守る」も同じで、人が決める場面の一覧なのに、管理職が自分で何を承認することになるのか分からない
-    - quote: 2026 年 4 月の、基盤の提供元の報告です。
-      why: 「基盤」が何の基盤か書かれていない。どの会社のどんな事故かが分からず、自社に当てはまるか判断できない
+    - quote: メンバーが Kiro CLI という別の会社のツールです
+      why: CLI の説明がない。Kiro が会社名か製品名かも、この文では決まらない。後で「Kiro の契約」「Kiro CLI」の 2 つの書き方が出て、同じものか迷う
+    - quote: 配下の AI は、既定では同じモデルか、より小さいモデルで動くからです
+      why: 「モデル」の説明がない。「配下の AI」は、この記事の「メンバー」と同じものか別のものかが書かれていない(同じ製品の中、とあるので別と推測したが確かめられない)
+    - quote: チャットでのやり取りの約 15 倍の量を使うと書いています
+      why: 何の量かが書かれていない。利用枠と同じ単位なのか、費用なのかが分からない
+    - quote: Opus 5.5 というモデルは有料プランだけで選べ、クレジットの倍率は 2.0 倍です
+      why: 何に対して 2.0 倍なのか、基準が書かれていない。このモデルを選ぶ必要があるのかも分からず、費用の判断に使えない
+    - quote: リーダーは、変更の差分を読み、テストなどの検査を自分で動かし、頼んだときの完了条件と 1 つずつ照らします
+      why: 「差分」の説明がない。「完了条件」は誰がいつ決めるものかが、ここまでに書かれていない
+    - quote: 人が書いて実際にマージされた変更を見せても、通ったのは 68% でした
+      why: 「マージ」の説明がない。「通った」が何を通ったのか(保守する人の判定か、テストか)が読み取れない
+    - quote: およそ半分は、その比で数え直した値です
+      why: 「その比」が何と何の比か分からない。どう数え直すと半分になるのかが追えない
+    - quote: 約 10 分の 1 は、テストやビルドなどの検査を 1 本のコマンドにまとめて、結果の末尾だけを読む場合の値でした
+      why: 「ビルド」「コマンド」の説明がない。「結果の末尾だけを読む」と何が少なくて済むのかも書かれていない
+    - quote: そのため、API の単価の比を代わりに使っています
+      why: 「API」の説明がない。何と何の単価の比なのかも書かれていない
+    - quote: 著者自身の分析でも、有意ではありませんでした
+      why: 「有意」は統計の語で、説明がない。偶然と区別できない、の意味だと推測するしかない
+    - quote: 人の承認がなければマージできないように、リポジトリの側で守る
+      why: 「リポジトリ」の説明がない。「マージ」も未説明のまま 2 度目に出る。誰が何を設定すればよいのかが分からない
+    - quote: 端末に本番の認証情報を置かない
+      why: 「端末」「本番」「認証情報」が続けて説明なしで出る。部下に何を指示すればよいかが言葉にできない
+    - quote: 書き手とは別の生成AIの担当に 2 回点検させ
+      why: 同じものの別の呼び名。この後「点検の担当」「2 回目の点検」「点検」と変わり、題では「点検に直された」。担当が AI なのか人なのかは、この 1 か所を読み落とすと分からなくなる
+    - quote: 任せるたびのリーダーのやり取りは 4 回です
+      why: 「やり取り」が、数える単位として説明なしで使われる。先に出た「チャットでのやり取り」「約 4 倍のやり取り」と同じ単位かが分からない。利用枠・量・消費・クレジット・やり取りの 5 つの関係が、どこにも整理されていない
+    - quote: 基盤を提供する Railway という会社の報告です
+      why: 「基盤」が何の基盤か書かれていない。事故を起こした側か、場所を貸していた側かが読み取れない
   bounce_points:
-    - quote: 支払う総額がどうなるかは、分かっていません。
-      why: 費用の判断を求められている読者がいちばん知りたい答えが、ここで「分からない」になる。代わりに何を見ればよいかは、最後の節まで出てこない
-    - quote: 349 の AI を比べた問題集のほうは 42.3% で、でたらめなら 12.7% です。
-      why: 初稿の数字の出どころの訂正が細かく続く。読者の判断(費用と品質)にこの差がどう効くのかが書かれておらず、筆者の訂正記録を読まされている感じになる
-    - quote: 保守者 4 人による仮の判定です。
-      why: 同じ段落に研究が 3 つ、その留保が 4 つ並び、最後に「どれも、この構成を直接確かめた研究ではありません」と来る。何を根拠に受け取ればよいのか分からなくなる
-    - quote: この構成の効果そのものは、まだ測っていません。
-      why: 退ける候補。最後の節で初めてはっきり言われるので、ここまで読んだ読者は肩すかしに感じうる。ただし冒頭近くに「実測できていません」があり、直後に持ち帰るものが示されるので、やめる理由にはなりにくい
-  figure_only_subject: 図(画像の alt)はテキストに 1 つもないため、答えられない
+    - quote: 推論型(答える前に考える過程を出すモデル)でない 14 のモデルは、誤りが自分の発言にあると、相手の入力にあるときより正解にたどり着きにくかった、という研究もあります
+      why: 1 つの段落に研究が 3 つ続き、それぞれに但し書きが付く。この文は否定と比較が重なり、2 度読んでも主語と結論がつながりにくい。この段落で読むのをやめたくなった
+    - quote: 約 60% という数に、もう一方の問題集の AI の数を組み合わせていました
+      why: 60%、71、33%、349、42.3%、12.7% と数字が 6 つ続く。管理職の判断(費用と品質)に何が関係するのかが示されないまま、書き手の訂正の経緯だけが続く
+    - quote: 最低線どおりに検査を別々に動かし、記録を書くと、やり取りは 6〜8 回に増え、5 分の 1 から 7 分の 1 になります
+      why: 何の 5 分の 1 かをこの文の中で言っていない。前の文まで戻らないと読めない。直後に「5〜10 分の 1」が出て、数字が 3 種類になる
+    - quote: 全体の量が増えるか減るかは、試算では条件しだいでした
+      why: 「費用を判断する方のために」と始めた節の結びが、条件しだい、で終わる。どの条件なら増え、どの条件なら減るのかは次の章まで出ない。費用の判断を求められている読者は、ここで答えが得られないと感じる
+    - quote: 初稿は、互いに確かめない並列は誤りの増幅が最大だった、という題を付け、誤りの増幅を表す 17.2 という係数を大きな棒グラフにしていました
+      why: 見ていないスライドの、直す前の絵の説明が続く。「係数」が何を表す数かも分からず、読者は絵を思い浮かべられない
+  figure_only_subject: "図はない(テキストに [画像: …] の記載がない)"
   next_step_clear: true
   ending_natural: true
-  ending_note: 結びの「数字ではなく決め方を持ち帰る」(小さく試す、移行前の消費を記録する、やめる基準を決める、1 週間数えて人が決める)は、本文で数字が 2 度直された話から自然に出ている。最後の一文は技術記事(Zenn)を開かせたい。行き先は 5 つ並ぶが、最初に開く 1 つは指定されている。ただし、プログラムを書かない管理職が「技術記事」と「AI に渡す指示書」のどれを自分で読み、どれを部下に渡せばよいかは書かれていない
+  ending_note: 結びの章「持ち帰ってほしいのは、決め方」は、本文で繰り返した、未実測であること・条件しだいであること、から出てくる。小さく試す、移行前の消費を記録する、やめる基準を決める、1 週間数える、は本文の「次に確かめる手順」と対応している。最後の一文「要点と数字の条件を先に知りたい方は、技術記事から開いてください。」は、技術記事を開かせたい文。ただし、プログラムを書かない読者に勧める先が「技術記事」で、5 つの行き先のうち自分はどれを開けばよいかは書かれていない。「指示書」は誰が誰に渡すものかが、結びで初めて「自分の環境の AI に渡して」と説明される(本文中の初出では説明がない)
 adoption:
-  - finding: C07
+  - finding: C25
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: 「別の契約には、その契約の費用がかかります」を削った。段落を、分かっていること（付録 A 1.2 の 4）と、確かめられていないこと（第 7 部）に分けて書き直した
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
-  - finding: C09
-    decision: 直す
-    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: 「強いモデル」「倍率も上がります」を削り、「Opus 5.5 というモデルは有料プランだけで選べ、クレジットの倍率は 2.0 倍」にした。無料プランは「追加購入ができず」も足した
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
-  - finding: C11
-    decision: 直す
-    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: 「支払う総額がどうなるかは、分かっていません」を削った。代わりに、1 課題あたりの Kiro のクレジットの消費と、移行で Claude の利用枠がどれだけ減るかは未実測、全体の量は試算では条件しだい、と書いた
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
-  - finding: C30
-    decision: 直す
-    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: 主語を「推論型(答える前に考える過程を出すモデル)でない 14 のモデル」にし、「誤りを人が入れた設定での結果」を足した。推論型の説明は p05 の語
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: F01 と同じ。初稿の題を、Zenn の正本が引く当時の題にした
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: F01
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: 「従量で課金される」を外し、「API の単価の比」に戻した
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「初稿は、「確かめる関門のない並列は、誤りの増幅が最大だった」という題を付け」にした（Zenn の正本の「」の引用のまま）
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: F02
-    decision: 不採用
+    decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: "不採用: 呼び名はスライドと論文の列名に沿っており、言い過ぎ・条件の欠落に当たらない（査読も止めていない）"
+    fix: 比べる基準のほうは「チャットで使う場合の約 15 倍」に替えた。数える単位のほうは、初めて出る所に「AI がツールを 1 回使って結果を受け取る 1 回」と 1 度添えた（正本のターンの説明）
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: F03
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: 「データは、その後に提供元が復旧しました」を足した（条件の欠落）
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 研究が比べた対象を「モデル」に揃えた（350 を超えるモデル、71 のモデル、349 のモデル、すべてのモデルの組）
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: F04
     decision: 不採用
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: "不採用: 査読が退けた候補"
+    fix: "不採用: 記事が語るのは 2 回目の点検までの直しで、査読も止めないとしている"
   - finding: F05
-    decision: 不採用
+    decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: "不採用: 査読が退けた候補"
+    fix: 「確かめる役を置く構成」を「確かめる役が配って集める構成」にし、集中型の 1 つを指す形にした（50 枚目のノートの言い方）
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: F06
     decision: 不採用
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
-    fix: "不採用: 査読が退けた候補"
+    fix: "不採用: 査読が退けた候補。「利用枠を分ける」は plain-terms.md の決めた短い言い方"
   - finding: cold.unintelligible[0]
-    decision: 不採用
-    rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
-    fix: "不採用: 語の説明が正本に無い（AGENTS.md 1 章 3）。人の役職と AI の呼び名の区別は、1 回目の直しで「リーダーと書くときは、人ではなく、この AI を指します」と書いてある"
+    decision: 直す
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: 「CLI は、文字のコマンドで動かすツール」と括弧で添えた。一般の語釈で、正本には無い。事実の主張ではなく語の説明として添えた。Kiro と Kiro CLI の書き分けは変えていない
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: クレジットを付録 A の用語の表の語で説明した（Kiro の契約で月ごとに使える量）。「強いモデルに固定する」は C09 で削った。金額への換算は正本に無いので書かない
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「モデル（AI の本体）」と括弧で添えた。一般の語釈で、正本には無い。事実の主張ではなく語の説明として添えた。配下の AI とメンバーの関係は書き足していない
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: 会話の長さが効く理由を p02 のノートの語で足した（自分で作業すると、会話の全体をやり取りのたびに読み直す）。式そのものと目安の数は、物語の粒度として持ち込まない（AGENTS.md 2.3 の 6）
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「チャットで使う場合の約 15 倍の量」にして、数える単位の「やり取り」と分けた。量の単位（トークン）の説明は足していない
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[3]
     decision: 不採用
-    rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
-    fix: "不採用: 「差分」の語の説明が正本に無い（AGENTS.md 1 章 3）"
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: "不採用: 倍率の基準は、読んだ Kiro の文書の範囲の外で、正本に無い。足すことになる"
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: 「人が書いて実際にマージされた変更を見せても、通ったのは 68%」と、比の中身を p05 どおりに書いた
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「差分（変更の前と後の違い）」と括弧で添えた。一般の語釈で、正本には無い。事実の主張ではなく語の説明として添えた。完了条件は「依頼書に書いた完了条件（その依頼が終わったと言える条件）」にした（plain-terms.md の説明）
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: 「テストやビルドなどの検査を 1 本のコマンドにまとめて」とし、やり取りが 4 回と 6〜8 回で違う、と理由を書いた（p00・p03）
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「マージされた（本体に取り込まれた）」と括弧で添えた。一般の語釈で、正本には無い。事実の主張ではなく語の説明として添えた。「通ったのは」は「保守者が通したのは」にした
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[6]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: F01 のとおり正本の語に戻した。API の語の説明は正本に無いので足さない
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「およそ半分は、この 68% を基準に補正した値です」にした（52 枚目のノート）
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[7]
     decision: 不採用
-    rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
-    fix: "不採用: 何を 1 とした値か、「有意」の語義は正本に無い（AGENTS.md 1 章 3）。係数を成績の値に差し替えたことは本文に書いてある"
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: "不採用: ビルドとコマンドの説明、末尾だけ読むと何が減るかの説明は、正本に無く、足すことになる"
   - finding: cold.unintelligible[8]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: 「リーダーとメンバーの階層」と書いた
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「API（プログラムから AI を呼ぶ仕組み）」と括弧で添えた。一般の語釈で、正本には無い。事実の主張ではなく語の説明として添えた。何と何の単価の比かは書き足していない
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[9]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: 「約 60% という数に、もう一方の問題集の AI の数を組み合わせていました」
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「有意（偶然と区別できる差）」と括弧で添えた。一般の語釈で、正本には無い。事実の主張ではなく語の説明として添えた
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[10]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: 「やり直しには、回数の上限を置いています」を前に足した
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: 「リポジトリ（コードの保管場所）」と括弧で添えた。一般の語釈で、正本には無い。事実の主張ではなく語の説明として添えた。マージの説明は、初めて出る所に添えた。誰が何を設定するかは書き足していない
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.unintelligible[11]
     decision: 不採用
-    rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
-    fix: "不採用: 語の説明が正本に無い（AGENTS.md 1 章 3）"
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: "不採用: 端末・本番・認証情報の説明は正本に無く、足すことになる"
   - finding: cold.unintelligible[12]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: 「Railway という基盤の提供元の報告」と名前を書いた（p10）
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
-  - finding: cold.bounce_points[0]
+    fix: 初めて出る所を「書き手とは別の生成AIの担当（以下「点検の担当」）」にし、呼び名を 1 つにした
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
+  - finding: cold.unintelligible[13]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: C11 のとおり削り、その場で、次に確かめる手順（付録 A の手順 5・6：試運転で 1 課題の消費を見る、1 週間数えて移行前の値と課題 1 件あたりで比べる）を示した
-    fixed_in_sha256: fd64668731d4429c98f76b07c77b64114c92d0b01dc0fd1a1e276fecab7fd17b
+    fix: F02 と同じ。数える単位の「やり取り」に説明を 1 度添えた。利用枠・量・消費・クレジットの関係の整理は、段落を足すことになるので書いていない
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
+  - finding: cold.unintelligible[14]
+    decision: 不採用
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: "不採用: 「基盤」が何の基盤かの説明は、Zenn の正本にも無く、足すことになる"
+  - finding: cold.bounce_points[0]
+    decision: 不採用
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: "不採用: 研究が続く段落の組み替えで、構成を変える指摘"
   - finding: cold.bounce_points[1]
     decision: 不採用
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: "不採用: 構成への感想。偶然の値は、1 回目の事実の査読（F01）が求めた条件"
+    fix: "不採用: 数字の列挙の組み替えで、構成を変える指摘。対象の呼び名だけ、F03 で「モデル」に揃えた"
   - finding: cold.bounce_points[2]
-    decision: 不採用
+    decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: "不採用: 構成への感想。留保は正本の条件（AGENTS.md 2.3 の 4）"
+    fix: 「リーダーの側の消費は 5 分の 1 から 7 分の 1 になります」と、何の値かをその文に書いた
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
   - finding: cold.bounce_points[3]
     decision: 不採用
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
-    fix: "不採用: 読者役が退けた候補"
-  - finding: cold.ending_note
+    fix: "不採用: 節の結びを組み替える指摘で、構成の変更。どの条件で増減するかは、次の章に書いてある"
+  - finding: cold.bounce_points[4]
     decision: 不採用
-    rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
-    fix: "不採用: 結びは自然との判定。読み分けの勧めは正本に無い（AGENTS.md 1 章 3）"
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: "不採用: 直す前の絵の説明を外す・組み替える指摘で、構成の変更。題は F01 で当時の題にした"
+  - finding: cold.ending_note
+    decision: 直す
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: 結びに「プログラムを書かない方は、発表者ノートつきのスライド（Web 版）から開いてください」を足した。「指示書」は、本文の初めて出る所に、自分の環境の AI に渡して移行を進めさせるための文書、と添えた
+    fixed_in_sha256: 2da9701d22ae533b1f0112ea762866c500a1c5613ecbf1417d786d5b4e5dd0ab
 summary:
   verdict: go-with-fixes
+  reviewed_at: 2026-12-04
   top_risks:
-    - 査読を 2 回行った。1 回目の読者役の指摘（費用に触れていない）を受けて足した段落に、正本に無い主張が 3 つ入り、2 回目の事実の査読が止めた。読者の疑問に答えようとして正本に無いまとめを足す、という形は、ほかの段落にも残りうる（抜き取りの範囲）
-    - ガイドは効果を測っていない。費用については、Kiro の無料プランの上限と Opus 5.5 の倍率、未実測の項目だけを書いた。総額についての結論は書いていない
-    - note は判断の物語で、コードも表も置かない。数字の条件は文で添えたが、スライドや Zenn の記事より落ちやすい
-    - 2 回目の直しの後の文は、別のセッションの査読を受け直していない
-  reviewed_at: 2026-12-03
-  note: "新しい記事の査読（2 回）。1 回目（fact-…-01、cold-…-01）は、主張 23 件すべて supported、直す 3 件を直した。読者役が冒頭 8 行に製品名が無いと答えたので、冒頭を直し、直した版で 2 回目を行った。この記録は 2 回目のもの。fact: 主張 32 件。unsupported 3（C07、C09、C11、止める）を直し、費用の段落を付録 A の範囲で書き直した。直す 2（C30、F01）を直した。cold: 冒頭で主題と製品名が読み取れた。語の説明は正本にあるものだけを足し、正本に無い説明は足していない。1 回目の出力は記録に含めていない（作業用の場所に残した）。"
+    - プログラムを書かない読み手のために、CLI・モデル・差分・マージ・API・リポジトリ・有意に、括弧の短い説明を足した。一般の語釈で、正本には無い文。事実の主張ではなく語の説明として添えた
+    - ガイドは効果を測っていない。費用については、金額についての結論は書いていない
+    - note は判断の文章で、コードも表も置かない。数字の条件は文で添えたが、スライドや Zenn の記事より落ちやすい
+    - 直した後の文は、別のセッションの査読を受け直していない
+  note: "正本のスライドが 3 版に替わり（114 枚。語と題を決め直した）、付録 A が版 0.7 になったことに合わせた改訂の査読。fact: 主張 40 件すべて supported。直す 2（F01 初稿の題を当時の題に、F02「やり取り」の 2 つの意味）を直した。cold: 冒頭 8 行で製品名と主題は読み取れた。指す先が追えない句、点検の担当の呼び名、結びの行き先を直した。正本に説明が無い語と、構成・題への指摘は不採用。"
