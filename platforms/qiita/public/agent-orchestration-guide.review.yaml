@@ -11,7 +11,7 @@ subject:
     - Kiro CLI
     - Claude Code
 canonical:
-  - path: articles/agent-orchestration-guide.md
+  - path: articles/ai-coding-agent-orchestration-guide.md
     sha256: 565200cf724bb7ff4d2f2385d5b51eaad7fb9b197e95dcb2cb44c59d3597403f
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
@@ -59,7 +59,7 @@ fact_review:
     - id: C04
       quote: Claude Code の文書は、同じ製品のサブエージェントの消費は、主の会話と同じ利用枠に数えると書いています。
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 同じ製品のサブエージェントも、主の会話と同じ利用に数えられる(Claude のヘルプと Claude Code の手引き)
       severity: 任意
       reason: 正本の語は「利用」。原稿は「利用枠」。意味は変わらないが、正本の語に合わせると安全。ガイドの照合記録(slides/guide/reviews/verify_p01.md)では Claude Code の Best practices の記述。
@@ -381,57 +381,57 @@ adoption:
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 「警告を標準エラーに出して、別のモデルで続行することがあります」
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: C20
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: "`chat --help` の `--agent-engine` の説明の文面として書き、切り替わる動きは観察していないと明記した"
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: F02
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: "`chat --help` の `--agent-engine` の説明の文面として書き、切り替わる動きは観察していないと明記した"
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: C22
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 「道具の呼び出しは拒否され、実行は続きました」。終了コードは記録していない、を残した
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: C26
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 「この文字列だけでは…分かりません」と「前後の行を読みます」を削り、付録 A の「両方を探す」だけにした
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: F01
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 最低線を 7 項目にした（6 と 7 を足した）
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: F03
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 【未検証】の定義を付録 A どおりに 3 つにした
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: F04
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 止まったのは `echo deny-test-123` の実行と `.env` の読み取りで、再開した会話の中で 1 回、確かめたのはこの 2 つだけ、と書いた
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: F05
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 題と冒頭の「試して見つけた」を「公式文書と小さな試運転で確かめた」に（言い過ぎ）
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: F06
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: p09 の言い方「何もしなかったことと失敗を…見分ける」に合わせた
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: F07
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 「枠を分けるには別の契約が要る、というのがスライドの読み」を足した（条件の欠落）
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: F08
     decision: 不採用
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
@@ -440,17 +440,17 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: メンバーのプロンプトのひな形（手順 2）と brief.md の型（3.2）を、付録 A から逐語で載せた（先頭行に出典。逐語は行単位で照合済み）。report.md の型は第 4 部にある、と書いた
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: メンバーのプロンプトのひな形（手順 2）と brief.md の型（3.2）を、付録 A から逐語で載せた（先頭行に出典。逐語は行単位で照合済み）。report.md の型は第 4 部にある、と書いた
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: Zenn と同じ
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: cold.unintelligible[2]
     decision: 不採用
     rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
@@ -459,12 +459,12 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 初めて出る所で「依頼の時点のコミット(`git rev-parse HEAD` の値)」と説明した
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「指示書は V3 を使う前提で書かれています」を足した。世代の違いの中身は正本に無いので書かない
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: cold.unintelligible[5]
     decision: 不採用
     rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
@@ -473,7 +473,7 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: ID は `sessionId` の項目、と書いた。取り出しのコマンドは正本に無いので足さない
-    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+    fixed_in_sha256: 27909ef0a2610ade5835cf12fa176493771b20bf2699a57dac563f5a6087434d
   - finding: cold.unintelligible[7]
     decision: 不採用
     rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）

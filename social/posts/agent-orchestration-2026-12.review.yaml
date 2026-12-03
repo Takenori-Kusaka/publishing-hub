@@ -11,7 +11,7 @@ subject:
     - Claude Code
     - 利用枠
 canonical:
-  - path: articles/agent-orchestration-guide.md
+  - path: articles/ai-coding-agent-orchestration-guide.md
     sha256: 565200cf724bb7ff4d2f2385d5b51eaad7fb9b197e95dcb2cb44c59d3597403f
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/README.md
   - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p03.mjs
@@ -45,7 +45,7 @@ fact_review:
     - id: C02
       quote: Claude Code は、リクエストのたびに会話の全体を送るからです。同じ契約なら、セッションを分けても枠は 1 つです。
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: Claude Code は、リクエストのたびに会話の全体を送ります。
       severity: 任意
       reason: 因果(LinkedIn)。枠が 1 つであることは正本 1 章「同じ契約で動かすかぎり、枠は 1 つです。」で裏付く。何倍の速さで減るかは書いておらず、正本の「という数は文書にない」に反しない。
@@ -53,7 +53,7 @@ fact_review:
     - id: C03
       quote: 試算では、リーダーの利用枠に載る量は 5〜10 分の 1 になる。全体のトークンが減るかは、リーダーの文脈の大きさしだい
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 試算では、リーダーの利用枠に載る量は 5〜10 分の 1 になる。全体のトークンが減るかは条件しだい
       severity: 任意
       reason: 数値(LinkedIn)。「試算では」が付いている。「リーダーの文脈の大きさしだい」は正本 12 章の表の言い方と同じ。30 往復・文脈 6 万の仮定は無いが、正本の結論の箇条も同じ粒度で、後段に「試算は、API の単価の比を重みに使った例示です」がある。
@@ -61,7 +61,7 @@ fact_review:
     - id: C04
       quote: 任せても、答えは賢くならない(Claude Code の公式の手引き)。
       status: contradicts
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: この記述の範囲は、同じ製品の中のサブエージェントです。
       severity: 止める
       reason: 引用の範囲が正本の限定に反する(LinkedIn)。正本は、手引きの記述を「同じ課題をサブエージェントへ渡しても答えは良くならない」と引き、範囲を同じ製品の中のサブエージェントに限っている。投稿の「任せる」は、直前の段落で「別の契約で動く「メンバー」の CLI へ任せる」と定めた意味なので、公式の手引きが別の製品への委任について述べたと読める。直し方は 2 つ。(a) 出典を残すなら「同じ課題をサブエージェントへ渡しても、答えは良くならない(Claude Code の公式の手引き。同じ製品の中の話)」。(b) 出典の括弧を外し、正本の結論「任せること自体は、成果物の質を上げない」をガイドの結論として書く。
@@ -77,7 +77,7 @@ fact_review:
     - id: C06
       quote: 違うモデルを混ぜれば質が上がる、とは言えない。研究の結果は割れている。合否は、モデルの意見ではなく実行結果で決める
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 違うモデルを混ぜれば質が上がる、とは言えません。証拠は割れています。
       severity: 任意
       reason: 比較(LinkedIn)。後半は正本 14 章「合否は、モデルの意見ではなく実行結果で決める」と一致。
@@ -85,7 +85,7 @@ fact_review:
     - id: C07
       quote: 初稿は「全体は減らない」と言い切っていましたが、計算し直すと、リーダーの文脈が大きい条件では全体も減りました。「約 10 分の 1」も、検証を別々に実行する前提では 5〜7 分の 1 でした。
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 同じ式でリーダーの文脈だけを変えて計算し直すと、6 万では 313 から 326 に増え、10 万と 15 万では減った
       severity: 任意
       reason: 経緯・数値(LinkedIn)。「5〜7 分の 1」は正本 6 章「別々に実行するとリーダーの枠に載る量は 5 分の 1 から 7 分の 1」と一致。ガイドの点検の記録(p02-review の A10、recheck-a の 2)とも向きが合う。
@@ -93,7 +93,7 @@ fact_review:
     - id: C08
       quote: 実機で試したのは、Kiro CLI 3.8.1(Windows 11、無料プラン)での小さな課題 1 つを、1 回ずつです。
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: Kiro CLI 3.8.1(Windows 11、無料プラン、モデルは claude-haiku-4.5)で、誤字の修正 1 件を 1 回ずつ試しました
       severity: 任意
       reason: 数値・固有名詞(LinkedIn)。モデル名は落ちているが、範囲は広がっていない。
@@ -101,7 +101,7 @@ fact_review:
     - id: C09
       quote: 人が決める場面は、入口、取り消しにくい操作、お金と認証などに絞る。毎回の承認には頼らず、AI が届く範囲を先に狭める
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: ガイドの読みは、毎回の承認に頼らず、AI が届く範囲を先に狭めることです。
       severity: 任意
       reason: LinkedIn。場面の列挙は正本の結論「入口(課題と背景)、大きな課題の計画、取り消しにくい操作、お金と認証」の抜粋で、「など」で省略を示している。
@@ -109,7 +109,7 @@ fact_review:
     - id: C10
       quote: 効果は測っていません。この回は実測のケーススタディを作っておらず、数字は試算と他者の研究からの推論です。試算は、API の単価の比を重みに使った例示です。
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 試算は例示です。定額の契約の利用枠が何をどの重みで数えるかは公表されていないので、重みに API の単価の比を代わりに使っています。
       severity: 任意
       reason: 限界(LinkedIn)。正本の 3 つの断りと一致。
@@ -117,7 +117,7 @@ fact_review:
     - id: C11
       quote: AI コーディングエージェントのセッションを役割ごとに並列で動かすと、同じ契約なら枠は 1 つで、同時に減ります。
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 同じ契約で動かすかぎり、枠は 1 つです。
       severity: 任意
       reason: Bluesky 1 投稿目。「並列のセッションは、同じ契約なら同じ枠を減らす」(正本 14 章)とも合う。速さの倍率は書いていない。
@@ -125,7 +125,7 @@ fact_review:
     - id: C12
       quote: 試算では、リーダーの利用枠に載る量は 5〜10 分の 1 です。全体のトークンが減るかは条件しだいでした。初稿は「全体は減らない」と言い切っていて、点検の計算で直しています。効果は測っておらず、試算は API の単価の比を重みに使った例示です。
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 任せても「全体は減らない」と言い切っていた
       severity: 任意
       reason: Bluesky 2 投稿目。数値に「試算では」が付き、「効果は測っておらず」「例示」の限界が同じ投稿にある。
@@ -133,7 +133,7 @@ fact_review:
     - id: C13
       quote: 'title: "任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える"'
       status: supported
-      source: articles/agent-orchestration-guide.md
+      source: articles/ai-coding-agent-orchestration-guide.md
       source_quote: 'title: "任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える"'
       severity: 任意
       reason: 題名は 3 か所(source.title、linkedin.article.title、bluesky の external.title)とも正本と逐語で一致(V11)。リンクは 3 か所(source.canonical_url、linkedin.article.url、bluesky の external.url)とも https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide で、正本のファイル名(スラッグ)と合う。画像 images/agent-orchestration/hierarchy.png はリポジトリにあり、alt は正本の同じ図の alt の要約で、足された事実は無い。
@@ -196,12 +196,12 @@ adoption:
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 「同じモデルに任せても、答えは賢くならない(Claude Code の公式の手引き。同じ製品のサブエージェントについての記述)。任せること自体は質を上げないので…」
-    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
+    fixed_in_sha256: 56cc16aa11256a37745c4e7d48cc023f8f7f7b66e4fed8ed6935eefc6e1d1198
   - finding: F01
     decision: 直す
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
     fix: 「高くつく」を「リーダーの枠に載る量が増える」に（金額の話に読める言い過ぎ）
-    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
+    fixed_in_sha256: 56cc16aa11256a37745c4e7d48cc023f8f7f7b66e4fed8ed6935eefc6e1d1198
   - finding: F02
     decision: 不採用
     rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
@@ -218,7 +218,7 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「今回のガイドでは」
-    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
+    fixed_in_sha256: 56cc16aa11256a37745c4e7d48cc023f8f7f7b66e4fed8ed6935eefc6e1d1198
   - finding: cold.unintelligible[1]
     decision: 不採用
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
@@ -227,22 +227,22 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「利用枠での数え方は公表されていないので」を足した
-    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
+    fixed_in_sha256: 56cc16aa11256a37745c4e7d48cc023f8f7f7b66e4fed8ed6935eefc6e1d1198
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「同じ契約なら使う利用枠は 1 つです」
-    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
+    fixed_in_sha256: 56cc16aa11256a37745c4e7d48cc023f8f7f7b66e4fed8ed6935eefc6e1d1198
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「スライドの初稿は、任せても「全体は減らない」と…」
-    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
+    fixed_in_sha256: 56cc16aa11256a37745c4e7d48cc023f8f7f7b66e4fed8ed6935eefc6e1d1198
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: 「メンバー」の CLI(例は Kiro CLI)
-    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
+    fixed_in_sha256: 56cc16aa11256a37745c4e7d48cc023f8f7f7b66e4fed8ed6935eefc6e1d1198
   - finding: cold.bounce_points[0]
     decision: 不採用
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
@@ -255,7 +255,7 @@ adoption:
     decision: 直す
     rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
     fix: LinkedIn の最後に、記事で読めるもの（任せない作業の境目、依頼書の 8 つの欄、検証の最低線、点検で直した 4 つの点）を 1 文。Bluesky の 2 投稿とも、リンク先で読めるものの文で終える
-    fixed_in_sha256: 8029d26055565f6785cb28531c800b072f871b019da2f1246ae9666810da5b9a
+    fixed_in_sha256: 56cc16aa11256a37745c4e7d48cc023f8f7f7b66e4fed8ed6935eefc6e1d1198
 summary:
   verdict: go-with-fixes
   top_risks:
