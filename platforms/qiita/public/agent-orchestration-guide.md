@@ -25,7 +25,7 @@ agreed_posting_campaign_term: false
 Claude Code のセッションから、Kiro CLI(`kiro-cli`)をシェルで起動して手を動かす作業をさせ、返ってきた成果物を Claude Code の側で確かめる。この記事は、そのためのコマンドと、公式文書と小さな試運転で確かめた落とし穴のまとめです。非対話の起動は、端末で人が見ていません。何もしなかったことと失敗を、リーダーがログから見分ける必要があります。
 
 - 正本(Zenn): [任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える](https://zenn.dev/takenori_kusaka/articles/ai-coding-agent-orchestration-guide)
-- コマンドの出どころ(指示書、版 0.5): [appendix/A_leader-member-instructions.md](https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md)
+- コマンドの出どころ(指示書、版 0.6): [appendix/A_leader-member-instructions.md](https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md)
 - 試した記録: [research/notes/01a_kiro-cli-local-check.md](https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md)
 - スライド: [Web スライド](https://takenori-kusaka.github.io/agent-orchestration-guide/)、[Docswell](https://www.docswell.com/s/takenori_kusaka/58NXNY-2026-12-03-090834)
 
@@ -49,7 +49,7 @@ Claude Code のセッションから、Kiro CLI(`kiro-cli`)をシェルで起動
 
 理由は 2 つあります。
 
-1 つ目は利用枠です。Claude Code の文書は、同じ製品のサブエージェントの消費は、主の会話と同じ利用枠に数えると書いています。同じ製品の中で作業を分けても、枠は分かれません。枠を分けるには別の契約が要る、というのがスライドの読みです。別の契約で動く CLI に手を動かす作業を移すと、その分は別の契約の利用枠を使います。Kiro CLI は、指示書が例に使っている組み合わせです。
+1 つ目は利用枠です。Claude Code の文書は、同じ製品のサブエージェントの消費は、メインの会話と同じ利用枠に数えると書いています。同じ製品の中で作業を分けても、枠は分かれません。枠を分けるには別の契約が要る、というのがスライドの読みです。別の契約で動く CLI に手を動かす作業を移すと、その分は別の契約の利用枠を使います。Kiro CLI は、指示書が例に使っている組み合わせです。
 
 2 つ目はつなぎ方です。リーダーが依頼をファイルに書き、シェルから非対話で起動し、終わってから出力のファイルを読みます。この形を基本にする、というのはスライドの考えです。根拠は 2 種類です。1 つは公式の変更で、OpenAI の文書は、Codex を MCP のサーバとして動かすコマンドを削除したと書いています。もう 1 つは実践者の体験談 3 件で、測定ではありません。
 
@@ -59,14 +59,14 @@ Claude Code のセッションから、Kiro CLI(`kiro-cli`)をシェルで起動
 - 会話の保存と再開: [Session management](https://kiro.dev/docs/cli/chat/session-management/)
 - 権限の規則: [Permissions](https://kiro.dev/docs/cli/v3/permissions)
 
-任せれば質が上がる、という理由は挙げていません。合否は、リーダーが検証コマンドを自分で実行して決めます。
+任せれば品質が上がる、という理由は挙げていません。合否は、リーダーが検証コマンドを自分で実行して決めます。
 
 # メンバーの定義を作る
 
 役割ごとに 1 つ、Kiro のカスタムエージェントを定義します。指示書の例は次のとおりです。置き場所は、利用者ごとの `~/.kiro/agents/<名前>.json` か、ワークスペースの `.kiro/agents/<名前>.json` です【公式】。試したのは前者だけです。
 
 ```jsonc
-// https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/4993d6c01a7ab87d43b9e9de650bf11e03e6781b/appendix/A_leader-member-instructions.md
+// https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/50f9c81c460ce99db70d29642ba85738ccb1bb15/appendix/A_leader-member-instructions.md
 {
   "name": "myrepo-dev-member",
   "description": "myrepo の開発の担当。依頼書に書かれた 1 つの課題を、このリポジトリの開発の決まりに従って実装し、報告書を書く",
@@ -93,7 +93,7 @@ Claude Code のセッションから、Kiro CLI(`kiro-cli`)をシェルで起動
 `prompt` に入れるひな形は、指示書の手順 2 に次の形で載っています。1 行目は出典のために足した行です。`<役割名>` と `<もとの役割定義のパス>` は、自分の環境のものに置き換えます。
 
 ```markdown
-<!-- https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/4993d6c01a7ab87d43b9e9de650bf11e03e6781b/appendix/A_leader-member-instructions.md -->
+<!-- https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/50f9c81c460ce99db70d29642ba85738ccb1bb15/appendix/A_leader-member-instructions.md -->
 あなたはこのプロジェクトの <役割名> の担当です。<役割名> として世界的に通用する水準の仕事をします。
 
 ## 最初に読むもの（作業ディレクトリからの相対パス）
@@ -106,7 +106,7 @@ Claude Code のセッションから、Kiro CLI(`kiro-cli`)をシェルで起動
 - 依頼書の「範囲」の外は触らない。範囲の外に問題を見つけたら、直さずに報告書に書く
 - 分からない点が成果物を左右するときは、推測で進めず、報告書の「質問」に書いて止まる。後から安く直せる点は、仮定を置いて進め、「置いた仮定」に書く
 - 検証コマンドは自分で実行し、結果（コマンド、終了コード、要点）を報告書に書く。実行していないものを「通った」と書かない
-- 道具の不調（認証、権限、ネットワーク）で進めないときは、回避を重ねず、起きたことをそのまま報告書に書いて止まる。別の認証情報を探して使わない
+- ツールの不調（認証、権限、ネットワーク）で進めないときは、回避を重ねず、起きたことをそのまま報告書に書いて止まる。別の認証情報を探して使わない
 - 秘密の情報（.env、認証のファイル、トークン）を読まない。ログや報告書に書き写さない
 - 人には直接聞けない。コミット、push、PR の操作、マージはしない（変更は作業ツリーに残す。コミットはリーダーが行う）
 
@@ -118,19 +118,19 @@ Claude Code のセッションから、Kiro CLI(`kiro-cli`)をシェルで起動
 作った定義は、次の 2 行で確かめます。どちらも【公式】で、試運転では、検証は何も表示せずに終わり、一覧に名前が出ました【実機】。
 
 ```bash
-# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/4993d6c01a7ab87d43b9e9de650bf11e03e6781b/appendix/A_leader-member-instructions.md
+# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/50f9c81c460ce99db70d29642ba85738ccb1bb15/appendix/A_leader-member-instructions.md
 kiro-cli agent validate --path ~/.kiro/agents/myrepo-dev-member.json   # 【公式】
 kiro-cli agent list                                                    # 【公式】一覧に出るか
 ```
 
 # 起動して、会話の ID を控える
 
-依頼・報告・ログは、作業ツリーの下の課題ごとのフォルダ(`.delegation/<課題の ID>/`)に置きます。依頼書は `brief.md`、報告書は `report.md`、ログは `run-<N>.log` です。
+依頼・報告・ログは、ワークツリー(指示書のコマンドでは `<作業ツリー>`)の下の課題ごとのフォルダ(`.delegation/<課題の ID>/`)に置きます。依頼書は `brief.md`、報告書は `report.md`、ログは `run-<N>.log` です。
 
 依頼書の型は、指示書の 3.2 節に次の形で載っています。1 行目は出典のために足した行です。報告書(`report.md`)の型は、指示書の第 4 部にあります。
 
 ```markdown
-<!-- https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/4993d6c01a7ab87d43b9e9de650bf11e03e6781b/appendix/A_leader-member-instructions.md -->
+<!-- https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/50f9c81c460ce99db70d29642ba85738ccb1bb15/appendix/A_leader-member-instructions.md -->
 # 依頼：<課題の ID と題>
 
 ## 目的と背景
@@ -162,10 +162,10 @@ kiro-cli agent list                                                    # 【公�
 
 Claude Code の Bash は、呼び出しをまたいでシェルの変数を持ち越しません。どの例も、`cd` と `D=` から始まる 1 つのコマンドとして実行します。
 
-起動の前に、定義が一覧にあることを確かめ、作業ツリーの基点と、いまの会話の一覧を控えます。基点は、依頼の時点のコミット(`git rev-parse HEAD` の値)です。
+起動の前に、定義が一覧にあることを確かめ、ワークツリーの基点と、いまの会話の一覧を控えます。基点は、依頼の時点のコミット(`git rev-parse HEAD` の値)です。
 
 ```bash
-# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/4993d6c01a7ab87d43b9e9de650bf11e03e6781b/appendix/A_leader-member-instructions.md
+# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/50f9c81c460ce99db70d29642ba85738ccb1bb15/appendix/A_leader-member-instructions.md
 cd <作業ツリー> && D=.delegation/<課題の ID> && \
 kiro-cli agent list | grep -q "myrepo-dev-member" && echo "agent=ok" ; \
 git rev-parse HEAD ; git status --short | head ; \
@@ -177,7 +177,7 @@ kiro-cli chat --list-sessions -f json > "$D/sessions-before.json"
 起動は次の形です。
 
 ```bash
-# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/4993d6c01a7ab87d43b9e9de650bf11e03e6781b/appendix/A_leader-member-instructions.md
+# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/50f9c81c460ce99db70d29642ba85738ccb1bb15/appendix/A_leader-member-instructions.md
 cd <作業ツリー> && D=.delegation/<課題の ID> && \
 timeout 1800 kiro-cli chat --v3 --no-interactive --agent myrepo-dev-member --trust-all-tools \
   "$D/brief.md を読み、依頼を実行してください。終わったら $D/report.md に報告を書いてください。" \
@@ -189,7 +189,7 @@ timeout 1800 kiro-cli chat --v3 --no-interactive --agent myrepo-dev-member --tru
 起動のあと、会話の一覧をもう一度取り、前後の差を見ます。
 
 ```bash
-# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/4993d6c01a7ab87d43b9e9de650bf11e03e6781b/appendix/A_leader-member-instructions.md
+# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/50f9c81c460ce99db70d29642ba85738ccb1bb15/appendix/A_leader-member-instructions.md
 cd <作業ツリー> && D=.delegation/<課題の ID> && \
 kiro-cli chat --list-sessions -f json > "$D/sessions-after.json" ; \
 diff "$D/sessions-before.json" "$D/sessions-after.json" | head -20
@@ -202,16 +202,16 @@ diff "$D/sessions-before.json" "$D/sessions-after.json" | head -20
 差し戻すときは、新しい会話を立てずに、控えた ID で再開します。
 
 ```bash
-# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/4993d6c01a7ab87d43b9e9de650bf11e03e6781b/appendix/A_leader-member-instructions.md
+# https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/50f9c81c460ce99db70d29642ba85738ccb1bb15/appendix/A_leader-member-instructions.md
 cd <作業ツリー> && D=.delegation/<課題の ID> && cp "$D/report.md" "$D/report-1.md" && \
 timeout 1800 kiro-cli chat --v3 --no-interactive --resume-id <会話 ID> --trust-all-tools \
-  "$D/ledger.md の巡 1 の『残った指摘』を直してください。直した箇所以外は変えないでください。終わったら $D/report.md を書き直してください。" \
+  "$D/ledger.md の 1 回目の『残った指摘』を直してください。直した箇所以外は変えないでください。終わったら $D/report.md を書き直してください。" \
   > "$D/run-2.log" 2>&1; echo "exit=$?"
 ```
 
-`ledger.md` は、リーダーが検証の結果と残った指摘を書く台帳です。「巡」は指示書の語で、依頼から検証までの 1 回を指します。
+`ledger.md` は、リーダーが検証の結果と残った指摘を書く台帳です。指示文の「1 回目」の「回」は、依頼から検証までの 1 回を指します。
 
-- 【公式】再開した会話は、モデルを指定しなければ、元のエージェントとモデルを保ちます。会話はディレクトリごとに保存されるので、起動したときと同じ作業ツリーで実行します
+- 【公式】再開した会話は、モデルを指定しなければ、元のエージェントとモデルを保ちます。会話はディレクトリごとに保存されるので、起動したときと同じワークツリーで実行します
 - 【実機】`--agent` を付けずに `--resume-id` で再開しました。前に直した 4 か所を、ファイルを読み直さずに正しく挙げました。定義の `deny` も、再開のあとに効いていました
 - 【未検証】`--resume-id` と `--agent` を一緒に指定したときの動き。別のディレクトリからの再開。長い会話での保たれ方
 - 試したのは、再開して前の経緯を尋ねるところまでです。上の指示文でのやり直しそのものは試していません
@@ -269,7 +269,7 @@ timeout 1800 kiro-cli chat --v3 --no-interactive --resume-id <会話 ID> --trust
 # 確かめていないこと
 
 - 1 課題あたりのクレジットの消費。有料のモデル(Opus など)での実行
-- 大きな課題、長い実行、複数の作業ツリーでの動き
+- 大きな課題、長い実行、複数のワークツリーでの動き
 - ワークスペースの `.kiro/agents/` に置いた定義。Kiro のコマンドの囲い(`--sandbox`)
 - 別のエージェントが `kiro-cli` を呼ぶ使い方と、Kiro の規約の関係。料金ページの記述は読みましたが、規約の本文は読めていません。会社で使う前に、規約とデータの扱いの設定を人が確かめてください
 
