@@ -1,0 +1,497 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/1
+subject:
+  path: platforms/qiita/public/agent-orchestration-guide.md
+  sha256: ba2aeeef22a0b64b32ca084b7912a160c95dc42ff898d0a499e142e244b7dcc9
+  reviewed_commit: 8b664c67b10f9c91794684b9a4c11547cae92593
+  reviewed_snapshot: docs/records/reviews/qiita--agent-orchestration-guide/ba2aeee.txt
+  medium: qiita
+  terms:
+    - Kiro CLI
+    - Claude Code
+canonical:
+  - path: articles/agent-orchestration-guide.md
+    sha256: 565200cf724bb7ff4d2f2385d5b51eaad7fb9b197e95dcb2cb44c59d3597403f
+  - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+  - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+  - path: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p09.mjs
+reviewer:
+  kind: agent
+  fact_session_id: fact-qiita-agent-orchestration-guide-20261203-01
+  cold_session_id: cold-qiita-agent-orchestration-20261203-01
+  writer_session_id: writer-agent-orchestration-20261203-01
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+  persona_cold: 検索から来た、Kiro CLI を別のエージェントから非対話で呼びたい実務 3〜5 年のソフトウェアエンジニア。題の課題（非対話の起動と、結果の確かめ方）を今日解きたい
+premortem: (1) 実機で 1 回見ただけのことを、記録より強く書く(「最後まで進んだ」「見分けられない」など、01a に無い結末や推論を足す)。 (2) 公式文書やヘルプの文面で知ったことを、動かして確かめたように読ませる(【実機】の印、題の「試して見つけた」、deny の試しで止めたコマンドの中身)。 (3) 指示書の抜粋で、落とした語や項目が意味を変える(`--model` の「別のモデルで」、最低線の 6 と 7、【未検証】の定義)。コードの写し違いも同じ型。
+fact_review:
+  claims:
+    - id: C01
+      quote: Windows 11、Git Bash から起動。Kiro CLI 3.8.1、無料プラン、モデルは `claude-haiku-4.5`
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 「試した」は、Windows 11・Kiro CLI 3.8.1・無料プラン・モデル `claude-haiku-4.5`・試し用の小さなリポジトリ（誤字の修正 1 件）で、1 回ずつ確かめたという意味
+      severity: 任意
+      reason: 条件 4 点(OS、版、プラン、モデル)とも正本と一致。
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 試し用の小さなリポジトリで、課題は README の誤字 4 か所の修正と、検査のスクリプトの実行
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: 課題は「README の誤字 4 か所を直し、検査のスクリプトを通す」
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: どの項目も 1 回しか試していません。消費(クレジット)は測れていません
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: 確かめられなかったこと：クレジットの消費
+      severity: 任意
+      reason: 一致(01a「どれも 1 回ずつ」)。
+      rule: AGENTS-2.3-4
+    - id: C04
+      quote: Claude Code の文書は、同じ製品のサブエージェントの消費は、主の会話と同じ利用枠に数えると書いています。
+      status: supported
+      source: articles/agent-orchestration-guide.md
+      source_quote: 同じ製品のサブエージェントも、主の会話と同じ利用に数えられる(Claude のヘルプと Claude Code の手引き)
+      severity: 任意
+      reason: 正本の語は「利用」。原稿は「利用枠」。意味は変わらないが、正本の語に合わせると安全。ガイドの照合記録(slides/guide/reviews/verify_p01.md)では Claude Code の Best practices の記述。
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 根拠は、公式の変更 1 つと、実践者の体験談 3 件です。測定ではありません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p09.mjs
+      source_quote: 本ガイドの考え。根拠は、公式の変更 1 つと実践者の体験談 3 件
+      severity: 任意
+      reason: 一致。「測定ではない」も p09 の面にある。
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 置き場所は、利用者ごとの `~/.kiro/agents/<名前>.json` か、ワークスペースの `.kiro/agents/<名前>.json` です【公式】。試したのは前者だけです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 置き場所は【公式】グローバルの `~/.kiro/agents/<名前>.json`、またはワークスペースの `.kiro/agents/<名前>.json`
+      severity: 任意
+      reason: 印も一致。「前者だけ」は 01a(グローバルの定義、ワークスペースの定義は未実行)と一致。
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: '{ "capability": "shell", "match": ["git push*", "git commit*", "gh pr *", "gh release*"], "effect": "deny" },'
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: '{ "capability": "shell", "match": ["git push*", "git commit*", "gh pr *", "gh release*"], "effect": "deny" },'
+      severity: 任意
+      reason: 定義の JSON 13 行は、付録 A の 162〜174 行目と行ごとに一致(機械で照合)。1 行目の出典の行は原稿が足したもので、本文に断りがある。
+      rule: AGENTS-2.3-5
+    - id: C08
+      quote: "`deny` は常に優先され、`--trust-all-tools` を付けても効く、と文書にあります"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: "`deny` は常に優先され、`--trust-all-tools` を付けても効く"
+      severity: 任意
+      reason: 【公式】の印も一致。
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 【実機】非対話かつ `--trust-all-tools` の再開した会話で、`deny` に入れたコマンドの実行と `.env` の読み取りが止まりました。`--agent` を指定した最初の起動では試していません
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 【実機】非対話かつ `--trust-all-tools` で、`deny` に入れたコマンドの実行と `.env` の読み取りが止まった（再開した会話の中で 1 回試した。`--agent` を指定した最初の起動では試していない。
+      severity: 任意
+      reason: 条件(再開した会話の中、最初の起動では未実施)は一致。試したコマンドの中身は F04。
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: 起動時の `--model` は、使えないモデルでも警告だけで続行することがあります【公式】。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 起動時の `--model` で使えないモデルを指定すると、警告を標準エラーに出して別のモデルで続行することがある
+      severity: 直す
+      reason: 正本は「別のモデルで続行」。原稿は「別のモデルで」を落としており、使えないモデルのまま続くように読める。指示書が定義の `model` で固定する理由はここにあるので、「警告を出して別のモデルで続行することがあります」に直す。
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 試運転では、検証は何も表示せずに終わり、一覧に名前が出ました【実機】。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: 検証は何も表示せず終了。一覧に定義の名前が出た
+      severity: 任意
+      reason: 一致。検証と一覧のコード 2 行は付録 A の 213〜214 行目と一致。
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: 定義が見つからないことは、実行が始まってから分かることがあります【公式】。そのとき、禁止の規則が効いていない既定のエージェントが、すでに道具を呼んでいることがあります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 【公式】エージェントが見つからないことは、実行が始まってから分かることがあり、そのとき既定のエージェント（禁止の規則が効いていない）がすでに道具を呼んでいることがある
+      severity: 任意
+      reason: 一致。起動前のコード 4 行は付録 A の 371〜374 行目と一致。
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: timeout 1800 kiro-cli chat --v3 --no-interactive --agent myrepo-dev-member --trust-all-tools \
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: timeout 1800 kiro-cli chat --v3 --no-interactive --agent myrepo-dev-member --trust-all-tools \
+      severity: 任意
+      reason: 起動のコード 4 行は付録 A の 383〜386 行目と行ごとに一致(オプションの順、引用符、リダイレクトとも)。会話の ID を控えるコード 3 行も 403〜405 行目と一致。
+      rule: AGENTS-2.3-5
+    - id: C14
+      quote: 【実機】試運転では、同じオプションの起動が、終了コード 0、19 秒で終わりました。変わったのは README だけで、検査は通り、報告書は指定した型で書かれていました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: 終了コード 0、19 秒。README だけが変わり、検査は OK。報告書が指定の型で書かれ
+      severity: 任意
+      reason: 一致。試運転の定義の名前は trial-dev-member で、オプションは同じ。
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: 【実機】出力には、その作業ディレクトリの会話だけが並びました。実行の前は `sessions` が空で、実行のあとに 1 件増えています。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: '[{"cwd":"…","sessions":[],"complete":true}]'
+      severity: 任意
+      reason: 実行前は空、実行後に 1 件(01a「が 1 件増えた」)。「その作業ディレクトリの会話だけ」は付録 A の 3.3 節の【実機】。
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: timeout 1800 kiro-cli chat --v3 --no-interactive --resume-id <会話 ID> --trust-all-tools \
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: timeout 1800 kiro-cli chat --v3 --no-interactive --resume-id <会話 ID> --trust-all-tools \
+      severity: 任意
+      reason: 再開のコード 4 行は付録 A の 454〜457 行目と、行頭の字下げ(正本は箇条の中で 3 字)を除いて一致。
+      rule: AGENTS-2.3-5
+    - id: C17
+      quote: 【公式】再開した会話は、モデルを指定しなければ、元のエージェントとモデルを保ちます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 再開した会話は、モデルを指定しなければ元のエージェントとモデルを保つ
+      severity: 任意
+      reason: 印も一致。
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: 【実機】`--agent` を付けずに `--resume-id` で再開しました。前に直した 4 か所を、ファイルを読み直さずに正しく挙げました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: 終了コード 0。ファイルを読み直さずに、前に直した 4 か所を正しく挙げた
+      severity: 任意
+      reason: 一致(01a のコマンド欄に「`--agent` なし」)。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: 【未検証】`--resume-id` と `--agent` を一緒に指定したときの動き。別のディレクトリからの再開。長い会話での保たれ方
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: "`--agent` との併用、別のディレクトリからの再開、長い会話での保たれ方は未実行"
+      severity: 任意
+      reason: 正本で未検証・未実行のものを、原稿も未検証と書いている。
+      rule: AGENTS-2.3-4
+    - id: C20
+      quote: "`--no-interactive` か、標準入力がパイプのときは v2 で、`--trust-all-tools` があれば v3 になります。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: 何も指定しないとき、対話は v3、`--no-interactive` または標準入力がパイプのときは v2（`--trust-all-tools` があれば v3）、と書かれている
+      severity: 直す
+      reason: 内容は一致。ただし 01a が確かめたのは `chat --help` の説明の文面で、切り替わる動きそのものは観察していない。F02 を参照。
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: 【実機】`chat --help` に、`--tools` というオプションはありませんでした。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: "`--tools` というオプションは無かった"
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: "`--trust-all-tools` なしで起動すると、道具の呼び出しは拒否され、そのまま最後まで進みました。"
+      status: unsupported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: と出て拒否され、実行は続いた。終了コードは記録していない
+      severity: 止める
+      reason: 01a と付録 A にあるのは「実行は続いた」「続行」まで。「最後まで進んだ」ことは記録に無く、終了コードも記録していない。この実行の指示は、書き換えられた `/usage` だった。「拒否され、実行は続きました」に直す。
+      rule: AGENTS-2.3-2
+    - id: C23
+      quote: 終了コードが 0 のまま、成果の出ていない実行もありえます。これは推論です【未検証】。このときの終了コードは記録していません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 【未検証：推論】そのため、終了コードが 0 でも成果が出ていないことがありうる
+      severity: 任意
+      reason: 未検証のものを未検証として書いている。
+      rule: AGENTS-2.3-4
+    - id: C24
+      quote: "【実機】定義の `deny` で止まった操作は、ログに `[tool] status: Failed` と出ました。`[denied]` の文字は出ていません。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: "どちらも `[tool] status: Failed`。メンバーは、定義の規則で止められたと報告し、回避しなかった。ログに `[denied]` の文字は出なかった"
+      severity: 任意
+      reason: 一致。続く「ほかの方法を試しませんでした」も「回避しなかった」と一致。
+      rule: AGENTS-2.3-2
+    - id: C25
+      quote: "同じ `[tool] status: Failed` は、存在しないファイルの読み取りでも出ました(`[tool] status: Failed: Read File`)。実行はそのまま続きました。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: "存在しない `ledger.md` の読み取りは `[tool] status: Failed: Read File` と出て、そのまま続行した"
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C26
+      quote: この文字列だけでは、規則で止まったのか、ただの失敗なのかは分かりません。
+      status: unsupported
+      severity: 止める
+      reason: "正本に無い。01a は、deny のときの表示を `[tool] status: Failed`、無いファイルのときを `[tool] status: Failed: Read File` と記録しているだけで、2 つが見分けられないとは書いていない(deny の行に続く文字があったかも記録に無い)。書き手の推論なら、原稿の印の決まりに従って「推論です【未検証】」と書くか、文を削る。"
+      rule: AGENTS-2.3-2
+    - id: C27
+      quote: 【実機】Git Bash から `/usage` という指示を渡すと、Git Bash はこれを、Git の導入先を頭に付けたパスへ書き換えました。Kiro CLI は、それをふつうの指示の文として扱いました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: に書き換え、ふつうの指示として扱われた
+      severity: 任意
+      reason: 一致。書き換えた先のパスを伏せたのは、作業環境のパスを書かない規則(AGENTS 2.3 の 7)に沿う。
+      rule: AGENTS-2.3-2
+    - id: C28
+      quote: 実行全体の時間制限のオプションは、公式文書に見当たりません【未検証】。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 実行全体の時間制限のオプションは、公式文書に見当たらない【未検証】
+      severity: 任意
+      reason: 印も一致。
+      rule: AGENTS-2.3-4
+    - id: C29
+      quote: 【実機】6 秒の上限で止めると、終了コードは 124 でした。`kiro-cli` のプロセスは残らず、会話は一覧に残りました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: 終了コード 124。`kiro-cli` のプロセスは残らなかった。会話は一覧に `idle` で残った
+      severity: 任意
+      reason: 一致(01a のコマンドは `timeout 6`)。「再開できるかは試していない」も付録 A の第 7 部と一致。
+      rule: AGENTS-2.3-2
+    - id: C30
+      quote: PowerShell の `timeout` は別のコマンドです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/slides/guide/deck/p09.mjs
+      source_quote: PowerShell の timeout は別のコマンド
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C31
+      quote: '指示書が挙げる読み方は、`tail -n 30` と `grep -inE "denied|status: Failed|error|warn"` です。'
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: '必要なら `tail -n 30` と `grep -inE "denied|status: Failed|error|warn"` だけ'
+      severity: 任意
+      reason: コマンドの文字列は一致。
+      rule: AGENTS-2.3-5
+    - id: C32
+      quote: 最初は `auto` で、次の記録で `claude-haiku-4.5` に変わりました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/research/notes/01a_kiro-cli-local-check.md
+      source_quote: '`"category":"model"` の `currentValue` が、最初 `auto`、次の記録で `claude-haiku-4.5`'
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C33
+      quote: 料金ページの記述は読みましたが、規約の本文は読めていません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/appendix/A_leader-member-instructions.md
+      source_quote: 料金ページの記述（1.2 節の 6）は読んだ。規約の本文は未読で、明文は確かめられていない
+      severity: 任意
+      reason: 一致。「確かめていないこと」の 4 項目は、01a の末尾と付録 A の第 7 部にある。
+      rule: AGENTS-2.3-4
+  findings:
+    - id: F01
+      quote: 指示書は次の順で確かめることを、どの課題でも行う最低線にしています。
+      severity: 直す
+      reason: 付録 A の 3.4 節の最低線は 7 項目。原稿は 1〜5 だけを並べ、6(役割の受け入れ基準に照らす)と 7(ログと報告書に秘密の情報が写っていないかを見る)を落としているのに、抜粋と書いていない。「最低線のうち 5 つ」と書くか、6 と 7 を足す。
+      rule: AGENTS-2.3-4
+    - id: F02
+      quote: 何も指定しないと、対話は v3 です。
+      severity: 直す
+      reason: 【実機】の印のあとに断定の形で続くが、01a が確かめたのは `chat --help` の `--agent-engine` の説明の文面(ログインの前、導入と表示の確認の段)。v2 と v3 が切り替わる動きは実行で観察していない。「…と書かれていました」のように、説明の文面であることが分かる形に直す。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: "| 【未検証】 | 公式文書に見つからないか、文書からの推論。自分の環境で試してから使う |"
+      severity: 直す
+      reason: 付録 A の定義は「公式文書に見つからない、公式文書からの推論、または動かして確かめていない」の 3 つ。原稿は 3 つ目を落としているが、本文では「`--resume-id` と `--agent` を一緒に指定したときの動き」など、動かしていないだけの項目にこの印を使っている。定義に「動かして確かめていない」を足す。
+      rule: AGENTS-2.3-2
+    - id: F04
+      quote: 【実機】非対話かつ `--trust-all-tools` の再開した会話で、`deny` に入れたコマンドの実行と `.env` の読み取りが止まりました。
+      severity: 直す
+      reason: 01a で止まったのは、試し用の定義に入れた害のないコマンド `echo deny-test-123` と `.env` の読み取り。原稿では直前の JSON が `git push*` などを並べているので、push やコミットが止まることを確かめたように読める。正本(Zenn の 10 章)と同じく「害のないコマンド」と書く。試した定義には `gh release*` は入っていなかった。
+      rule: AGENTS-2.3-2
+    - id: F05
+      quote: "title: Claude Code から Kiro CLI を非対話で起動して成果物を確かめる ― 1 回ずつ試して見つけた落とし穴"
+      severity: 任意
+      reason: 落とし穴 6 つのうち、`--v3` と `--tools trust-all` の 2 つは公式文書とヘルプの文面が根拠で、実行して見つけたものではない。時間制限のオプションが無いことは【未検証】。本文の印で書き分けてあるので止めないが、題は「試して見つけた」と読める。
+      rule: AGENTS-2.3-4
+    - id: F06
+      quote: 何もしないまま終わった実行と、成功した実行を、ログから見分ける必要があります。
+      severity: 任意
+      reason: p09 のノートは「何もしなかったことと失敗を、リーダーが見分ける必要があります」。見分ける相手が違う(正本は失敗、原稿は成功)。本文の 3 つ目の落とし穴の内容とは合っているので任意。
+      rule: AGENTS-2.3-2
+    - id: F07
+      quote: 別の契約で動く CLI に実作業を移すと、その分は別の契約の側に載ります。
+      severity: 任意
+      reason: 正本(Zenn の 1 章)は「枠を分けるには別の契約が要る、というのはガイドの読みです」と、読みであることを断っている。原稿は断りなしの平叙文。付録 A の 1.1 節の表(使う量:Claude の利用枠/Kiro のクレジット)で裏付けはある。
+      rule: AGENTS-2.3-2
+    - id: F08
+      quote: cd <作業ツリー> && D=.delegation/<課題の ID> && cp "$D/report.md" "$D/report-1.md" && \
+      severity: 任意
+      reason: 再開のコードは、正本では番号つきの箇条の中にあり、各行が 3 字下がっている。原稿は字下げを外している。中身は行ごとに同じ。
+      rule: AGENTS-2.3-5
+  not_checked:
+    - 外部リンク先の現在の内容と到達性(kiro.dev の 3 ページ、Zenn、Docswell、GitHub Pages)。3 つの URL が正本(research/notes/01_kiro-cli.md の出典、slides/guide/reviews/verify_p10.md)に載っていることだけ確かめた
+    - 【公式】の印が付いた記述と、Kiro・Anthropic の公式文書の原文との照合。付録 A の印をそのまま信じた
+    - 01a の記録そのものの正しさ(実行のログは手元に無い)。原稿が 01a・付録 A と合っているかだけを見た
+    - 出典の行の固定リンク(コミット 4993d6c)が GitHub 上で開けるか。手元の origin/main に含まれること、付録 A がその版から変わっていないことは確かめた
+    - npm run check(Qiita の構造の検査、正本との重複率、用語の辞書)。表現の規則(lint/policies/expressions.json)は目で読んだだけ
+    - front matter のタグと、Qiita 上での表示
+    - 直前の版との差。作業フォルダの previous.md は private の値だけが違い、本文は同じだった
+    - p09 の CLI の比較表(原稿は 4 つの観点の名前だけを引いている)
+cold_read:
+  first_lines_given: 10
+  subject_identified: Claude Code から Kiro CLI(kiro-cli)をシェルで非対話に起動し、成果物を確かめるためのコマンドと落とし穴
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: "`prompt` のひな形は指示書の手順 2 にあります。"
+      why: 定義のいちばん中身にあたる prompt が、この記事に載っていない。依頼書 brief.md に何を書くかも記事にはない。記事だけでは、起動のコマンドを実行できるところまで揃わない
+    - quote: 根拠は、公式の変更 1 つと、実践者の体験談 3 件です。
+      why: 「公式の変更」が、どの製品の何の変更かが書かれていない
+    - quote: '{ "capability": "fs_read", "match": ["**/.env*"], "effect": "deny" }'
+      why: tools には read・write・shell と書くのに、規則の capability は fs_read と shell になっている。名前の対応の説明がなく、書き込みを禁じたいときに何と書くかが分からない
+    - quote: 起動の前に、定義が一覧にあること、作業ツリーの基点、いまの会話の一覧を控えます。
+      why: 「基点」がここで初めて出て、定義がない。コードの git rev-parse HEAD のことだと分かるのは、ずっと後の「成果物を確かめる」の章を読んでから
+    - quote: 【公式】Kiro CLI には、会話を動かす仕組みに V2 と V3 の 2 世代があります。
+      why: V2 と V3 で何が違い、非対話で V2 になると何が困るのかが書かれていない。この記事のコマンドが V3 を前提にしている理由が分からない
+    - quote: "## 信頼の指定は `--trust-all-tools`。`--tools trust-all` は無い"
+      why: "`--tools trust-all` という書き方がどこから出てきたのかが書かれていない。見たことのない指定を否定されても、何の落とし穴か分からない"
+    - quote: 増えた 1 件が今回の会話で、ID は `sess_` で始まります。
+      why: diff の出力から ID を取り出す手順がコマンドになっていない。JSON のどの項目が ID かも書かれていない。別のエージェントに自動でやらせたい読者には、ここが手作業に見える
+    - quote: PowerShell の `timeout` は別のコマンドです。
+      why: PowerShell から呼ぶ場合にどうするかが書かれていない。断りだけで終わる
+  bounce_points:
+    - quote: "# 技術選定の理由:なぜ別の CLI を、シェルから非対話で呼ぶのか"
+      why: 非対話で呼ぶことはもう決めていて、今日コマンドを知りたい。試した条件と印の表のあとにこの章が来て、最初に実行できる起動のコマンドは記事の半ばまで出てこない
+    - quote: "`prompt` のひな形は指示書の手順 2 にあります。"
+      why: ここで別の文書へ行かないと先へ進めない。記事を離れる点になる
+    - quote: 終了コードが 0 のまま、成果の出ていない実行もありえます。これは推論です【未検証】。このときの終了コードは記録していません。
+      why: 題と冒頭が約束した「何もしないまま終わった実行と成功した実行の見分け」の中心なのに、終了コードが確かめられていない。ここで記事の信頼度を下げて読んだ(離れはしなかった)
+  figure_only_subject: 図(画像の alt)はない
+  next_step_clear: true
+  ending_natural: true
+  ending_note: まとめの 5 項目は、どれも本文の章に対応している。最後の文は、手元の --help と公式の文書で確かめ、小さな課題で 1 回試すこと、背景は正本の Zenn の記事を読むことを求めている。退けた候補:【公式】【実機】【未検証】の印は冒頭の表で定義されており、読みにくさの理由には数えなかった。「巡」「台帳」も出た箇所で定義されている
+adoption:
+  - finding: C10
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: 「警告を標準エラーに出して、別のモデルで続行することがあります」
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: C20
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: "`chat --help` の `--agent-engine` の説明の文面として書き、切り替わる動きは観察していないと明記した"
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: F02
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: "`chat --help` の `--agent-engine` の説明の文面として書き、切り替わる動きは観察していないと明記した"
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: C22
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: 「道具の呼び出しは拒否され、実行は続きました」。終了コードは記録していない、を残した
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: C26
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: 「この文字列だけでは…分かりません」と「前後の行を読みます」を削り、付録 A の「両方を探す」だけにした
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: F01
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: 最低線を 7 項目にした（6 と 7 を足した）
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: F03
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: 【未検証】の定義を付録 A どおりに 3 つにした
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: F04
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: 止まったのは `echo deny-test-123` の実行と `.env` の読み取りで、再開した会話の中で 1 回、確かめたのはこの 2 つだけ、と書いた
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: F05
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: 題と冒頭の「試して見つけた」を「公式文書と小さな試運転で確かめた」に（言い過ぎ）
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: F06
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: p09 の言い方「何もしなかったことと失敗を…見分ける」に合わせた
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: F07
+    decision: 直す
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: 「枠を分けるには別の契約が要る、というのがスライドの読み」を足した（条件の欠落）
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: F08
+    decision: 不採用
+    rule: AGENTS.md §1.3 事実の捏造禁止、§2.3 手順 2〜4（正本との照合、条件を落とさない）
+    fix: "不採用: 字下げだけの差。行の中身は同じ（AGENTS.md 2.3 の 5、Q12 は空白の差を許す）"
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: メンバーのプロンプトのひな形（手順 2）と brief.md の型（3.2）を、付録 A から逐語で載せた（先頭行に出典。逐語は行単位で照合済み）。report.md の型は第 4 部にある、と書いた
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: メンバーのプロンプトのひな形（手順 2）と brief.md の型（3.2）を、付録 A から逐語で載せた（先頭行に出典。逐語は行単位で照合済み）。report.md の型は第 4 部にある、と書いた
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: Zenn と同じ
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: cold.unintelligible[2]
+    decision: 不採用
+    rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
+    fix: "不採用: 名前の対応の説明が正本に無い（AGENTS.md 1 章 3）"
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: 初めて出る所で「依頼の時点のコミット(`git rev-parse HEAD` の値)」と説明した
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: 「指示書は V3 を使う前提で書かれています」を足した。世代の違いの中身は正本に無いので書かない
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: cold.unintelligible[5]
+    decision: 不採用
+    rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
+    fix: "不採用: 出どころが正本に無い（AGENTS.md 1 章 3）"
+  - finding: cold.unintelligible[6]
+    decision: 直す
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: ID は `sessionId` の項目、と書いた。取り出しのコマンドは正本に無いので足さない
+    fixed_in_sha256: 0d8538f568f05b38cf1561585902e29a8492d6cf47d6d238d5e636084290e5a9
+  - finding: cold.unintelligible[7]
+    decision: 不採用
+    rule: AGENTS.md §1.3 事実の捏造禁止（正本に無い説明を足さない）
+    fix: "不採用: 正本に無い（AGENTS.md 1 章 3）"
+  - finding: cold.bounce_points[0]
+    decision: 不採用
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: "不採用: 構成への感想。技術選定理由の見出しは媒体の要件（Q2）"
+  - finding: cold.bounce_points[2]
+    decision: 不採用
+    rule: docs/self-review.md §3 手順 5（本文に書いてある・書いていないという事実に当たる指摘だけを採る）
+    fix: "不採用: 記録に無いことは書けない。記録していない、と書いたまま"
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 実機で確かめたのは Windows 11、Kiro CLI 3.8.1、無料プラン、claude-haiku-4.5、小さな課題 1 件で、1 回ずつ。記事はこの条件を書いているが、コマンドだけが写されると条件が落ちる
+    - コードは付録 A（版 0.5）から行単位で抜粋した。付録が改訂されると、記事のコードが古くなる
+    - 【公式】の記述は、付録 A が公式文書を読んだ結果で、この査読では公式文書の原文に当たっていない
+    - 直した後の文は、別のセッションの査読を受け直していない
+  reviewed_at: 2026-12-03
+  note: "新しい記事の査読。fact: 主張 33 件。unsupported 2（C22、C26、止める）を直し、直す 6（C10、C20、F01〜F04）をすべて直した。任意 4 のうち F05〜F07 を直し、F08 は不採用（字下げだけの差）。cold: メンバーのプロンプトのひな形と依頼書の型を付録 A から逐語で足した。正本に無い説明（道具の名前の対応、ある書き方の出どころ、PowerShell での代わり）は足していない。"

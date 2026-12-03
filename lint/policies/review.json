@@ -155,6 +155,9 @@
     ],
     "https://github.com/Takenori-Kusaka/data-intensive-design-casestudy/blob/main/": [
       "../data-intensive-design-casestudy/"
+    ],
+    "https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/": [
+      "../agent-orchestration-guide/"
     ]
   }
 }
