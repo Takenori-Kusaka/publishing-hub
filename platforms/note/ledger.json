@@ -72,6 +72,14 @@
       "title": "「0 件でした」をそのまま信じないと決めた ―― 大規模サービスの設計ガイドを、実測で直した話",
       "published_at": "2026-11-25T22:16:30.000Z",
       "updated_at": "2026-11-25T22:16:36.745Z"
+    },
+    "agent-orchestration-guide": {
+      "note_key": "n743baa08d96c",
+      "url": "https://note.com/t_k_official/n/n743baa08d96c",
+      "fingerprint": "431aec8086b246d70b1029843a17df862d6471c2946969f4b7b1a163f65dbf7f",
+      "title": "任せても、確かめる仕事は残る ―― AI の並列作業を組み替えるガイドを書き、結論を点検に直された話",
+      "published_at": "2026-12-03T10:16:19.000Z",
+      "updated_at": "2026-12-03T10:16:25.081Z"
     }
   }
 }
