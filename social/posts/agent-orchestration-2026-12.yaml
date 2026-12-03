@@ -1,12 +1,12 @@
 schema_version: 1
 id: agent-orchestration-2026-12
-status: draft
+status: ready
 source:
   type: article
   path: articles/agent-orchestration-guide.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide
   title: "任せて、確かめる ― 並列の AI コーディングセッションを、リーダーとメンバーの階層に組み替える"
-  revision: "71519d151a3318b761d0d6fd8e5ec771dba5546f"
+  revision: "7475278be7770700e5ae1023669d3eea0009e67c"
   subject_terms:
     - AI コーディングエージェント
     - Claude Code
