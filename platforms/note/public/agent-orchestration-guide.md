@@ -1,6 +1,6 @@
 ---
 title: "任せても、確かめる仕事は残る ―― AI の並列作業を組み替えるガイドを書き、結論を点検に直された話"
-status: draft
+status: ready
 source: articles/agent-orchestration-guide.md
 canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-orchestration-guide
 tags: ["AIエージェント", "テックリード", "開発組織", "意思決定", "検証"]
