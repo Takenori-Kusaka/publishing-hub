@@ -2,7 +2,7 @@
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/pit-in-process/fig-roles.svg",
   "sourceSha256": "59c6541934f88be61e566c0da619a01b4ab1d85396767e4b551e4d69af159c40",
-  "tokensSha256": "395916fec01be0eefdaf43ac2baee436b8582e8cbcf360e1a335263ee2296833",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
     "brand": "@kusaka/brand@0.2.0",
     "rasterizer": "@resvg/resvg-js@2.6.2"

@@ -2,7 +2,7 @@
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/ai-transformation-blueprint/21-gpt-and-j-curve.svg",
   "sourceSha256": "f04cbcfaec67db17306005e9de13d711744f1120b2b8361f53972a5904fc3c71",
-  "tokensSha256": "395916fec01be0eefdaf43ac2baee436b8582e8cbcf360e1a335263ee2296833",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
     "brand": "@kusaka/brand@0.2.0",
     "rasterizer": "@resvg/resvg-js@2.6.2"

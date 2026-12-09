@@ -2,7 +2,7 @@
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/ai-transformation-blueprint/03-competition-2023.svg",
   "sourceSha256": "d45d80d750ce90e3e094c1f8c87e73e0b8413e1b037b59a2d01fd347779de180",
-  "tokensSha256": "395916fec01be0eefdaf43ac2baee436b8582e8cbcf360e1a335263ee2296833",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
     "brand": "@kusaka/brand@0.2.0",
     "rasterizer": "@resvg/resvg-js@2.6.2"

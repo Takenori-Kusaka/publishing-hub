@@ -2,7 +2,7 @@
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/social-cards/quickscribe-floor-square.svg",
   "sourceSha256": "218a04b8d27b1d6a7697d3a59a252765be56d9c3fe99940e2823b508cb0f31f8",
-  "tokensSha256": "395916fec01be0eefdaf43ac2baee436b8582e8cbcf360e1a335263ee2296833",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
     "brand": "@kusaka/brand@0.2.0",
     "rasterizer": "@resvg/resvg-js@2.6.2"

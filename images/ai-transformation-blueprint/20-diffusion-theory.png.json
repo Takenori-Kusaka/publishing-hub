@@ -2,7 +2,7 @@
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/ai-transformation-blueprint/20-diffusion-theory.svg",
   "sourceSha256": "c3ec8670d149484eaa44be62af11593e5efffe5abeb30e02c1714df42fb6426c",
-  "tokensSha256": "395916fec01be0eefdaf43ac2baee436b8582e8cbcf360e1a335263ee2296833",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
     "brand": "@kusaka/brand@0.2.0",
     "rasterizer": "@resvg/resvg-js@2.6.2"
