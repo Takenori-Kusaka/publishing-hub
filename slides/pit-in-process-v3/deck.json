@@ -1,0 +1,72 @@
+{
+  "//": "題材ごとの設定。scripts/slides/lib.mjs が読む。書式は docs/slides.md 4 章。枚数やハッシュなどのメタ情報は meta.json(npm run slides:meta が書く)",
+  "title": "ピットイン方式の提案",
+  "subtitle": "AI の速さを止めずに、決めた場所で人が確かめ、確かめた範囲を出荷ごとに数で示す開発のやり方",
+  "subject": "開発リーダーが品質保証部長などの決裁者に説明し、試行の承認を得るための資料。本編(決裁用)と参照資料。根拠は Process Compass の標準本文(作業中の版)",
+  "footer": "ピットイン方式の提案｜根拠は標準本文(作業中の版、2026-12-04 時点)",
+  "refs": [
+    {
+      "key": "std",
+      "label": "標準本文"
+    },
+    {
+      "key": "annex",
+      "label": "附属書"
+    },
+    {
+      "key": "rec",
+      "label": "記録"
+    }
+  ],
+  "//refs": "根拠の行のラベル。std = 標準本文の章・節、annex = 附属書と手引き、rec = 暫定の印(EV-NNNN)と根拠の水準",
+  "stages": null,
+  "titleMax": 34,
+  "signature": "process-compass / PIT-IN",
+  "//signature": "等幅の署名の行(表紙・内容のスライドの右下・最終ページ)。kusaka-brand の brand/06 3 章・08 6.6",
+  "coverFigure": {
+    "steps": [
+      {
+        "t": "仕様承認",
+        "kind": "human"
+      },
+      {
+        "t": "AI 実装",
+        "kind": "machine"
+      },
+      {
+        "t": "自動検証",
+        "kind": "machine"
+      },
+      {
+        "t": "別の人の確認",
+        "kind": "human"
+      }
+    ],
+    "gates": 3
+  },
+  "//coverFigure": "表紙と最終ページのキービジュアルの縮約。内側のループの 4 工程を左上から時計回りに(kv-overview・fig-two-layer と同じ名前と種類)。kusaka-brand の brand/08 5 章",
+  "parts": [
+    "m00",
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06",
+    "m07",
+    "m08",
+    "m09",
+    "m10",
+    "m11",
+    "m12",
+    "m13",
+    "m14",
+    "m99"
+  ],
+  "//parts": "組み立ての順。m00 = 要旨(説明の場で話す 15 枚)。m99 = 最終ページ。m01〜m14 = 詳しい説明の Part",
+  "reader": {
+    "knownTerms": [
+      "F1"
+    ]
+  }
+}
