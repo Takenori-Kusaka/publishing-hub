@@ -32,5 +32,5 @@
     <use href="#chip" x="556" y="112" width="48" height="48" color="{{color.ai.800}}"/>
     <text fill="{{color.ink.900}}"><tspan x="580" y="216">AI は</tspan><tspan x="580" y="250">結果責任を</tspan><tspan x="580" y="284">持てない</tspan></text>
   </g>
-  <text x="40" y="344" font-family="{{font.body}}" font-size="18" fill="{{color.ink.600}}" data-tier="secondary">合議体にしない。作成指示とレビューを兼ねない。結果責任(A)は人に紐づく。</text>
+  <text x="40" y="344" font-family="{{font.body}}" font-size="18" fill="{{color.ink.600}}" data-tier="secondary">工程ゲートの判定は合議にしない。作成指示とレビューを兼ねない。</text>
 </svg>

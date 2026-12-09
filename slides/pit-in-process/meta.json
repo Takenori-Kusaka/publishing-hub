@@ -1,0 +1,120 @@
+{
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
+  "topic": "pit-in-process",
+  "title": "ピットイン方式",
+  "status": "published",
+  "slides": 171,
+  "parts": [
+    {
+      "file": "deck/p00.mjs",
+      "section": "Part 0 地図と読み方",
+      "slides": 11
+    },
+    {
+      "file": "deck/p01.mjs",
+      "section": "Part 1 なぜ・何を約束するか",
+      "slides": 12
+    },
+    {
+      "file": "deck/p02.mjs",
+      "section": "Part 2 二層と節目",
+      "slides": 14
+    },
+    {
+      "file": "deck/p03.mjs",
+      "section": "Part 3 席と責任",
+      "slides": 16
+    },
+    {
+      "file": "deck/p04.mjs",
+      "section": "Part 4 決める場と権限",
+      "slides": 12
+    },
+    {
+      "file": "deck/p05.mjs",
+      "section": "Part 5 8 つのゲート",
+      "slides": 20
+    },
+    {
+      "file": "deck/p06.mjs",
+      "section": "Part 6 ゲートを回す規律",
+      "slides": 10
+    },
+    {
+      "file": "deck/p07.mjs",
+      "section": "Part 7 人と AI の境界",
+      "slides": 16
+    },
+    {
+      "file": "deck/p08.mjs",
+      "section": "Part 8 成果物と記録",
+      "slides": 12
+    },
+    {
+      "file": "deck/p09.mjs",
+      "section": "Part 9 例外と中止",
+      "slides": 10
+    },
+    {
+      "file": "deck/p10.mjs",
+      "section": "Part 10 規模に合わせる",
+      "slides": 14
+    },
+    {
+      "file": "deck/p11.mjs",
+      "section": "Part 11 導入を判断する",
+      "slides": 14
+    },
+    {
+      "file": "deck/p12.mjs",
+      "section": "Part 12 根拠と限界",
+      "slides": 10
+    }
+  ],
+  "source": {
+    "sha256": "e6e73dc77f6a497ee33ba64dfbcfeb3bde67d5db215acf1f8d1148b9847e4732",
+    "files": [
+      "deck.json",
+      "deck/p00.mjs",
+      "deck/p01.mjs",
+      "deck/p02.mjs",
+      "deck/p03.mjs",
+      "deck/p04.mjs",
+      "deck/p05.mjs",
+      "deck/p06.mjs",
+      "deck/p07.mjs",
+      "deck/p08.mjs",
+      "deck/p09.mjs",
+      "deck/p10.mjs",
+      "deck/p11.mjs",
+      "deck/p12.mjs"
+    ]
+  },
+  "tokensSha256": "f9ae72fc76ada4ef0f34d4494b8f101be0397e91cf5307fde4c2cef41897e8ad",
+  "canon": {
+    "name": "Process Compass「AI協調型ソフトウェア開発プロセス標準」(通称: ピットイン方式)の標準本文。本文 8 章と附属書 9 編",
+    "repository": "https://github.com/Takenori-Kusaka/process-compass",
+    "site": "https://takenori-kusaka.github.io/process-compass/phase4-process-design/overview/",
+    "path": "src/content/docs/phase4-process-design/",
+    "commit": "9b6bc677716e127ae0c58661c3c83424dbd29346",
+    "version": "作業中の版(未発行)",
+    "confirmedAt": "2026-11-20"
+  },
+  "license": {
+    "canon": "CC BY 4.0(https://creativecommons.org/licenses/by/4.0/)",
+    "attribution": "出典: Process Compass「AI協調型ソフトウェア開発プロセス標準」(日下 武紀)。https://takenori-kusaka.github.io/process-compass/",
+    "changes": "標準本文を要約し、図と表に組み直した(改変あり)"
+  },
+  "docswell": {
+    "url": "https://www.docswell.com/s/takenori_kusaka/ZN7D3V-pit-in-process-appendix",
+    "id": "ZN7D3V",
+    "publishedAt": "2026-11-26",
+    "replacedAt": null
+  },
+  "export": {
+    "at": "2026-11-26",
+    "sourceSha256": "e6e73dc77f6a497ee33ba64dfbcfeb3bde67d5db215acf1f8d1148b9847e4732",
+    "slides": 171,
+    "pdfSha256": "1a8e1498cb65a66e97e4b790a32dbe8afbebe40c04876fa4556c6c8acf0f57a3"
+  }
+}

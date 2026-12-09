@@ -1,11 +1,9 @@
-# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
-# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
 schema: review-record/1
 subject:
   path: articles/pit-in-process-overview.md
-  sha256: ecfbbd7f87faac34e477fadeef891204111c70b93269dc43141785e6869df181
-  reviewed_commit: 3448a34d4011d3c6d5e718062164f98928b3ba68
-  reviewed_snapshot: docs/records/reviews/zenn--pit-in-process-overview/ecfbbd7.txt
+  sha256: 57054a140eeb9f0f24b77ef03c8d6c654d64d05586da9439383b079877974fe6
+  reviewed_commit: e9fb837f55b96e9793988bac73107306557a0bde
+  reviewed_snapshot: docs/records/reviews/zenn--pit-in-process-overview/57054a1.txt
   medium: zenn
   terms:
     - ピットイン方式
@@ -26,9 +24,9 @@ canonical:
   - path: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
 reviewer:
   kind: agent
-  fact_session_id: fact-zenn-20261112-320
-  cold_session_id: cold-zenn-20261112-320-unrecorded
-  writer_session_id: writer-claude-assemble-20261112-320
+  fact_session_id: fact-zenn-20261126-6b040bda
+  cold_session_id: cold-zenn-20261126-6b040bda
+  writer_session_id: writer-art-pitin-20261126
   allowed_inputs:
     fact:
       - subject
@@ -40,236 +38,547 @@ reviewer:
       - subject_body_only
   persona_cold: 検索から来た実務 3〜5 年の技術者で、題の課題を解きたい人
 premortem: |
-  (1) 置き換えた行「手戻り率が、組織の定めた基準を超えた」が、記事のどこでも定義されていない量を持ち込む。同じ表の差し戻し率と理解保持者には括弧の説明があるのに、手戻り率には無い。前回の読者役が「自動承認の比率」に出した「定義が無い」の指摘が、別の語へ移っただけになる。
-  (2) #320 の2か所だけを直し、同じ表の残りの行が、前回の査読の後に変わった標準(ADR-0081 と 5.4.6 の改訂)とずれたまま残る。とくに「1名になった」は、標準が採らないと明記した書き方である。
-  (3) 「組織上独立した検証」は、標準の 1.4 で3つの軸(指揮系統・資源・リリースの権限)による狭い定義を持つ語になった(ADR-0088)。記事は定義を書かないので、一般の「独立した検証」の言い換えとして読まれる。
+  (1) 本文は 52 か所を正本(9b6bc67)に合わせて直したが、図(images/pit-in-process/*.svg)は 2026-10-12 から変わっていない。本文で削った言い回し(「それ以外は…簡略化・省略する」「仕様を書き、差分を検証」)が図の中に残り、本文と図が食い違う。
+  (2) 条件の列挙の欠け。軸B の G-7 の省略が戻る条件(附属書F F.2 の Q1「はい」)や、引き上げの条件2 が「範囲」であることなど、正本が付けた条件を要約で落とし、無条件の規則として読ませる。
+  (3) 参考の附属書(附属書A・E)の記述を「標準は」の主語で書く箇所が残り、改訂で揃えた帰属(参考か本文か)が一部で崩れる。
 fact_review:
   claims:
     - id: C01
-      quote: "| 手戻り率が、組織の定めた基準を超えた | 1段階引き下げる |"
+      quote: 正式名称は「AI協調型ソフトウェア開発プロセス標準」といいます。
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/human-ai-boundary.md
-      source_quote: "| 手戻り率(タスクの単位で数え、行の帰属に依らない。算出の例は[運用メトリクス](/process-compass/phase6-operation/metrics/)を参照)が基準を超えた | 組織が定めた値 | 該当範囲を1段階引き下げる |"
-      severity: 任意
-      reason: 検知の状態・値の出どころ(組織が定める)・措置(1段階)は 5.4.6 の3行目と一致する。ADR-0081 決定2 が、この行の措置を「検討する」から自動の1段階の引き下げに改めた。ADR-0059 の決定(承認の比率を検知条件に置かない)とも合う。並びは標準の3行目だが、記事では1行目にある。表の中で順番の意味を述べていないので、事実の食い違いではない。定義が無い点は F02 に書く。
-      rule: AGENTS-2.3-2
-    - id: C02
-      quote: 標準の調査は、組織上独立した検証を制度化してきた日本の品質保証文化には、むしろ追い風になりうるとみています
-      status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase2-aidlc/summary.md
-      source_quote: "**組織上独立した検証を制度化してきた日本の品質保証文化には、むしろ追い風になりうる**"
-      severity: 任意
-      reason: フェーズ2 のまとめの44行目と逐語で一致する(標準側は be2565c で「独立した第三者レビュー」から改めた)。ADR-0066 決定5 の「同じ組織の別部門(品質保証部門など)による検証は、「組織上独立した検証」と呼びます」に従う。出どころは標準本文ではなく調査のまとめであり、主語を「標準の調査は」にして区別している。定義の範囲については F03 に書く。
-      rule: AGENTS-2.3-11
-    - id: C03
-      quote: "| AI が起因の重大事象が発生した | 1段階引き下げる |"
-      status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/human-ai-boundary.md
-      source_quote: "| AI が起因となった Sev1 または Sev2 が発生した | 1件 | 該当範囲を1段階引き下げる |"
-      severity: 任意
-      reason: 「重大事象」は Sev1・Sev2 の要約。標準は出荷の後の事象に限ると定めるが、概要の粒度では落としてよい範囲と判断した。
-      rule: AGENTS-2.3-2
-    - id: C04
-      quote: "| 差し戻し率が0%のまま推移した | 形骸化の疑いとして引き下げる |"
-      status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/human-ai-boundary.md
-      source_quote: "| 独立レビューの差し戻し率が0%のまま推移した | 2か月継続 | 形骸化の疑いとして引き下げる |"
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/adr/0027-process-name-pit-in.md
+      source_quote: 通称をピットイン方式、正式名称をAI協調型ソフトウェア開発プロセス標準とし、二層で運用します。
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
+    - id: C02
+      quote: この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。標準は、まだ版を発行していません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/overview.md
+      source_quote: 作業中の版 | 版として発行していない本標準の状態。
+      severity: 任意
+      reason: 写しは 9b6bc67(2026-11-20)。写しには .git が無く、コミットの日付は依頼の記載による。版が未発行であることは 1.10.3 の「発行した版が無い間は、この2つの主張をしない」とも合う。
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: 標準本文(本文8章と附属書9編)の章ごとに、171枚のスライドを用意しました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/overview.md
+      source_quote: 本標準の構成は、本文8章と附属書9編です。
+      severity: 任意
+      reason: 171枚と、スライドが同じ版(9b6bc67、2026-11-20 時点)に基づく旨は、Docswell の公開ページ(https://www.docswell.com/s/takenori_kusaka/ZN7D3V-pit-in-process-appendix)の概要「13 Part・171 枚」と版の記載で確かめた。スライドの各頁の中身は見ていない。
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: F1 のピット作業は、18〜20名が2秒以下で終えます。タイヤ1本に3名が付き
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/adr/0027-process-name-pit-in.md
+      source_quote: F1 のピット作業は、18〜20名が2秒以下で完了します。タイヤ一本に3名が付きます。
+      severity: 任意
+      reason: 数の出どころは ADR-0027 で、ADR は一次の計測を引いていない。F1 の実際の数を外部で照合していない(not_checked)。
+      rule: AGENTS-2.3-2
     - id: C05
-      quote: "| コア機能の理解保持者(他者へ問い合わせずに判断できる人)が1名になった | 該当機能を L1 へ引き下げる |"
-      status: contradicts
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/human-ai-boundary.md
-      source_quote: "| コア機能の理解保持者数が1名以下になった | — | 該当機能を L1 へ引き下げる |"
-      severity: 止める
-      reason: 標準は「4行目の「1名以下」は…2名から0名へ一度で減った場合も発火させるため、「1名になった」の書き方を採りません。」と明記している。記事の書き方は、標準が採らないとした書き方そのもので、0名へ一度で減った場合を外して読ませる。前回の査読(2026-10-12)の時点では標準も「1名になった」だったので、そのときは食い違いではなかった。#320 の範囲の外だが、同じ表の行であり、置き換えた C01 の行と並んで読まれる。詳細は F01。
+      quote: 採らなかった候補(関所・クリアランス方式など)と、その理由は、標準の判断記録(ADR)に残しています。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/adr/0027-process-name-pit-in.md
+      source_quote: クリアランス方式 | 国内ではクリアランスセールの印象が強く、検索で混ざる
+      severity: 任意
+      reason: 「関所・改札・節目・勘所」の行もある。
       rule: AGENTS-2.3-2
     - id: C06
-      quote: 引き下げは判定を待ちません。検知した時点で自動に発火します。
+      quote: 標準の附属書A(設計の背景と由来)は、AI 協調の最大の律速は人間の検証帯域だと書いています。
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/human-ai-boundary.md
-      source_quote: 引き下げは判定を待たず、検知した時点で自動的に発火します。
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/integrated-process.md
+      source_quote: フェーズ2で確認したとおり、AI協調の最大の律速は人間の検証帯域です。
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
     - id: C07
-      quote: 計測の基盤を持たない組織では、引き下げは発火しません。
+      quote: 規模の大きな差分を1行ずつ確認する作業は、時間の制約のもとで、実質的な承認操作へ縮退します。判断の質は、読んだ行数ではなく、確認した観点の数で決まります。
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/human-ai-boundary.md
-      source_quote: 上表の検知は、いずれも常時の計測を前提とします。計測の基盤を持たない組織では、引き下げは発火しません。
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/developer-guide.md
+      source_quote: 規模の大きい差分に対する逐行確認は、時間の制約のもとで実質的な承認操作へ縮退します。判断の質は、読んだ行数ではなく確認した観点の数で決まります。
       severity: 任意
-      reason: 手戻り率は標準の第2区分(継続的な集計を要する)に入る。記事のこの文が、置き換えた行にも掛かる。
+      reason: 附属書E(参考)の「全行を読むことを求めない理由」の項。帰属は正しい。
       rule: AGENTS-2.3-2
     - id: C08
-      quote: 連続運用期間、差し戻し率(独立レビューで差し戻された変更の割合)、変更失敗率などの条件をすべて満たしたときに申請し、判定を受けます。
+      quote: 合意済みのルールのうち、3つの条件(実効的な偽陽性が無い・修正できる・既存の違反を解消済み)を満たす検査を、自動検証(CI)へ載せる。人の目を通さない
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/human-ai-boundary.md
-      source_quote: "| 1 | 現在のレベルでの連続運用期間 | 3か月以上 |"
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/integrated-process.md
+      source_quote: 合意済みルールのうち、第4章 G-5「是正の起動」の3つの条件(実効的な偽陽性が無い・修正できる・既存の違反を解消済み)を満たすものを自動検証に載せ、人の目を通さない
       severity: 任意
-      reason: 5.4.5 の表の条件1〜3 と一致する。登録した変更種別では登録の判定が引き上げの判定を兼ね、根拠を連続運用期間に置かない。この例外は概要では落としてよい範囲と判断した。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C09
-      quote: どの組み合わせでも外せない項目を、標準本文は9つ定めています。
+      quote: 判定に期限を付ける。出荷判定は記録の確認に限り、再テストを始めない(期限の値は第4節)
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/tailoring-guide.md
-      source_quote: どの組み合わせでも、次の9つは調整で外してはなりません
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/integrated-process.md
+      source_quote: 判定に期限を付ける。要件合意・技術設計・リリース決裁は目安48時間以内。出荷判定は「記録の確認」に限定し再テストを始めない
       severity: 任意
-      reason: 前回の査読の後も数は9のまま。
+      reason: 附属書A は「目安」と書くが、記事は値を第4節(第4章の見出しの値)へ回しており、食い違いは無い。
       rule: AGENTS-2.3-2
     - id: C10
-      quote: 稟議・決裁権限規程と、QA 部門が出荷判定を行う体制は変えません。
+      quote: 帯域が足りないことは、独立レビュー(G-6)を省略する理由にならないと、本文の第4章は定めています。
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/adr/0066-shipping-approver-separation-and-development-line.md
-      source_quote: 同じ組織の別部門(品質保証部門など)による検証は、「組織上独立した検証」と呼びます。
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/gate-criteria.md
+      source_quote: レビュア側の帯域が不足していることは、独立レビュー(G-6)を省略する理由になりません。
       severity: 任意
-      reason: 直した文の直後の文。直した文が品質保証部門の検証を「組織上独立した検証」と呼ぶことと、この文の QA 部門の出荷判定は整合する。旧い文の「第三者レビュー」は、ADR-0066 決定5 と 1.4 では別の法人の者に限る語であり、同じ社内の QA 部門と並べると食い違っていた。この改訂で食い違いが解けた。
+      reason: 附属書A・E が参考で適合の条件に数えないことも、両附属書の冒頭の文で確かめた。
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 既存の稟議・決裁権限規程と、出荷判定を誰がいつ行うかは変えない(規程を持たない体制では、体制図の記名で定める)。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/lifecycle.md
+      source_quote: 既存の稟議・決裁権限規程と、出荷判定の席・判定者・時点は変えない(規程を持たない体制では、D-0 体制図の記名で定める)。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: ステージの境界にはステージ移行ゲート(SG-0〜SG-2)を置き、ステアリングコミッティ(B-2)が投資の継続を判定します。判断を保留したまま継続する状態は作りません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/lifecycle.md
+      source_quote: ステージ移行ゲートの判定は、ステアリングコミッティ(B-2)が行います。
+      severity: 任意
+      reason: 「判定は3択とし、判断を保留したまま継続する状態を作りません」(2.4)とも一致する。
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: "| 独立レビュー | 人(作成を指示した者以外) | 仕様と実装の一致を確認し、挙動を記録した |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/lifecycle.md
+      source_quote: "| 独立レビュー | 人間(作成を指示した者以外) | 仕様と実装の一致を確認し、挙動を記録した | G-6 |"
+      severity: 任意
+      reason: 2.6 の表の他の3行も一致する。
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: "| G-4 機能仕様承認 | タスクの粒度と範囲 | 価値責任者または委譲先 | 24時間 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/gate-criteria.md
+      source_quote: G-4 機能仕様承認(価値責任者または委譲先・24時間)
+      severity: 任意
+      reason: G-2・G-3・G-8 の48時間、G-7 の3営業日、G-5 の即時も見出しと一致する。
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: "| G-6 独立レビュー | 作成を指示した者以外が挙動を確認 | 独立レビュア | 既定値: 応答1営業日、判定2営業日 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/gate-criteria.md
+      source_quote: "| 判定完了時間 | レビュー依頼から、判定の確定まで | 2営業日以内 |"
+      severity: 任意
+      reason: 見出し「G-6 独立レビュー(独立レビュア・応答1営業日 / 判定2営業日)」と、表の列名「既定値」で支えられる。ほかのゲートの期限に値の型の語が無いことは、見出しの範囲で確かめた(章の全文は検索していない)。
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: "| G-1 企画承認 | 投資対効果、リスクの受容方針 | 事業決裁者 | 既存の稟議の運用どおり(稟議の無い体制は体制図に記名した値) |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/gate-criteria.md
+      source_quote: "期限: 既存の稟議運用どおり(このゲートは低頻度のため既存の速度を許容する)。稟議の運用を持たない体制の期限は、D-0 体制図の表1-2 に書いた値とする。"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: 期限を超えても自動承認にはせず、エスカレーション(あらかじめ記名した者への通知と、代理の判定者の指名)とします。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/gate-criteria.md
+      source_quote: 期限超過は「自動承認」にはせず、エスカレーション(D-0 表3 に記名した者への通知と、代理判定者の指名。第7章 7.5)とする
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: この2つを外すと、仕様の承認を経ない実装と、機械検証を経ない統合が発生します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/lifecycle.md
+      source_quote: G-4 と G-5 は、どのステージでも省略しません。この2つを外すと、仕様の承認を経ない実装と、機械検証を経ない統合が発生するためです。S0 でも、技術設計判断(G-3)とリリース決裁(G-8)を適用します
+      severity: 任意
+      reason: 記事の「最も早い段階(S0)でも、G-3 と G-8 は適用します」も同じ文で支えられる。図 fig-gates はこれと食い違う(F01)。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: 静的解析と脆弱性の重大指摘(Critical / High)が0件
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/gate-criteria.md
+      source_quote: Critical / High = 0 件(Medium 以下は台帳記録で通過可)
+      severity: 任意
+      reason: 8基準の並びと名は G-5 の表の1〜8 と一致する。曖昧語の例「適切に」「必要に応じて」は G-2 の検出語の表にある。
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: このうち秘匿情報の混入だけは、台帳への記録による通過を認めません。混入した資格情報は履歴に残り、削除するコミットを重ねても消えないためです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/gate-criteria.md
+      source_quote: 他の基準と違い、基準7は台帳への記録による通過を認めません。混入した資格情報は履歴に残り、削除するコミットを重ねても履歴からは消えないためです。是正は当該資格情報の無効化と再発行によります。
+      severity: 任意
+      reason: 基準1(例外なし)も台帳による通過を持たないが、正本自身が「他の基準と違い」と書いており、記事はそれに従っている。
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: 責任分担は RACI(責任分担の表記。R は実行、A は結果責任、C は事前相談、I は事後共有)で表します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/overview.md
+      source_quote: RACI | 責任分担の表記。A(結果責任)・R(実行)・C(事前相談)・I(事後共有)。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: 席の全数は9です。図と次の表は、そのうち工程ゲートの判定に就く5つの席と、開発者の席の6つを示します。図に無い3つは、文脈オーナー、AI 維持管理者、AI 運用担当者の席です。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/roles-responsibilities.md
+      source_quote: 図が示すのは、工程ゲートの判定に就く5つの席と開発者の席の、6つの席です。席の全数は9です(3.4 の任命基準の表)。図に無い3つは、文脈オーナー、AI維持管理者、AI運用担当者の席です。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C23
+      quote: "| 出荷判定者(QA) | 品質記録と基準の突合ができ、開発ラインから独立している | G-7 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/roles-responsibilities.md
+      source_quote: "| QA(出荷判定者) | 品質記録と基準の突合ができる。開発ライン(同一案件の開発者の席と独立レビュアの席)から独立していること | 既存のQA部門の任命規程どおり |"
+      severity: 任意
+      reason: 表の他の5行も 3.4 の任命基準の要点として一致する。席の定義(責務と判定者となるゲートの組、責任者・担い手)は 1.4 の用語の表で確かめた。
+      rule: AGENTS-2.3-2
+    - id: C24
+      quote: B-2 の決定者も、事業決裁者の1名です。会議体は継続・中止・保留・差し戻しの4値で判定し、保留のまま次回へ持ち越しません(ステージ移行ゲートでは差し戻しを用いません)。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/roles-responsibilities.md
+      source_quote: ステージ移行ゲート(第2章 2.4)では差し戻しを用いず、継続・保留・中止のいずれかで判定します。前段階が存在しないためです。
+      severity: 任意
+      reason: B-2 の「決定者(A) | 事業決裁者。1名」と 3.7.3 の「判定を保留したまま次回へ持ち越す運用を認めません」も同じ章にある。
+      rule: AGENTS-2.3-2
+    - id: C25
+      quote: 3名未満の体制には、開発ラインと出荷判定者の兼務に限って、代償措置つきの例外(逸脱)があります。この例外を、作成を指示した本人と独立レビュアの兼務には広げません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/roles-responsibilities.md
+      source_quote: この例外は他の禁止の組み合わせへ広げません。とくに「作成指示者 × 独立レビュア」へは適用しません。
+      severity: 任意
+      reason: 逸脱の閉じた列挙は D-1(開発ライン × 出荷判定者)だけ(第1章 1.10.2)。
+      rule: AGENTS-2.3-2
+    - id: C26
+      quote: そこで2つ目の層として、出荷の証跡を集約するときに、この承認を独立した確認に数えません。G-6 を適用する体制では、記録の欠落として出荷判定(G-7)で差し戻します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/roles-responsibilities.md
+      source_quote: 数えず、G-6 を適用する体制では記録の欠落として差し戻す(第4章 G-7)
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C27
+      quote: AI にどこまで任せるかを、番号だけでなく3つの変数(監視者・フォールバックの担い手・適用範囲)で定義します。このうち適用範囲が実体で
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/human-ai-boundary.md
+      source_quote: このうち適用範囲が動的境界の実体です。レベルを上げ下げすることは、適用範囲を広げること、狭めることと同義です。
+      severity: 任意
+      reason: L1〜L3 の表と「2026-08-05 時点のベースラインは L1 です」も 5.4.2 と一致する。L2 の「自己修正ループ」の括弧の説明は、附属書E E.7 の記述の範囲で、正本に反しない。
+      rule: AGENTS-2.3-2
+    - id: C28
+      quote: 7つの条件をすべて満たしたときに技術判断者が申請し、ステアリングコミッティ(B-2)が判定します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/human-ai-boundary.md
+      source_quote: 引き上げは判定を要します。次の条件をすべて満たしたとき、技術判断者が申請し、ステアリングコミッティ(B-2)が判定します。
+      severity: 任意
+      reason: 条件の値の型(条件1・4 は既定値、2・3 は組織が定める値)も一致する。条件2 の中身の言い換えは F04。
+      rule: AGENTS-2.3-2
+    - id: C29
+      quote: 引き下げは判定を待ちません。検知した時点で自動に発火し、実行する者は見送る裁量を持ちません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/human-ai-boundary.md
+      source_quote: 実行する者は、事前に定めた規則を検知の記録に従って執行します。実行を見送る裁量を持ちません。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C30
+      quote: "| AI が起因の重大度 Sev1 または Sev2 の事象が発生した(既定値は1件) | 該当範囲を1段階引き下げる |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/human-ai-boundary.md
+      source_quote: "| AI が起因となった Sev1 または Sev2 が発生した | 1件 | 該当範囲を1段階引き下げる |"
+      severity: 任意
+      reason: 標準は「出荷の後に発生し、事後検証の対象となった事象に限る」と定める。概要の粒度で落としている(F05)。差し戻し率(窓 2か月)・手戻り率(タスクの単位、組織が定めた値)・理解保持者(1名以下)の3行も 5.4.6 と一致し、行の順も正本と同じ。
+      rule: AGENTS-2.3-2
+    - id: C31
+      quote: 標準は、発火しない引き下げを備えているものとして扱うことを禁じ、必要な計測ができない範囲へ L2 以上を適用しません。計測の基盤が整うまでは、L1 で運用します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/human-ai-boundary.md
+      source_quote: 第2区分の計測ができない範囲へ、L2 以上を適用しません。
+      severity: 任意
+      reason: 「発火しない引き下げを、備えているものとして扱ってはなりません」「計測の基盤が整うまでは L1 で運用します」も同じ項にある。
+      rule: AGENTS-2.3-2
+    - id: C32
+      quote: "| D. 開発形態 | 内製 / 受託(発注側) / 受託(受注側) | 契約上の確認行為との対応づけ、判定の置き先、価値責任者の所属 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/tailoring-guide.md
+      source_quote: "| D. 開発形態 | 内製 / 受託(発注側) / 受託(受注側) | 契約上の確認行為との対応づけ、判定の置き先、価値責任者の所属 |"
+      severity: 任意
+      reason: ほかの4軸の行も、正本の語の言い換え(ロール→席、コア指定→コア機能の指定)の範囲。CL0 が最も軽いことは軸E の表(CL0 一般〜CL3 生命重要)で確かめた。
+      rule: AGENTS-2.3-2
+    - id: C33
+      quote: 事業ステージ(軸B)では、S0 で4つのゲートを緩めます。G-1 は簡略(1枚の企画書)、G-2 は G-4 へ統合、G-6 と G-7 は省略です。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/tailoring-guide.md
+      source_quote: "| 企画承認(G-1) | 簡略(1枚企画書) | 適用 | 適用 | 適用 |"
+      severity: 任意
+      reason: 軸B の表の S0 の列と一致する。省略が戻る条件の書き方は F04。
+      rule: AGENTS-2.3-2
+    - id: C34
+      quote: 作成を指示した本人以外の確認者を置けない体制では、G-6 を省略ではなく「未達」として表示する(未達の意味は第9節)。この場合に限り、CI の基準の厳格化(カバレッジと静的解析)を代償措置として記録する。代償措置は、未達の解消にも、独立レビューの代替にも数えない
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/tailoring-guide.md
+      source_quote: この場合に限り、CI 基準の厳格化(カバレッジ+静的解析)を代償措置として記録。未達の解消にも、独立レビューの代替にも数えない
+      severity: 任意
+      reason: 例1 の他の箇条(G-1 簡略・G-2 統合・G-3 と G-8 適用、MVP 移行時の復活と相互の確認)も一致する。
+      rule: AGENTS-2.3-2
+    - id: C35
+      quote: どの組み合わせでも外せない項目を、標準本文は9つ定めています。そのうち6つを挙げます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/tailoring-guide.md
+      source_quote: どの組み合わせでも、次の9つは調整で外してはなりません
+      severity: 任意
+      reason: 挙げた6つは禁止事項1〜6 と一致する(4 の CL3、5 の第6章の適用条件と CL2 以上を含む)。
+      rule: AGENTS-2.3-2
+    - id: C36
+      quote: 同じモデルを使う限り、エージェントを分けても事前学習の知識という共通の原因が残ります。モデルの系統の違いも、独立の条件には数えません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/roles-responsibilities.md
+      source_quote: モデルの系統の違いを、独立と分離のどちらの条件にも数えない
+      severity: 任意
+      reason: 事前学習の文は第5章「同一のモデルを用いる限り、担当のエージェントを分けても事前学習の知識という共通の原因が残ります」。独立を人の単位で定義することは 1.4 の「独立」の行。
+      rule: AGENTS-2.3-2
+    - id: C37
+      quote: "| 省略(omitted) | 適用しないと決めた状態 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/gate-criteria.md
+      source_quote: "| 省略 | 適用しないと決めた状態 |"
+      severity: 任意
+      reason: 未達の行も一致する。「宣言が差分を追跡する手段であって、目的の達成の代わりにはならない」は ADR-0028 の「宣言は差分の追跡手段であって、目的達成の代替ではない」。
+      rule: AGENTS-2.3-2
+    - id: C38
+      quote: 外部の確認者を置いて G-6 を満たしても、1名の体制で述べられるのは「適用の表明」までです(第11節)。出荷判定者と事業決裁者の兼務など、標準が条件と代償措置を定めていない離脱が、1人では常に当たるためです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/overview.md
+      source_quote: 外部の確認者を置いて G-6 を満たしても、第3章 3.5 の出荷判定者 × 事業決裁者と、AI維持管理者 × AI運用担当者の2組が常に当たる。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C39
+      quote: 構成が設定済みになった最初のコミットが、標準の言う「適用の開始」に当たります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/overview.md
+      source_quote: "準拠テンプレートでは、構成(process.config.json)が設定済み(configured: true)になった最初のコミットがこれに当たります"
+      severity: 任意
+      reason: 第10節のテンプレートの手順(/pit、/process-init)はテンプレートの README を見ておらず、照合していない。
+      rule: AGENTS-2.3-2
+    - id: C40
+      quote: 既存制度への変更は4点です。標準は、この変更を小さく見せないと明記しています。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/integrated-process.md
+      source_quote: 既存制度への変更は4点です。変更を小さく見せません。
+      severity: 任意
+      reason: 4点の中身も A.5 と一致する。出どころは附属書A(参考)で、主語の帰属は F03。
+      rule: AGENTS-2.3-2
+    - id: C41
+      quote: 違反を許容できない規則を、AI への指示ファイル(誘導層)だけに置かない。権限設定・実行前フック・CI の必須検査(強制層)に置く。指示ファイルの遵守は保証されないため
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/roles-responsibilities.md
+      source_quote: 違反を許容できない規則を、誘導層だけに置いてはなりません。
+      severity: 任意
+      reason: 層の表(強制層の手段、誘導層は「遵守は保証されない」)とも一致する。
+      rule: AGENTS-2.3-2
+    - id: C42
+      quote: 適合の主張は、発行した版を名指し、未達のゲート・記録の欠落・逸脱・列挙に無い離脱が無い範囲に限ります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/overview.md
+      source_quote: 発行した版を名指し、未達のゲート・記録の欠落・逸脱・列挙に無い離脱が無い範囲に限る。
+      severity: 任意
+      reason: 「名称は内容を保証しません」は ADR-0027。品質保証の主張と別であることは 1.10.2 の箇条。ADR-0027 の末尾は今も「適合の主張は、ゲート判定の記録とテーラリングの宣言によります」と書き、1.10 と食い違う(正本側の問題。記事は 1.10 に従っている)。
+      rule: AGENTS-2.3-2
+    - id: C43
+      quote: 組織の保証の主張は、欠陥が無いこと、AI による確認が独立した人の確認と同等であること、既存規格への適合などを含みません
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/phase4-process-design/overview.md
+      source_quote: AI による確認が、独立した人の確認と同等であること
+      severity: 任意
+      reason: 1.9 の「含みません」の列挙に、欠陥が無いこと・既存規格への適合(1.3)もある。「本標準の運用が欠陥の流出を減らしたという測定はありません」も同じ節。
+      rule: AGENTS-2.3-2
+    - id: C44
+      quote: 標準本文と附属書の印は232件で、うち136件は根拠の水準が E0(実証と一次事例のどちらもない)です。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/9b6bc67/src/content/docs/community/evidence-marking.md
+      source_quote: "| E0 | なし | 実証も一次事例もない。運用を開始するために置いた値・設計 | 必要 |"
+      severity: 任意
+      reason: 写しの phase4-process-design の17ファイルで「:::caution[暫定 EV-」を数え直し 232 件、各印の「根拠の水準」を集計して E0 136・E1 85・E2 11 を得た(執筆者のメモと一致)。数えた範囲は phase4-process-design だけで、ADR や他フェーズの印は含まない。記事の「標準本文と附属書」はこの範囲を指す。
       rule: AGENTS-2.3-2
   findings:
     - id: F01
-      quote: "| コア機能の理解保持者(他者へ問い合わせずに判断できる人)が1名になった | 該当機能を L1 へ引き下げる |"
+      quote: G-4 機能仕様承認と G-5 自動検証を、省略できないゲートとして強調している
       severity: 止める
-      reason: C05 のとおり。標準の現在の行は「1名以下になった」で、「1名になった」を採らない理由まで本文に書いている。記事は
+      reason: 図 fig-gates(svg は 2026-10-12 から変わっていない)の下の文が「それ以外は、規模とステージに応じて簡略化・省略する(宣言を伴う)。」のまま。正本は「S0 でも、技術設計判断(G-3)とリリース決裁(G-8)を適用します」(第2章 2.5、第8章 軸B)で、G-3 と G-8 はどのステージでも省略されない。記事の本文はこの改訂で同じ言い回し(改訂前の 92 行目)を正本どおりに直しており、図だけが旧い主張を残して本文と食い違う。図の文を本文の第4節の文(「ほかのゲートの扱いは、事業ステージなどの調整で変わります。最も早い段階(S0)でも、G-3 と G-8 は適用します」)に揃えるのがよい。同じ図の G-4 の判定者は「価値責任者」だけで、本文の表の「価値責任者または委譲先」と揺れる(あわせて直す)。
       rule: AGENTS-2.3-2
     - id: F02
-      quote: "| 手戻り率が、組織の定めた基準を超えた | 1段階引き下げる |"
+      quote: 工程ゲートの判定に就く5つの席(事業決裁者・価値責任者・技術判断者・独立レビュア・出荷判定者)と開発者の席、実行だけを担う AI の位置を示した図
       severity: 直す
-      reason: 記事の中で「手戻り率」の定義が無い。同じ節では、差し戻し率に「(独立レビューで差し戻された変更の割合)」、理解保持者に「(他者へ問い合わせずに判断できる人)」と説明を付けている。手戻り率だけが説明なしになる。前回の読者役は、旧い行の「自動承認の比率」に「定義がない」と指摘した。今回の置き換えでも、同じ種類の指摘が手戻り率へ移るだけになる。標準の定義は「タスクの単位で数え、行の帰属に依らない」で、分子は「実装計画の状態を「やり直し」としたタスク」。標準は、第4章の「AI 生成行の短期書き換え率」と同じ名で呼ばないと定めている(ADR-0079)。説明が無いと、読者は行の書き換えの比率と読みうる。括弧で「(AI が実装したタスクのうち、やり直しになったものの割合)」の程度の説明を足すのがよい。この説明は 5.4.6 の分子の定義と ADR-0079 の「分子と分母は、AI が実装したタスクという同じ母集団で数えます」に支えられる。もう1点ある。「組織の定めた基準」の「基準」は、記事の第4節では G-5 の判定基準の意味で使っている。ここでは閾値の意味であり、語が揺れる。標準も「基準を超えた」と書くので誤りではない。軽い揺れとして併記する。
+      reason: 図 fig-roles の開発者の札が「仕様を書き、差分を検証」のまま。本文はこの改訂で、開発者の責務の言い回し(「仕様を書き、AI の生成した差分を検証する」)を正本に無いとして、3.4 の任命基準「AI生成コードを読み解き、挙動を自分の言葉で説明できる」へ置き換えた。図だけが旧い言い回しを残す。正本の同じ図(第3章 3.1)の alt は開発者に説明を付けていない。RACI では開発者が協働仕様化・機能仕様サイクルの R なので、全くの誤りではないが、本文の表と図の記述が揃わない。
       rule: AGENTS-2.3-2
     - id: F03
-      quote: 標準の調査は、組織上独立した検証を制度化してきた日本の品質保証文化には、むしろ追い風になりうるとみています
+      quote: 標準は、この変更を小さく見せないと明記しています。
       severity: 任意
-      reason: 「組織上独立した検証」は、標準の 1.4 で「作成の部門から指揮系統・資源(予算と人事評価)・リリースの権限の3つで独立した部門による検証」と定義した語になった(ADR-0088 で厳しくした)。記事はこの定義を書かないので、一般の言い回しとして読まれる。主張の出どころ(フェーズ2 のまとめ)が同じ語を使っているので、事実の誤りではない。定義を足すと、概要の Q&A としては重くなる。足さない判断もありうる。
+      reason: 出どころは附属書A(参考)A.5 と提案書のひな形で、本文の章ではない。この改訂は第2節・第6節・第11節で「附属書A が」「附属書E の手順。参考」と帰属を揃えたが、この文と直前の「標準は、稟議・決裁権限規程と、QA 部門が出荷判定を行う体制を変えません」は主語が「標準は」のまま。後者は第2章 2.1 の表(本文)にも支えがあるので誤りではない。前者だけ「附属書A は」とするか、そのままにするかは好み。別件として、図 fig-principles の「合議体にしない」は、本文の第6節が会議体(B-2)の判定を述べるのと並ぶと、会議体そのものを置かないと読まれうる。正本は工程ゲートで「判定会議は開かない」と書く。図の文を「1件の判定を合議で決めない」に寄せるとよい(本文の quote が無いので、ここに併記する)。
       rule: AGENTS-2.3-2
     - id: F04
-      quote: "| 手戻り率が、組織の定めた基準を超えた | 1段階引き下げる |"
+      quote: G-6 と G-7 を省略するのは標準品質かつ CL0 の構成で、CL1 以上や品質「高」以上では適用に戻ります。
+      severity: 直す
+      reason: 正本の軸B の G-7 の升は「省略(CL1 以上・品質「高」以上・F.2 の Q1「はい」は適用)」で、附属書F F.2 の Q1 が「はい」の案件でも G-7 は適用に戻る(ADR-0171。表の下の文は、導出が前提4 をまだ持たない間も G-7 を適用に戻すと書く)。記事は戻る条件を2つだけ挙げ、列挙が閉じて読める。「など」を足すか、G-7 について3つ目の条件を書くのがよい。もう1点、第7節の引き上げの条件「差し戻し率(独立レビューで差し戻された変更の割合)と変更失敗率(どちらも組織が G-1 で定めた値)」は、正本の条件2 が「組織が G-1 で定めた範囲から、期間中に上下いずれにも外れていない」で、差し戻し率は低すぎても条件を満たさない。「値」の一語でまとめると、上限だけの条件と読まれる。差し戻し率0%を形骸化とみる第7節の要点と直結するので、「範囲」と書き分けるとよい。
+      rule: AGENTS-2.3-2
+    - id: F05
+      quote: AI が起因の重大度 Sev1 または Sev2 の事象が発生した(既定値は1件)
       severity: 任意
-      reason: 「問題なし」とする前に挙げた候補と、退けた理由。(a) 廃した言い回しの再出現。原稿に「自動承認」「第三者」「重複率」「引き下げを検討する」の語は無い。退けた。(b) 手戻り率の行の措置の語。ADR-0081 決定2 で「検討する」から自動の1段階に改めた。記事の「1段階引き下げる」は現在の措置と一致する。退けた。(c) 計測が降りていないこと。手戻り率は準拠テンプレートに降りていない(IMPL-0291、ADR-0081 の影響)。記事は第10節で準拠テンプレートを案内するが、テンプレートがこの検知を集計するとは書いていない。また、「計測の基盤を持たない組織では、引き下げは発火しません」が掛かる。正本に反する主張は無い。退けた。ただし、読者はテンプレートを使えばこの検知が働くと読みうる。この点は情報として残す。
+      reason: 正本は Sev1・Sev2 を「出荷の後に発生し、事後検証の対象となった事象に限る。出荷の前のゲート・検証で検出した欠陥は数えない」と限る。前回の査読(2026-11-12)も概要の粒度で落としてよい範囲とした。今回の改訂で値の型まで書き込んだ行なので、限定を落とすと出荷前の検出でも引き下げると読まれうる。足すかは好み。
+      rule: AGENTS-2.3-2
+    - id: F06
+      quote: G-5 だけは全部を機械が判定し、人の判断を挟みません。
+      severity: 任意
+      reason: 「問題なし」とする前に挙げた候補と、退けた理由。(a) 附属書A の「目安48時間」と、記事の「ほかの時間・日数の値には、置き換えを認める値の型…の語が付いていません」の食い違い。記事の文は第4章の見出しの値について述べ、「目安」は参考の附属書の語で値の型の語(既定値・組織が定める値・例)でもない。退けた。(b) この行の G-5。正本の見出しは「機械判定・即時」で、基準の扱いに台帳(人が記録する)が絡むが、判定そのものは機械。退けた。(c) 暫定の印の件数(232・136)と、スライドの 171 枚・版の記載。数え直しと公開ページで一致した。退けた。(d) 第9節の「1名体制では、外部の確認者…を置けば G-6 が成立します」。第8章 軸A の表と第4章 G-6 の基準4 の説明で支えられる。退けた。(e) 第6節の「B-2 の決定者も、事業決裁者の1名です」。3.7 の B-2 の表で支えられる。退けた。
       rule: ""
   not_checked:
-    - 図 fig-ratchet.png・その他の画像の文字(今回の差分は本文の2行だけで、図は変わっていない。前回の査読の F04 の後の図の修正は見ていない)
-    - 記事の第1〜6節・第8〜10節の主張のうち、C09 以外の主張を、前回の査読(2026-10-12)の後の標準の改訂と照らし直すこと。前回の記録の claims を前提にした
-    - 外部リンク先(GitHub Pages の公開版)と、b2 の作業ツリーの本文との差分。照合は b2 の作業ツリーの本文で行った
-    - lint/policies/expressions.json の全項目との照合(「1名になった」「手戻り率」「組織上独立」で該当なしを grep で確かめただけ)。標準側の廃した言い回しの登録簿(process-compass の src/data/provision-forms.yaml)との突き合わせは、事実の査読では行っていない。独立の突合(1巡目)が行い、「検収に対応づけ」を見つけて直した(c3ed628)。ほかの廃語が残らないことは、その突合の範囲でだけ確かめた
-    - 読者役の指摘のうち、不採用にした行(cold.unintelligible[0][1][3][5][6][7]、bounce_points[0]〜[2])は、採否表に理由を書いたのみで、直していない。いずれも改訂前から在る記述で、読者の離脱や理解の負担は残る
-    - 読者役の指示書(scripts/review/prompts/cold-read.md)のプレースホルダ {{persona}}・{{first_lines}}・{{record}} が置換されないまま渡った。読者像と first_lines_given(12)は読者役が自分で決めた値で、手順4からの逸脱である
-    - 前回の記録(2026-10-12)の claims は、この記録で全面的に作り直したため残っていない。前回の claims は git 履歴(コミット 50ce223 の版)にだけある。「前回の記録の claims を前提にした」とした項目は、この履歴を辿らないと確かめられない
+    - 図の PNG と SVG の一致(SVG のテキストだけを読み、PNG は開いていない)。kv-overview・fig-two-layer・fig-ratchet・fig-start は SVG の文字を本文・正本と照らし、食い違いを見つけなかった
+    - Docswell のスライド 171 枚の各頁の中身(公開ページの概要の枚数と版の記載だけを見た。本文抽出は 161 頁付近までで切れている)
+    - 第10節の準拠テンプレートの手順(/pit、/process-init、Use this template)と、もっと読むの表のリンク先。pit-in-template の README を読んでいない
+    - F1 のピット作業の数(18〜20名、2秒以下、タイヤ1本に3名)の外部の出典。正本(ADR-0027)との一致だけを見た
+    - 写しのコミットと日付(9b6bc67、2026-11-20)。写しに .git が無く、依頼の記載を前提にした。GitHub Pages の公開版との差分も見ていない
+    - lint/policies/expressions.json と AGENTS.md 2 章の全項目との照合、process-compass の src/data/provision-forms.yaml(廃した言い回しの登録簿)との突き合わせ。行っていない
+    - 第4章の全文で、G-6 以外の期限に値の型の語が付いていないこと(見出しと G-5・G-7 の値の扱いの段落だけを見た)
+    - 執筆者のメモ(.tmp/articles/pit-in-overview-fixes.md)の 52 件のうち、本記録の claims に入れなかった行(主に言い回しの差し替え)の個別の照合
 cold_read:
   first_lines_given: 12
-  subject_identified: ピットイン方式(生成AIが実装する開発で、人の判定の場所を決めるプロセス標準)
+  subject_identified: ピットイン方式(AI が実装を主導する開発で、人が判定する場所を決める開発プロセス標準)
   subject_is_named_in_first_lines: true
   unintelligible:
     - quote: ゲート(G-1〜G-8。判定の場)
-      why: 第1節の表で先に出るが、定義は第4節。G-1〜G-8 が何の列挙か、第1節の時点では分からない
-    - quote: 判定者の列にある役割(席)は、第5節で説明します。
-      why: 第4節の表で「価値責任者」「技術判断者」などを先に使う。席という語も、第5節まで読まないと意味が取れない
-    - quote: 変更失敗率
-      why: 差し戻し率には括弧の定義があるが、変更失敗率と、第7節表の「手戻り率」には定義がない。計測の方法も分からない
-    - quote: CI の基準の厳格化は、代わりの手当て(代償措置)として記録する。ただし、独立レビューの代替には数えない
-      why: 第6節に「代償措置つきの例外」があるが、何を指すかは第8節の括弧まで出てこない。何を満たせば代償になるかも書いていない
-    - quote: 契約ゲート(検収に対応づけるゲート)
-      why: G-1〜G-8 のどれが契約ゲートか、本文のどこにも書かれていない。受託の読者でないと位置が分からない
-    - quote: どの組み合わせでも外せない項目を、標準本文は9つ定めています。そのうち要点は次の6つです。
-      why: 残る3つは何か、なぜ6つに絞ったかが書かれていない。項目4の「安全重要度が最上位」も、CL3 を指すと推測するしかない
-    - quote: 出荷判定者の署名が何を意味するかを定め、残るリスクの受容を事業決裁者の記名へ移す。出荷判定の規程の改定を要する
-      why: 「署名の意味」とは何か、具体が書かれていない。FAQ の4点が、本文の外殻の表の「改める」とどう対応するかも、読み比べないと分からない
-    - quote: 最初の一手は `/process-init` で
-      why: "`/pit` を「Claude Code で開き実行する」と読めるが、Claude Code 以外の環境で使えるか、テンプレートの中身は何かが書かれていない。前提なしに出てくる"
+      why: 第1節の表で G-1〜G-8 が先に出るが、何の列挙かは第4節まで分からない。括弧の「判定の場」だけでは、8つある理由も順番も取れない
+    - quote: ステアリングコミッティ(B-2)
+      why: B-2 の記号の説明が本文のどこにも無い。G-1〜G-8・SG-0〜SG-2 と違い、B-1 などほかの B 系の記号も出てこないので、何の番号か分からない
+    - quote: 期限の値は、第4章の各ゲートの見出しにある値です。
+      why: この記事は自分の区切りを「第4節」と呼び、標準の区切りを「第4章」と呼ぶ。どちらもゲートの話で、記事に無い第4章の見出しを参照させるため、どこを見ればよいのか迷う。第8節の「第8章の例1」と「第9節」が同じ段落に並ぶ箇所も同様
+    - quote: ほかの時間・日数の値には、置き換えを認める値の型(既定値・組織が定める値・例)の語が付いていません。
+      why: 二重の否定に近い言い方で、結論(G-2 の48時間などは組織が変えてよいのか、変えてはならないのか)が書かれていない。チームを率いる読者が一番知りたい点が取れない
+    - quote: このうち秘匿情報の混入だけは、台帳への記録による通過を認めません。
+      why: 「台帳」も「記録による通過」も定義が無い。ほかの7基準は台帳に記録すれば通せる、と裏から読めるが、その仕組みは本文に出てこない
+    - quote: 差し戻し率(独立レビューで差し戻された変更の割合)と変更失敗率(どちらも組織が G-1 で定めた値)
+      why: 変更失敗率に定義が無い。また、G-1 は企画承認(投資対効果の判定)なのに、そこで率の値を定めるという対応が分からない
+    - quote: 2026-08-05 時点のベースラインは L1 です。
+      why: 誰のベースラインか(標準の既定か、どこかの組織の実績か)が書かれていない。記事の版の日付(2026-11-20)とも違う日付で、何を示す日付か取れない
+    - quote: 図に無い3つは、文脈オーナー、AI 維持管理者、AI 運用担当者の席です。
+      why: 名前だけで、責務も判定するゲートも書かれていない。AI を使うチームに直接関わりそうな席なのに、何をする人か分からない
+    - quote: 標準が条件と代償措置を定めていない離脱が、1人では常に当たるためです。
+      why: 「離脱」と、第6節の「例外(逸脱)」の違いが定義されていない。FAQ でも「逸脱・列挙に無い離脱」と並ぶので別物らしいが、区別できない
+    - quote: AI 協調の最大の律速は人間の検証帯域だと書いています。
+      why: (退ける候補)初出では意味が取りにくいが、直後の文で「検証帯域」「律速」を定義している。通じない語には数えない
   bounce_points:
-    - quote: "| 外殻 | 事業判断の節目。投資の継続、ステージ移行、出荷の可否 | 案件あたり数回 | 既存の稟議・決裁権限規程と、出荷判定を誰がいつ行うかは変えない。出荷判定の署名が何を意味するかと、残るリスクを誰が記名で受け入れるかは改める |"
-      why: 稟議・決裁権限規程は日本の大企業の制度を前提にしている。表の1つのセルに、変えないことと改めることが詰まり、検索から来た実務者には読む負担が重い。AI を使う開発の組み方が知りたい読者は、ここで外殻の話から離れやすい
+    - quote: この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。標準は、まだ版を発行していません。
+      why: 本文の第1節より前に、未発行・コミットのハッシュ・日付が続けて出る。続く段落も同じ版の断りを繰り返す。検索から来た読者は、まだ使える段階のものか、を疑ってここで離れやすい
+    - quote: 事業ステージ(軸B)では、S0 で4つのゲートを緩めます。
+      why: この段落は、ステージ・品質・CL・体制の条件の分岐を1段落に詰める。続く例の箇条書きが同じ内容をもう一度述べるので、段落を読み通す理由が分からない。表と記号(S0・CL1・G-6 など)の多い第8節で、読むのをやめたくなった
     - quote: 作成を指示した本人と独立レビュアの兼務の禁止は、2つの層で強制します。
-      why: ブランチ保護が通る理由と、証跡の集約で数えない理由を、続けて説明する。リポジトリの運用に慣れていない読者は追えない。第6節の中でも特に細かい
-    - quote: "| G-1 企画承認 | 投資対効果、リスクの受容方針 | 事業決裁者 | 既存の稟議どおり |"
-      why: 8行の表で、技術者が知りたい内側のループと関わるのは G-4〜G-6 の3行だけ。全体を同じ重さで並べるため、どこを読めばよいか分からない
-  figure_only_subject: 図の alt だけでは、速い AI 協調ループの決まった場所に人が触る点(仕様承認・独立レビュー)を置き、外側を事業判断の節目が囲む開発プロセスと取れる。ただし、製品名や手法名は alt に出ない。第2図以降の alt は読み進めた後でないと意味が閉じず、図が説明に先行している
+      why: AI に作らせた変更を指示した本人が承認できてしまう、という指摘自体は、エージェントを使うチームの読者に一番刺さる内容である。ただし、ブランチ保護・証跡の集約・G-6 の適用の有無・G-7 での差し戻しが1段落に続き、自分のリポジトリで何を設定すればよいかが取れないまま次の節へ移る
+  figure_only_subject: 先頭の図の alt だけで、速く回る AI 協調ループに人が触る場所(仕様承認・独立レビュー)を置き、外側を低頻度の事業判断が囲む開発プロセスの話と取れる。alt に「ピット」は出るが、「ピットイン方式」という名前は出ない。以降の図の alt(G-4・G-5、L1〜L3、CL など)は本文の記号を知らないと閉じない
   next_step_clear: true
   ending_natural: true
-  ending_note: 行き先は第10節(テンプレート)と「もっと読む」の表から分かる。最後の一文は、意見と反論を Issues へ送らせる依頼。本文の主張が「人の判定を守る」ことなので結びの2段落目は自然に出る。ただし最後の行動の依頼がテンプレートを試すことではなく反論の送付で、実務者の次の一手とは少し違う。
+  ending_note: 行き先は第10節の準拠テンプレートと「もっと読む」の表で分かる。結びの「速さは AI に任せます…」は冒頭の引用の言い換えで、本文から自然に出る。最後の一文は、ライセンスの告知と、意見と反論を process-compass の Issues へ送らせる依頼。チームを率いる読者の次の一手は第10節のテンプレートだが、その手順は「Claude Code で開き、`/pit` を実行する」と特定の道具を前提にし、ほかのコーディングエージェントで使えるかは書かれていない
 adoption:
-  - finding: C05
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: "理解保持者の行の「1名になった」を、標準 5.4.6 の現在の文言どおり「1名以下になった」に直した。標準は「1名になった」の書き方を採らないと明記している。#320 と同種の廃した言い回しなので本 Issue で直す。根拠: 正本(標準)と矛盾する主張の禁止"
-    fixed_in_sha256: 0283541c5972a673721843e79daaf4e367d1f30c8b5207195bb4927ece27f289
   - finding: F01
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: C05 と同じ
-    fixed_in_sha256: 0283541c5972a673721843e79daaf4e367d1f30c8b5207195bb4927ece27f289
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない) / docs/diagrams.md(SVG を直して描き直す) / 取りまとめ役の方針(2026-11-26)
+    fix: SVG の下の文を「ほかのゲートは調整で変わる。S0 でも G-3 と G-8 は適用する。」に、G-4 の判定者を「価値責任者または委譲先」にし、描き直した(第2章 2.5、第4章 G-4 の見出し)
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: F02
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 置き換えた行の「手戻り率」に「(AI が実装したタスクのうち、やり直したタスクの割合)」を添えた。出どころは標準の運用メトリクス(phase6-operation/metrics.md)の手戻り率の定義で、意味を足していない。「基準」の語の揺れは標準も「基準を超えた」と書くため直さない
-    fixed_in_sha256: 0283541c5972a673721843e79daaf4e367d1f30c8b5207195bb4927ece27f289
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない) / docs/diagrams.md(SVG を直して描き直す)
+    fix: 札を「生成コードの挙動を説明」にした(第3章 3.4 の任命基準)。本文の表と揃う
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: F03
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 「組織上独立した検証」の定義を記事へ足す件。主張の出どころ(フェーズ2のまとめ)が同じ語を使っており事実の誤りではない。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
+    decision: 直す
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない) / 取りまとめ役の方針(2026-11-26)
+    fix: 主語を「附属書A(参考)は」にした。図の下の文を「工程ゲートの判定は合議にしない。作成指示とレビューを兼ねない。」にし、描き直した。本文で、図はこの記事のために 3 つを並べたもので、附属書A の表そのものではないと書いた
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: F04
+    decision: 直す
+    rule: 捏造禁止(条件を落とさない)
+    fix: 軸B を箇条にし、G-7 は Q1「はい」の案件でも適用に戻ると書いた。引き上げの条件を箇条にし、差し戻し率は範囲から上下どちらにも外れていないこと、低すぎても満たさないと書いた(第5章 5.4.5、第8章 軸B)
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+  - finding: F05
+    decision: 直す
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: 「出荷の後に発生した(…出荷前のゲートや検証で見つけた欠陥は数えない)」とした(第5章 5.4.6 の注)
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+  - finding: F06
     decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 情報の記録。正本に反する主張は無い。テンプレートが手戻り率の検知を集計するとは記事に書いていないため、読者の読み違いの懸念は not_checked に残す"
+    rule: 査読が退けた候補
+    fix: 直す指摘ではない(査読が退けた候補の記録)
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 「次の工程へ進めてよいかを判定する8つの場。第4節」と書いた
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / 取りまとめ役の方針(2026-11-26)
+    fix: 初出に「標準が B-1〜B-4 の記号で定める4つの会議体の1つ」と添えた
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: cold.unintelligible[2]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 手戻り率の定義の欠けは F02 で直した。変更失敗率は、標準に定義の本文が無い(5.4.5 の条件3 は「変更失敗率が基準を超えていない」とだけ書く)ため、記事で定義を足すと正本に無い主張になる。定義は足さず、標準側の欠落として process-compass の Issue へ送る(未対応)
-    fixed_in_sha256: 0283541c5972a673721843e79daaf4e367d1f30c8b5207195bb4927ece27f289
-  - finding: cold.unintelligible[0]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: #320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
-  - finding: cold.unintelligible[1]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 「席」の先出し。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / 取りまとめ役の方針(2026-11-26)
+    fix: 標準の章を「標準の第4章(ゲートと判定基準)」「標準の第8章の例1」「標準の第6章」と書き分けた。記事の節は「第N節」のまま
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: cold.unintelligible[3]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 代償措置の説明の欠け。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: G-6 だけ既定値で組織が記録して置き換えられる、48時間などは置き換えてよいかを標準が型の語で示していない、と結論の形で書いた
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: cold.unintelligible[4]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: "第8節表の軸 D の行「契約ゲート(検収に対応づけるゲート)の位置、検収の扱い」を、標準の調整軸 D の現在の語「契約上の確認行為との対応づけ、判定の置き先、価値責任者の所属」に直した。「検収に対応づけ」は ADR-0069(2026-10-13)で廃した言い回しで(process-compass の src/data/provision-forms.yaml に登録あり。代わりの記述は「対応づける先を検収に固定しない」)、#320 と同種。根拠: 正本(標準)と矛盾する記述の禁止、#320 と同種の廃語。当初は読者役の感想として範囲外に退けたが、独立の突合(1巡目)が登録簿との照合で誤りを指摘し、採りなおした"
-    fixed_in_sha256: 0283541c5972a673721843e79daaf4e367d1f30c8b5207195bb4927ece27f289
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: ほかの基準の一部(Medium 以下の指摘、ライセンスを判定できない依存)は台帳に記録すれば通過できる、と先に書いた(第4章 G-5 の表)
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: cold.unintelligible[5]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 9つのうち要点6つの説明。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: "一部直す: 範囲と値は「案件の開始時の企画承認(G-1)で組織が定める」と書いた。変更失敗率の定義は標準本文に無いため補わない"
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: cold.unintelligible[6]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 署名の意味の具体。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 「標準は、2026-08-05 時点の生成AIのエージェントの能力を前提に、出発点(ベースライン)を L1 としています」とした(第5章 5.4.2)
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: cold.unintelligible[7]
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 3 席に責務を 1 句ずつ添えた(第3章 3.4 の任命基準)
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+  - finding: cold.unintelligible[8]
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 第6節で逸脱を「条件と代償措置を定めて認めた離脱」と定義し、第9節で「列挙に無い離脱」を定義した(第1章 1.4)
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+  - finding: cold.unintelligible[9]
     decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: /process-init の前提。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
+    rule: 査読が退けた候補
+    fix: 直後の文で定義済み
   - finding: cold.bounce_points[0]
-    decision: 不採用
-    rule: publishing-model-1
-    fix: "不採用: 外殻の表の密度。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / 取りまとめ役の方針(2026-11-26)
+    fix: "一部直す: 消さずに 1 文に縮め、スライドの案内の段落へまとめた(断り書きの独立した段落をなくした)"
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: cold.bounce_points[1]
-    decision: 不採用
-    rule: publishing-model-1
-    fix: "不採用: 兼務禁止の2層の説明。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 段落を 3 項目の箇条にし、コア機能の定義は第7節の初出へ移した
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - finding: cold.bounce_points[2]
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 「AI に作らせた変更は、指示した人とは別の人が承認しなければ G-6 の確認に数えられない。リポジトリの設定だけではマージの時点で止められない」の段落を足した
+    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+  - finding: cold.figure_only_subject
     decision: 不採用
-    rule: publishing-model-1
-    fix: "不採用: ゲート表の重さの均一。#320 の範囲(標準が廃した言い回しの除去)の外で、改訂前から在る記述。読者役の感想だけを根拠にしない(self-review.md 手順5)。not_checked と残りの指摘に記録する"
-  - finding: cold.rejected_candidates[0]
+    rule: docs/publishing-model.md §1(媒体別の読み手)
+    fix: 記号は本文で定義しており、alt は図の内容の説明にとどめる
+  - finding: cold.ending_note
     decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 読者役が自ら退けた候補(スキーマに欄が無いため採否表へ写した)。F1 を知らなくても、続く表の対応で意味が取れる。通じない語には数えない"
-  - finding: cold.rejected_candidates[1]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 読者役が自ら退けた候補(スキーマに欄が無いため採否表へ写した)。第2節で「全体の速さを決めてしまう箇所」と定義している。退ける"
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: テンプレートのスキルは Claude Code 用で、ほかのエージェントで使えるかは正本に無い。書き足さない
 summary:
   verdict: go-with-fixes
   top_risks:
-    - 査読の後に直した3か所(理解保持者の行の「1名以下」、手戻り率の説明、軸 D の行の言い回し)は、標準の現在の本文に逐語で支えられる。独立の突合(2巡)で照合したが、事実の査読と読者役の再実施は受けていない
-    - 変更失敗率は標準に定義の本文が無く、記事も定義しない。読者役の指摘は標準側の欠落として未対応のまま
-    - "読者役の残りの指摘(席の先出し、外殻の表の密度、兼務禁止の説明、結び)は #320 の範囲外として採らなかった。改訂前から在る記述"
-    - "読者役のセッション ID は取得できず、記録の cold_session_id は未取得を示す仮の値。読者役が読んだ版は 3448a34(sha256 ecfbbd7f…。#320 の1つ目の直しを含む)で、その後の 2016d9d(理解保持者の行を「1名以下」に、手戻り率に定義の添え書き)と c3ed628(軸 D の行の言い回し)の前の版"
-  reviewed_at: 2026-11-12
-  note: "#320 の再査読。fact: 止める 1(理解保持者の行の「1名になった」。直した)、直す 1(手戻り率の定義の欠け。直した)、任意 2。cold: 未定義語 8 件、離脱点 3 件のうち、手戻り率の定義と軸 D の行(廃した言い回し「検収に対応づけ」。独立の突合の指摘で採った)を直し、ほかは範囲外として不採用。派生物3件は本文を変えず、正本の変更に合わせて照合し直した"
+    - 2026-11-26 の改訂(標準本文の作業中の版 9b6bc67 に合わせた全面の見直しと、付録スライドの埋め込み)の査読。fact は主張 44 件すべて支持、止める 1(図 fig-gates の下の文が S0 の扱いと食い違う)と直す 2 を直した。図 3 点(fig-gates・fig-roles・fig-principles)は SVG を直して描き直したが、描き直した PNG は事実の査読を受けていない(SVG の文は査読の指摘どおり)
+    - 読者役の指摘 13 件のうち 10 件を直した。直した後の版は、事実の査読と読者役の再実施を受けていない(取りまとめ役が差分を正本の行と照らして確かめた)
+    - fig-bandwidth は附属書A と合わないため外した。変更失敗率の定義は標準本文に無く、記事も定義しない
+    - 版は未発行。記事は作業中の版の時点の内容で、版の発行と標準の改訂で古くなる
+  reviewed_at: 2026-11-26T09:00:00.000Z
+  note: "fact: fact-zenn-20261126、cold: cold-zenn-20261126(読者像: 検索から来た実務 3〜5 年目の技術者)。採否表は 21 行"

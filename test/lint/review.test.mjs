@@ -73,3 +73,10 @@ test('同一コミットの検出は、未コミットなら null を返す', as
     fs.rmSync(tmp, { force: true });
   }
 });
+
+test('rereviewedTextsOf: 追加の照合で読んだ版も引用の照合に使い、取り出せない版は除く', async () => {
+  const { rereviewedTextsOf } = await import('../../scripts/lint/check-review.mjs');
+  const show = (rev) => (rev === 'a'.repeat(40) ? '追加の照合で読んだ版' : null);
+  assert.deepStrictEqual(rereviewedTextsOf({ rereviewed_commits: ['a'.repeat(40), 'b'.repeat(40)] }, 'x.md', show), ['追加の照合で読んだ版']);
+  assert.deepStrictEqual(rereviewedTextsOf({}, 'x.md', show), []);
+});

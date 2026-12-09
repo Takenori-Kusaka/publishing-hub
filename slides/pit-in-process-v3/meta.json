@@ -1,0 +1,143 @@
+{
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
+  "topic": "pit-in-process-v3",
+  "title": "ピットイン方式の提案",
+  "status": "draft",
+  "slides": 193,
+  "parts": [
+    {
+      "file": "deck/m00.mjs",
+      "section": "要旨",
+      "slides": 16
+    },
+    {
+      "file": "deck/m01.mjs",
+      "section": "Part 1 今のままだと何が起きるか",
+      "slides": 8
+    },
+    {
+      "file": "deck/m02.mjs",
+      "section": "Part 2 速いループと、人が触る 2 か所",
+      "slides": 11
+    },
+    {
+      "file": "deck/m02k.mjs",
+      "section": "Part 3 区切りの棚卸し",
+      "slides": 8
+    },
+    {
+      "file": "deck/m03.mjs",
+      "section": "Part 4 承認を待たずに取り込める範囲",
+      "slides": 16
+    },
+    {
+      "file": "deck/m04.mjs",
+      "section": "Part 5 出荷のたびに出る 1 枚",
+      "slides": 16
+    },
+    {
+      "file": "deck/m05.mjs",
+      "section": "Part 6 署名と出荷判定",
+      "slides": 7
+    },
+    {
+      "file": "deck/m06.mjs",
+      "section": "Part 7 機械の検査と、人と AI の確認",
+      "slides": 15
+    },
+    {
+      "file": "deck/m07.mjs",
+      "section": "Part 8 AI の困りごと 13 個",
+      "slides": 17
+    },
+    {
+      "file": "deck/m08.mjs",
+      "section": "Part 9 「保証する」と言える範囲",
+      "slides": 9
+    },
+    {
+      "file": "deck/m09.mjs",
+      "section": "Part 10 緩めるときと、締めるとき",
+      "slides": 9
+    },
+    {
+      "file": "deck/m10.mjs",
+      "section": "Part 11 今の制度から変える点",
+      "slides": 10
+    },
+    {
+      "file": "deck/m11.mjs",
+      "section": "Part 12 まだ確かめていないことと限界",
+      "slides": 8
+    },
+    {
+      "file": "deck/m12.mjs",
+      "section": "Part 13 試行の計画と、成果の示し方",
+      "slides": 16
+    },
+    {
+      "file": "deck/m13.mjs",
+      "section": "Part 14 承認事項",
+      "slides": 10
+    },
+    {
+      "file": "deck/m14.mjs",
+      "section": "Part 15 よくある質問",
+      "slides": 16
+    },
+    {
+      "file": "deck/m99.mjs",
+      "section": "おわりに",
+      "slides": 1
+    }
+  ],
+  "source": {
+    "sha256": "ac53d0fb6e896842cc64d48aa79b4a979d3ce1ff07d3061389d81650d7c891e8",
+    "files": [
+      "deck.json",
+      "deck/m00.mjs",
+      "deck/m01.mjs",
+      "deck/m02.mjs",
+      "deck/m02k.mjs",
+      "deck/m03.mjs",
+      "deck/m04.mjs",
+      "deck/m05.mjs",
+      "deck/m06.mjs",
+      "deck/m07.mjs",
+      "deck/m08.mjs",
+      "deck/m09.mjs",
+      "deck/m10.mjs",
+      "deck/m11.mjs",
+      "deck/m12.mjs",
+      "deck/m13.mjs",
+      "deck/m14.mjs",
+      "deck/m99.mjs"
+    ]
+  },
+  "tokensSha256": "cc941659b7416b3186e32cc3749435997e6728420ef7515319d3bc711ccf0bca",
+  "canon": {
+    "name": "Process Compass「AI協調型ソフトウェア開発プロセス標準」標準本文(作業中の版)",
+    "repository": "https://github.com/Takenori-Kusaka/process-compass",
+    "path": "src/content/docs",
+    "commit": "a1dba0a4",
+    "version": "作業中の版(未発行)",
+    "confirmedAt": "2026-12-09"
+  },
+  "license": {
+    "canon": "CC BY 4.0",
+    "attribution": "Process Compass「AI協調型ソフトウェア開発プロセス標準」(日下 武紀)",
+    "changes": "標準本文を要約し、提案の形に組み直した(改変あり)"
+  },
+  "docswell": {
+    "url": null,
+    "id": null,
+    "publishedAt": null,
+    "replacedAt": null
+  },
+  "export": {
+    "at": null,
+    "sourceSha256": null,
+    "slides": null,
+    "pdfSha256": null
+  }
+}

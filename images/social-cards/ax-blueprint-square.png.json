@@ -2,9 +2,9 @@
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/social-cards/ax-blueprint-square.svg",
   "sourceSha256": "aae50bab8430cdba4f9c57a8a96416afa04df29565cb9617dee622eb4f31ba02",
-  "tokensSha256": "88db017b8e185fc844798c30fbd7c099d3e64104a4a61157e1aff958551b47e8",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
-    "brand": "@kusaka/brand@0.1.0",
+    "brand": "@kusaka/brand@0.2.0",
     "rasterizer": "@resvg/resvg-js@2.6.2"
   },
   "fonts": [
