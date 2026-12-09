@@ -92,7 +92,7 @@
     }
   ],
   "source": {
-    "sha256": "71e043920c59e51ff80011bc68e6df5c093e641c08dc2f99cb217e69c4cdabbd",
+    "sha256": "ac53d0fb6e896842cc64d48aa79b4a979d3ce1ff07d3061389d81650d7c891e8",
     "files": [
       "deck.json",
       "deck/m00.mjs",
@@ -119,7 +119,7 @@
     "name": "Process Compass「AI協調型ソフトウェア開発プロセス標準」標準本文(作業中の版)",
     "repository": "https://github.com/Takenori-Kusaka/process-compass",
     "path": "src/content/docs",
-    "commit": "97a87a05",
+    "commit": "a1dba0a4",
     "version": "作業中の版(未発行)",
     "confirmedAt": "2026-12-09"
   },
