@@ -3,12 +3,12 @@
   "topic": "pit-in-process-v3",
   "title": "ピットイン方式の提案",
   "status": "draft",
-  "slides": 182,
+  "slides": 193,
   "parts": [
     {
       "file": "deck/m00.mjs",
       "section": "要旨",
-      "slides": 15
+      "slides": 16
     },
     {
       "file": "deck/m01.mjs",
@@ -21,63 +21,68 @@
       "slides": 11
     },
     {
+      "file": "deck/m02k.mjs",
+      "section": "Part 3 区切りの棚卸し",
+      "slides": 8
+    },
+    {
       "file": "deck/m03.mjs",
-      "section": "Part 3 承認を待たずに取り込める範囲",
+      "section": "Part 4 承認を待たずに取り込める範囲",
       "slides": 16
     },
     {
       "file": "deck/m04.mjs",
-      "section": "Part 4 出荷のたびに出る 1 枚",
+      "section": "Part 5 出荷のたびに出る 1 枚",
       "slides": 16
     },
     {
       "file": "deck/m05.mjs",
-      "section": "Part 5 署名と出荷判定",
+      "section": "Part 6 署名と出荷判定",
       "slides": 7
     },
     {
       "file": "deck/m06.mjs",
-      "section": "Part 6 機械の検査と、人と AI の確認",
+      "section": "Part 7 機械の検査と、人と AI の確認",
       "slides": 15
     },
     {
       "file": "deck/m07.mjs",
-      "section": "Part 7 AI の困りごと 13 個",
+      "section": "Part 8 AI の困りごと 13 個",
       "slides": 17
     },
     {
       "file": "deck/m08.mjs",
-      "section": "Part 8 「保証する」と言える範囲",
+      "section": "Part 9 「保証する」と言える範囲",
       "slides": 9
     },
     {
       "file": "deck/m09.mjs",
-      "section": "Part 9 緩めるときと、締めるとき",
+      "section": "Part 10 緩めるときと、締めるとき",
       "slides": 9
     },
     {
       "file": "deck/m10.mjs",
-      "section": "Part 10 今の制度から変える点",
+      "section": "Part 11 今の制度から変える点",
       "slides": 10
     },
     {
       "file": "deck/m11.mjs",
-      "section": "Part 11 まだ確かめていないことと限界",
-      "slides": 7
+      "section": "Part 12 まだ確かめていないことと限界",
+      "slides": 8
     },
     {
       "file": "deck/m12.mjs",
-      "section": "Part 12 試行の計画と、成果の示し方",
-      "slides": 15
+      "section": "Part 13 試行の計画と、成果の示し方",
+      "slides": 16
     },
     {
       "file": "deck/m13.mjs",
-      "section": "Part 13 承認事項",
+      "section": "Part 14 承認事項",
       "slides": 10
     },
     {
       "file": "deck/m14.mjs",
-      "section": "Part 14 よくある質問",
+      "section": "Part 15 よくある質問",
       "slides": 16
     },
     {
@@ -87,12 +92,13 @@
     }
   ],
   "source": {
-    "sha256": "aae4529f3c73c94805d762873f37a3df349f16d0fabee3822d81c757158677da",
+    "sha256": "71e043920c59e51ff80011bc68e6df5c093e641c08dc2f99cb217e69c4cdabbd",
     "files": [
       "deck.json",
       "deck/m00.mjs",
       "deck/m01.mjs",
       "deck/m02.mjs",
+      "deck/m02k.mjs",
       "deck/m03.mjs",
       "deck/m04.mjs",
       "deck/m05.mjs",
@@ -113,9 +119,9 @@
     "name": "Process Compass「AI協調型ソフトウェア開発プロセス標準」標準本文(作業中の版)",
     "repository": "https://github.com/Takenori-Kusaka/process-compass",
     "path": "src/content/docs",
-    "commit": "e6301dda",
+    "commit": "97a87a05",
     "version": "作業中の版(未発行)",
-    "confirmedAt": "2026-12-04"
+    "confirmedAt": "2026-12-09"
   },
   "license": {
     "canon": "CC BY 4.0",

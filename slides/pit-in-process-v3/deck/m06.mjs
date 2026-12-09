@@ -1,5 +1,5 @@
-// Part 6 機械の検査と、人と AI の確認(詳しい説明。要旨の 9 枚目を引き受ける)。
-// 変更 50 件の内訳は Part 4 にある。ここでは繰り返さない。
+// Part 7 機械の検査と、人と AI の確認(詳しい説明。要旨の 9 枚目を引き受ける)。
+// 変更 50 件の内訳は Part 5 にある。ここでは繰り返さない。
 // 聞き手: 品質保証部(.claude/skills/persona-qa-manager)。事実ごとの出どころは reviews/verify_m06.md。
 export default (L) => {
   const { K, SH } = L;
@@ -9,10 +9,10 @@ export default (L) => {
   const cap = (s, t, o) => L.T(s, t, Object.assign({ h: 0.32, fontSize: 12, bold: true, color: K.muted, margin: 0, valign: 'middle' }, o));
   const txt = (s, t, o) => L.T(s, t, Object.assign({ fontSize: 16, margin: 0, valign: 'middle' }, o));
 
-  L.section('Part 6 機械の検査と、人と AI の確認');
+  L.section('Part 7 機械の検査と、人と AI の確認');
 
   // 1. 扉
-  L.divider('PART 6', '機械の検査と、\n人と AI の確認', '全件を機械が検査する。人も AI も、外れる前提で使う', [
+  L.divider('PART 7', '機械の検査と、\n人と AI の確認', '全件を機械が検査する。人も AI も、外れる前提で使う', [
     '何が通らないのか',
     '機械では、何が分からないのか',
     '読む仕事を、どこまで AI に任せてよいのか',

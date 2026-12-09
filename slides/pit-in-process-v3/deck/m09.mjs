@@ -1,4 +1,4 @@
-// Part 9 緩めるときと、締めるとき(詳しい説明。要旨の 11 枚目と、5 枚目の「自社で決める値」を引き受ける)。
+// Part 10 緩めるときと、締めるとき(詳しい説明。要旨の 11 枚目と、5 枚目の「自社で決める値」を引き受ける)。
 // 筋: 緩めるのは人、締めるのは自動でよい → 記録された緩みは出荷のたびの 1 枚に残る → 会社が決める値 → 確かめる時点 → 事故の後 → 気づく道。
 // 事実ごとの出どころは reviews/verify_m09.md。見取り図(第 8 章)は参考で、新しい義務ではない。
 export default (L) => {
@@ -9,10 +9,10 @@ export default (L) => {
   const cap = (s, t, o) => L.T(s, t, Object.assign({ h: 0.32, fontSize: 12, bold: true, color: K.muted, margin: 0, valign: 'middle' }, o));
   const txt = (s, t, o) => L.T(s, t, Object.assign({ fontSize: 16, margin: 0, valign: 'middle' }, o));
 
-  L.section('Part 9 緩めるときと、締めるとき');
+  L.section('Part 10 緩めるときと、締めるとき');
 
   // 1. 扉
-  L.divider('PART 9', '緩めるときと、締めるとき', '緩めるのは、人が決める。記録された緩みは、跡が残る', [
+  L.divider('PART 10', '緩めるときと、締めるとき', '緩めるのは、人が決める。記録された緩みは、跡が残る', [
     '知らないうちに、確認が減らないか',
     '何が自動で変わり、何を人が決めるのか',
     '重大な事故の後は、どうなるのか',

@@ -1,6 +1,6 @@
-// Part 3 承認を待たずに取り込める範囲(詳しい説明。要旨の 4・11 枚目を引き受ける)。
-// 例は Part 4 と同じ開発(8 名、グロース以降、変更 50 件 = R1 2・R2 18・R3 30)。数字は架空。
-// 既定の形: 先に読む 12 件(R1 2 + R2 10)、後で読む 38 件(R2 8 + R3 30)。R3 の 30 件を AI のレビューで取り込むと、Part 4 の 20 + 5 + 25 になる。
+// Part 4 承認を待たずに取り込める範囲(詳しい説明。要旨の 4・11 枚目を引き受ける)。
+// 例は Part 5 と同じ開発(8 名、グロース以降、変更 50 件 = R1 2・R2 18・R3 30)。数字は架空。
+// 既定の形: 先に読む 12 件(R1 2 + R2 10)、後で読む 38 件(R2 8 + R3 30)。R3 の 30 件を AI のレビューで取り込むと、Part 5 の 20 + 5 + 25 になる。
 // 聞き手: 品質保証部(.claude/skills/persona-qa-manager)。事実ごとの出どころは reviews/verify_m03.md。
 export default (L) => {
   const { K, SH, HEX } = L;
@@ -11,10 +11,10 @@ export default (L) => {
   const cap = (s, txt, o) => L.T(s, txt, Object.assign({ h: 0.32, fontSize: 12, bold: true, color: K.muted, margin: 0, valign: 'middle' }, o));
   const t = (s, txt, x, y, w, h, fontSize, o = {}) => L.T(s, txt, Object.assign({ x, y, w, h, fontSize, margin: 0, valign: 'middle' }, o));
 
-  L.section('Part 3 承認を待たずに取り込める範囲');
+  L.section('Part 4 承認を待たずに取り込める範囲');
 
   // 1. 扉
-  L.divider('PART 3', '承認を待たずに取り込める範囲', 'グロース以降の既定の形では、出荷までに別の人が全件を読む', [
+  L.divider('PART 4', '承認を待たずに取り込める範囲', 'グロース以降の既定の形では、出荷までに別の人が全件を読む', [
     '読まずに出荷することにならないか',
     'どの変更は、先に読むのか',
     '読み忘れたら、どうなるのか',

@@ -1,5 +1,5 @@
-// Part 10 今の制度から変える点(詳しい説明。要旨の 12 枚目を引き受ける)。
-// 順: 変えないもの → 変える点 1(技術の判断)→ 2(判定の仕方)→ 3(署名の意味)→ 4(トップの方針。品質保証部が案を作る)。始める前にすることは Part 13 にまとめた。
+// Part 11 今の制度から変える点(詳しい説明。要旨の 12 枚目を引き受ける)。
+// 順: 変えないもの → 変える点 1(技術の判断)→ 2(判定の仕方)→ 3(署名の意味)→ 4(トップの方針。品質保証部が案を作る)。始める前にすることは Part 14 にまとめた。
 // 聞き手: 品質保証部(.claude/skills/persona-qa-manager)。事実ごとの出どころは reviews/verify_m10.md。
 export default (L) => {
   const { K, SH } = L;
@@ -10,10 +10,10 @@ export default (L) => {
   const T = (s, t, x, y, w, h, o = {}) => L.T(s, t, Object.assign({ x, y, w, h, margin: 0, valign: 'middle' }, o));
   const cap = (s, t, x, y, w, o = {}) => T(s, t, x, y, w, 0.32, Object.assign({ fontSize: 12, bold: true, color: K.muted }, o));
 
-  L.section('Part 10 今の制度から変える点');
+  L.section('Part 11 今の制度から変える点');
 
   // 1. 扉
-  L.divider('PART 10', '今の制度から変える点', '稟議と出荷判定の席は残し、変えるのは 4 点だけ', [
+  L.divider('PART 11', '今の制度から変える点', '稟議と出荷判定の席は残し、変えるのは 4 点だけ', [
     '出荷判定や稟議は、変わるのか',
     '会議をやめて、独断にならないか',
     '署名の意味は、どう変わるのか',
