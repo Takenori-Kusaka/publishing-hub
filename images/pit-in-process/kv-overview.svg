@@ -28,12 +28,13 @@
   <!-- 一文の要約 -->
   <text font-family="{{font.heading}}" font-weight="700" font-size="26" fill="{{color.ink.900}}" data-tier="secondary">
     <tspan x="60" y="316">マシンは人間より速い。</tspan>
-    <tspan x="60" y="358">それでも、決められた場所では</tspan>
-    <tspan x="60" y="400">必ず人間が触る。</tspan>
+    <tspan x="60" y="358">それでも、周回ごとに人が</tspan>
+    <tspan x="60" y="400">触り、区切りごとに分かって</tspan>
+    <tspan x="60" y="442">いない所を洗い出して決める。</tspan>
   </text>
   <text font-family="{{font.body}}" font-size="20" fill="{{color.ink.600}}" data-tier="secondary">
-    <tspan x="60" y="458">速いループは AI と機械が回す。</tspan>
-    <tspan x="60" y="490">ループの中で人が触るのは、この 2 か所。</tspan>
+    <tspan x="60" y="500">速いループは AI と機械が回す。</tspan>
+    <tspan x="60" y="532">ループの中で人が触るのは、この 2 か所。</tspan>
   </text>
 
   <!-- 外殻: 事業判断の節目(点線の環) -->

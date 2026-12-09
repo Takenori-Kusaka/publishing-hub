@@ -12,7 +12,7 @@ published: true
 
 ![ピットイン方式の全体像。速く回る AI 協調ループの決められた場所に、人が触るピット(仕様承認・独立レビュー)を置く。その外側を、事業判断の節目(企画承認・ステージ移行・リリース決裁)が低頻度で囲む](/images/pit-in-process/kv-overview.png)
 
-> マシンは人間より速い。それでも、決められた場所では必ず人間が触る。
+> マシンは人間より速い。それでも、周回ごとに人が触り、区切りごとに分かっていない所を洗い出して決める。
 
 ピットイン方式は、生成AIが実装を主導する前提で、人の判定を守るための開発プロセスです。正式名称は「AI協調型ソフトウェア開発プロセス標準」といいます。正本は [Process Compass](https://takenori-kusaka.github.io/process-compass/phase4-process-design/overview/) の標準本文です。この記事は、はじめて聞いた人が全体像をつかむための概要です。冒頭の一枚で全体像を、続く節で各部分を図と表で示します。
 
@@ -265,6 +265,6 @@ https://github.com/Takenori-Kusaka/pit-in-template
 | 標準のリポジトリ | [Takenori-Kusaka/process-compass](https://github.com/Takenori-Kusaka/process-compass) |
 | 準拠テンプレート | [Takenori-Kusaka/pit-in-template](https://github.com/Takenori-Kusaka/pit-in-template) |
 
-速さは AI に任せます。それでも、決められた場所では必ず人が触ります。ピットイン方式が定めているのは、その場所と、そこに立つ人です。
+速さは AI に任せます。それでも、周回ごとに人が触り、区切りごとに分かっていない所を洗い出して決めます。ピットイン方式が定めているのは、その場面と、そこに立つ人です。
 
 ドキュメントは CC-BY-4.0、コードは MIT で公開しています。意見と反論は、標準のリポジトリ(process-compass)の Issues で受け付けています。

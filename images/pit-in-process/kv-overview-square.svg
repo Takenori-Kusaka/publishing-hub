@@ -75,9 +75,10 @@
 
   <!-- 一文の要約 -->
   <text font-family="{{font.heading}}" font-weight="700" font-size="34" fill="{{color.ink.900}}" text-anchor="middle">
-    <tspan x="540" y="918">マシンは人間より速い。</tspan>
-    <tspan x="540" y="968">それでも、決められた場所では必ず人間が触る。</tspan>
+    <tspan x="540" y="908">マシンは人間より速い。</tspan>
+    <tspan x="540" y="952">それでも、周回ごとに人が触り、</tspan>
+    <tspan x="540" y="996">区切りごとに分かっていない所を洗い出して決める。</tspan>
   </text>
-  <text x="540" y="1012" font-family="{{font.body}}" font-size="22" fill="{{color.ink.600}}" text-anchor="middle" data-tier="secondary">速いループは AI と機械が回す。ループの中で人が触るのは、この 2 か所。</text>
-  <text x="540" y="1050" font-family="{{font.code}}" font-size="18" fill="{{color.ink.500}}" text-anchor="middle" data-tier="secondary">process-compass / PIT-IN</text>
+  <text x="540" y="1034" font-family="{{font.body}}" font-size="22" fill="{{color.ink.600}}" text-anchor="middle" data-tier="secondary">速いループは AI と機械が回す。ループの中で人が触るのは、この 2 か所。</text>
+  <text x="540" y="1064" font-family="{{font.code}}" font-size="18" fill="{{color.ink.500}}" text-anchor="middle" data-tier="secondary">process-compass / PIT-IN</text>
 </svg>

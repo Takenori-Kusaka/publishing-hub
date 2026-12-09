@@ -1,7 +1,7 @@
 {
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/pit-in-process/kv-overview-square.svg",
-  "sourceSha256": "6d208ec78f2d79b5195d3ef37eb0963848f4a364d0d8f2f13466757c4c3f9d9a",
+  "sourceSha256": "2495732f7783fdbb3b1bc6103edd275b50f47ccf61479500e02e0f3c52de6cab",
   "tokensSha256": "88db017b8e185fc844798c30fbd7c099d3e64104a4a61157e1aff958551b47e8",
   "renderer": {
     "brand": "@kusaka/brand@0.1.0",
@@ -26,7 +26,7 @@
   "output": {
     "width": 2160,
     "height": 2160,
-    "sha256": "7d676c138d4db6325fde8a6e2e764a6854c6f670fbf48433f03cd5fc3945dff9"
+    "sha256": "418882c9921ce34435b2566a2181d91e944dbef82baa52184bf25bd47c66bbe4"
   },
   "warnings": []
 }
