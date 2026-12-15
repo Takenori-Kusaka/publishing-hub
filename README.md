@@ -69,14 +69,13 @@ GitHub を「企画・原稿・自動検証・公開履歴」の信頼できる�
 │   ├── publishing-model.md     # 配信アーキテクチャモデル（ADR）
 │   ├── linting.md              # 媒体別 linter と検査機構の設計
 │   ├── ai-disclosure.md        # 生成AIの利用の開示（文言・置き場所・検査）
-│   ├── slides.md               # スライドの手順と規則（書き手・読者役の点検・照合・見た目の点検・題材の共通ファイルは slides-*.md）
+│   ├── slides.md               # スライドの、このリポジトリだけの決まり（作り方と道具の正本は kusaka-ai-skills のスキル slide-deck。写しは .claude/skills/slide-deck/）
 │   ├── social-editorial-guide.md # 媒体別SNS配信・編集ガイドライン
 │   ├── linkedin-setup.md       # LinkedIn API認証・トークン更新マニュアル
 │   └── bluesky-setup.md        # Blueskyアプリパスワード作成・失効マニュアル
 ├── images/                     # 画像アセット（/images/... で絶対パス参照）
 ├── scripts/                    # 検査・ビルド・配信スクリプト
 │   ├── lint/                   # 媒体別 linter（check-all / run-textlint / check-terms / check-zenn / check-qiita / check-note / check-variants）
-│   ├── slides/                 # スライドの組み立て・検査・メタ情報（build / check / text / meta、PowerPoint を使う qa.ps1 / export.ps1）
 │   └── social/                 # SNS原稿の検証・レンダリング・配信
 ├── test/                       # ユニットテスト（social / lint / derive / slides）
 └── social/                     # SNS配信・管理ルート

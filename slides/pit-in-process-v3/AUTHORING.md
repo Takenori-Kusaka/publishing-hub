@@ -1,6 +1,6 @@
 # 書き手への規則(pit-in-process-v3)
 
-共通の規則は `docs/slides-authoring.md`。この文書は、この題材だけの規則です。
+共通の規則は、スキル `slide-deck` の `.claude/skills/slide-deck/references/authoring.md`。この文書は、この題材だけの規則です。
 
 ## 読む順
 
@@ -9,7 +9,7 @@
 3. **お手本(オーナーが了承)**: `deck/m04.mjs` と画像 `.tmp/slides/pit-in-process-v3/qa/s017.png〜s031.png`(一覧は `.tmp/slides/pit-in-process-v3/contact-part4-1.png〜3.png`)。量・口調・図の使い方を揃える。要旨は `deck/m00.mjs`
 4. `plain-terms.md`
 5. 正本(場所と版は依頼文)。**担当の範囲の根拠は全文を読む**。`<!-- impl … -->` の注釈は読み飛ばす
-6. `docs/slides-authoring.md`、道具 `scripts/slides/lib.mjs`(L.content・L.T・L.box・L.note・L.arrow・L.table・L.divider)
+6. `.claude/skills/slide-deck/references/authoring.md`、道具 `.claude/skills/slide-deck/scripts/lib.mjs`(L.content・L.T・L.box・L.note・L.arrow・L.table・L.divider)
 
 ## この題材で守ること
 

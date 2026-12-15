@@ -3,10 +3,10 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ROOT, LAYOUT, AUTHOR_LINE, AI_DISCLOSURE, NOTE_KINDS, loadTokens, tokenHex, brandPalette, brandTheme, brandHexes, humanHexes, iconNames, noteKind, makeLib, checkCoverFigure, textLines } from '../../scripts/slides/lib.mjs';
-import { themeXml } from '../../scripts/slides/theme.mjs';
-import { renderText, pptxText } from '../../scripts/slides/text.mjs';
-import { findProblems, cli } from '../../scripts/slides/deck.mjs';
+import { ROOT, LAYOUT, AUTHOR_LINE, AI_DISCLOSURE, NOTE_KINDS, loadTokens, tokenHex, brandPalette, brandTheme, brandHexes, humanHexes, iconNames, noteKind, makeLib, checkCoverFigure, textLines } from '../../.claude/skills/slide-deck/scripts/lib.mjs';
+import { themeXml } from '../../.claude/skills/slide-deck/scripts/theme.mjs';
+import { renderText, pptxText } from '../../.claude/skills/slide-deck/scripts/text.mjs';
+import { findProblems, cli } from '../../.claude/skills/slide-deck/scripts/deck.mjs';
 
 const CONFIG = { title: 'テスト', footer: 'テスト｜フッター', refs: [{ key: 'std', label: '標準本文' }, { key: 'rec', label: '記録' }], stages: ['一', '二', '三'] };
 const lib = (config = CONFIG) => makeLib(config, { icons: false });
@@ -222,12 +222,20 @@ test('a deck builds to pptx without PowerPoint or icon rendering, and its text c
   fs.rmSync(path.dirname(file), { recursive: true, force: true });
 });
 
-test('the authoring guide quotes the same layout numbers as lib.mjs', () => {
-  const doc = fs.readFileSync(path.join(ROOT, 'docs/slides-authoring.md'), 'utf8');
-  for (const n of [LAYOUT.W, LAYOUT.H, LAYOUT.x, LAYOUT.w, LAYOUT.bodyTop, LAYOUT.bodyTopNoLead, LAYOUT.bodyBottom, LAYOUT.refsY, LAYOUT.titleMax, LAYOUT.leadMax, LAYOUT.minFont]) {
-    assert.ok(doc.includes(String(n)), `docs/slides-authoring.md does not mention ${n}`);
-  }
-  for (const k of Object.keys(NOTE_KINDS)) assert.ok(doc.includes(`\`${k}\``), `docs/slides-authoring.md does not list note kind ${k}`);
+test('the authoring reference lists every note kind of lib.mjs', () => {
+  const doc = fs.readFileSync(path.join(ROOT, '.claude/skills/slide-deck/references/authoring.md'), 'utf8');
+  for (const k of Object.keys(NOTE_KINDS)) assert.ok(doc.includes(`\`${k}\``), `references/authoring.md does not list note kind ${k}`);
+});
+
+test('the layout table of the authoring reference names only keys that LAYOUT has', () => {
+  // The reference keeps no numbers (they live in LAYOUT), so check the other way: a renamed or removed key leaves the table stale.
+  const doc = fs.readFileSync(path.join(ROOT, '.claude/skills/slide-deck/references/authoring.md'), 'utf8');
+  const section = doc.split(/^## 5\. /m)[1]?.split(/^## /m)[0] ?? '';
+  const lines = section.split('\n');
+  const rows = lines.slice(lines.findIndex((l) => l.startsWith('| ---')) + 1).filter((l) => l.startsWith('| `')); // body rows, not the header
+  assert.ok(rows.length > 0, 'references/authoring.md section 5 has no LAYOUT table');
+  const keys = rows.flatMap((l) => [...l.split('|')[1].matchAll(/`([A-Za-z]+)`/g)].map((m) => m[1]));
+  for (const k of keys) assert.ok(Object.hasOwn(LAYOUT, k), `references/authoring.md names LAYOUT.${k}, which lib.mjs does not have`);
 });
 
 test('cli parses flags, --key value and --key=value', () => {

@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT } from '../../scripts/slides/lib.mjs';
-import { sourceHash, listParts, listTopics, assertTopic } from '../../scripts/slides/deck.mjs';
-import { computed, compareMeta, mergeMeta, readMeta, tokensHash } from '../../scripts/slides/meta.mjs';
+import { ROOT } from '../../.claude/skills/slide-deck/scripts/lib.mjs';
+import { sourceHash, listParts, listTopics, assertTopic } from '../../.claude/skills/slide-deck/scripts/deck.mjs';
+import { computed, compareMeta, mergeMeta, readMeta, tokensHash } from '../../.claude/skills/slide-deck/scripts/meta.mjs';
 
 const CALC = { topic: 't', title: '題', slides: 10, parts: [{ file: 'deck/p00.mjs', section: 'Part 0', slides: 10 }], source: { sha256: 'a'.repeat(64), files: ['deck.json', 'deck/p00.mjs'] }, tokensSha256: 'b'.repeat(64) };
 const FULL = { canon: { name: '正本', commit: 'abc', confirmedAt: '2026-11-20' }, license: { attribution: '出典' } };
