@@ -20,3 +20,5 @@ social/posts/*.yaml text eol=lf
 *.woff binary
 *.woff2 binary
 *.pdf binary
+# スライドの pptx はコミットしない(.gitignore)。誤って入ったときに改行の変換で壊さないための指定
+*.pptx binary

@@ -1,0 +1,33 @@
+{
+  "//": "スライドの画像のうち、記事・SNS で使う数枚の記録。手で編集しない。scripts/slides/pick.mjs が書く。sourceSha256 は書き出したときの原稿(slides/<題材>/meta.json の source.sha256)",
+  "topic": "pit-in-process",
+  "images": {
+    "s003.png": {
+      "slide": 3,
+      "part": "p00",
+      "title": "速い AI のループの中で、人が触るのは 2 か所",
+      "width": 1600,
+      "height": 900,
+      "sha256": "f5fc3c4bc00e284ab88ff82c517cc3364eef189a67431ed3f1e959da205b2a73",
+      "sourceSha256": "e6e73dc77f6a497ee33ba64dfbcfeb3bde67d5db215acf1f8d1148b9847e4732"
+    },
+    "s005.png": {
+      "slide": 5,
+      "part": "p00",
+      "title": "13 の Part は、ほぼ章の順。読者ごとに入口を選ぶ",
+      "width": 1600,
+      "height": 900,
+      "sha256": "a3fe486435a61f769f386bb0cfd6aef24cafcd925179ce3093d788c38ba2dc96",
+      "sourceSha256": "e6e73dc77f6a497ee33ba64dfbcfeb3bde67d5db215acf1f8d1148b9847e4732"
+    },
+    "s073.png": {
+      "slide": 73,
+      "part": "p05",
+      "title": "8 つのゲートの判定者・期限と、前のゲートとのつながり",
+      "width": 1600,
+      "height": 900,
+      "sha256": "ac9c6a3be4eb0a71f03014d4a24e54c017e2a26442775596d3013aacf1c9304d",
+      "sourceSha256": "e6e73dc77f6a497ee33ba64dfbcfeb3bde67d5db215acf1f8d1148b9847e4732"
+    }
+  }
+}

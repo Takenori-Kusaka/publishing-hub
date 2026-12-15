@@ -2,9 +2,9 @@
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/ai-transformation-blueprint/31-agent-adoption-stages.svg",
   "sourceSha256": "b4fe76b33ab85a9776fcaa069c7a12cb6c9bbfdeda21b440eedb9f5cea712636",
-  "tokensSha256": "88db017b8e185fc844798c30fbd7c099d3e64104a4a61157e1aff958551b47e8",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
-    "brand": "@kusaka/brand@0.1.0",
+    "brand": "@kusaka/brand@0.2.0",
     "rasterizer": "@resvg/resvg-js@2.6.2"
   },
   "fonts": [

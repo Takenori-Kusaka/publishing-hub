@@ -1,0 +1,16 @@
+{
+  "//": "題材ごとの設定。scripts/slides/lib.mjs が読む。書式は docs/slides.md 4 章。枚数やハッシュなどのメタ情報は meta.json(npm run slides:meta が書く)",
+  "title": "ピットイン方式",
+  "subtitle": "AI協調型ソフトウェア開発プロセス標準の全体を、章ごとにたどる",
+  "subject": "Process Compass の標準本文(本文 8 章と附属書 9 編)の付録。規定の文は正本にあります",
+  "footer": "ピットイン方式｜標準本文の付録(作業中の版・未発行、コミット 9b6bc67、2026-11-20 時点)",
+  "refs": [
+    { "key": "std", "label": "標準本文" },
+    { "key": "annex", "label": "附属書・手引き" },
+    { "key": "rec", "label": "記録" }
+  ],
+  "//refs": "根拠の行のラベル。std = 標準本文の章・節、annex = 附属書と手引きのページ、rec = ADR・暫定の印の台帳(EV-NNNN)・出典カード(SRC-NNNN)",
+  "stages": null,
+  "//stages": "パンくず。定義しないので出ない。全体の中の位置は、扉と tag(例: 第 4 章)で示す",
+  "titleMax": 34
+}

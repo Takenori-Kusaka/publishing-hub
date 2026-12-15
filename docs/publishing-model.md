@@ -85,7 +85,7 @@ Approved / Revised (2026-09-12)
    - 同期の前に Qiita プロファイルの校正、レシピ要件、正本への導線と重複率、複数称の検査を通す。検査に落ちた記事は同期されない。
    - 同期は公式の Qiita CLI で行い、同期で付いた `id` と `updated_at` は `scripts/qiita-commit-sync.mjs` が `main` の最新に載せ直して書き戻す。同期のあいだに `main` が進んで push が拒まれたら、読み直して載せ直す。押し込むのは `platforms/qiita/**` だけ。
 4. **検査レポート (`validate.yml`):**
-   - `npm run check` の 12 段階の結果を `.tmp/lint/report.md` にまとめ、Step Summary と Artifact に出す。
+   - `npm run check` の 15 段階の結果を `.tmp/lint/report.md` にまとめ、Step Summary と Artifact に出す。
 5. **SNS はマージで即時に投稿する (`social-publish.yml`):**
    - `social-publish` は、`social/posts/*.yaml` が変わった `main` への push（マージ）で動き、`main` の原稿から次の 4 つをすべて満たすものを 1 本投稿する（`scripts/social/due-posts.mjs`）。条件は「`status: ready`」「`campaign.expires_at` が現在時刻より後」「その媒体が `enabled: true`」「その媒体とその原稿に台帳の記録が 1 件も無い」の 4 つ。`campaign.publish_after` は投稿を止めない（2026-11-14 のオーナーの決定。予定日まで待たせる運用が、マージしたのに出ない事態を繰り返したため）。選ぶ順は `publish_after` の早いもの。対象が無ければ何もしない。
    - 毎日 09:00 JST の予定の定期実行も、同じ条件で 1 本投稿する。1 回のマージで 2 本以上が ready になったときの 2 本目以降は、ここで出る。

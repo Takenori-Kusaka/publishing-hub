@@ -1,0 +1,143 @@
+{
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
+  "topic": "pit-in-process-v2",
+  "title": "ピットイン方式の提案",
+  "status": "draft",
+  "slides": 253,
+  "parts": [
+    {
+      "file": "deck/m00.mjs",
+      "section": "本編 決裁のための説明",
+      "slides": 20
+    },
+    {
+      "file": "deck/p00.mjs",
+      "section": "Part 0 開く",
+      "slides": 5
+    },
+    {
+      "file": "deck/p01.mjs",
+      "section": "Part 1 なぜ今か",
+      "slides": 11
+    },
+    {
+      "file": "deck/p02.mjs",
+      "section": "Part 2 ピットイン方式を一言で",
+      "slides": 8
+    },
+    {
+      "file": "deck/p03.mjs",
+      "section": "Part 3 QA の仕事：変わらないこと、変わること",
+      "slides": 19
+    },
+    {
+      "file": "deck/p04.mjs",
+      "section": "Part 4 誰が何を決めるか",
+      "slides": 13
+    },
+    {
+      "file": "deck/p05.mjs",
+      "section": "Part 5 検証の仕組み：量に負けないレビュー",
+      "slides": 19
+    },
+    {
+      "file": "deck/p06.mjs",
+      "section": "Part 6 出荷判定と止める権限",
+      "slides": 18
+    },
+    {
+      "file": "deck/p07.mjs",
+      "section": "Part 7 保証の主張と開示",
+      "slides": 12
+    },
+    {
+      "file": "deck/p08.mjs",
+      "section": "Part 8 形骸化を防ぐ",
+      "slides": 13
+    },
+    {
+      "file": "deck/p09.mjs",
+      "section": "Part 9 記録と監査",
+      "slides": 16
+    },
+    {
+      "file": "deck/p10.mjs",
+      "section": "Part 10 例外・緊急時・AI が止まったとき",
+      "slides": 12
+    },
+    {
+      "file": "deck/p11.mjs",
+      "section": "Part 11 規模と対象に合わせる",
+      "slides": 11
+    },
+    {
+      "file": "deck/p12.mjs",
+      "section": "Part 12 導入の段取り",
+      "slides": 19
+    },
+    {
+      "file": "deck/p13.mjs",
+      "section": "Part 13 限界と未解決",
+      "slides": 11
+    },
+    {
+      "file": "deck/p14.mjs",
+      "section": "Part 14 よくある質問",
+      "slides": 27
+    },
+    {
+      "file": "deck/p15.mjs",
+      "section": "Part 15 提案にそのまま使うページ",
+      "slides": 19
+    }
+  ],
+  "source": {
+    "sha256": "e894d7bf9dcf7265f75430c2f0c9cb7efe4ca7e541fc5f2db52d386f9f838e12",
+    "files": [
+      "deck.json",
+      "deck/m00.mjs",
+      "deck/p00.mjs",
+      "deck/p01.mjs",
+      "deck/p02.mjs",
+      "deck/p03.mjs",
+      "deck/p04.mjs",
+      "deck/p05.mjs",
+      "deck/p06.mjs",
+      "deck/p07.mjs",
+      "deck/p08.mjs",
+      "deck/p09.mjs",
+      "deck/p10.mjs",
+      "deck/p11.mjs",
+      "deck/p12.mjs",
+      "deck/p13.mjs",
+      "deck/p14.mjs",
+      "deck/p15.mjs"
+    ]
+  },
+  "tokensSha256": "b93cbe81cd66a26a592f8650cfdbae3c4137f39adf016fac00c2aeb6fb7b7c4e",
+  "canon": {
+    "name": "",
+    "repository": "",
+    "path": "",
+    "commit": "",
+    "version": "",
+    "confirmedAt": ""
+  },
+  "license": {
+    "canon": "",
+    "attribution": "",
+    "changes": ""
+  },
+  "docswell": {
+    "url": null,
+    "id": null,
+    "publishedAt": null,
+    "replacedAt": null
+  },
+  "export": {
+    "at": null,
+    "sourceSha256": null,
+    "slides": null,
+    "pdfSha256": null
+  }
+}

@@ -9,7 +9,8 @@
 #
 # 検査の内訳(npm run check = scripts/lint/check-all.mjs):
 #   媒体別 textlint / 本の構成 / 図 / 日本語 / 章リンク / 用語統一 /
-#   Zenn 正本の構造 / Qiita・note バリアントの構造 / 媒体間の非対称 / SNS 原稿
+#   Zenn 正本の構造 / Qiita・note バリアントの構造 / 媒体間の非対称 / SNS 原稿 /
+#   スライド(付録)の原稿 / 公開前の査読の記録 / ブランドの複製
 # 詳細は docs/linting.md
 
 name: validate

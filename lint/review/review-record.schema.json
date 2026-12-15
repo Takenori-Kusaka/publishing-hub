@@ -13,6 +13,7 @@
         "path": { "type": "string" },
         "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "正規化後の原稿のハッシュ(scripts/lint/check-review.mjs --hash <path> で出す)" },
         "reviewed_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "査読が読んだ版のコミット(下書きを先にコミットしたとき)。引用の実在(R3)をこの版とも照合する" },
+        "rereviewed_commits": { "type": "array", "items": { "type": "string", "pattern": "^[0-9a-f]{40}$" }, "description": "追加の照合で査読が読み直した版のコミット(直した後の差分を照合し直したとき)。引用の実在(R3)をこれらの版とも照合する" },
         "reviewed_snapshot": { "type": "string", "description": "査読が読んだ版の本文の写し(docs/records/reviews/<id>/<sha7>.txt。scripts/review/pack.mjs が書く)。引用の実在(R3)をこの写しとも照合する" },
         "medium": { "enum": ["zenn", "qiita", "note", "social"] },
         "terms": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "何の話かを示す語。読者役の答え(subject_identified)に 1 つは含まれること" }

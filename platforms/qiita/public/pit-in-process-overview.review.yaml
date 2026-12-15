@@ -1,28 +1,28 @@
-# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
-# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
 schema: review-record/1
 subject:
   path: platforms/qiita/public/pit-in-process-overview.md
-  sha256: e4afebb8da9d7320ec0b3c62b47e315c0c1c4b1c735a9c9d8ff587986aa5357e
-  reviewed_commit: 776a7bfe7c851725e5ab953419bf5aa43c17c20e
-  reviewed_snapshot: docs/records/reviews/qiita--pit-in-process-overview/e4afebb.txt
+  sha256: e49f1c0b3551913b29b6c5c8a64bb43ee4230efc2d9c9e70d447347ce8873480
+  reviewed_commit: e9fb837f55b96e9793988bac73107306557a0bde
+  reviewed_snapshot: docs/records/reviews/qiita--pit-in-process-overview/e49f1c0.txt
   medium: qiita
   terms:
     - ピットイン方式
     - pit-in-template
     - ブランチ保護
     - 開発プロセス
+  rereviewed_commits:
+    - 6129b42a97ecf41007ab09b6c3dff0150466e498
 canonical:
   - path: articles/pit-in-process-overview.md
-    sha256: 0283541c5972a673721843e79daaf4e367d1f30c8b5207195bb4927ece27f289
+    sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
   - path: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/gate-criteria.md
   - path: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/roles-responsibilities.md
   - path: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
 reviewer:
   kind: agent
-  fact_session_id: fact-zenn-20261112-320
-  cold_session_id: cold-qiita-20261012-02
-  writer_session_id: writer-claude-038c4622-20261012
+  fact_session_id: fact-qiita-20261126-6b040bda
+  cold_session_id: cold-qiita-20261126-6b040bda
+  writer_session_id: writer-art-pitin-20261126
   allowed_inputs:
     fact:
       - subject
@@ -35,9 +35,9 @@ reviewer:
       - subject_body_only
   persona_cold: 検索から来た実務 3〜5 年の技術者。AI エージェントに実装させているリポジトリでブランチ保護を設定したい
 premortem: |
-  (1) 「/process-init を使わずに、ルールセットとワークフローだけをそのまま使える」と読んだ読者が、構成が未設定のまま gate-g5 を必須チェックにし、検査を実施しない合格(警告つきの exit 0)で変更を入れてしまう。記事の約束「自動検証を通らない変更は入らない」と逆の結果になる。
-  (2) アダプタの種類と、ルールセットが選ばれる条件を、テンプレートの実物より狭く書いたために、読者が実際に見る画面(選択肢 5 つ、regulated.json の条件 3 つ)と食い違う。
-  (3) GitHub Docs の記述(最後の push の承認、アンカーつきのリンク)が、リンク先の版と合わなくなる。指示した人の承認が「マージの時点で止まる」と誤読される。
+  (1) 記事は標準の内容を「コミット 9b6bc67、2026-11-20 時点」と版を明記したが、テンプレートの抜粋(team.json、gate-g5.yml)とアダプタ・ルールセットの説明は 2026-10 の実物のまま。テンプレートの main(85ae3d2、2026-11-12)では必須チェックが gate-g5 と gate-g5-base の 2 つになり、gate-g5.yml から push.branches が消えた。「逐語で抜粋」と書いたコードが実物と合わず、訂正になる。
+  (2) 落とし穴の「main 以外なら gate-g5.yml の push.branches を改める」を読んだ読者が、強制層のファイルを不要に書き換えて AI 維持管理者の承認を要する PR を作る、または該当の行が見つからず手順で止まる。
+  (3) 今回足した「1名の体制で述べられるのは「適用の表明」まで」が、Qiita の本文では定義されない語のまま残り、G-6 を外部の確認者で満たせば適合と言えると誤読される(正本は FAQ で定義し、理由として離脱を挙げる)。
 fact_review:
   claims:
     - id: C01
@@ -46,524 +46,537 @@ fact_review:
       source: articles/pit-in-process-overview.md
       source_quote: 1つの開発サイクルには、8つの工程ゲートを置きます。
       severity: 任意
-      reason: 概要記事と一致。
-      rule: AGENTS-2
+      reason: 正本と一致。
+      rule: AGENTS-2.3-2
     - id: C02
       quote: 規模の大きな差分を1行ずつ確認する作業は、時間の制約のもとで、実質的な承認操作へ縮退します。
       status: supported
       source: articles/pit-in-process-overview.md
       source_quote: 規模の大きな差分を1行ずつ確認する作業は、時間の制約のもとで、実質的な承認操作へ縮退します。
       severity: 任意
-      reason: 概要記事と逐語で一致。
-      rule: AGENTS-2
+      reason: 逐語で一致。正本は改訂でこの文の出所を附属書E(参考)に帰属させたが、Qiita は出所を書いておらず矛盾しない。
+      rule: AGENTS-2.3-2
     - id: C03
-      quote: 指示ファイルの遵守は保証されないためです。
+      quote: この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase5-implementation/stacked-pr.md
-      source_quote: 強制層へ降ろす項目を指示ファイルにのみ書いてはなりません。指示ファイルの遵守は保証されません
+      source: articles/pit-in-process-overview.md
+      source_quote: この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。
       severity: 任意
-      reason: 標準本文(第3章 3.11.3 を引く箇所)と一致。
-      rule: AGENTS-2
+      reason: 逐語で一致。ただしこの版の明記はテンプレートの記述に及ばない(F01)。
+      rule: AGENTS-2.3-2
     - id: C04
-      quote: GitHub では、ブランチ保護規則とリポジトリルールセットのどちらでもブランチを保護できます
+      quote: 標準本文の章ごとの付録スライド(171枚)
       status: supported
-      source: https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
-      source_quote: ルールセットとブランチ保護規則の両方で、リポジトリ内のブランチを保護できます。
+      source: articles/pit-in-process-overview.md
+      source_quote: 標準本文(本文8章と附属書9編)の章ごとに、171枚のスライドを用意しました。
       severity: 任意
-      reason: WebFetch(2026-10-12)でリンク先に同趣旨の文を確認した。source_quote
-        は要約モデル経由の取得で、逐語であることは保証できない(not_checked 参照)。
-      rule: AGENTS-2
+      reason: 枚数と対象が一致。リンク先の URL も正本の埋め込みと同じ。
+      rule: AGENTS-2.3-2
     - id: C05
-      quote: これが `true` でないと、承認を得たあとに作成者が push して内容を変えられます。
+      quote: 違反を許容できない規則を、AI への指示ファイルだけに置かず、権限設定・実行前フック・CI の必須検査に置きます。
       status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
-      source_quote: "`require_last_push_approval: true` が要点です。これがないと、承認を得たあとに自分で push
-        して内容を変えられます。"
+      source: articles/pit-in-process-overview.md
+      source_quote: 違反を許容できない規則を、AI への指示ファイル(誘導層)だけに置かない。権限設定・実行前フック・CI の必須検査(強制層)に置く。指示ファイルの遵守は保証されないため
       severity: 任意
-      reason: テンプレートの説明と一致。
-      rule: AGENTS-2
+      reason: 改訂後の正本の FAQ と一致(括弧の層の名だけ落としている)。旧版の「実行環境の設定に置く」からの追随も正しい。
+      rule: AGENTS-2.3-2
     - id: C06
-      quote: 最後の push を行った人以外の承認が要るようになります。
-      status: supported
-      source: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
-      source_quote: Require approval from someone other than the last person to push
-      severity: 任意
-      reason: "英語版のページで、最後に push した人以外の承認を要する旨の項目を WebFetch で確認した。日本語版では当該の説明文とアンカー
-        #require-a-pull-request-before-merging の実在を確かめられなかった(not_checked
-        参照)。source_quote は要約モデル経由。"
-      rule: AGENTS-2
-    - id: C07
       quote: テンプレートは集約ジョブ `gate-g5` の1つだけを必須にします。
-      status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/workflows/gate-g5.yml
-      source_quote: "# 集約ジョブ1つを必須にすることで、検査を足しても保護設定を変えずに済みます。"
-      severity: 任意
-      reason: ワークフロー冒頭のコメント、team.json の required_status_checks と一致。
-      rule: AGENTS-2
-    - id: C08
-      quote: 実際に走るテスト・静的解析・ライセンス検査のコマンドは、言語ごとのアダプタ(`adapters/<stack>.json`。node /
-        python / go / none の4種)から差し込みます。
-      status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: 同梱するアダプタは `node` / `python` / `go` / `none` の4種です。プロセスの骨格が言語に汚染されません。
-      severity: 直す
-      reason: README の文とは一致する。ただしテンプレートの実物は adapters/ に 5 ファイル(undetermined.json
-        を含む)を持ち、/process-init も 5 つから選ばせる。「4種」と断定すると、読者が見る選択肢と食い違う(C12・F02)。
-      rule: AGENTS-2
-    - id: C09
-      quote: テンプレートのスキル(`/process-init`、`/pit`)は Claude Code 用です。
-      status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/process.config.json
-      source_quote: 未設定です。Claude Code で /process-init を実行すると、このファイルと
-        PROCESS-PROFILE.md が生成されます。
-      severity: 任意
-      reason: スキルは .claude/skills/ 配下にあり、README も Claude Code で開く手順を書く。
-      rule: AGENTS-2
-    - id: C10
-      quote: 別のエージェントや手作業で進める場合は、手順3と手順4のルールセットとワークフローをそのまま使えます。
       status: contradicts
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/workflows/gate-g5.yml
-      source_quote: echo "::warning::プロセス構成が未設定のため、検査を実施していません。/process-init を実行してください"
-      severity: 止める
-      reason: 正本に無い主張で、実物の挙動とも合わない。/process-init を経ない状態では process.config.json の
-        configured が false のままで、test・static-analysis などのジョブは実行されず、集約ジョブ gate-g5
-        は警告を出して exit 0 で合格する。このまま checks-only.json や team.json
-        を適用すると、検査を実施していない変更が必須チェックを通る。README
-        は構成の手編集も禁じている(「`process.config.json` を手で編集しないでください」)。別のエージェント向けの入口は
-        AGENTS.md(node scripts/gate/next.mjs
-        を実行)であり、「そのまま使える」とは書いていない。文を削るか、「構成の生成(scripts/init/generate-profile.mjs)を済ませないと
-        G-5 は検査を実施しない」ことを明記する。
-      rule: AGENTS-2
-    - id: C11
-      quote: GitHub の **Use this template** から新しいリポジトリを作り、手元へ clone します。
-      status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: 1. GitHub 上部の **Use this template** から新しいリポジトリを作り、手元へ clone する
-      severity: 任意
-      reason: README の手順1と一致。
-      rule: AGENTS-2
-    - id: C12
-      quote: 人数・事業の段階・品質要求・最悪の場合の帰結・開発形態などの設問と、使う言語のアダプタ(node / python / go /
-        none)を聞かれます。
-      status: contradicts
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.claude/skills/process-init/SKILL.md
-      source_quote: "| `undetermined` | まだ決まっていない。S0 探索の完了(SG-0)までに確定させる |"
-      severity: 直す
-      reason: 設問の内容(人数・段階・品質要求・最悪の場合の帰結・開発形態)は SKILL.md の 8 問と合う。アダプタの選択肢は、実物では node /
-        python / go / none / undetermined の 5 つ。括弧内を 4
-        つで閉じると、実際の画面と食い違う。「など」を付けるか undetermined を足す。
-      rule: AGENTS-2
-    - id: C13
-      quote: 回答から、`process.config.json`(機械が読む構成)と `PROCESS-PROFILE.md`(人が読む構成書)を生成します。
-      status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: "| `process.config.json` | 機械が読む構成。CI とスキルが参照する |"
-      severity: 任意
-      reason: README の「生成されるもの」の表と一致。
-      rule: AGENTS-2
-    - id: C14
-      quote: あわせて、有効なゲートだけを残したワークフローと、構成に応じたルールセットも `.github/` に生成されます。
-      status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: "| `.github/workflows/` | 有効なゲートだけが残る |"
-      severity: 任意
-      reason: README の表(「`.github/rulesets/` | 規模に応じたブランチ保護」)に沿う。ルールセットの JSON 3
-        本は同梱済みの静的ファイルで、生成スクリプトは構成の ruleset 欄で指すだけである点は、README
-        の表現に従ったものとして通す。ワークフローが実際に削られるかは生成スクリプトで確かめていない(not_checked)。
-      rule: AGENTS-2
-    - id: C15
-      quote: 独立レビュー(G-6)を適用し、規制業・安全重要度 CL2 以上でない構成で選ばれるルールセットは次のとおりです(`team.json`)。
-      status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
-      source_quote: "| `regulated.json` | 独立レビュー(G-6)を適用する構成のうち、規制業、安全重要度 CL2
-        以上、またはレビュア2名を要する構成 | 2 | 必須 |"
-      severity: 直す
-      reason: 大筋は合う。ただし regulated.json へ分かれる条件は 3 つあり、原稿は「レビュア2名を要する構成」を落としている。条件を書くなら
-        3 つとも書くか、「regulated.json が選ばれる構成を除き」とする。
-      rule: AGENTS-2
-    - id: C16
-      quote: '        "require_last_push_approval": true,'
-      status: supported
+      source_quote: "既定ブランチの 4 本は、必須チェックに `gate-g5` と `gate-g5-base` の 2 つを置きます(process-compass #371 / ADR-0115)。"
+      severity: 止める
+      reason: テンプレートの main(85ae3d2、2026-11-12)では、team.json・safety.json・regulated.json・checks-only.json のすべてが gate-g5 と gate-g5-base の 2 つを必須にする。gate-g5.yml 冒頭のコメント(「集約ジョブ1つを必須にすることで」)は残っており、テンプレート側も内部で食い違う。節の見出し「必須チェックを1つに集約する」も含めて直すか、記事が述べるテンプレートの版を明記する。
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: '"required_status_checks": [{ "context": "gate-g5" }]'
+      status: contradicts
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/team.json
-      source_quote: '        "require_last_push_approval": true,'
-      severity: 任意
-      reason: team.json のコードブロック全 30 行を実物と行単位で突き合わせ、逐語で一致した(先頭の URL コメント行だけが原稿側の追加)。
-      rule: AGENTS-2
-    - id: C17
+      source_quote: '"required_status_checks": [{ "context": "gate-g5" }, { "context": "gate-g5-base" }]'
+      severity: 止める
+      reason: 原稿は「テンプレートの実装から逐語で抜粋しています」と書くが、team.json の 29 行を main と行単位で突き合わせると、この 1 行が違う(ほかの 28 行は一致)。引用の改変に当たる。コードブロックを実物に合わせる。
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: README が挙げるアダプタは node / python / go / none の4種です。スタックが未定のあいだは `undetermined` を選べます。
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: 同梱するアダプタは `node` / `python` / `python-poetry` / `python-uv` / `go` / `none` / `undetermined` の7種です。
+      severity: 直す
+      reason: 前回の採否(C08)が根拠にした README の「4種」は、main では「7種」に変わった。adapters/ も 7 ファイル。手順2の括弧「(node / python / go / none。未定なら undetermined)」も同じく古い(.claude/skills/process-init/SKILL.md の選択肢に python-poetry と python-uv がある)。
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 規制業、安全重要度(最悪の故障の帰結で決める区分)が CL2 以上、またはレビュア2名を要する構成では、別の `regulated.json` が選ばれます。
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: "| `regulated.json` | 独立レビュー(G-6)を適用する構成のうち、承認者2名を要する構成(規制業、安全重要度 CL3) | 2 | 必須 |"
+      severity: 直す
+      reason: main では safety.json が加わり、CL2 で承認者1名の構成は safety.json、規制業と CL3 は regulated.json に分かれる(同ファイル「`safety.json` | 独立レビュー(G-6)を適用する構成のうち、安全重要度 CL2 で、承認者が1名の構成」)。CL2 の読者は誤ったファイル名と承認数を想定する。
+      rule: AGENTS-2.3-2
+    - id: C10
       quote: 1〜2名で確認者がいない構成では、承認を強制しない `checks-only.json` が選ばれます。
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: "| それ以外(1〜2名で確認者がいない構成など) | `checks-only.json` | 必須チェック gate-g5
-        だけ。承認は強制しない |"
+      source_quote: "| それ以外(1〜2名で確認者がいない構成など) | `checks-only.json` | 必須チェック gate-g5 だけ。承認は強制しない |"
       severity: 任意
-      reason: README と一致。checks-only.json
-        は、独立レビューを簡略化する構成・適用しない構成でも使われる(rulesets/README.md)。原稿は 1 例として書いており矛盾しない。
-      rule: AGENTS-2
-    - id: C18
+      reason: README の表と一致。checks-only.json の実物は gate-g5-base も必須にしており、README の「gate-g5 だけ」と食い違う(C06 と同じ、テンプレート側の不整合)。
+      rule: AGENTS-2.3-2
+    - id: C11
       quote: 初期化の出力に、適用するルールセットのコマンドが出ます。適用は人が行います(エージェントは実行しません)。
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
       source_quote: 初期化の出力に、適用するルールセットのコマンドが出ます。**適用は人が行います**(エージェントは実行しません)。
       severity: 任意
-      reason: README と一致(強調記号を除く)。
-      rule: AGENTS-2
-    - id: C19
-      quote: gh api repos/{owner}/{repo}/rulesets --input
-        .github/rulesets/checks-only.json
+      reason: 強調記号を除き一致。
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only.json
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: gh api repos/{owner}/{repo}/rulesets --input
-        .github/rulesets/checks-only.json
+      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only.json
       severity: 任意
-      reason: README の例と逐語で一致。
-      rule: AGENTS-2
-    - id: C20
+      reason: 逐語で一致。main の README は続けて records.json(記録用ブランチ)の適用とスカッシュの設定のコマンドを足しているが、原稿は触れていない(F03)。
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: README は、このファイルを手で編集しないよう求めています。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: "**`process.config.json` を手で編集しないでください**。"
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 構成が未設定のあいだ、`gate-g5` は検査を実施しないまま合格を返します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/workflows/gate-g5.yml
+      source_quote: echo "::warning::プロセス構成が未設定のため、検査を実施していません。/process-init を実行してください"
+      severity: 任意
+      reason: main の gate-g5 ジョブでも、未設定の分岐は警告を出して通過する。
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: "branches: [main]"
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/workflows/gate-g5.yml
+      source_quote: "# このファイルに push を書かない理由: on.push.branches は式を評価しない(既定ブランチの名を実行時に読めない)。"
+      severity: 止める
+      reason: "gate-g5.yml の抜粋は「# ...」で省略を示しているが、残した行のうち「push: / branches: [main]」と「既定ブランチの名前が main でない場合は、ここを改める」のコメントは main に無い。on は pull_request・workflow_call・workflow_dispatch で、既定ブランチへの push は gate-g5-push.yml が workflow_call で呼ぶ。config ジョブにも setup-node の手順が加わった。抜粋を実物に合わせる。"
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: "`main` 以外を既定ブランチにしている場合は、`gate-g5.yml` の `push.branches` を改めます。"
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/workflows/gate-g5-push.yml
+      source_quote: "# 既定ブランチの名に依らずに動かすため、push の絞りはすべてのブランチ('**')とし、ジョブの条件で既定ブランチに限る。"
+      severity: 止める
+      reason: main では既定ブランチの名を書き換える必要が無い。この手順に従うと、該当の行が無いか、強制層のファイルを不要に変える PR(AI 維持管理者の承認を要する)になる。落とし穴の 3 つ目を削るか、版を限定する。
+      rule: AGENTS-2.3-2
+    - id: C17
       quote: echo "::notice::プロセス構成が未設定です。/process-init を実行するまで G-5 の検査は実施しません"
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/workflows/gate-g5.yml
       source_quote: echo "::notice::プロセス構成が未設定です。/process-init を実行するまで G-5 の検査は実施しません"
       severity: 任意
-      reason: gate-g5.yml の抜粋(name から config
-        ジョブの末尾まで)を実物と突き合わせた。残した行は逐語で一致し、落とした箇所(冒頭のコメント、pull_request と push と
-        permissions のコメント)はすべて「# ...」で示されている。
-      rule: AGENTS-2
+      reason: この行は main でも逐語で残る。抜粋全体の不一致は C15。
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: "`none` を選んでテストのコマンドを空のままにすると G-5 は失敗します。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/adapters/none.json
+      source_quote: テストのコマンドが空のあいだ G-5 は失敗します(他の検査は未実施として証跡へ残り、通過します)。
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: あわせて、有効なゲートだけを残したワークフローと、構成に応じたルールセットも `.github/` に生成されます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: "| `.github/workflows/` | 有効なゲートだけが残る |"
+      severity: 任意
+      reason: README の表に沿う。生成スクリプトが実際に削るかは実行していない(not_checked)。
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: テンプレートはこの構成に対して承認を強制しない `checks-only.json` を提示し、G-6 を省略ではなく「未達」として、構成書と `/pit` の出力に表示し続けます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: 置けない場合、このテンプレートは G-6 を**省略(`omitted`)ではなく未達(`unmet`)**として扱います。
+      severity: 任意
+      reason: main の README と一致。
+      rule: AGENTS-2.3-2
     - id: C21
-      quote: "`none` を選んで空のままにすると G-5 は失敗します。検査を実施していない状態を、通過した記録にしないためです。"
+      quote: 省略は適用しないと決めた状態、未達は目的を達成する構成を示せていない状態です。
       status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.claude/skills/process-init/SKILL.md
-      source_quote: 空のままでは G-5 が失敗します。検査を実施していない状態を通過した記録として残さないための設計です。
+      source: articles/pit-in-process-overview.md
+      source_quote: "| 省略(omitted) | 適用しないと決めた状態 |"
       severity: 任意
-      reason: SKILL.md と adapters/none.json の note に一致。失敗するのはテストのコマンドが空の場合である点は C28
-        を参照。
-      rule: AGENTS-2
+      reason: 改訂後の正本の表(未達の行「目的を達成する構成を示せていない状態」を含む)と一致。旧版の「規則により外した状態」からの追随も正しい。
+      rule: AGENTS-2.3-2
     - id: C22
-      quote: "`/pit` は、構成・判定記録・ブランチの状態から次の一手を出すコマンドです。"
+      quote: 外部の確認者を置いて G-6 を満たしても、1名の体制で述べられるのは「適用の表明」までです。
       status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: 以降も「`/pit` →
-        出力に従う」を繰り返します。次の一手は、構成・判定記録・機能仕様・ブランチの状態から機械が出します(`scripts/gate/next.mjs`)。AI
-        に判定させません。
+      source: articles/pit-in-process-overview.md
+      source_quote: 外部の確認者を置いて G-6 を満たしても、1名の体制で述べられるのは「適用の表明」までです(第11節)。
       severity: 任意
-      reason: README の列挙から「機能仕様」を落としているが、矛盾はしない。
-      rule: AGENTS-2
+      reason: 逐語で一致。ただし語の定義と理由を落としている(F02)。
+      rule: AGENTS-2.3-2
     - id: C23
-      quote: 人の判断を要する段階(ゲートの判定、受入基準(仕様の合格条件)へ戻る判断、出荷の実行など)では、AI
-        は先へ進まず、待つ役割(席)を示して止まります。
-      status: supported
-      source: articles/pit-in-process-overview.md
-      source_quote: 回答から、あなたの状況に合ったプロセス構成が生成されます。人の判断を要する段階では、AI は先へ進まず、待つ席を示して止まります。
-      severity: 任意
-      reason: 概要記事と一致。括弧内の例は README
-        の列挙(ゲートの判定、席の責任者の任免、受入基準へ戻る判断、出荷の実行)の部分集合で、「など」で閉じている。
-      rule: AGENTS-2
-    - id: C24
-      quote: 作成を指示した本人以外が確認する、という条件が1人では成立しないためです。
-      status: supported
-      source: articles/pit-in-process-overview.md
-      source_quote: 1人と AI だけでは、独立レビュー(G-6)を埋められません。G-6
-        の判定基準のうち、「作成を指示した本人でない」の1項目が、1人では成立しないためです。
-      severity: 任意
-      reason: 概要記事 第9節と一致。
-      rule: AGENTS-2
-    - id: C25
-      quote: テンプレートはこの構成に対して承認を強制しない `checks-only.json` を提示し、G-6 を省略ではなく「未達」として、構成書と
-        `/pit` の出力に表示し続けます。
-      status: supported
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: 置けない場合、このテンプレートは G-6
-        を**省略(`omitted`)ではなく未達(`unmet`)**として扱います。独立レビュアの席の責任者が、開発者の席の責任者と同一人物になった場合も、未達として反映します。
-      severity: 任意
-      reason: "構成書への常時表示は README(「未達は消えません。`PROCESS-PROFILE.md` の冒頭に常時表示され」)、/pit の出力は
-        scripts/gate/next.mjs の要約行(「未達: …」を構成の unmet から出す)で確かめた。"
-      rule: AGENTS-2
-    - id: C26
       quote: 作成者が AI や bot のとき、作成を指示した人は作成者ではありません。指示した人の承認は、ルールセットでは止まりません。
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/gate-criteria.md
-      source_quote: 変更の作成者が AI または bot
-        である場合、リポジトリの上では、作成を指示した者は作成者ではありません。ブランチ保護は、指示した者の承認を止めません。
+      source: articles/pit-in-process-overview.md
+      source_quote: ただし、AI に作成させた変更を、指示した本人が承認する形はブランチ保護を通ります。リポジトリの上では、指示した者は作成者ではないためです。
       severity: 任意
-      reason: 標準 第4章 G-6 と一致。
-      rule: AGENTS-2
-    - id: C27
-      quote: 標準では、出荷判定(G-7)のために証跡を集約する段階で、この承認を独立した確認に数えず差し戻します。
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C24
+      quote: G-6 を適用する体制では、記録の欠落として出荷判定(G-7)で差し戻します。
       status: supported
-      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/gate-criteria.md
-      source_quote: この承認を止めるのは、出荷の証跡の集約です。下表の条件2 で数えず、後掲 G-7 の基準5 で差し戻します。
-      severity: 直す
-      reason: 内容は標準と合う。ただし標準は「集約で数えない」と「G-7 の判定で差し戻す」を分けており、概要記事も 2
-        文に分けている。原稿は集約の段階で差し戻すように読める。あわせて、標準(git-strategy.md)は「集約は出荷の時点で働くため、マージの時点では止まらない」と明記する。落とし穴として書くなら、この一点を足すと誤読が減る。
-      rule: AGENTS-2
+      source: articles/pit-in-process-overview.md
+      source_quote: G-6 を適用する体制では、記録の欠落として出荷判定(G-7)で差し戻します。
+      severity: 任意
+      reason: 改訂後の正本と逐語で一致。
+      rule: AGENTS-2.3-2
+    - id: C25
+      quote: 証跡の集約は出荷の時点で働くため、マージの時点では止まりません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase5-implementation/git-strategy.md
+      source_quote: 集約は出荷の時点で働くため、マージの時点では止まらない
+      severity: 任意
+      reason: 標準本文(作業中の版 9b6bc67 の写しでも同じ箇所)と一致。
+      rule: AGENTS-2.3-2
+    - id: C26
+      quote: このファイルは強制層であり、変更には AI 維持管理者(AI への指示資産と実際の挙動の一致を検証する席)の承認を要します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/roles-responsibilities.md
+      source_quote: 指示資産の記述と実際の挙動の一致を検証できる
+      severity: 任意
+      reason: 括弧の言い換えは第3章の任命基準と合う。承認を要する点はテンプレート README(「ワークフローと判定のスクリプトは強制層です。変更は、AI 維持管理者の承認を要します」)と合う。ただしこの文が受ける手順そのものが古い(C16)。
+      rule: AGENTS-2.3-2
+    - id: C27
+      quote: 人の判断を要する段階(ゲートの判定、受入基準(仕様の合格条件)へ戻る判断、出荷の実行など)では、AI は先へ進まず、判定を待つ席(役割)を示して止まります。
+      status: supported
+      source: articles/pit-in-process-overview.md
+      source_quote: 人の判断を要する段階では、AI は先へ進まず、待つ席を示して止まります。
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
     - id: C28
-      quote: "| 検査を実施していない状態を通過にしない | アダプタが空なら G-5 が失敗する |"
-      status: contradicts
-      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/adapters/none.json
-      source_quote: テストのコマンドが空のあいだ G-5 は失敗します(他の検査は未実施として証跡へ残り、通過します)
-      severity: 直す
-      reason: 失敗するのはテストのコマンドが空の場合に限られる。静的解析・ライセンス検査などの任意の検査は、空でも「未実施」として証跡へ残り通過する(scripts/gate/adapter.mjs「任意の検査は空でも通す。必須の検査は空を許さない」)。構成が未設定のあいだも
-        gate-g5 は警告つきで合格する。「テストのコマンドが空なら G-5 が失敗する」と範囲を絞る。
-      rule: AGENTS-2
+      quote: 既定ブランチのルールセットが必須にするのは、`gate-g5` と `gate-g5-base` の2つです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: "既定ブランチの 4 本は、必須チェックに `gate-g5` と `gate-g5-base` の 2 つを置きます(process-compass #371 / ADR-0115)。"
+      severity: 任意
+      reason: 追加の照合(6129b42 をテンプレート d5d2d86 と照合)。C06 は直った。checks-only.json も同じ 2 つを必須にする。
+      rule: AGENTS-2.3-2
     - id: C29
-      quote: このファイルは強制層であり、変更には AI 維持管理者(強制層の設定を所有する席)の承認を要します。
+      quote: '"required_status_checks": [{ "context": "gate-g5" }, { "context": "gate-g5-base" }]'
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/team.json
+      source_quote: '"required_status_checks": [{ "context": "gate-g5" }, { "context": "gate-g5-base" }]'
+      severity: 任意
+      reason: 追加の照合。team.json のコードブロック全体を d5d2d86 の実物と diff し、一致した(先頭の URL コメント行だけが原稿側の追加。URL はコミットで固定)。C07 は直った。
+      rule: AGENTS-2.3-2
+    - id: C30
+      quote: "`gate-g5-base` は `pull_request_target` で動き、PR のコードを実行しない検査を、既定ブランチの判定のコードと構成で行います。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: "`gate-g5-base`(`gate-g5-base.yml`)は `pull_request_target` で動き、PR 単位の検査を既定ブランチの判定のコードと構成で行います。"
+      severity: 任意
+      reason: 追加の照合。「同じ PR で検査の定義を書き換えれば通ってしまう」も同じ README の gate-g5 の行と gate-g5.yml 冒頭のコメントに合う。
+      rule: AGENTS-2.3-2
+    - id: C31
+      quote: README が挙げるアダプタは `node` / `python` / `python-poetry` / `python-uv` / `go` / `none` / `undetermined` の7種です。
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: "- ワークフローと判定のスクリプトは強制層です。変更は、AI
-        維持管理者の承認を要します(`state:needs-platform`)。PR の先頭を checkout
-        する手順や、承認を付ける手順を足さないでください"
-      severity: 直す
-      reason: 承認を要する点は README と gate-g5.yml
-        のコメントに一致。括弧内の言い換え「強制層の設定を所有する席」は正本に無い。標準(roles-responsibilities.md)が
-        AI維持管理者の所有物とするのは「案件内のエージェント指示資産と、その一貫性・鮮度」。言い換えを標準の語へ寄せるか、括弧を外す(F03)。
-      rule: AGENTS-2
-    - id: C30
-      quote: ピットイン方式は、遵守が必須の規則を、AI への指示ファイルではなく実行環境の設定に置きます。
+      source_quote: 同梱するアダプタは `node` / `python` / `python-poetry` / `python-uv` / `go` / `none` / `undetermined` の7種です。
+      severity: 任意
+      reason: 追加の照合。C08 は直った(手順2の括弧の列挙も削られた)。
+      rule: AGENTS-2.3-2
+    - id: C32
+      quote: チーム規模・事業ステージ・品質要求・安全重要度・開発形態などを9問で聞かれます(1〜2名のときだけ聞く1問を含む)。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: チーム規模・事業ステージ・品質要求・安全重要度・開発形態などを9問で聞かれます(1〜2名のときだけ聞く1問を含む)。
+      severity: 任意
+      reason: 追加の照合。d5d2d86 の README と逐語で一致。
+      rule: AGENTS-2.3-2
+    - id: C33
+      quote: "| `regulated.json` | G-6 を適用する構成のうち、承認者2名を要する構成(規制業、安全重要度 CL3) | 2 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: "| `regulated.json` | 独立レビュー(G-6)を適用する構成のうち、承認者2名を要する構成(規制業、安全重要度 CL3) | 2 | 必須 |"
+      severity: 任意
+      reason: 追加の照合。表の 4 行(team 1、safety CL2 で 1、regulated 2、checks-only 強制しない)は rulesets/README.md の表と合う。C09 は直った。checks-only の行の「確認者のいない1〜2名の構成など」は、README の「独立レビュー(G-6)が未達・簡略化・適用しない構成」の例として「など」で開いている。
+      rule: AGENTS-2.3-2
+    - id: C34
+      quote: CL2 は適合性評価または第三者認証の対象になる区分、CL3 は死亡または重篤な傷害が起こりうる区分です。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/tailoring-guide.md
+      source_quote: "| CL3 | 生命重要 | 死亡または重篤な傷害が起こりうる | 車載制御、生命維持に関わる機器 |"
+      severity: 任意
+      reason: 追加の照合。標準 第8章(作業中の版 9b6bc67 の写し)の軸E の表。CL2 の行は「適合性評価または第三者認証の対象。危害は重篤ではない」。4段階(CL0〜CL3)も同じ表による。
+      rule: AGENTS-2.3-2
+    - id: C35
+      quote: "# push の契機はこのファイルに置かない。gate-g5-push.yml が、既定ブランチへの push に限ってこのファイルを呼ぶ(workflow_call)。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/workflows/gate-g5.yml
+      source_quote: "# push の契機はこのファイルに置かない。gate-g5-push.yml が、既定ブランチへの push に限ってこのファイルを呼ぶ(workflow_call)。"
+      severity: 任意
+      reason: 追加の照合。gate-g5.yml の抜粋を d5d2d86 の 15〜64 行と行単位で突き合わせた。残した行は逐語で一致し、落とした箇所(pull_request・push・permissions・setup-node の前のコメント)はすべて「# ...」で示されている。C15 は直った。
+      rule: AGENTS-2.3-2
+    - id: C36
+      quote: そのため、既定ブランチの名前に合わせてこのファイルを書き換える必要はありません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/workflows/gate-g5-push.yml
+      source_quote: "# 既定ブランチの名に依らずに動かすため、push の絞りはすべてのブランチ('**')とし、ジョブの条件で既定ブランチに限る。"
+      severity: 任意
+      reason: 追加の照合。落とし穴から push.branches の手順が削られた。C16 は直った。
+      rule: AGENTS-2.3-2
+    - id: C37
+      quote: テストのコマンドは空にできず、空なら G-5 は失敗します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/adapters/none.json
+      source_quote: テストのコマンドが空のあいだ G-5 は失敗します(他の検査は未実施として証跡へ残り、通過します)。
+      severity: 任意
+      reason: 追加の照合。scripts/gate/adapter.mjs の「必須の検査は空を許さない」とも合う。
+      rule: AGENTS-2.3-2
+    - id: C38
+      quote: README によれば、このとき G-5 が落ちた PR も入ります。テンプレートが代わりに行えるのは、出荷判定の証跡の集約で欠落として検出することだけです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: 使えない場合、G-5 が落ちた PR も、G-5 を経ない直接の push もマージを止められません。このテンプレートが代わりに行えるのは**事後の検出だけ**です。
+      severity: 任意
+      reason: 追加の照合。README は記録用ブランチも保護できない点を続けるが、原稿は触れていない(任意)。
+      rule: AGENTS-2.3-2
+    - id: C39
+      quote: テンプレートの記述と抜粋は、main のコミット d5d2d86(2026-11-26)時点のものです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: 同梱するアダプタは `node` / `python` / `python-poetry` / `python-uv` / `go` / `none` / `undetermined` の7種です。
+      severity: 任意
+      reason: 追加の照合。fetch した origin/main は d5d2d86(2026-11-26 14:58)。抜粋の URL もこのコミットで固定されている。F01 は直った。
+      rule: AGENTS-2.3-2
+    - id: C40
+      quote: 適用の表明は、標準を適用していると、未達のゲートや記録の欠落の件数を添えて述べることで、「要求事項を満たしている」という適合の主張より弱い言い方です。
       status: supported
       source: articles/pit-in-process-overview.md
-      source_quote: "- 遵守が必須の規則は、AI への指示ファイルではなく、実行環境の設定に置く。指示ファイルの遵守は保証されないため"
+      source_quote: 標準は、「適用の表明」(この標準を適用している)と「適合の主張」(要求事項を満たしている)を分けています。
       severity: 任意
-      reason: 概要記事と一致。
-      rule: AGENTS-2
-    - id: C90
-      quote: 標準は、この承認を独立した確認に数えません。出荷判定(G-7)で差し戻します。
+      reason: 追加の照合。F02 は直った(語の定義が入り、「確認者のいない1〜2名の体制」「1名の体制」と範囲を書き分けた)。「弱い言い方」は正本に無い評価の語だが、正本の「適合の主張は…が無い範囲に限ります」から導ける範囲。理由(列挙に無い離脱)は書いていない(任意)。
+      rule: AGENTS-2.3-2
+    - id: C41
+      quote: どの構成でも、AI に作らせた変更を指示した人が承認する形は、マージの時点では止まりません。
       status: supported
       source: articles/pit-in-process-overview.md
-      source_quote: そこで2つ目の層として、出荷の証跡を集約するときに、この承認を独立した確認に数えません。出荷判定(G-7)で差し戻します。
+      source_quote: リポジトリの設定だけでは、この形をマージの時点で止められない点に注意が要ります。
       severity: 任意
-      reason: 正本の改訂の範囲の外。
+      reason: 追加の照合。改訂後の正本と一致。
+      rule: AGENTS-2.3-2
+    - id: C42
+      quote: ピットイン方式は、工程に8つのゲート(G-1〜G-8。次の工程へ進めてよいかを判定する場)を置きます。
+      status: supported
+      source: articles/pit-in-process-overview.md
+      source_quote: ゲート(G-1〜G-8。次の工程へ進めてよいかを判定する8つの場。第4節)
+      severity: 任意
+      reason: 追加の照合。改訂後の正本と一致。
       rule: AGENTS-2.3-2
   findings:
     - id: F01
-      quote: ブランチ保護だけが目的なら、手順3までで足ります。
+      quote: この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。
       severity: 直す
-      reason: 手順2(/process-init)を済ませた読者には成り立つ。C10
-        の「別のエージェントや手作業」の読者がこの文を読むと、構成が未設定のままルールセットだけを適用する。その場合 gate-g5
-        は検査を実施せずに合格する。C10 を直すときに、この文にも「構成の生成を済ませたうえで」の条件を付ける。
-      rule: AGENTS-2
+      reason: 版を明記したのは標準だけで、記事の大半を占めるテンプレートの抜粋と手順には版が無い。リンク先の main は 2026-11-12 の時点で記事の記述と食い違っている(C06〜C09、C15、C16)。抜粋を main に合わせるか、テンプレートのコミットを書いて抜粋をそこに固定する。
+      rule: AGENTS-2.3-2
     - id: F02
-      quote: "`adapters/<stack>.json`。node / python / go / none の4種"
+      quote: 1名の体制で述べられるのは「適用の表明」までです。
       severity: 直す
-      reason: テンプレートの実物には adapters/undetermined.json があり、/process-init の選択肢にも出る。README
-        の「4種」という記述とテンプレートの実物が食い違っている(正本側の不整合)。原稿は README に従っているが、読者は 5
-        つ目の選択肢を見る。原稿側で触れるか、正本側の README を直すかを執筆者・正本の管理者が決める。
-      rule: AGENTS-2
+      reason: 「適用の表明」は Qiita の本文で定義されない(正本は第11節 FAQ で「適用の表明」と「適合の主張」を分けて定義し、第9節で理由「出荷判定者と事業決裁者の兼務など、標準が条件と代償措置を定めていない離脱が、1人では常に当たるため」を添える)。同じ箇条で「1人 + AI の体制」と「1名の体制」の呼び名も揺れる。語の意味を1句添えるか、理由とともに書く。
+      rule: AGENTS-2.3-2
     - id: F03
-      quote: AI 維持管理者(強制層の設定を所有する席)
-      severity: 直す
-      reason: 正本に無い言い換え。標準の表記は「AI維持管理者」(空白なし)で、テンプレートの README は「AI 維持管理者」、gate-g5.yml
-        のコメントは「AI維持管理者」。原稿内でもコードブロックと本文で表記が揺れる(コードブロックは逐語の引用なので本文側をどちらかへ統一する)。
-      rule: AGENTS-2
+      quote: 手順3まで済ませれば、冒頭の2点は強制されます。
+      severity: 任意
+      reason: 冒頭の2点(自己承認の禁止、G-5 を通らない変更を入れない)は手順3で強制されるので誤りではない。ただし main の README は手順3に記録用ブランチのルールセット(records.json / records-signed.json)とスカッシュの設定を続けており、出荷判定(G-7)の証跡はそれを前提にする。「冒頭の2点は」の限定は保たれているので止めない。
+      rule: AGENTS-2.3-2
     - id: F04
-      quote: "| 作成者は自分の変更を承認できない | ルールセットの `require_last_push_approval: true` |"
+      quote: 要点は `require_last_push_approval` です。
       severity: 任意
-      reason: "標準(git-strategy.md)は、この設定が止めるのは「最後に push
-        したアカウント本人の承認だけ」と書く。承認そのものを要求しているのは required_approving_review_count: 1
-        である。落とし穴の節で限界を書いているので止めないが、表の右列に承認数の設定も並べると、設定と効果の対応が正確になる。"
-      rule: AGENTS-2
+      reason: 前回の F04 と同じ。標準(git-strategy.md)は「`require_last_push_approval` が止めるのは、最後に push したアカウント本人の承認だけである」と書き、承認そのものを要求するのは required_approving_review_count。落とし穴で限界を書いているので止めない。
+      rule: AGENTS-2.3-2
     - id: F05
-      quote: 承認を強制しない `checks-only.json` が選ばれます。
+      quote: 差し戻しは、出荷のときにワークフロー(`ship-evidence`)が記録と基準を突き合わせる「証跡の集約」で起きるため、マージの時点では止まりません。
       severity: 任意
-      reason: 落とし穴の節では同じことを「提示し」と書いており、動詞が揺れる。実物では構成の ruleset 欄は null のままで、初期化の出力が
-        checks-only.json の適用コマンドを示す。「提示されます」へ揃えると実物に近い。
-      rule: AGENTS-2
+      reason: 追加の照合で見つけた。正本は「出荷の証跡を集約するときに、この承認を独立した確認に数えません。G-6 を適用する体制では、記録の欠落として出荷判定(G-7)で差し戻します」と、数えない(集約)と差し戻す(G-7 の判定)を分けている。原稿は直前の文で G-7 と書いたうえで、差し戻しが集約で起きると書いており、前回の記録(旧 C27)で直した混同に近づく。テンプレートの README(aggregate-evidence.mjs が記録と基準を突合する)とは合うので止めない。「差し戻しの根拠は…証跡の集約で見つかるため」などとすると正本に揃う。
+      rule: AGENTS-2.3-2
     - id: F06
-      quote: README の例は次の形です(選ばれたファイル名に読み替えます)。
+      quote: 実質的な承認操作へ縮退します(読み切れないまま承認するだけの操作に近づく)。
       severity: 任意
-      reason: 引用は README と逐語で一致する。ただし記事の主題は承認の強制(team.json)で、例のコマンドは checks-only.json
-        を指す。読み替えの注記があるので止めない。rulesets/README.md には team.json を指す同じ形の例がある。
-      rule: AGENTS-2
-    - id: F90
-      quote: 標準は、この承認を独立した確認に数えません。
-      severity: 任意
-      reason: 正本の改訂(#320、2026-11-12)に伴う再照合。記録の canonical の正本の sha256 が
-        d3acef62…(旧版)のままで、R2 で古いと判定される。Qiita は自律レベルの引き下げと Q&A
-        の追い風の文を扱っていない。前回の指摘で影響を受けるものは無い。
-      rule: R2
+      reason: 追加の照合で見つけた。括弧の言い換えは正本に無い。意味は正本の文から外れていないので止めない。
+      rule: AGENTS-2.3-2
   not_checked:
-    - "GitHub Docs の 2 つのリンク先は
-      WebFetch(要約モデル経由)で趣旨だけを確かめた。source_quote(C04・C06)が逐語であること、日本語版に「最後の push
-      を行った人以外の承認」の説明文があること、アンカー #require-a-pull-request-before-merging
-      が実在することは確かめられなかった"
-    - /process-init
-      の生成スクリプト(scripts/init/generate-profile.mjs)が、無効なゲートのワークフローを実際に削るか。README
-      の表の記述だけを根拠にした
-    - adapters/undetermined.json を選んだときの G-5 の実際の挙動(同ファイルの note
-      は「対象なし」と書くが、adapter.mjs に undetermined の分岐は見当たらなかった)。実行はしていない
-    - gate-g5.yml の抜粋より後ろのジョブ(contract 以降)と、原稿の主張との対応。集約ジョブ gate-g5
-      の未設定時の分岐だけを読んだ
-    - Zenn の概要記事の URL、pit-in-template と process-compass の公開リポジトリの main
-      が、手元の作業ツリーと同じ内容であること(手元のファイルだけで照合した)
-    - private リポジトリでルールセットを使えるかという GitHub のプランの制約(原稿は触れていない。rulesets/README.md
-      は触れている)
-    - 直前の版(previous.md)との差分、既存の査読記録。指示により読んでいない
-    - 文体・読みやすさ・Qiita の記法(:::note など)の表示
-    - Qiita の本文の全文の照合と、テンプレートの実装からの抜粋の逐語性
-    - 読者役は本文が変わっていないため、#320 の改訂では再実施していない。cold_read は 2026-10-12 の既存の記録を流用している
+    - 追加の照合(6129b42)は、c697a01 からの差分の行だけを、テンプレート d5d2d86(fetch して確かめた main)と Zenn の正本の現在の版(4cfcfda)に照らした。差分の外の行は前回の照合のまま。テンプレートの source_quote はリンク先の main に置いたが、照合したのは d5d2d86 で、それより後の main は見ていない
+    - テンプレートの main は、手元の clone の最終取得(85ae3d2、2026-11-12)で照合した。GitHub 上の現在の main がそれより新しいかは確かめていない。新しければ C06〜C09・C15・C16 の結論がさらに変わりうる
+    - "GitHub Docs の 2 つのリンク先(ルールセットの説明、アンカー #require-a-pull-request-before-merging)。今回は取得していない。前回の記録も要約経由の確認に留まる"
+    - /process-init の生成スクリプトが無効なゲートのワークフローを実際に削るか、undetermined を選んだときの G-5 の挙動。実行していない
+    - gate-g5.yml の config ジョブより後ろ(gate-g5 ジョブの未設定時の分岐を除く)と、gate-g5-base.yml の中身
+    - Docswell のスライド(171枚)の実在と内容、Zenn の記事の公開状態
+    - 標準本文は作業中の版(9b6bc67)の写しで、git-strategy.md と roles-responsibilities.md の該当箇所だけを読んだ。附属書・ADR は読んでいない
+    - 直前の版との差分で変わらなかった文のうち、テンプレートに依らない文(解決したい課題、手順1、手順5)は正本との一致だけを見た。Qiita の記法の表示、文体
 cold_read:
   first_lines_given: 5
   subject_identified: pit-in-template(AI に実装させるリポジトリで、作成者の自己承認をブランチ保護で禁じる手順)
   subject_is_named_in_first_lines: true
   unintelligible:
-    - quote: 独立レビュー(G-6)を適用し、規制業・安全重要度 CL2 以上でない構成で選ばれるルールセットは次のとおりです(`team.json`)。
-      why: 「安全重要度 CL2」が定義されていない。CL
-        が何の略で何段階あるのか、自分の案件がどれに当たるのかを本文から判断できない。「規制業」の範囲も書かれていない。CL2
-        以上のときに選ばれるルールセットの名前と違いも示されていない
-    - quote: 待つ役割(席)を示して止まります
-      why: 「席」が括弧書きで出るだけで、何を指すのか(人の役職か、設定上の権限か)の説明がない。後段の「AI
-        維持管理者(強制層の設定を所有する席)」でも席そのものの定義はない
-    - quote: 標準では、出荷判定(G-7)のために証跡を集約する段階で、この承認を独立した確認に数えず差し戻します。
-      why: 差し戻す主体が機械(テンプレートのワークフロー)なのか人なのかが読み取れない。「標準では」が標準本文の規定を指すだけなら、テンプレートを入れた自分のリポジトリで実際に止まるのかどうかが分からない
-    - quote: テンプレートはこの構成に対して承認を強制しない `checks-only.json` を提示し、G-6 を省略ではなく「未達」として、構成書と
-        `/pit` の出力に表示し続けます。
-      why: 「省略」と「未達」の違いが定義されていない。未達と表示されると何が起きるのか(マージできるのか、出荷できないのか)が書かれていない
+    - quote: この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。
+      why: 「標準」が何を指すのか(ピットイン方式そのものか、process-compass という文書か、業界標準か)が定義されていない。プロセス標準に馴染みのない読者には、「未発行」の標準に従う手順を業務に入れてよいのかが判断できない
     - quote: 規模の大きな差分を1行ずつ確認する作業は、時間の制約のもとで、実質的な承認操作へ縮退します。
-      why: 「実質的な承認操作へ縮退」の意味を一読で取れなかった。読まずに承認ボタンを押すだけになる、という意味だと推測したが、本文はそう言い切っていない
-    - quote: プロセスの全体像(ゲートの一覧と、判定を1人にする原則)は、冒頭の Zenn の記事にまとめています。
-      why: 「判定を1人にする原則」は結びで初めて出る語で、本文に説明がない。本文は「作成者以外の承認が要る」と述べてきたので、1人にするという言い方と一見かみ合わない
+      why: 「実質的な承認操作へ縮退」を一読で取れない。読まずに承認ボタンを押すだけになる、という意味だと推測したが、本文はそう言い切っていない
+    - quote: 安全重要度(最悪の故障の帰結で決める区分)が CL2 以上
+      why: 区分の説明は添えられたが、CL が何段階あり、どの帰結が CL2 に当たるのかは書かれていない。自分の案件で regulated.json が選ばれるかを本文から判断できない
+    - quote: 外部の確認者を置いて G-6 を満たしても、1名の体制で述べられるのは「適用の表明」までです。
+      why: 「適用の表明」が定義されていない。G-6 を満たしたのに表明に留まる、という関係が読み取れず、満たすことと表明することの違い(誰に対して何が言えなくなるのか)が分からない
+    - quote: 証跡の集約は出荷の時点で働くため、マージの時点では止まりません。
+      why: 「証跡の集約」が何(テンプレートのスクリプトか、人の作業か)で、いつ・どこで動くのかが本文に無い。手順1〜5のどこにも出荷の手順が出てこないため、G-7 の差し戻しが自分のリポジトリで実際に起きるのかを確かめられない
+    - quote: このファイルは強制層であり、変更には AI 維持管理者(AI への指示資産と実際の挙動の一致を検証する席)の承認を要します。
+      why: 「強制層」はコードブロックのコメントと落とし穴で使われるが、定義が無い(技術選定理由の節の「権限設定・実行前フック・CI の必須検査」を指すと推測はできる)。「指示資産」も初出で説明が無い。この承認がルールセットで強制されるのか、運用上の約束なのかも分からない
+    - quote: G-6 を省略ではなく「未達」として、構成書と `/pit` の出力に表示し続けます。
+      why: 省略と未達の違いは次の文で定義されたが、未達と表示されたときに何が起きるのか(マージや出荷が止まるのか、表示だけか)は書かれていない
   bounce_points:
-    - quote: gh api repos/{owner}/{repo}/rulesets --input
-        .github/rulesets/checks-only.json
-      why: 直前に全文を見せているのは team.json なのに、適用コマンドの例は承認を強制しない checks-only.json
-        になっている。題名の目的(作成者の自己承認を止める)で来た読者は、このまま写すと目的の設定が入らない。「選ばれたファイル名に読み替えます」の一言だけでは見落としやすい。適用に要る権限や、適用できたことの確かめ方も書かれていない
     - quote: 指示した人の承認は、ルールセットでは止まりません。
-      why: 自分はまさに AI
-        エージェントに実装させている立場であり、題名の「作成者が自分の変更を承認できない」が自分の場合に成り立つのか、ここで疑わしくなる。エージェントが自分のアカウントで
-        push する場合と bot のアカウントで push する場合とで挙動がどう変わるかの説明がなく、手順の最後の落とし穴で初めて知らされる
-    - quote: 別のエージェントや手作業で進める場合は、手順3と手順4のルールセットとワークフローをそのまま使えます。
-      why: 手順4のワークフローは process.config.json と adapters/<stack>.json
-        を読むと書かれており、/process-init を使わない場合にそれらを誰がどう用意するのかが分からない。Claude Code
-        を使っていない読者はここで自分向けではないと判断しうる
-    - quote: 人数・事業の段階・品質要求・最悪の場合の帰結・開発形態などの設問と、使う言語のアダプタ(node / python / go /
-        none)を聞かれます。
-      why: ブランチ保護を設定したいだけなのに、プロセス全体の設問へ答える必要が出てくる。設問の数と、どの回答で team.json
-        が選ばれるのかが示されず、手順3までで足りると分かるのは結びを読んでからになる
+      why: 読者像はまさに AI エージェントに PR を作らせている立場で、題名の「作成者が自分の変更を承認できない」が自分の運用では成り立たない可能性をここで初めて知る。救済として書かれているのは出荷時点の G-7 の差し戻しで、マージは止まらない。エージェントが自分のアカウントで push する場合と bot のアカウントで push する場合の違いも書かれていない
+    - quote: 構成が未設定のあいだ、`gate-g5` は検査を実施しないまま合格を返します。
+      why: 手順に入る前に、必須チェックが素通りする状態があると告げられる。記事の約束「自動検証(G-5)を通らない変更は既定ブランチへ入らない」と逆の挙動で、手順2を終えたことを何で確かめればよいか(ワークフローのどの出力を見ればよいか)が示されないため、不安が残る
+    - quote: README の例は次の形で、`checks-only.json` を指しています。`team.json` が選ばれた構成では、ファイル名を `team.json` に読み替えます。そのまま写すと、承認を強制しない設定が入ります。
+      why: 目的の設定(team.json)のコマンドをそのまま示さず、目的に合わない例を示して読み替えさせている。注意書きは足されているが、コピーして使う読者には余計な一手間で、写し間違いの余地が残る。適用に要る権限、適用できたことの確かめ方も書かれていない
+    - quote: 人数・事業の段階・品質要求・最悪の場合の帰結・開発形態などの設問と、使う言語のアダプタ(node / python / go / none。未定なら undetermined)を聞かれます。
+      why: ブランチ保護を設定したいだけの読者には、プロセス全体の設問に答える負担が見える。設問の数や所要時間、どの回答で team.json が選ばれるかの対応が示されない(「独立レビュー(G-6)を適用する構成」とだけある)
+    - quote: "**1人 + AI の体制では、独立レビュー(G-6)の判定者を置けません。**"
+      why: AI コーディングを個人や少人数で始めた読者には、自分の体制では題名の強制が入らない(checks-only.json になる)と落とし穴の節で知らされる。冒頭の「解決したい課題」の時点で対象の体制が示されていない
   figure_only_subject: 図なし(原稿に画像の alt が 1 つもない)
   next_step_clear: true
-  ending_natural: true
-  ending_note: まとめの表は本文の3点(require_last_push_approval、gate-g5、アダプタが空なら失敗)をそのまま並べており、本文から出てくる。最後の一文は、全体像を知りたい読者を冒頭の
-    Zenn
-    の記事へ送る。ただし「判定を1人にする原則」は本文に出ていない語で、結びで初めて現れる。「ブランチ保護だけが目的なら、手順3までで足ります」は読者像に直接効く案内だが、結びではなく手順の冒頭にあれば離脱を減らせる位置にある
+  ending_natural: false
+  ending_note: まとめの表は本文の3点(require_last_push_approval、gate-g5、テストのコマンドが空なら失敗)をそのまま並べており、本文から出てくる。ただし最後から2文目「手順3まで済ませれば、冒頭の2点は強制されます」は、落とし穴の節の2点(1人 + AI の体制では承認を強制しない checks-only.json が選ばれる、指示した人の承認はルールセットでは止まらない)と条件なしでは両立しない。team.json か regulated.json が選ばれた構成に限る、という条件が結びに無い。最後の一文は、ゲートの一覧と3つの原則を知りたい読者を冒頭の Zenn の記事へ送る。「3つの原則」は本文で中身が示されていない語だが、行き先の案内としては読める
 adoption:
+  - finding: C06
+    decision: 直す
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: 見出しを「必須チェックを集約ジョブの2つにする」にし、2 つのジョブの役割を rulesets/README.md の説明で書いた
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+  - finding: C07
+    decision: 直す
+    rule: AGENTS.md 2.3 手順 5(コードは逐語)
+    fix: 抜粋を d5d2d86 の team.json に合わせ、出典をコミットの恒久リンクにした
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: C08
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 「README が挙げるアダプタは 4 種。スタックが未定のあいだは undetermined を選べます」と、README
-      の記載と実物の両方を書いた
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
-  - finding: C10
-    decision: 削る
-    rule: AGENTS-2.3-2
-    fix: 「別のエージェントや手作業で…そのまま使えます」を削除。構成は /process-init が生成し、未設定のあいだ gate-g5
-      は検査を実施しないまま合格を返すと書いた。手順 2 を済ませてから手順 3 へ進むよう明記
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
-  - finding: C12
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: 7 種を列挙した。手順2 の括弧の列挙は外し、README の「9問」の設問の説明にした
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+  - finding: C09
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: アダプタの選択肢に undetermined を足した
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: 4 つのファイルと選ばれる構成・承認の数の表を足した(rulesets/README.md)
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: C15
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: regulated.json へ分かれる条件を 3 つ(規制業、CL2 以上、レビュア 2 名を要する構成)にした
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
-  - finding: C27
+    rule: AGENTS.md 2.3 手順 5
+    fix: 抜粋を d5d2d86 に合わせた(on は pull_request・workflow_call・workflow_dispatch、push は gate-g5-push.yml、setup-node の手順)
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+  - finding: C16
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 数えない段階と差し戻す段階(G-7)を分け、「集約は出荷の時点で働くため、マージの時点では止まりません」を足した
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
-  - finding: C28
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 「アダプタが空なら」を「テストのコマンドが空なら」に(本文とまとめの表)
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
-  - finding: C29
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 括弧内の言い換えを標準の力量の記述(指示資産の記述と実際の挙動の一致を検証する)に寄せた
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: 落とし穴から削り、手順4 に「書き換える必要はない」と書いた。空いた項目に、ルールセットを使えないプランでは事後の検出だけ、を README から足した
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: F01
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 結びを「ブランチ保護だけが目的でも、手順 2(構成の生成)は省けません」に
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない) / 取りまとめ役の方針(2026-11-26)
+    fix: 「テンプレートの記述と抜粋は、main のコミット d5d2d86(2026-11-26)時点」と明記した
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: F02
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: C08 と同じ。README と adapters/ の不整合(4 種と undetermined.json)は pit-in-template
-      側の課題として申し送る
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 1 文で定義し、適合の主張との違いを添えた。呼び名を「確認者のいない1〜2名の体制(1人と AI だけの体制を含む)」「1名の体制」に揃えた
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: F03
     decision: 不採用
-    rule: lint-terms-T1
-    fix: "不採用(表記の揺れの部分): このリポジトリの用語規則 T1 は、AI と和語の間に半角スペースを置く。本文は「AI
-      維持管理者」のままにする。コードブロックの「AI維持管理者」は実装の逐語で変えない。言い換えの部分は C29 で直した"
-  - finding: F06
+    rule: AGENTS.md 2.3 手順6(媒体の粒度)
+    fix: 冒頭の2点の範囲は保たれている。記録用ブランチは出荷の手順で、この記事の題の外
+  - finding: F04
+    decision: 不採用
+    rule: AGENTS.md 2.3 手順6(媒体の粒度)
+    fix: 落とし穴で限界を書いている。査読も止めない
+  - finding: F05
     decision: 直す
-    rule: social-editorial-2.0
-    fix: README の例が checks-only.json を指すこと、team.json
-      の構成では読み替えること、そのまま写すと承認を強制しない設定が入ることを明記
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: 「差し戻しの根拠は…証跡の集約で見つかるため」とし、数えない(集約)と差し戻す(G-7)を分けた
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+  - finding: F06
+    decision: 不採用
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 読者役の指摘(U2)に応えた言い換えで、意味は正本から外れていない(査読も止めない)
   - finding: cold.unintelligible[0]
     decision: 直す
-    rule: social-editorial-2.0
-    fix: 安全重要度に「最悪の故障の帰結で決める区分」を添え、該当する構成では regulated.json が選ばれると書いた
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 「この記事の『標準』は、ピットイン方式を定めた文書『AI協調型ソフトウェア開発プロセス標準』(process-compass)」と書いた
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: cold.unintelligible[1]
     decision: 直す
-    rule: social-editorial-2.0
-    fix: 「判定を待つ席(役割)」に
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 括弧で「読み切れないまま承認するだけの操作に近づく」と添えた
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: cold.unintelligible[2]
     decision: 直す
-    rule: social-editorial-2.0
-    fix: C27 と同じ(差し戻すのは出荷判定 G-7 と明記)
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: CL0〜CL3 の 4 段階と、CL2・CL3 の判定基準を書いた(第8章 軸E)
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: cold.unintelligible[3]
     decision: 直す
-    rule: social-editorial-2.0
-    fix: 省略と未達の違いを 1 文で添えた(ADR-0028)
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: F02 と同じ
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: cold.unintelligible[4]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 「実質的な承認操作へ縮退します」は標準の逐語。言い換えると正本より強い主張になりうる"
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 出荷のときにワークフロー ship-evidence が記録と基準を突き合わせる仕組みと書いた(README)
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: cold.unintelligible[5]
     decision: 直す
-    rule: social-editorial-2.0
-    fix: 「判定を1人にする原則」を「3つの原則」に
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 強制層は技術選定理由の初出で定義した。指示資産が出る文(旧落とし穴3)は削った
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+  - finding: cold.unintelligible[6]
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
+    fix: "一部直す: 表示から消えないことと、述べられるのが適用の表明までであることを書いた。マージや出荷を止めるかは、ルールセットの説明(承認を強制しない)以上を書かない"
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: cold.bounce_points[0]
     decision: 直す
-    rule: social-editorial-2.0
-    fix: F06 と同じ
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 冒頭で、1点目を強制できるのは確認者のいる体制だけと書き、結びでも、この形はどの構成でもマージの時点では止まらないと書いた
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
   - finding: cold.bounce_points[1]
-    decision: 直す
-    rule: social-editorial-2.0
-    fix: C27 と同じ。止まらない経路と、どこで差し戻されるかを続けて書いた。エージェントが使うアカウントごとの違いは正本に無いので書いていない
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
-  - finding: cold.bounce_points[2]
-    decision: 直す
-    rule: social-editorial-2.0
-    fix: C10 と同じ
-    fixed_in_sha256: 1bd1708fe68088f6c1e627042d030a051fe4445cb835db04139556d9b2b0588b
-  - finding: cold.bounce_points[3]
     decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "不採用: 設問に答えて構成を生成するのはテンプレートの仕様。どの回答で team.json
-      が選ばれるかは「独立レビュー(G-6)を適用する構成」と本文に書いてある"
+    rule: AGENTS.md 2.3 手順6(媒体の粒度)
+    fix: 手順の注意として残す。確かめ方の出力はテンプレートの README に無い
+  - finding: cold.bounce_points[2]
+    decision: 不採用
+    rule: AGENTS.md 2.3 手順 5
+    fix: README の例を逐語で載せる。読み替えの注意を残す
+  - finding: cold.bounce_points[3]
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: "一部直す: 設問は9問(1〜2名のときだけの1問を含む)と書いた"
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+  - finding: cold.bounce_points[4]
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: 冒頭に、1点目は確認者のいる体制だけで強制される、と書いた
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+  - finding: cold.ending_note
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / 取りまとめ役の方針(2026-11-26)
+    fix: 結びを「G-6 を適用する構成(team・safety・regulated)では冒頭の2点が強制される。確認者のいない1〜2名の構成(checks-only)では必須チェックだけ」と条件つきにした。「3つの原則」に「判定者は1人」などと例を添えた
+    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
 summary:
   verdict: go-with-fixes
   top_risks:
-    - GitHub Docs の日本語版に「最後の push
-      を行った人以外の承認」の説明があるか、アンカーが実在するかは確かめられていない(英語版で同趣旨を確認)
-    - undetermined を選んだときの G-5 の挙動と、無効なゲートのワークフローが実際に削られるかは実行していない
-    - 査読のあとに直した文は査読を受けていない。直しは、査読が引いたテンプレートの実物(gate-g5.yml、README、none.json)と標準の逐語に限った
-    - Claude Code を使わない読者は、構成の生成で止まる。この記事はその場合の手順を示していない
-    - 正本の改訂(#320、2026-11-12)の後の再照合。派生物の本文は変えていない。読者役は再実施せず既存の cold_read
-      を流用している(fact_session_id は再照合のセッション、cold_session_id は 2026-10-12 のまま)
-    - "派生物の再照合(C90・F90)は正本の版 3448a34(sha256 ecfbbd7f…)に対して行った。この記録の canonical の sha256 は最終の正本 0283541c… で、間に 2016d9d(理解保持者の行を「1名以下」に、手戻り率に定義の添え書き)と、c3ed628(第8節表の軸 D の行の言い回し)が入る。間の差分が派生物の主張に影響しないと判断した根拠は、派生物の本文に「1名」「手戻り」「理解保持者」「契約」「検収」の語が無いことを grep で確かめたこと。最終の版に対する派生物の主張の再照合は行っていない"
-  reviewed_at: 2026-10-12
-  note: "fact: 止める 1(構成が未設定のまま手順 3・4 を使えるという主張。実物では gate-g5 が検査せずに合格する)、直す
-    8。すべて処理した。コードブロック(team.json、gate-g5.yml の抜粋、gh api)は実物と逐語で一致。cold: 適用コマンドの例が
-    checks-only.json を指す点が最も重い指摘で、読み替えを明記した。2026-11-12 に#320
-    の正本の改訂で再照合(C90・F90)、canonical の sha256 を更新した"
+    - テンプレート(pit-in-template)は査読の照合(85ae3d2)の後に進んでいたため、記事は main の d5d2d86(2026-11-26)に合わせ、査読がその版で追加の照合をした(C28〜C42、止める・直すは 0)。d5d2d86 より後の main は見ていない
+    - 検査の手元のテンプレートの写しが d5d2d86 より古く、C32 に R3 の警告が残る(引用は d5d2d86 の README と逐語)
+    - 読者役の指摘 13 件のうち 10 件を直した。直した後の版は読者役の再実施を受けていない
+    - 版は未発行。結びの「強制される」は構成(team・safety・regulated)の条件つき
+  reviewed_at: 2026-11-26T09:20:00.000Z
+  note: "fact: 照合 27 件+追加 15 件。止める 4・直す 4 を直し、追加の指摘 F05 を直した。cold: 読者像は AI に PR を作らせているリポジトリの技術者。結びの矛盾(ending_natural: false)を直した。採否表 25 行"

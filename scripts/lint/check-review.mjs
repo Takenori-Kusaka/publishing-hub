@@ -112,6 +112,11 @@ export function reviewedTextOf(subject, file) {
   return null;
 }
 
+/** 追加の照合(直した後の版を査読が読み直したとき)で読んだ版の本文。subject.rereviewed_commits の各コミット。取り出せない版は除く */
+export function rereviewedTextsOf(subject, file, show = showAt) {
+  return (subject.rereviewed_commits || []).map((c) => show(c, file)).filter((t) => t !== null);
+}
+
 /** 外部の正本の URL を、手元の checkout のパスへ写す(policy.external_roots)。checkout が無ければ null */
 export function externalLocalPath(url, policy) {
   for (const [prefix, roots] of Object.entries(policy.external_roots || {})) {
@@ -241,7 +246,9 @@ export function checkReview({ policy = readJson(POLICY), schema = readJson(SCHEM
     // R3 引用の実在。現在の原稿か、査読が読んだ版(subject.reviewed_commit のコミット、または reviewed_snapshot の写し)のどちらかに逐語であること。
     // 読んだ版が残っていない記録では、採否表で「直す」「削る」にした指摘の引用だけは、消えていても通す(直した結果として消える)
     const reviewedText = reviewedTextOf(r.subject, t.file);
-    const inEither = (q) => quoteExists(text, q) || (reviewedText !== null && quoteExists(reviewedText, q));
+    const rereviewedTexts = rereviewedTextsOf(r.subject, t.file);
+    const inEither = (q) => quoteExists(text, q) || (reviewedText !== null && quoteExists(reviewedText, q))
+      || rereviewedTexts.some((rt) => quoteExists(rt, q));
     const snapshots = snapshotIndex();
     const inSource = (src, q) => {
       if (exists(src) && quoteExists(readText(src), q)) return true;

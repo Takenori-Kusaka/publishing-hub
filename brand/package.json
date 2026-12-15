@@ -1,6 +1,6 @@
 {
   "name": "@kusaka/brand",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "日下武紀の個人ブランド基盤。色・フォント・語調・図の作法を、設計トークンと描画器として配布する",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE.md",
