@@ -1,14 +1,15 @@
 # Layout QA for a slide deck (PowerPoint COM, Windows only).
-#   powershell -ExecutionPolicy Bypass -File scripts/slides/qa.ps1 -Topic <topic> [-Part pNN]
-#   powershell -ExecutionPolicy Bypass -File scripts/slides/qa.ps1 -Pptx <path> -OutDir <dir>
+#   powershell -ExecutionPolicy Bypass -File <scripts>/qa.ps1 -Topic <topic> [-Part pNN] [-Root <dir>]
+#   powershell -ExecutionPolicy Bypass -File <scripts>/qa.ps1 -Pptx <path> -OutDir <dir>
 # Writes sNNN.png (1600x900) and overflow.txt into .tmp/slides/<topic>/qa/ (not committed).
 # overflow.txt lists: text taller than its box, tables that run into the evidence line, shapes that overlap
 # a table, shapes outside the slide, and fonts that are not installed on this machine.
 # COM needs absolute backslash paths and ASCII file names; this script resolves them.
 # Keep this file ASCII-only: Windows PowerShell 5.1 reads scripts without a BOM as ANSI.
-param([string]$Topic, [string]$Part, [string]$Pptx, [string]$OutDir)
+param([string]$Topic, [string]$Part, [string]$Pptx, [string]$OutDir, [string]$Root)
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+# -Root: the repository that holds slides/ and .tmp/. Default: SLIDES_ROOT, else the current directory.
+$root = if ($Root) { (Resolve-Path $Root).Path } elseif ($env:SLIDES_ROOT) { (Resolve-Path $env:SLIDES_ROOT).Path } else { (Get-Location).Path }
 if (-not $Pptx) {
   if (-not $Topic) { throw 'Give -Topic <topic> or -Pptx <path>.' }
   $name = if ($Part) { $Part } else { $Topic }
@@ -16,7 +17,7 @@ if (-not $Pptx) {
   if (-not $OutDir) { $OutDir = Join-Path $root ".tmp\slides\$Topic\qa" }
 }
 if (-not $OutDir) { throw 'Give -OutDir <dir> together with -Pptx.' }
-if (-not (Test-Path $Pptx)) { throw "pptx not found: $Pptx (run: npm run slides:build -- <topic>)" }
+if (-not (Test-Path $Pptx)) { throw "pptx not found: $Pptx (run: build.mjs <topic>)" }
 $Pptx = (Resolve-Path $Pptx).Path
 if ([System.IO.Path]::GetFileName($Pptx) -match '[^\x20-\x7E]') { throw 'The pptx file name must be ASCII (PowerPoint COM).' }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null

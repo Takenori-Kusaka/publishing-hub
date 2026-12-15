@@ -1,11 +1,9 @@
-// スライドの原稿を検査する(npm run check の slides 段階。PowerPoint は要らない)。
+// スライドの原稿を検査する(PowerPoint は要らない)。
 //
-//   node scripts/slides/check.mjs [<題材>…] [--strict] [--report out.json] [--human]
+//   node <scripts>/check.mjs [<題材>…] [--strict] [--report out.json] [--human]
 //
-// slides/ は lint/channels.json の対象の外なので、校正も用語の検査もかかりません。原稿の検査はここで持ちます。
-//
-//   SL1  作業環境のパス(C:\Users\…、/home/… など)を書かない。原稿のソースと、スライドの文の両方を見る
-//   SL2  表現の規則。複数称・組織称はエラー、煽りの語は警告(型は lint/policies/expressions.json)
+//   SL1  作業環境のパス(ドライブ名やホームから始まる絶対パス)を書かない。原稿のソースと、スライドの文の両方を見る
+//   SL2  表現の規則。複数称・組織称はエラー、煽りの語は警告(型は lint/policies/expressions.json。無ければ同梱の policies/expressions.json)
 //   SL3  題の長さ(34 字まで)。リードの長さは警告
 //   SL4  内容のスライドに根拠の行(refs)がある。1 項目が長すぎれば警告
 //   SL5  発表者ノートがある。量が目安から外れていれば警告
@@ -14,29 +12,28 @@
 //   SL8  丹(人が触る場所の色)を使った箇所の一覧を出す(検査ではなく、人が意味を確かめるための一覧)
 //   SL9  最初が表紙、最後が最終ページ(著者の行)。draft のあいだは警告
 //   SL10 pptxgenjs を直接呼ばない(lib のヘルパーを通らない文字には日本語の禁則の指定が付かない)
-//   SL11 生成AIの利用の開示が表紙にある(文の型は lint/policies/disclosure.json の notice。draft のあいだは警告)
+//   SL11 生成AIの利用の開示が表紙にある(文の型は lint/policies/disclosure.json の notice。無ければ同梱の policies/disclosure.json。draft のあいだは警告)
 //   SL12 本文が参照だけのスライド(本文の文が「〜を参照」「詳しくは〜」「(Part 9)」で終わる。面の文が根拠の行より短い)。警告
 //   SL13 説明がノートにしか無いスライド(面の文が短く、ノートが長い。表だけを置いて「なぜ・だから何か」が面に無い)。警告
 //   SL14 初出で定義していない記号・略号(G-3、SG-0、EV-0149、ADR、RACI など)。記号の系統ごとに、最初に出たスライドで警告
 //   SL15 密度の上限(brand/08-slides.md 7 章。面の文字数、1 行の字数、並べる項目、注記、表)。draft のあいだは警告、ready 以降はエラー
 //   SL16 型の偏り(同じ型の内容のスライドが 4 枚以上続く、1 つの型が 4 割を超える、図の無い枚が半分を超える。brand/08-slides.md 5.2)。警告
-//   SL12〜SL14 は「読者に伝わるか」の機械で見られる一部です(docs/slides.md 6 章)。残りは読者役の点検が見ます(docs/slides-review.md)
+//   SL12〜SL14 は「読者に伝わるか」の機械で見られる一部です(references/authoring.md)。残りは読者役の点検が見ます(references/review.md)
 //
-// 見た目(はみ出し・重なり)は機械では PowerPoint が要るので、qa.ps1 で検査します(docs/slides-layout-qa.md)。
-// 内容が正本に支えられているかは、別の担当の照合で確かめます(docs/slides-factcheck.md)。
+// 見た目(はみ出し・重なり)は機械では PowerPoint が要るので、qa.ps1 で検査します(references/layout-qa.md)。
+// 内容が正本に支えられているかは、別の担当の照合で確かめます(references/factcheck.md)。
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, readJson, Report, parseArgs, finish, isMain } from '../lint/lib.mjs';
-import { findLocalPaths } from '../lint/local-paths.mjs';
-import { brandHexes, humanHexes, AUTHOR_LINE } from './lib.mjs';
-import { assemble, findProblems, listParts, listTopics, slideText, OUT_DIR, SLIDES_DIR } from './deck.mjs';
+import { readJson, readPolicy, Report, parseArgs, finish, isMain, findLocalPaths } from './support.mjs';
+import { ROOT, TOKENS_PATH, brandHexes, humanHexes, AUTHOR_LINE } from './lib.mjs';
+import { helpIfAsked, assemble, findProblems, listParts, listTopics, slideText, OUT_DIR, SLIDES_DIR } from './deck.mjs';
 import { computed, compareMeta, readMeta, metaPath } from './meta.mjs';
 
-const EXPRESSIONS = 'lint/policies/expressions.json';
+const EXPRESSIONS = 'expressions.json';
 
 /** Patterns from the shared expression policy: corporate pronouns (error) and hype (warning). */
-export function expressionRules(policy = readJson(EXPRESSIONS)) {
+export function expressionRules(policy = readPolicy(EXPRESSIONS)) {
   return {
     pronouns: (policy.corporate_pronouns?.patterns || []).map((p) => new RegExp(p)),
     hype: (policy.hype?.patterns || []).map((p) => ({ label: p.label, re: new RegExp(p.pattern) })),
@@ -134,13 +131,12 @@ export function checkNotesOnly(rec, opt = READER_DEFAULTS) {
 
 /** Density limits from the brand tokens; deck.json `density` overrides single values. */
 export function densityLimits(over = {}) {
-  const flat = readJson('brand/dist/tokens.flat.json');
+  const flat = readJson(TOKENS_PATH);
   const d = Object.fromEntries(Object.entries(flat).filter(([k]) => k.startsWith('slide.density.')).map(([k, v]) => [k.slice('slide.density.'.length), v]));
   return { ...d, ...over };
 }
 
-// Decks published before SL15 existed: their overruns stay warnings (the rewritten deck is pit-in-process-v2).
-const DENSITY_LEGACY = new Set(['pit-in-process']);
+// A deck published before SL15 existed keeps its overruns as warnings: --density-legacy=<topic>[,<topic>] (checkTopic: densityLegacy).
 const FIGURES = new Set(['flow', 'box', 'image', 'loop', 'bar', 'line', 'stat']);
 
 /** The layout of a content slide as the set of helpers that built it (text boxes and arrows do not count). */
@@ -201,7 +197,7 @@ export function checkLayoutVariety(slides, lim = densityLimits()) {
   return out;
 }
 
-// Symbols such as G-3, SG-0, SC-M, EV-0149, ADR-0072, R1, E0, Sev1, and bare acronyms such as ADR, RACI.
+// Symbols such as G-3, SG-0, SC-M, EV-0149, XYZ-0001, R1, E0, Sev1, and bare acronyms such as ADR, RACI.
 const SYMBOL_RE = /(?<![A-Za-z0-9_.@/-])([A-Z][A-Za-z]{0,4})(?:-(\d{1,4}|[A-Z]{1,2})|(\d{1,2}))(?![A-Za-z0-9_])/g;
 const ACRONYM_RE = /(?<![A-Za-z0-9_.@/-])([A-Z]{2,6})(?![A-Za-z0-9_-])/g;
 
@@ -273,7 +269,7 @@ const lineOfTitle = (src, title) => {
   return i < 0 ? null : src.slice(0, i).split('\n').length;
 };
 
-export async function checkTopic(topic, report = new Report('slides'), { rules = expressionRules() } = {}) {
+export async function checkTopic(topic, report = new Report('slides'), { rules = expressionRules(), densityLegacy = [] } = {}) {
   const parts = listParts(topic);
   const sources = new Map();
   const humanList = [];
@@ -315,7 +311,7 @@ export async function checkTopic(topic, report = new Report('slides'), { rules =
   const limits = densityLimits(config.density || {});
   for (const rec of L.slides) {
     const f = fileOf(rec);
-    for (const e of checkDensity(rec, limits, draftNow || DENSITY_LEGACY.has(topic) ? 'warning' : 'error')) report.add(e.severity, f, 'SL15', `${where(rec)} ${e.message}`, lineOfTitle(sources.get(f) || '', rec.title));
+    for (const e of checkDensity(rec, limits, draftNow || densityLegacy.includes(topic) ? 'warning' : 'error')) report.add(e.severity, f, 'SL15', `${where(rec)} ${e.message}`, lineOfTitle(sources.get(f) || '', rec.title));
   }
   for (const e of checkLayoutVariety(L.slides, limits)) {
     const f = fileOf(e.rec);
@@ -333,8 +329,8 @@ export async function checkTopic(topic, report = new Report('slides'), { rules =
     const last = L.slides.at(-1);
     if (first.kind !== 'cover') report.add(draft ? 'warning' : 'error', fileOf(first), 'SL9', '最初のスライドが表紙(L.cover)ではありません');
     if (last.kind !== 'closing' || !last.texts.some((t) => t.text.includes(AUTHOR_LINE))) report.add(draft ? 'warning' : 'error', fileOf(last), 'SL9', `最後のスライドが最終ページ(L.closing。「${AUTHOR_LINE}」とリンク 3 つまで)ではありません`);
-    const notice = new RegExp(readJson('lint/policies/disclosure.json').notice.pattern);
-    if (!first.texts.some((t) => notice.test(t.text))) report.add(draft ? 'warning' : 'error', fileOf(first), 'SL11', '表紙に生成AIの利用の開示がありません。L.cover は既定で 1 文を置きます(disclosure: false で消していないかを確かめます。docs/ai-disclosure.md)');
+    const notice = new RegExp(readPolicy('disclosure.json').notice.pattern);
+    if (!first.texts.some((t) => notice.test(t.text))) report.add(draft ? 'warning' : 'error', fileOf(first), 'SL11', '表紙に生成AIの利用の開示がありません。L.cover は既定で 1 文を置きます(disclosure: false で消していないかを確かめます)');
   } else {
     report.warn(`${SLIDES_DIR}/${topic}/deck`, 'SL9', 'Part ファイルがありません(deck/pNN.mjs)');
   }
@@ -349,15 +345,17 @@ export async function checkTopic(topic, report = new Report('slides'), { rules =
 }
 
 if (isMain(import.meta.url)) {
+  helpIfAsked('使い方: node check.mjs [<題材>…] [--strict] [--report out.json] [--human] [--quiet] [--density-legacy=<題材>[,<題材>]]\n原稿を検査します(SL1〜SL16。中身は references/checks.md)。題材を省くと slides/ の全ての題材を見ます。エラーがあれば非 0、--strict は警告でも非 0 で終わります。--human は、人が触る場所の色を使った行を表示します。--density-legacy は、密度の検査(SL15)ができる前に公開した題材の超過を、警告にとどめます。');
   const args = parseArgs();
   const report = new Report('slides');
   const topics = args.positional.length ? args.positional : listTopics();
+  const densityLegacy = (args.values.get('density-legacy') || '').split(',').filter(Boolean);
   for (const topic of topics) {
     if (!listTopics().includes(topic)) {
       report.error(`${SLIDES_DIR}/${topic}`, 'SL0', `題材 ${topic} がありません(${SLIDES_DIR}/${topic}/deck.json)`);
       continue;
     }
-    const r = await checkTopic(topic, report);
+    const r = await checkTopic(topic, report, { densityLegacy });
     // SL8 is a list for a person to read, not a finding: 丹 must mean "a person judges or touches this".
     console.log(`  ${topic}: スライド ${r.slides ?? 0} 枚、丹(人が触る場所の色)の使用 ${r.human.length} 箇所 → ${OUT_DIR}/${topic}/human-usage.txt`);
     if (args.flags.has('human')) for (const h of r.human) console.log(`    丹 ${h}`);

@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "slide-deck": {
+      "plugin": "slides",
+      "commit": "c4a7e47f5fad9406d8d0dadcaa2eaf12c9a0de4a",
+      "uncommittedChanges": false,
+      "files": {
+        "SKILL.md": "7679252be9c97b58fc4c5235f472d214fe9bb28ab7378bc368180e02adf435aa",
+        "assets/example/slides/library-reminder/deck/p01.mjs": "eff51c6b832204d15edc8d538756bb89cda1c9ae1a662eeb607df099735d9d68",
+        "assets/example/slides/library-reminder/deck.json": "b957e767f6e35a587d03d88a8e8cf7611f0e7bc34152153a0ef334d3f95fabee",
+        "references/authoring.md": "bc8e0d62cb90666529514ae35b01e56e247384ac450b9316b826a1940ed843b3",
+        "references/checks.md": "afada07b21415666df9058ad81b46a247925f529ad200a21360ef19a8aa7a9ff",
+        "references/factcheck.md": "4f48137d5de85d5d2cfd85a80e8f166594de9db529d736efd7f46b62b77685df",
+        "references/layout-qa.md": "cd2ca80af655878089fc8f9820253146b7cc16da613c3d7dc0a6f1a18eed1dc0",
+        "references/process.md": "be622fb0c7552d5efc5f1ce1b128b5a01fa0673f70de35836ca19d48eef3a4f7",
+        "references/review.md": "af0c8df5d9754b83dcba8e22c3dbdd47d7c09672f18d805395d04a32a59c3b40",
+        "references/setup.md": "5ad8f31408f44a01577608ec4e935820f6f923d6e1eb9890be323bf6ffbaca06",
+        "references/topic-files.md": "4f21def28144aac6f4f900fe072a83ba37fcec6aa5d0fcf8f23a7109813849b9",
+        "scripts/build.mjs": "6e1e25b3e2e7c634fe9c8ffd0298a1b856278761d148f5131175216894bf0625",
+        "scripts/check.mjs": "4c5aebbd9d98b79abe0bb020b5c1e78aeebfe96a999133e81a70d2b0d7593020",
+        "scripts/deck.mjs": "7e223923e4a2a8757f78892702b1979ab0ab963fae0d956ef9a86e71b4407de3",
+        "scripts/export.ps1": "9f75947a9c577f5031b481849c0d89d6f11152f49ce3e37f350d7743ff077f41",
+        "scripts/lib.mjs": "c49845509c3c363c5ec439336f32885388a53dbd24ee08830bd934175cb74367",
+        "scripts/meta.mjs": "088bfcb94507638b3c1296e44b9f7d637fa568567da7c88f9165c18c7ac23a5e",
+        "scripts/pick.mjs": "09a4638504f816f69bb8382bfab439f0ff8d337278c9b0eff8cefe0b5706f378",
+        "scripts/policies/disclosure.json": "fd5f61bafeef70664d63394b2a41f0e0a45429458738157b1e221f362c3932c5",
+        "scripts/policies/expressions.json": "ec2552b4b17bf9cb57209e539ee48de7b7cf7c1851cf8ac36d4f1f1eb1c55162",
+        "scripts/qa.ps1": "2d9493c2d1f4c015832ce27ffe7ce0d42e235ea1aaec2c7a74258ce060b25dd0",
+        "scripts/support.mjs": "075f41b89f0408f3f65b66d792350a538432353521dc6ec7737fc35d159635be",
+        "scripts/text.mjs": "c04692db3a9cf0ee40d0b354686b0fd9de2dfec1b65c1cfc5a3033348af03ae8",
+        "scripts/theme.mjs": "e5a6338f20b2d35854eb24d21bc886e2bf8f0ea217aed025bcf70a9b9d23648b"
+      }
+    }
+  },
+  "source": {
+    "name": "kusaka-ai-skills",
+    "commit": "c4a7e47f5fad9406d8d0dadcaa2eaf12c9a0de4a",
+    "uncommittedChanges": false
+  }
+}

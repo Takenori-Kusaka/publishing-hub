@@ -11,18 +11,24 @@
 //   (人の記号を添え、生成りの文字は太字 18pt 以上) / 千歳緑 = 成立 / 黄土 = 注意・暫定 / 弁柄 = 禁止 / 墨 = 本文と補足
 // 表紙・扉・最終ページも藍の全面・柱・帯を使いません。丹を強調や注意に使いません。純白と純黒、斜体も使いません(check.mjs の SL6)。
 //
-// 配置の数値(LAYOUT)は docs/slides-authoring.md の表と同じ値です。変えるときは両方を直します。
+// 配置の数値(LAYOUT)は references/authoring.md の表と同じ値です。変えるときは両方を直します。
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const require = createRequire(import.meta.url);
-const pptxgen = require('pptxgenjs');
-
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const TOKENS_PATH = 'brand/dist/tokens.flat.json';
+// Where things are. The tools may live in the repository that uses them (.claude/skills/slide-deck/scripts/) or
+// in a plugin outside it, so nothing is resolved from this file's own location except the bundled policies.
+//   ROOT         the repository that holds slides/ and brand/: --root=<dir>, else SLIDES_ROOT, else the current directory
+//   TOKENS_PATH  the copy of the brand tokens, relative to ROOT: SLIDES_TOKENS, else brand/dist/tokens.flat.json
+//   npm packages (pptxgenjs, jszip, react, react-dom, react-icons, sharp) are resolved from ROOT/node_modules
+const rootArg = process.argv.find((a) => a.startsWith('--root='));
+export const ROOT = path.resolve(rootArg ? rootArg.slice('--root='.length) : process.env.SLIDES_ROOT || process.cwd());
+export const TOKENS_PATH = process.env.SLIDES_TOKENS || 'brand/dist/tokens.flat.json';
+export const SCRIPTS_DIR = path.dirname(fileURLToPath(import.meta.url));
+export const requireFromRoot = createRequire(path.join(ROOT, 'package.json'));
+const require = requireFromRoot;
 
 /**
  * Slide geometry in inches (LAYOUT_WIDE). The authoring guide quotes these numbers. The zones equal the brand's
@@ -49,7 +55,7 @@ export const LAYOUT = Object.freeze({
 });
 
 export const AUTHOR_LINE = '日下 武紀 ／ Takenori Kusaka';
-/** AI disclosure on the cover (docs/ai-disclosure.md: one sentence where the reader sees it first; no tool names). */
+/** AI disclosure on the cover (one sentence where the reader sees it first; no tool names). */
 export const AI_DISCLOSURE = 'この資料は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。';
 export const DEFAULT_LINKS = [
   { label: 'GitHub', url: 'https://github.com/Takenori-Kusaka' },
@@ -273,6 +279,7 @@ export function makeLib(config = {}, opt = {}) {
   const theme = brandTheme(fonts, tokens);
   const useIcons = opt.icons !== false;
 
+  const pptxgen = require('pptxgenjs');
   const pres = new pptxgen();
   pres.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5
   pres.theme = { headFontFace: theme.headFontFace, bodyFontFace: theme.bodyFontFace };

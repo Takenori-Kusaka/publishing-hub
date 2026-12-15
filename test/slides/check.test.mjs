@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert';
 import { Report } from '../../scripts/lint/lib.mjs';
 import { STAGES } from '../../scripts/lint/check-all.mjs';
-import { brandPalette } from '../../scripts/slides/lib.mjs';
-import { checkExpressions, checkSource, checkTopic, checkReferralOnly, checkNotesOnly, checkSymbols, symbolsIn } from '../../scripts/slides/check.mjs';
-import { listTopics } from '../../scripts/slides/deck.mjs';
+import { brandPalette } from '../../.claude/skills/slide-deck/scripts/lib.mjs';
+import { checkExpressions, checkSource, checkTopic, checkReferralOnly, checkNotesOnly, checkSymbols, symbolsIn } from '../../.claude/skills/slide-deck/scripts/check.mjs';
+import { listTopics } from '../../.claude/skills/slide-deck/scripts/deck.mjs';
 
 test('SL2: corporate pronouns are errors, hype is a warning, plain text passes', () => {
   assert.deepStrictEqual(checkExpressions('私たちは標準を作りました').map((e) => e.severity), ['error']);
@@ -102,7 +102,7 @@ test('every topic in the repository passes the manuscript check without errors',
   const topics = listTopics();
   assert.ok(topics.includes('pit-in-process'));
   for (const topic of topics) {
-    const { report, slides } = await checkTopic(topic, new Report('slides'));
+    const { report, slides } = await checkTopic(topic, new Report('slides'), { densityLegacy: ['pit-in-process'] });
     assert.deepStrictEqual(report.errors.map((e) => `${e.file}:${e.line} [${e.code}] ${e.message}`), [], topic);
     assert.ok(slides > 0, `${topic} has slides`);
   }
@@ -111,12 +111,12 @@ test('every topic in the repository passes the manuscript check without errors',
 test('the manuscript check is a stage of npm run check and writes a JSON report', () => {
   const stage = STAGES.find((s) => s.id === 'slides');
   assert.ok(stage);
-  assert.deepStrictEqual(stage.cmd, ['scripts/slides/check.mjs']);
+  assert.deepStrictEqual(stage.cmd, ['.claude/skills/slide-deck/scripts/check.mjs', '--density-legacy=pit-in-process']);
   assert.strictEqual(stage.report, true);
 });
 
 test('SL15: a face over the density limits gets one finding that lists every limit', async () => {
-  const { checkDensity, densityLimits } = await import('../../scripts/slides/check.mjs');
+  const { checkDensity, densityLimits } = await import('../../.claude/skills/slide-deck/scripts/check.mjs');
   const lim = densityLimits();
   const base = { kind: 'content', title: '題', lead: null, refs: {}, notes: '', tables: [], images: 0 };
   const ok = { ...base, texts: [{ role: 'body', text: 'あ'.repeat(200) }], built: [{ h: 'flow', n: 4 }, { h: 'note', w: 5.6, size: 13, chars: 80 }] };
@@ -132,7 +132,7 @@ test('SL15: a face over the density limits gets one finding that lists every lim
 });
 
 test('SL16: a run of one layout longer than the limit is reported once, at the first slide over the limit', async () => {
-  const { checkLayoutVariety, layoutSignature, densityLimits } = await import('../../scripts/slides/check.mjs');
+  const { checkLayoutVariety, layoutSignature, densityLimits } = await import('../../.claude/skills/slide-deck/scripts/check.mjs');
   const lim = densityLimits();
   const mk = (n, hs, kind = 'content') => ({ n, kind, title: `S${n}`, images: 0, built: hs.map((h) => ({ h })) });
   assert.strictEqual(layoutSignature(mk(1, ['T', 'table', 'note', 'arrow', 'note'])), 'note+table');

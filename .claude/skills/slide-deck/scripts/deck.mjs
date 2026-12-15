@@ -4,7 +4,7 @@
 //   slides/<題材>/deck/pNN.mjs     Part ファイル。export default (L) => { … }
 //   slides/<題材>/meta.json        メタ情報(枚数、原稿のハッシュ、正本の版、Docswell の URL)。meta.mjs が書く
 //
-// 出力物(pptx・PDF・PNG)は .tmp/slides/<題材>/ に書き、コミットしません(docs/slides.md 2 章)。
+// 出力物(pptx・PDF・PNG)は .tmp/slides/<題材>/ に書き、コミットしません(references/setup.md)。
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,9 +37,16 @@ export function cli(argv = process.argv.slice(2), keys = []) {
   return { flags, values, positional };
 }
 
+/** --help / -h: print the usage text and exit 0. */
+export function helpIfAsked(usage, argv = process.argv.slice(2)) {
+  if (!argv.includes('--help') && !argv.includes('-h')) return;
+  console.log(`${usage}\n\n共通: --root=<dir>(slides/ と brand/ を持つリポジトリ。既定は環境変数 SLIDES_ROOT、無ければ実行した場所)。SLIDES_TOKENS でブランドのトークンの写しの場所を変えられます(既定 brand/dist/tokens.flat.json)。`);
+  process.exit(0);
+}
+
 export function assertTopic(topic) {
   if (!topic || !/^[a-z0-9][a-z0-9-]*$/.test(topic)) throw new Error(`題材の名前は英小文字・数字・ハイフンにします(受け取った値: ${topic ?? '(なし)'})。PowerPoint の COM に渡すファイル名になるためです`);
-  if (!fs.existsSync(abs(`${SLIDES_DIR}/${topic}/deck.json`))) throw new Error(`${SLIDES_DIR}/${topic}/deck.json がありません。題材の枠は docs/slides.md 4 章の手順で作ります`);
+  if (!fs.existsSync(abs(`${SLIDES_DIR}/${topic}/deck.json`))) throw new Error(`${SLIDES_DIR}/${topic}/deck.json がありません。題材の枠は references/setup.md の手順で作ります`);
   return topic;
 }
 

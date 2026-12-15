@@ -1,20 +1,18 @@
 // スライドごとの文(題・リード・本文・表・根拠の行・発表者ノート)を 1 つのファイルに書き出す。
-// 正本との照合(docs/slides-factcheck.md)と、原稿の検査の入力になります。
+// 正本との照合(references/factcheck.md)と、原稿の検査の入力になります。
 //
-//   node scripts/slides/text.mjs <題材> [--part pNN[,pMM]] [--out <path>]     原稿(Part ファイル)から
-//   node scripts/slides/text.mjs <題材> --pptx <path> [--out <path>]          組み立てた pptx から
+//   node <scripts>/text.mjs <題材> [--part pNN[,pMM]] [--out <path>]     原稿(Part ファイル)から
+//   node <scripts>/text.mjs <題材> --pptx <path> [--out <path>]          組み立てた pptx から
 //
 // 出力先は .tmp/slides/<題材>/deck_text.md(コミットしません)。原稿から作るときは PowerPoint も画像の依存も要りません。
 // pptx から作るのは、組み立てた結果(書き出す現物)に原稿と同じ文が入っているかを確かめたいときです。
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { ROOT } from './lib.mjs';
-import { cli, assertTopic, assemble, outDir } from './deck.mjs';
+import { ROOT, requireFromRoot as require } from './lib.mjs';
+import { cli, helpIfAsked, assertTopic, assemble, outDir } from './deck.mjs';
 
-const require = createRequire(import.meta.url);
 const one = (s) => String(s).replace(/\s*\n\s*/g, ' / ').trim();
 
 /** Records from lib.mjs (L.slides) -> Markdown. */
@@ -71,6 +69,7 @@ export function renderPptxText(slides) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  helpIfAsked('使い方: node text.mjs <題材> [--part pNN[,pMM]] [--out <path>]\n        node text.mjs <題材> --pptx <path> [--out <path>]\nスライドごとの文(題・リード・本文・表・根拠の行・発表者ノート)を .tmp/slides/<題材>/deck_text.md に書きます。--pptx は、組み立てた pptx から読みます。');
   const args = cli(process.argv.slice(2), ['part', 'out', 'pptx']);
   try {
     const topic = assertTopic(args.positional[0]);

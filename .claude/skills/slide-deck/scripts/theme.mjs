@@ -4,9 +4,8 @@
 // ついでに zip のディレクトリの項目を落とす(PowerPoint の COM が開くときに修復を求めることがあるため)。
 
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
+import { requireFromRoot as require } from './lib.mjs';
 
-const require = createRequire(import.meta.url);
 const SLOTS = ['dk1', 'lt1', 'dk2', 'lt2', 'accent1', 'accent2', 'accent3', 'accent4', 'accent5', 'accent6', 'hlink', 'folHlink'];
 
 export function themeXml(xml, theme) {

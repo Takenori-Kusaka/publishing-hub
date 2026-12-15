@@ -1,6 +1,6 @@
 // スライド(付録)の pptx を組み立てる。
 //
-//   node scripts/slides/build.mjs <題材> [--part pNN[,pMM]] [--out <path>] [--check]
+//   node <scripts>/build.mjs <題材> [--part pNN[,pMM]] [--out <path>] [--check]
 //
 // slides/<題材>/deck/ の Part を順に読み、.tmp/slides/<題材>/<題材>.pptx を作ります(--part のときは pNN.pptx)。
 // 枚数、根拠の行の漏れ、発表者ノートの漏れ、題の長さの超過を数えて表示します。--check を付けると、
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from './lib.mjs';
 import { applyTheme } from './theme.mjs';
-import { cli, assertTopic, assemble, findProblems, slideMapText, outDir } from './deck.mjs';
+import { cli, helpIfAsked, assertTopic, assemble, findProblems, slideMapText, outDir } from './deck.mjs';
 
 export async function build(topic, { only = null, out = null } = {}) {
   const { L, config, map } = await assemble(topic, { only, icons: true });
@@ -26,6 +26,7 @@ export async function build(topic, { only = null, out = null } = {}) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  helpIfAsked('使い方: node build.mjs <題材> [--part pNN[,pMM]] [--out <path>] [--check]\nslides/<題材>/deck/ の Part を組み立て、.tmp/slides/<題材>/<題材>.pptx と slidemap.txt を書きます。--check は、題の長さ・根拠の行・発表者ノートの漏れがあれば非 0 で終わります。');
   const args = cli(process.argv.slice(2), ['part', 'out']);
   try {
     const topic = assertTopic(args.positional[0]);

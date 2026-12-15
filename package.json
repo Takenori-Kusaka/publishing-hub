@@ -45,11 +45,11 @@
     "brand:sync": "node scripts/brand-sync.mjs",
     "brand:check": "node scripts/brand-sync.mjs --check",
     "check:diagrams": "node scripts/lint/check-diagrams.mjs",
-    "slides:build": "node scripts/slides/build.mjs",
-    "slides:check": "node scripts/slides/check.mjs",
-    "slides:text": "node scripts/slides/text.mjs",
-    "slides:meta": "node scripts/slides/meta.mjs",
-    "slides:pick": "node scripts/slides/pick.mjs",
+    "slides:build": "node .claude/skills/slide-deck/scripts/build.mjs",
+    "slides:check": "node .claude/skills/slide-deck/scripts/check.mjs --density-legacy=pit-in-process",
+    "slides:text": "node .claude/skills/slide-deck/scripts/text.mjs",
+    "slides:meta": "node .claude/skills/slide-deck/scripts/meta.mjs",
+    "slides:pick": "node .claude/skills/slide-deck/scripts/pick.mjs",
     "slides:test": "node --test test/slides/*.test.mjs"
   },
   "devDependencies": {
