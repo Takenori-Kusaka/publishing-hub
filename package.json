@@ -44,6 +44,7 @@
     "figures:svg:check": "node scripts/figures/render-svg.mjs --check",
     "brand:sync": "node scripts/brand-sync.mjs",
     "brand:check": "node scripts/brand-sync.mjs --check",
+    "skills:check": "node scripts/skills-check.mjs",
     "check:diagrams": "node scripts/lint/check-diagrams.mjs",
     "slides:build": "node .claude/skills/slide-deck/scripts/build.mjs --root=.",
     "slides:check": "node .claude/skills/slide-deck/scripts/check.mjs --root=. --density-legacy=pit-in-process",

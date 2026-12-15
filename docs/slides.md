@@ -2,7 +2,7 @@
 
 本・標準・連載・記事を元に、決まった読者が決まった用途に使う解説・提案のスライドを作り、Docswell で公開して記事や本に埋め込みます。
 
-**作り方(手順、書き手の規則、点検、照合、検査)と道具の正本は、kusaka-ai-skills のスキル `slide-deck` です。** このリポジトリには、その写しが `.claude/skills/slide-deck/` にあります。写しは、ここで直しません。直しは kusaka-ai-skills で行い、kusaka-ai-skills のリポジトリで `node scripts/skills-sync.mjs --target <このリポジトリ> slide-deck` を実行して写し直します。写した版(元のコミットと、ファイルごとの SHA-256)は `.claude/skills/manifest.json` にあり、同じスクリプトの `--check` が、写しとのずれを検査します。この検査は `npm run check` と CI には入っていません。写しを手で直しても、このリポジトリの検査は止まらないので、写しを変えた PR では `--check` の結果を PR に書きます。
+**作り方(手順、書き手の規則、点検、照合、検査)と道具の正本は、kusaka-ai-skills のスキル `slide-deck` です。** このリポジトリには、その写しが `.claude/skills/slide-deck/` にあります。写しは、ここで直しません。直しは kusaka-ai-skills で行い、kusaka-ai-skills のリポジトリで `node scripts/skills-sync.mjs --target <このリポジトリ> slide-deck` を実行して写し直します。写した版(元のコミットと、ファイルごとの SHA-256)は `.claude/skills/manifest.json` にあります。写しとのずれは、`npm run check` の `skills` 段階(`scripts/skills-check.mjs`。単独では `npm run skills:check`)が、この記録と比べて検査します。kusaka-ai-skills は取りに行きません。比べ方は、正本のスクリプトの `--check` と同じです。
 
 この文書は、**このリポジトリだけの決まり**(何をコミットするか、Docswell への公開、記事への埋め込み、査読の記録、SNS、PR、これまでに起きたこと)の正本です。章の番号は、ほかの文書と記録が指しているので、スキルへ移した章も番号を残し、移した先を書いています。スキルの文面とこの文書がぶつかるときは、この文書を優先します。スキルの「依頼者」はオーナー、「元の文書」は正本、「手順 N」は 5 章の表の段(①〜⑭)にあたります。
 

@@ -6,7 +6,7 @@
 
 ## 1. 全体像
 
-`npm run check`（[scripts/lint/check-all.mjs](../scripts/lint/check-all.mjs)）が 15 の段階を順に実行し、途中で失敗しても最後まで走って全体像を 1 回で見せます。結果は `.tmp/lint/report.md` にまとまり、CI の Step Summary に貼られます。
+`npm run check`（[scripts/lint/check-all.mjs](../scripts/lint/check-all.mjs)）が 16 の段階を順に実行し、途中で失敗しても最後まで走って全体像を 1 回で見せます。結果は `.tmp/lint/report.md` にまとまり、CI の Step Summary に貼られます。
 
 | 段階 | 何を見るか | 実装 | 規則の置き場 |
 | --- | --- | --- | --- |
@@ -25,6 +25,7 @@
 | `slides` | スライドの原稿（SL1〜SL16。作業環境のパス、表現、題の長さ、根拠の行、発表者ノート、色と斜体、メタ情報、表紙の開示、参照だけ・ノートだけ・未説明の記号、密度、型の偏り。[slides.md](slides.md) 12 章） | `.claude/skills/slide-deck/scripts/check.mjs`（kusaka-ai-skills のスキル `slide-deck` の写し） | `slides/<題材>/deck.json`, `lint/policies/expressions.json`, `brand/dist/tokens.flat.json` |
 | `review` | 公開前のセルフレビューの記録（R1〜R8。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
+| `skills` | スキルの写し（`.claude/skills/<名前>/`）が、写した版の記録（ファイルごとの SHA-256）と一致する。正本 kusaka-ai-skills を取りに行かずに比べる | `scripts/skills-check.mjs` | `.claude/skills/manifest.json` |
 
 媒体と対象ファイルの対応は [lint/channels.json](../lint/channels.json) にあります。スライドの原稿（`slides/`）は媒体の台帳に入れていません。校正と用語の検査はかからず、`slides` の段階が原稿を検査します。
 
@@ -254,7 +255,7 @@ node scripts/lint/check-terms.mjs --fix              # T1 を置換（Markdown �
 ### コマンド
 
 ```bash
-npm run check          # 15 段階すべて。レポートは .tmp/lint/report.md（--only terms,zenn で段階を絞れる）
+npm run check          # 16 段階すべて。レポートは .tmp/lint/report.md（--only terms,zenn で段階を絞れる）
 npm test               # SNS・linter・derive・スライドの道具のユニットテスト
 npm run lint           # 校正だけ（lint:zenn / lint:qiita / lint:note / lint:social / lint:docs）
 npm run check:terms    # 用語統一

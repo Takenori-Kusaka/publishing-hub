@@ -65,6 +65,7 @@ export const STAGES = [
   { id: 'slides', title: 'スライドの原稿(根拠の行・ノート・色・メタ情報・参照だけ・未説明の記号)', cmd: ['.claude/skills/slide-deck/scripts/check.mjs', '--root=.', '--density-legacy=pit-in-process'], report: true },
   { id: 'review', title: '公開前のセルフレビューの記録(R1〜R8)', cmd: ['scripts/lint/check-review.mjs', '--strict'], report: true },
   { id: 'brand', title: 'ブランド基盤の複製が正本と一致する', cmd: ['scripts/brand-sync.mjs', '--check'] },
+  { id: 'skills', title: 'スキルの写しが manifest の記録と一致する', cmd: ['scripts/skills-check.mjs'] },
 ];
 
 function countFromOutput(out) {
