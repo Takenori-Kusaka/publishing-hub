@@ -1,6 +1,6 @@
 # ピットイン方式の提案スライド(作り直し) ― 書き手への規則
 
-共通の規則(優先順位、道具、配置の数値、色、発表者ノート)は [docs/slides-authoring.md](../../docs/slides-authoring.md) です。先にそちらを読みます。この文書は、この題材だけの規則です。旧版の規則([../pit-in-process/AUTHORING.md](../pit-in-process/AUTHORING.md))は使いません。
+共通の規則(優先順位、道具、配置の数値、色、発表者ノート)は スキル `slide-deck` の [references/authoring.md](../../.claude/skills/slide-deck/references/authoring.md) です。先にそちらを読みます。この文書は、この題材だけの規則です。旧版の規則([../pit-in-process/AUTHORING.md](../pit-in-process/AUTHORING.md))は使いません。
 
 ## 1. 読者と用途
 
@@ -74,7 +74,7 @@ QA の署名を狭くすること(出荷判定は「正しさ」でなく「事�
 
 - `npm run slides:build -- pit-in-process-v2 --part pNN --check --out .tmp/slides/pit-in-process-v2/pNN.pptx` でエラー・漏れ 0
 - `npm run slides:check -- pit-in-process-v2` のエラー 0。SL12〜SL14 の警告を読む
-- 取りまとめ役が決めた順番で `scripts/slides/qa.ps1 -Pptx … -OutDir .tmp/slides/pit-in-process-v2/qa-pNN` を回し、**全部の枚を自分で見る**
+- 取りまとめ役が決めた順番で `.claude/skills/slide-deck/scripts/qa.ps1 -Pptx … -OutDir .tmp/slides/pit-in-process-v2/qa-pNN` を回し、**全部の枚を自分で見る**
 - 自己点検: 各枚について「このスライドだけを品質保証部の若手が見て、言いたいことを 1 文で言えるか」を表に書き、言えないものは直す
 
 ## 8. 書くファイル

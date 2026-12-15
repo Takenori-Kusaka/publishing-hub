@@ -2,7 +2,7 @@
 
 本・標準・連載・記事を元に、決まった読者が決まった用途に使うスライドの原稿を置きます。テキスト(本・記事・標準本文)が正本で、スライドはその派生物です。正本に無い事実を足しません。そのうえで、各スライドは正本を開かなくても通じるように、平易な言葉で書きます。
 
-作り方の正本は [docs/slides.md](../docs/slides.md)、エージェントの入口は `.claude/skills/slide-deck/SKILL.md` です。書き手は [docs/slides-authoring.md](../docs/slides-authoring.md) と、題材の `AUTHORING.md` を読みます。
+作り方と道具の正本は、kusaka-ai-skills のスキル `slide-deck` です。このリポジトリには、その写しが `.claude/skills/slide-deck/` にあります(写しは、ここで直しません)。このリポジトリだけの決まり(何をコミットするか、記事への埋め込み、査読の記録)は [docs/slides.md](../docs/slides.md) にあります。書き手は、スキルの `references/authoring.md` と、題材の `AUTHORING.md` を読みます。
 
 ## 置くもの
 
@@ -11,7 +11,7 @@ slides/<題材>/
   deck.json        題・フッター・根拠の行のラベル・パンくず(題材ごとの設定)
   deck/pNN.mjs     Part ごとの原稿。export default (L) => { … }
   meta.json        メタ情報(枚数、原稿のハッシュ、正本の版、Docswell の URL)。npm run slides:meta が書く
-  brief.md         読者・聞き手・読んだ後の行動・使い方・量(docs/slides-topic-files.md)
+  brief.md         読者・聞き手・読んだ後の行動・使い方・量(スキルの references/topic-files.md)
   questions.md     聞き手の質問・懸念・反論の一覧
   outline.md       構成案(問い → 各スライドの主張・根拠。オーナーが承認したもの)
   plain-terms.md   面に書く平易な言葉の対応表
@@ -23,7 +23,7 @@ slides/<題材>/
 
 ## 置かないもの
 
-- 出力物(pptx・PDF・全スライドの画像)。`npm run slides:build` と `scripts/slides/export.ps1` が `.tmp/slides/<題材>/` に書き出し、`.gitignore` がコミットを止めます。公開と配布は Docswell です
+- 出力物(pptx・PDF・全スライドの画像)。`npm run slides:build` と `.claude/skills/slide-deck/scripts/export.ps1` が `.tmp/slides/<題材>/` に書き出し、`.gitignore` がコミットを止めます。公開と配布は Docswell です
 - 正本の写し。正本は元のリポジトリにあり、版(コミット)と確認日を `meta.json` の `canon` に書きます
 - 記事・SNS に貼る数枚の画像。`npm run slides:pick` が `images/slides/<題材>/` に写します
 
