@@ -2,9 +2,9 @@
 
 本・標準・連載・記事を元に、決まった読者が決まった用途に使う解説・提案のスライドを作り、Docswell で公開して記事や本に埋め込みます。
 
-**作り方(手順、書き手の規則、点検、照合、検査)と道具の正本は、kusaka-ai-skills のスキル `slide-deck` です。** このリポジトリには、その写しが `.claude/skills/slide-deck/` にあります。写しは、ここで直しません。直しは kusaka-ai-skills で行い、`node scripts/skills-sync.mjs --target <このリポジトリ> slide-deck` で写し直します。写した版(元のコミットと、ファイルごとの SHA-256)は `.claude/skills/manifest.json` にあり、同じスクリプトの `--check` が、写しとのずれを検査します。
+**作り方(手順、書き手の規則、点検、照合、検査)と道具の正本は、kusaka-ai-skills のスキル `slide-deck` です。** このリポジトリには、その写しが `.claude/skills/slide-deck/` にあります。写しは、ここで直しません。直しは kusaka-ai-skills で行い、kusaka-ai-skills のリポジトリで `node scripts/skills-sync.mjs --target <このリポジトリ> slide-deck` を実行して写し直します。写した版(元のコミットと、ファイルごとの SHA-256)は `.claude/skills/manifest.json` にあり、同じスクリプトの `--check` が、写しとのずれを検査します。この検査は `npm run check` と CI には入っていません。写しを手で直しても、このリポジトリの検査は止まらないので、写しを変えた PR では `--check` の結果を PR に書きます。
 
-この文書は、**このリポジトリだけの決まり**(何をコミットするか、Docswell への公開、記事への埋め込み、査読の記録、SNS、PR、これまでに起きたこと)の正本です。章の番号は、ほかの文書と記録が指しているので、スキルへ移した章も番号を残し、移した先を書いています。
+この文書は、**このリポジトリだけの決まり**(何をコミットするか、Docswell への公開、記事への埋め込み、査読の記録、SNS、PR、これまでに起きたこと)の正本です。章の番号は、ほかの文書と記録が指しているので、スキルへ移した章も番号を残し、移した先を書いています。スキルの文面とこの文書がぶつかるときは、この文書を優先します。スキルの「依頼者」はオーナー、「元の文書」は正本、「手順 N」は 5 章の表の段(①〜⑭)にあたります。
 
 - 入口と手順: `.claude/skills/slide-deck/SKILL.md`、`references/process.md`
 - 準備・置き場・`deck.json`・`meta.json`・コマンド: `references/setup.md`
@@ -15,7 +15,8 @@
 - 検査(SL1〜SL16): `references/checks.md`
 - 題材ごとの共通ファイル(brief・問い・構成案・平易な言葉・上乗せの提案)の型: `references/topic-files.md`
 - 題材ごとの規則と構成案: `slides/<題材>/AUTHORING.md`、`slides/<題材>/outline.md`
-- 見た目の正本: kusaka-brand の `brand/08-slides.md`(版面・型・部品・密度)と `brand/09-calm.md`(静けさ)。複製は `brand/`
+- 見た目の正本: kusaka-brand の `brand/08-slides.md`(版面・型・部品・密度)と `brand/09-calm.md`(静けさ)。この 2 本は kusaka-brand で読みます。このリポジトリの `brand/` にあるのは、トークンの複製(`brand/dist/` など)だけです
+- 読み手のペルソナのスキル: `.claude/skills/persona-<人物像>/`(題材ごとに作らず使い回す)
 
 ## 1. 目的と位置づけ
 
@@ -49,7 +50,7 @@
 
 - 題材の名前は、英小文字・数字・ハイフンで書きます。作り直すときは、別の題材(例 `pit-in-process-v2`)にして、旧い題材を残します
 - `meta.json` は `npm run slides:meta -- <題材>` が書きます
-- 新しい題材は、既存の題材(`slides/pit-in-process-v2/`)の `deck.json` と `AUTHORING.md` を写して直し、`slides/README.md` の表に 1 行足します
+- 新しい題材は、既存の題材(今の手本は `slides/pit-in-process-v3/`。Part を `m*.mjs` に分け、`deck.json` の `parts` で順を決めている)の `deck.json` と `AUTHORING.md` を写して直し、`slides/README.md` の表に 1 行足します
 
 ## 5. 進め方
 
@@ -86,7 +87,7 @@ npm run slides:meta -- <題材> --exported                                      
 npm run check
 ```
 
-`status` を `ready` にすると、メタ情報の食い違い・表紙と最終ページ・開示の欠けがエラーになります。PDF を開き、表紙、扉、表の多いスライド、最終ページを目で確かめます。PDF のプロパティと本文に、手元のパスや個人のメールアドレスが無いことも確かめます。
+`status` を `ready` にすると、メタ情報の食い違い・表紙と最終ページ・開示の欠け・密度の超過(SL15。`--density-legacy` で渡した題材を除く)がエラーになります。PDF を開き、表紙、扉、表の多いスライド、最終ページを目で確かめます。PDF のプロパティと本文に、手元のパスや個人のメールアドレスが無いことも確かめます。
 
 **PDF をオーナーに確かめてもらいます。** そのうえで、Docswell へのアップロードは外向きの行為なので、オーナーの承認を得てから行います。ログインはオーナー本人が行います。
 
@@ -166,7 +167,7 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/slide-deck/scripts/expor
 
 ## 12. 検査(SL1〜SL16)
 
-`npm run check` の `slides` 段階(`.claude/skills/slide-deck/scripts/check.mjs --density-legacy=pit-in-process`)が、`slides/` の全ての題材を検査します。`slides/` は `lint/channels.json` の対象の外で、校正(textlint)と用語の検査はかかりません。原稿の検査はこの段階が持ちます。
+`npm run check` の `slides` 段階(`.claude/skills/slide-deck/scripts/check.mjs --root=. --density-legacy=pit-in-process`)が、`slides/` の全ての題材を検査します。`slides/` は `lint/channels.json` の対象の外で、校正(textlint)と用語の検査はかかりません。原稿の検査はこの段階が持ちます。
 
 規則の一覧(SL1〜SL16)と強度は、スキルへ移しました(`.claude/skills/slide-deck/references/checks.md`)。このリポジトリでは、次のとおりです。
 
@@ -184,7 +185,7 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/slide-deck/scripts/expor
 オーナーの評は「各スライドが原文を必要とし独立性に欠け、独特な言い回しで、原典への参照ばかりで何も伝わらない」で、開発リーダーが品質保証部へ持ち込める資料ではない、というものでした。作り直し(`pit-in-process-v2`)で、次を直しました。
 
 - **読者と用途を聞かずに作った。** 「長い標準の付録」として章をなぞった。読者(開発リーダー)、聞き手(品質保証部の部長・担当・若手)、読んだ後の行動(提案し、試行に合意してもらう)を最初に聞きます(5 章 ①)
-- **書き手の最上位の規則が「原文の語をそのまま・言い換えない・正本に無いことを足さない」だった。** 正確さの規則だけで、伝える規則が無かった。優先順位を「伝わる → 正確 → 根拠」にし、平易な言葉の対応表を作りました(スキルの `references/authoring.md` 1 節)
+- **書き手の最上位の規則が「原文の語をそのまま・言い換えない・正本に無いことを足さない」だった。** 正確さの規則だけで、伝える規則が無かった。優先順位を「伝わる → 正確 → 根拠」にし(スキルの `references/process.md`「守る順」)、平易な言葉の対応表を作りました(`references/authoring.md` 1 節)
 - **本文が参照で終わる。** 「詳しくは Part 9」「第 4 章を参照」。参照の先に書いてあることを、そのスライドの主張として書きます(SL12)
 - **査読が正本との照合だけだった。** 正確でも伝わらないスライドは、照合では見つかりません。画像だけを読む読者役の点検を、複数の読者像で入れます(スキルの `references/review.md` 1 節)
 - **1 Part の試作を見せずに量産した。** 方向の誤りが全 Part に広がった。試作を承認してから量産します(5 章 ④)
@@ -242,7 +243,8 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/slide-deck/scripts/expor
 | 題材 | 正本 | 埋め込む先 | 状態 |
 | --- | --- | --- | --- |
 | pit-in-process | Process Compass の標準本文(本文 8 章と附属書 9 編) | `articles/pit-in-process-overview.md` と、その Qiita・note の派生物 | 旧版(171 枚、Docswell に公開済み)。伝わらなかったので作り直した。13 章 |
-| pit-in-process-v2 | 同上。開発リーダーが品質保証部へ持ち込む提案資料 | 同上(Docswell は旧版と同じ URL を差し替える) | 作り直し(220 枚、`draft`)。公開は未了 |
+| pit-in-process-v2 | 同上。開発リーダーが品質保証部へ持ち込む提案資料 | 同上(Docswell は旧版と同じ URL を差し替える) | 作り直し(253 枚、`draft`)。公開は未了 |
+| pit-in-process-v3 | 同上。読み手を品質保証部に絞り、読み手の側から書き直した提案資料 | 同上 | 3 版(193 枚、`draft`)。公開は未了 |
 | ai-transformation-blueprint | `books/ai-transformation-blueprint/` | `introduction.md` か `overview-map.md` | 未着手 |
 | sovereign-resilience-blueprint | `books/sovereign-resilience-blueprint/` | `introduction.md` | 未着手 |
 | ganbari-quest-design | `books/ganbari-quest-design/` | 最初の章 | 未着手 |

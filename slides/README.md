@@ -32,13 +32,14 @@ slides/<題材>/
 | 題材 | 正本 | 状態 |
 | --- | --- | --- |
 | [pit-in-process](pit-in-process/) | Process Compass の標準本文(本文 8 章と附属書 9 編) | 旧版(171 枚、公開済み)。伝わらなかったので作り直した(docs/slides.md 13 章) |
-| [pit-in-process-v2](pit-in-process-v2/) | 同上。開発リーダーが品質保証部へ持ち込む提案資料 | 作り直し(220 枚、draft) |
+| [pit-in-process-v2](pit-in-process-v2/) | 同上。開発リーダーが品質保証部へ持ち込む提案資料 | 作り直し(253 枚、draft) |
+| [pit-in-process-v3](pit-in-process-v3/) | 同上。品質保証部へ持ち込む提案資料(読み手の側から書き直した 3 版) | 3 版(193 枚、draft) |
 
 ## コマンド
 
 ```bash
 npm run slides:build -- <題材>            # pptx を .tmp/slides/<題材>/ に組み立てる(--part pNN で 1 Part だけ)
-npm run slides:check                      # 原稿の検査 SL1〜SL14(npm run check にも入っている)
+npm run slides:check                      # 原稿の検査 SL1〜SL16(npm run check にも入っている)
 npm run slides:text -- <題材>             # スライドごとの文を書き出す(照合の入力)
 npm run slides:meta -- <題材>             # meta.json を原稿から書き直す
 ```

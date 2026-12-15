@@ -227,6 +227,17 @@ test('the authoring reference lists every note kind of lib.mjs', () => {
   for (const k of Object.keys(NOTE_KINDS)) assert.ok(doc.includes(`\`${k}\``), `references/authoring.md does not list note kind ${k}`);
 });
 
+test('the layout table of the authoring reference names only keys that LAYOUT has', () => {
+  // The reference keeps no numbers (they live in LAYOUT), so check the other way: a renamed or removed key leaves the table stale.
+  const doc = fs.readFileSync(path.join(ROOT, '.claude/skills/slide-deck/references/authoring.md'), 'utf8');
+  const section = doc.split(/^## 5\. /m)[1]?.split(/^## /m)[0] ?? '';
+  const lines = section.split('\n');
+  const rows = lines.slice(lines.findIndex((l) => l.startsWith('| ---')) + 1).filter((l) => l.startsWith('| `')); // body rows, not the header
+  assert.ok(rows.length > 0, 'references/authoring.md section 5 has no LAYOUT table');
+  const keys = rows.flatMap((l) => [...l.split('|')[1].matchAll(/`([A-Za-z]+)`/g)].map((m) => m[1]));
+  for (const k of keys) assert.ok(Object.hasOwn(LAYOUT, k), `references/authoring.md names LAYOUT.${k}, which lib.mjs does not have`);
+});
+
 test('cli parses flags, --key value and --key=value', () => {
   const a = cli(['topic', '--part', 'p01,p02', '--check', '--out=x.pptx', '3'], ['part', 'out']);
   assert.deepStrictEqual(a.positional, ['topic', '3']);

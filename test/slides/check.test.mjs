@@ -111,7 +111,7 @@ test('every topic in the repository passes the manuscript check without errors',
 test('the manuscript check is a stage of npm run check and writes a JSON report', () => {
   const stage = STAGES.find((s) => s.id === 'slides');
   assert.ok(stage);
-  assert.deepStrictEqual(stage.cmd, ['.claude/skills/slide-deck/scripts/check.mjs', '--density-legacy=pit-in-process']);
+  assert.deepStrictEqual(stage.cmd, ['.claude/skills/slide-deck/scripts/check.mjs', '--root=.', '--density-legacy=pit-in-process']);
   assert.strictEqual(stage.report, true);
 });
 
