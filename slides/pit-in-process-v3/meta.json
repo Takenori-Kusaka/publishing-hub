@@ -1,9 +1,9 @@
 {
-  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "pit-in-process-v3",
   "title": "ピットイン方式の提案",
   "status": "draft",
-  "slides": 193,
+  "slides": 194,
   "parts": [
     {
       "file": "deck/m00.mjs",
@@ -23,7 +23,7 @@
     {
       "file": "deck/m02k.mjs",
       "section": "Part 3 区切りの棚卸し",
-      "slides": 8
+      "slides": 9
     },
     {
       "file": "deck/m03.mjs",
@@ -92,7 +92,7 @@
     }
   ],
   "source": {
-    "sha256": "6a4fb62aabf44b347d523655f718a49d8930df6b117ef023558bebffc227ca50",
+    "sha256": "7930c024009bd509bab92e2e6859d4b1d8df5c1bc84e8c4c2fd0a40a6602ac2b",
     "files": [
       "deck.json",
       "deck/m00.mjs",
@@ -119,7 +119,7 @@
     "name": "Process Compass「AI協調型ソフトウェア開発プロセス標準」標準本文(作業中の版)",
     "repository": "https://github.com/Takenori-Kusaka/process-compass",
     "path": "src/content/docs",
-    "commit": "0fac4702",
+    "commit": "ddaed6e0",
     "version": "作業中の版(未発行)",
     "confirmedAt": "2026-12-09"
   },
