@@ -1,5 +1,5 @@
 {
-  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "pit-in-process-v3",
   "title": "ピットイン方式の提案",
   "status": "draft",
@@ -92,7 +92,7 @@
     }
   ],
   "source": {
-    "sha256": "6a4fb62aabf44b347d523655f718a49d8930df6b117ef023558bebffc227ca50",
+    "sha256": "81aa0f3a68d56191037e57829453d92a671474b8e3f2f5981e1e9fa68cbcee45",
     "files": [
       "deck.json",
       "deck/m00.mjs",
