@@ -2,7 +2,7 @@
   "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "pit-in-process-v3",
   "title": "ピットイン方式の提案",
-  "status": "draft",
+  "status": "published",
   "slides": 194,
   "parts": [
     {
@@ -129,15 +129,15 @@
     "changes": "標準本文を要約し、提案の形に組み直した(改変あり)"
   },
   "docswell": {
-    "url": null,
-    "id": null,
-    "publishedAt": null,
-    "replacedAt": null
+    "url": "https://www.docswell.com/s/takenori_kusaka/ZN7D3V-pit-in-process-appendix",
+    "id": "ZN7D3V",
+    "publishedAt": "2026-11-26",
+    "replacedAt": "2026-12-19"
   },
   "export": {
-    "at": null,
-    "sourceSha256": null,
-    "slides": null,
-    "pdfSha256": null
+    "at": "2026-12-19",
+    "sourceSha256": "266650493f4452cb670007c79a6617cbfda56d675463c659be80ce3f03f42826",
+    "slides": 194,
+    "pdfSha256": "c42a3a16494260acd81a51886e0f3054e7d9a02a41e36306ffcb02595d84d8fa"
   }
 }
