@@ -54,12 +54,14 @@ const body = (...t) => t.map((text) => ({ role: 'body', text }));
 
 test('SL12: a body that only points elsewhere is reported, a sentence that says something passes', () => {
   const referral = [
-    '例外とエスカレーション・予算の統制は Part 9',
     '詳しくは第 4 章の判定基準を参照',
     '会議体の運用は第 3 章 3.9 を参照してください',
-    'ゲートの判定基準は第 4 章(Part 5)',
   ];
   for (const t of referral) assert.deepStrictEqual(checkReferralOnly(rec({ texts: body(t), lead: '判定が詰まったら、代理の人を指名して期限内に決める' })).length, 1, t);
+  // a topic named with where it is ('X は Part 9', 'X は第 4 章(Part 5)') is not counted as a referral (kusaka-ai-skills #14)
+  for (const t of ['例外とエスカレーション・予算の統制は Part 9', 'ゲートの判定基準は第 4 章(Part 5)']) {
+    assert.deepStrictEqual(checkReferralOnly(rec({ texts: body(t), lead: '判定が詰まったら、代理の人を指名して期限内に決める' })), [], t);
+  }
   // a full claim with a citation in brackets, short labels, and the evidence line itself are not referrals
   assert.deepStrictEqual(checkReferralOnly(rec({
     lead: '判定が期限を過ぎても、自動で承認にはしない',
