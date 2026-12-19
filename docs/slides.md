@@ -242,9 +242,9 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/slide-deck/scripts/expor
 
 | 題材 | 正本 | 埋め込む先 | 状態 |
 | --- | --- | --- | --- |
-| pit-in-process | Process Compass の標準本文(本文 8 章と附属書 9 編) | `articles/pit-in-process-overview.md` と、その Qiita・note の派生物 | 旧版(171 枚、Docswell に公開済み)。伝わらなかったので作り直した。13 章 |
+| pit-in-process | Process Compass の標準本文(本文 8 章と附属書 9 編) | `articles/pit-in-process-overview.md` と、その Qiita・note の派生物 | 旧版(171 枚)。伝わらなかったので作り直した。13 章。Docswell の同じ URL(ZN7D3V)は 2026-12-19 に 3 版へ差し替えた |
 | pit-in-process-v2 | 同上。開発リーダーが品質保証部へ持ち込む提案資料 | 同上(Docswell は旧版と同じ URL を差し替える) | 作り直し(253 枚、`draft`)。公開は未了 |
-| pit-in-process-v3 | 同上。読み手を品質保証部に絞り、読み手の側から書き直した提案資料 | 同上 | 3 版(193 枚、`draft`)。公開は未了 |
+| pit-in-process-v3 | 同上。読み手を品質保証部に絞り、読み手の側から書き直した提案資料 | 同上 | 3 版(194 枚、`published`)。2026-12-19 に Docswell の ZN7D3V を差し替えて公開 |
 | ai-transformation-blueprint | `books/ai-transformation-blueprint/` | `introduction.md` か `overview-map.md` | 未着手 |
 | sovereign-resilience-blueprint | `books/sovereign-resilience-blueprint/` | `introduction.md` | 未着手 |
 | ganbari-quest-design | `books/ganbari-quest-design/` | 最初の章 | 未着手 |

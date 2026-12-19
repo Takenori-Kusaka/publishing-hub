@@ -139,3 +139,8 @@
 - 正本は process-compass ddaed6e0。脚注の時点を 2026-12-17 にした
 - #483・#488・テンプレートの総点検・不採用の 3 件は、スライドの文と照らして直す所が無かった
 - 道具は kusaka-ai-skills の slide-deck の写しに替わった(.claude/skills/slide-deck/scripts。qa.ps1 も同じ場所)
+
+## 公開した(2026-12-19)
+
+- PDF を書き出し(194 枚、書体は埋め込み)、Docswell の ZN7D3V を差し替えた。URL はそのまま。題名を「ピットイン方式の提案（品質保証部向け）」、説明文を 3 版のものに替え、ダウンロードを可能にした
+- meta.json の docswell を旧い題材(pit-in-process)から移し、status を published にした
