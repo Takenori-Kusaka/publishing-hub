@@ -12,6 +12,7 @@ subject:
     - 開発プロセス
   rereviewed_commits:
     - 6129b42a97ecf41007ab09b6c3dff0150466e498
+    - c3c50350c794edf71096aeead5fc9e65a2385d60
 canonical:
   - path: articles/pit-in-process-overview.md
     sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
@@ -116,9 +117,9 @@ fact_review:
       quote: 1〜2名で確認者がいない構成では、承認を強制しない `checks-only.json` が選ばれます。
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: "| それ以外(1〜2名で確認者がいない構成など) | `checks-only.json` | 必須チェック gate-g5 だけ。承認は強制しない |"
+      source_quote: "`checks-only.json`(既定)は強制 push と削除の禁止だけ。直接の push を許し、承認も必須チェックも強制しない。"
       severity: 任意
-      reason: README の表と一致。checks-only.json の実物は gate-g5-base も必須にしており、README の「gate-g5 だけ」と食い違う(C06 と同じ、テンプレート側の不整合)。
+      reason: README の表と一致。checks-only.json の実物は gate-g5-base も必須にしており、README の「gate-g5 だけ」と食い違う(C06 と同じ、テンプレート側の不整合)。2026-12-19 の追加の照合(ddc17ec)で source_quote を現行の README に付け替えた。テンプレートは 2026-12-16 に checks-only.json から必須チェックを外した。この文は今の原稿に無く、後継は C43。
       rule: AGENTS-2.3-2
     - id: C11
       quote: 初期化の出力に、適用するルールセットのコマンドが出ます。適用は人が行います(エージェントは実行しません)。
@@ -258,11 +259,11 @@ fact_review:
       rule: AGENTS-2.3-2
     - id: C28
       quote: 既定ブランチのルールセットが必須にするのは、`gate-g5` と `gate-g5-base` の2つです。
-      status: supported
+      status: contradicts
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
-      source_quote: "既定ブランチの 4 本は、必須チェックに `gate-g5` と `gate-g5-base` の 2 つを置きます(process-compass #371 / ADR-0115)。"
-      severity: 任意
-      reason: 追加の照合(6129b42 をテンプレート d5d2d86 と照合)。C06 は直った。checks-only.json も同じ 2 つを必須にする。
+      source_quote: "既定ブランチの 4 本は、必須チェックに `gate-g5` と `gate-g5-base` の 2 つを置きます。"
+      severity: 直す
+      reason: 追加の照合(6129b42 をテンプレート d5d2d86 と照合)。C06 は直った。checks-only.json も同じ 2 つを必須にする。2026-12-19 の追加の照合(ddc17ec)で、checks-only.json は必須チェックを置かなくなり、safety.json・regulated.json は d0-check も必須にしていると分かった(C45・F07)。source_quote は現行の文に付け替えた。
       rule: AGENTS-2.3-2
     - id: C29
       quote: '"required_status_checks": [{ "context": "gate-g5" }, { "context": "gate-g5-base" }]'
@@ -376,6 +377,158 @@ fact_review:
       severity: 任意
       reason: 追加の照合。改訂後の正本と一致。
       rule: AGENTS-2.3-2
+    - id: C43
+      quote: 確認者のいない1〜2名の体制では、どちらも既定では強制されません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: "`checks-only.json`(既定)は強制 push と削除の禁止だけ。直接の push を許し、承認も必須チェックも強制しない。"
+      severity: 任意
+      reason: 追加の照合(c3c5035 をテンプレート ddc17ec と照合)。checks-only.json の JSON も non_fast_forward と deletion だけ。
+      rule: AGENTS-2.3-2
+    - id: C44
+      quote: 2点目は、PR を必須にするルールセットを選んだときだけ強制されます(落とし穴の節)。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: "`checks-only-pr.json` は、必須チェック gate-g5・gate-g5-base と PR の規則(承認数 0)を足す。"
+      severity: 任意
+      reason: 一致。ルールセットを使えるプランが前提(F13)。
+      rule: AGENTS-2.3-2
+    - id: C45
+      quote: 既定ブランチのルールセット(`checks-only.json` を除く)が必須にするのは、`gate-g5` と `gate-g5-base` の2つです。
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/safety.json
+      source_quote: '"required_status_checks": [{ "context": "gate-g5" }, { "context": "gate-g5-base" }, { "context": "d0-check" }]'
+      severity: 直す
+      reason: safety.json と regulated.json は d0-check も必須にする(F07)。改訂前からの誤り。
+      rule: AGENTS-2.3-2
+    - id: C46
+      quote: 承認はルールセットではなく、必須チェック `gate-g5-base` が、範囲に触れる PR にだけ必須にする
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: 承認は、このルールセットではなく、必須チェック `gate-g5-base` が、コア機能のパスに触れる PR にだけ(パスが未宣言なら全 PR に)必須にする
+      severity: 直す
+      reason: 範囲が未宣言なら全 PR という条件が抜け、「にだけ」が強すぎる(F08)。
+      rule: AGENTS-2.3-2
+    - id: C47
+      quote: "| `team-core.json` |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/team-core.json
+      source_quote: '"required_approving_review_count": 0,'
+      severity: 任意
+      reason: 表の承認の数 0 は JSON と一致。require_last_push_approval は true。
+      rule: AGENTS-2.3-2
+    - id: C48
+      quote: G-6 が未達・簡略化・適用しない構成(確認者のいない1〜2名の構成など)の既定。強制 push と削除の禁止だけで、必須チェックも置かない
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: 強制 push と削除の禁止だけで、必須チェックも PR の規則も置かない(直接の push を許す)。
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C49
+      quote: "`checks-only.json` の代わりに、PR を必須にしたいチームが適用の開始の前に選ぶ。必須チェック `gate-g5`・`gate-g5-base` を置く"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: "`checks-only.json` の代わりに、PR を必須にしたいチームが適用の開始の前に選ぶ。必須チェック `gate-g5`・`gate-g5-base`、PR の規則(承認数 0)、強制 push と削除の禁止"
+      severity: 任意
+      reason: 一致。承認数 0 も JSON と一致。
+      rule: AGENTS-2.3-2
+    - id: C50
+      quote: README の例は次の形で、`checks-only.json` と `checks-only-pr.json` を指しています。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json   # PR を必須にする
+      severity: 任意
+      reason: README の例の 2 行と一致。
+      rule: AGENTS-2.3-2
+    - id: C51
+      quote: そのまま写すと、承認を強制しない設定が入ります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: "`checks-only.json`(既定)は強制 push と削除の禁止だけ。直接の push を許し、承認も必須チェックも強制しない。"
+      severity: 任意
+      reason: 一致。例が 2 行になり、両方を写すと読める(F11)。
+      rule: AGENTS-2.3-2
+    - id: C52
+      quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only.json      # 直接の push を許す(既定)
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only.json      # 直接の push を許す(既定)
+      severity: 任意
+      reason: 逐語で一致。
+      rule: AGENTS-2.3-2
+    - id: C53
+      quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json   # PR を必須にする
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json   # PR を必須にする
+      severity: 任意
+      reason: 逐語で一致。
+      rule: AGENTS-2.3-2
+    - id: C54
+      quote: テンプレートはこの構成に対して、承認を強制しないルールセット(既定の `checks-only.json` か、PR を必須にする `checks-only-pr.json`)を選びます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: "`checks-only.json`(直接の push を許す)または `checks-only-pr.json`(PR を必須にする)"
+      severity: 直す
+      reason: 2 つから選ぶのはテンプレートではなく人(F10)。
+      rule: AGENTS-2.3-2
+    - id: C55
+      quote: G-6 は、省略ではなく「未達」として、構成書と `/pit` の出力に表示し続けます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: この場合、独立レビュー(G-6)は**未達**として `PROCESS-PROFILE.md` に残ります。
+      severity: 任意
+      reason: 構成書の部分だけ確かめた。/pit の部分は未照合。
+      rule: AGENTS-2.3-2
+    - id: C56
+      quote: "**既定の `checks-only.json` は、既定ブランチへの直接の push を止めません。**"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: "`checks-only.json` は直接の push を止めません。"
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C57
+      quote: README によれば、直接の push の変更は取り込みの前の G-5 を通らず、壊れた変更が既定ブランチに入ってから気づきます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: 直接の push の変更は取り込みの前の G-5 を通らず、壊れた変更が main に入ってから気づきます。
+      severity: 任意
+      reason: main を既定ブランチと言い換えただけ。
+      rule: AGENTS-2.3-2
+    - id: C58
+      quote: 取り込みの前に止めたいなら、適用の開始の前に `checks-only-pr.json` を選びます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: PR を必須にして G-5 が落ちた変更のマージを止めたいチームは、適用の開始の前に `checks-only-pr.json` を選びます。
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C59
+      quote: 直接の push の扱いは GitHub の文書の読みで、実機では未確認と README は書いています。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
+      source_quote: 直接の push の扱いは GitHub の文書の読みで、実機では未確認です
+      severity: 任意
+      reason: 一致。
+      rule: AGENTS-2.3-2
+    - id: C60
+      quote: 必須チェック `gate-g5` と `gate-g5-base`(`checks-only.json` の構成を除く)
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: 強制 push と削除の禁止だけで、必須チェックも PR の規則も置かない(直接の push を許す)。
+      severity: 任意
+      reason: 除外の範囲は正しい。safety と regulated の d0-check は F07。
+      rule: AGENTS-2.3-2
+    - id: C61
+      quote: 確認者のいない1〜2名の構成で強制されるのは、`checks-only.json` では強制 push と削除の禁止だけ、`checks-only-pr.json` では加えて必須チェックです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/.github/rulesets/README.md
+      source_quote: 必須チェック `gate-g5`・`gate-g5-base`、PR の規則(承認数 0)、強制 push と削除の禁止
+      severity: 任意
+      reason: 誤りはない。PR の必須化が抜けている(F12)。
+      rule: AGENTS-2.3-2
   findings:
     - id: F01
       quote: この記事が述べる標準の内容は、作業中の版(未発行)、コミット 9b6bc67、2026-11-20 時点のものです。
@@ -407,7 +560,44 @@ fact_review:
       severity: 任意
       reason: 追加の照合で見つけた。括弧の言い換えは正本に無い。意味は正本の文から外れていないので止めない。
       rule: AGENTS-2.3-2
+    - id: F07
+      quote: 既定ブランチのルールセット(`checks-only.json` を除く)が必須にするのは、`gate-g5` と `gate-g5-base` の2つです。
+      severity: 直す
+      reason: 追加の照合(ddc17ec)で見つけた。safety.json と regulated.json は d0-check を加えた 3 つを必須にする(2026-10-13 から)。まとめの表も同じ。テンプレートの rulesets/README.md の「4 本は…2 つ」も JSON とずれている。
+      rule: AGENTS-2.3-2
+    - id: F08
+      quote: 承認はルールセットではなく、必須チェック `gate-g5-base` が、範囲に触れる PR にだけ必須にする
+      severity: 直す
+      reason: 範囲が未宣言なら全 PR。S2 では範囲の外の変更を承認なしに取り込み、出荷判定までに独立レビュアが読む。
+      rule: AGENTS-2.3-2
+    - id: F09
+      quote: 独立レビュー(G-6)を適用する標準品質の構成で選ばれるルールセットは、次の `team.json` です。
+      severity: 直す
+      reason: team-core を表に足したため、標準品質の構成でも S1・S2・CL0・承認者1名は team-core になる。結びの「G-6 を適用する構成(team・safety・regulated)では冒頭の2点が強制」も team-core を数えていない。
+      rule: AGENTS-2.3-2
+    - id: F10
+      quote: テンプレートはこの構成に対して、承認を強制しないルールセット(既定の `checks-only.json` か、PR を必須にする `checks-only-pr.json`)を選びます。
+      severity: 直す
+      reason: テンプレートが示すのは既定の checks-only.json まで。checks-only-pr.json は人が適用の開始の前に選ぶ(初期化は問わない)。
+      rule: AGENTS-2.3-2
+    - id: F11
+      quote: "`team.json` が選ばれた構成では、ファイル名を `team.json` に読み替えます。"
+      severity: 任意
+      reason: 例のコマンドが 2 行になり、2 行とも実行すると読める。
+      rule: AGENTS-2.3-2
+    - id: F12
+      quote: "`checks-only-pr.json` では加えて必須チェックです。"
+      severity: 任意
+      reason: PR の必須化(承認数 0)が抜けている。
+      rule: AGENTS-2.3-2
+    - id: F13
+      quote: 2点目は、PR を必須にするルールセットを選んだときだけ強制されます(落とし穴の節)。
+      severity: 任意
+      reason: ルールセットを使えるプランが前提(無料プランの私有リポジトリでは置けない)。
+      rule: AGENTS-2.3-2
   not_checked:
+    - 追加の照合(c3c5035、2026-12-19)は、main の版からの差分の行と、checks-only・1〜2名・ルールセットの表に触れる文だけを、テンプレート ddc17ec(fetch した main、2026-12-16)の README.md・.github/rulesets/README.md・各ルールセットの JSON に照らした。/pit の出力に未達が出ること、team-core で gate-g5-base が数える承認、直接の push を必須チェックが拒むかの実機の挙動、d0-check の中身は見ていない
+    - 査読の指摘(F07〜F13)を直した後の版(dedb024)は、書き手が JSON の必須チェックと承認数を確かめただけで、査読の再実施は受けていない。読者役も再実施していない
     - 追加の照合(6129b42)は、c697a01 からの差分の行だけを、テンプレート d5d2d86(fetch して確かめた main)と Zenn の正本の現在の版(4cfcfda)に照らした。差分の外の行は前回の照合のまま。テンプレートの source_quote はリンク先の main に置いたが、照合したのは d5d2d86 で、それより後の main は見ていない
     - テンプレートの main は、手元の clone の最終取得(85ae3d2、2026-11-12)で照合した。GitHub 上の現在の main がそれより新しいかは確かめていない。新しければ C06〜C09・C15・C16 の結論がさらに変わりうる
     - "GitHub Docs の 2 つのリンク先(ルールセットの説明、アンカー #require-a-pull-request-before-merging)。今回は取得していない。前回の記録も要約経由の確認に留まる"
@@ -455,42 +645,42 @@ adoption:
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
     fix: 見出しを「必須チェックを集約ジョブの2つにする」にし、2 つのジョブの役割を rulesets/README.md の説明で書いた
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: C07
     decision: 直す
     rule: AGENTS.md 2.3 手順 5(コードは逐語)
     fix: 抜粋を d5d2d86 の team.json に合わせ、出典をコミットの恒久リンクにした
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: C08
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
     fix: 7 種を列挙した。手順2 の括弧の列挙は外し、README の「9問」の設問の説明にした
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: C09
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
     fix: 4 つのファイルと選ばれる構成・承認の数の表を足した(rulesets/README.md)
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: C15
     decision: 直す
     rule: AGENTS.md 2.3 手順 5
     fix: 抜粋を d5d2d86 に合わせた(on は pull_request・workflow_call・workflow_dispatch、push は gate-g5-push.yml、setup-node の手順)
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: C16
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
     fix: 落とし穴から削り、手順4 に「書き換える必要はない」と書いた。空いた項目に、ルールセットを使えないプランでは事後の検出だけ、を README から足した
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: F01
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない) / 取りまとめ役の方針(2026-11-26)
     fix: 「テンプレートの記述と抜粋は、main のコミット d5d2d86(2026-11-26)時点」と明記した
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: F02
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 1 文で定義し、適合の主張との違いを添えた。呼び名を「確認者のいない1〜2名の体制(1人と AI だけの体制を含む)」「1名の体制」に揃えた
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: F03
     decision: 不採用
     rule: AGENTS.md 2.3 手順6(媒体の粒度)
@@ -503,7 +693,7 @@ adoption:
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
     fix: 「差し戻しの根拠は…証跡の集約で見つかるため」とし、数えない(集約)と差し戻す(G-7)を分けた
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: F06
     decision: 不採用
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
@@ -512,42 +702,42 @@ adoption:
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 「この記事の『標準』は、ピットイン方式を定めた文書『AI協調型ソフトウェア開発プロセス標準』(process-compass)」と書いた
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 括弧で「読み切れないまま承認するだけの操作に近づく」と添えた
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: CL0〜CL3 の 4 段階と、CL2・CL3 の判定基準を書いた(第8章 軸E)
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: F02 と同じ
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 出荷のときにワークフロー ship-evidence が記録と基準を突き合わせる仕組みと書いた(README)
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 強制層は技術選定理由の初出で定義した。指示資産が出る文(旧落とし穴3)は削った
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.unintelligible[6]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
     fix: "一部直す: 表示から消えないことと、述べられるのが適用の表明までであることを書いた。マージや出荷を止めるかは、ルールセットの説明(承認を強制しない)以上を書かない"
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 冒頭で、1点目を強制できるのは確認者のいる体制だけと書き、結びでも、この形はどの構成でもマージの時点では止まらないと書いた
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.bounce_points[1]
     decision: 不採用
     rule: AGENTS.md 2.3 手順6(媒体の粒度)
@@ -560,20 +750,76 @@ adoption:
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: "一部直す: 設問は9問(1〜2名のときだけの1問を含む)と書いた"
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.bounce_points[4]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 冒頭に、1点目は確認者のいる体制だけで強制される、と書いた
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
   - finding: cold.ending_note
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / 取りまとめ役の方針(2026-11-26)
     fix: 結びを「G-6 を適用する構成(team・safety・regulated)では冒頭の2点が強制される。確認者のいない1〜2名の構成(checks-only)では必須チェックだけ」と条件つきにした。「3つの原則」に「判定者は1人」などと例を添えた
-    fixed_in_sha256: 31c655de5618c5c2bdb37bfb921f51645058ce94237d29e12d527ded3b819d72
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: C28
+    decision: 直す
+    rule: AGENTS.md 1章3・2.3 手順2(正本と矛盾する主張をしない)
+    fix: "「`checks-only.json` を除く既定ブランチのルールセットは、`gate-g5` と `gate-g5-base` を必須にします(`safety.json`・`regulated.json` は、さらに `d0-check` も)」とした"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: C45
+    decision: 直す
+    rule: AGENTS.md 1章3・2.3 手順2(正本と矛盾する主張をしない)
+    fix: "C28 と同じ。まとめの表にも d0-check を添えた"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: F07
+    decision: 直す
+    rule: AGENTS.md 1章3・2.3 手順2(正本と矛盾する主張をしない)
+    fix: "C28 と同じ"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: C46
+    decision: 直す
+    rule: AGENTS.md 2.3 手順2(正本に無い主張をしない)
+    fix: "「範囲に触れる PR にだけ(範囲が未宣言なら全 PR に)必須にする。S2 では範囲の外の変更は承認なしに入り、出荷判定までに独立レビュアが読む」とした"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: F08
+    decision: 直す
+    rule: AGENTS.md 2.3 手順2(正本に無い主張をしない)
+    fix: "C46 と同じ"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: F09
+    decision: 直す
+    rule: AGENTS.md 2.3 手順2(正本に無い主張をしない)
+    fix: "手順3 の冒頭と team.json の行に team-core.json の構成を除くと添え、結びに team-core.json での 1点目の扱いを 1 文足した"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: C54
+    decision: 直す
+    rule: AGENTS.md 2.3 手順2(正本に無い主張をしない)
+    fix: "「テンプレートは既定で checks-only.json を示し、PR を必須にしたい場合は人が適用の開始の前に checks-only-pr.json を選ぶ(初期化は問わない)」とした"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: F10
+    decision: 直す
+    rule: AGENTS.md 2.3 手順2(正本に無い主張をしない)
+    fix: "C54 と同じ"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: F11
+    decision: 直す
+    rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
+    fix: "「どちらか1行を実行します」を足し、「読み替えます」を「替えます」にした"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: F12
+    decision: 直す
+    rule: AGENTS.md 2.3 手順2
+    fix: "「加えて PR の必須化(承認数 0)と必須チェック」とした"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
+  - finding: F13
+    decision: 直す
+    rule: AGENTS.md 2.3 手順2
+    fix: "冒頭に「ルールセットを使えるプランで」と添えた"
+    fixed_in_sha256: 5c1087dd659939c237002ab4c401f6de08ed1d9ebd4dac29282afa9656bb02e4
 summary:
   verdict: go-with-fixes
   top_risks:
+    - テンプレートは 2026-12-16 に checks-only.json から必須チェックを外し、checks-only-pr.json を足した(43243e5)。2026-12-19 に ddc17ec で追加の照合をし、1〜2名の構成の記述・ルールセットの表・適用のコマンドを直した。直した後の版は査読・読者役の再実施を受けていない
     - テンプレート(pit-in-template)は査読の照合(85ae3d2)の後に進んでいたため、記事は main の d5d2d86(2026-11-26)に合わせ、査読がその版で追加の照合をした(C28〜C42、止める・直すは 0)。d5d2d86 より後の main は見ていない
     - 検査の手元のテンプレートの写しが d5d2d86 より古く、C32 に R3 の警告が残る(引用は d5d2d86 の README と逐語)
     - 読者役の指摘 13 件のうち 10 件を直した。直した後の版は読者役の再実施を受けていない
