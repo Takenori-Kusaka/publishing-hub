@@ -3,12 +3,15 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ROOT, LAYOUT, AUTHOR_LINE, AI_DISCLOSURE, NOTE_KINDS, loadTokens, tokenHex, brandPalette, brandTheme, brandHexes, humanHexes, iconNames, noteKind, makeLib, checkCoverFigure, textLines } from '../../.claude/skills/slide-deck/scripts/lib.mjs';
+import { ROOT, layoutFrom, AI_DISCLOSURE, NOTE_KINDS, loadTokens, tokenHex, brandPalette, brandTheme, brandHexes, humanHexes, iconNames, noteKind, makeLib, checkCoverFigure, textLines } from '../../.claude/skills/slide-deck/scripts/lib.mjs';
 import { themeXml } from '../../.claude/skills/slide-deck/scripts/theme.mjs';
 import { renderText, pptxText } from '../../.claude/skills/slide-deck/scripts/text.mjs';
 import { findProblems, cli } from '../../.claude/skills/slide-deck/scripts/deck.mjs';
 
-const CONFIG = { title: 'テスト', footer: 'テスト｜フッター', refs: [{ key: 'std', label: '標準本文' }, { key: 'rec', label: '記録' }], stages: ['一', '二', '三'] };
+const AUTHOR = { line: 'テスト 太郎 ／ Test Taro', name: 'Test Taro', links: [{ label: 'GitHub', url: 'https://example.com/gh' }] };
+const CONFIG = { title: 'テスト', author: AUTHOR, footer: 'テスト｜フッター', refs: [{ key: 'std', label: '標準本文' }, { key: 'rec', label: '記録' }], stages: ['一', '二', '三'] };
+const LAYOUT = layoutFrom(); // the geometry now comes from the slide.* tokens; Part files read it as L.LAYOUT
+const AUTHOR_LINE = AUTHOR.line;
 const lib = (config = CONFIG) => makeLib(config, { icons: false });
 
 test('the palette comes from the brand tokens and never contains pure white or black', () => {

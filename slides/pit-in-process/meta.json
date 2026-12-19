@@ -1,5 +1,5 @@
 {
-  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は scripts/slides/meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(docs/slides.md 2 章)",
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "pit-in-process",
   "title": "ピットイン方式",
   "status": "published",
@@ -72,7 +72,7 @@
     }
   ],
   "source": {
-    "sha256": "e6e73dc77f6a497ee33ba64dfbcfeb3bde67d5db215acf1f8d1148b9847e4732",
+    "sha256": "3ef51d5fba4f5f7afe2199f65d851bee49042e6848acca49ecda8010d5ee89a9",
     "files": [
       "deck.json",
       "deck/p00.mjs",
@@ -90,7 +90,7 @@
       "deck/p12.mjs"
     ]
   },
-  "tokensSha256": "f9ae72fc76ada4ef0f34d4494b8f101be0397e91cf5307fde4c2cef41897e8ad",
+  "tokensSha256": "cc941659b7416b3186e32cc3749435997e6728420ef7515319d3bc711ccf0bca",
   "canon": {
     "name": "Process Compass「AI協調型ソフトウェア開発プロセス標準」(通称: ピットイン方式)の標準本文。本文 8 章と附属書 9 編",
     "repository": "https://github.com/Takenori-Kusaka/process-compass",

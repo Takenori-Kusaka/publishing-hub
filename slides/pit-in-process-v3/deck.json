@@ -3,6 +3,11 @@
   "title": "ピットイン方式の提案",
   "subtitle": "マシンは人間より速い。それでも、周回ごとに人が触り、区切りごとに分かっていない所を洗い出して決める",
   "subject": "開発リーダーが品質保証部長などの決裁者に説明し、試行の承認を得るための資料。本編(決裁用)と参照資料。根拠は Process Compass の標準本文(作業中の版)",
+  "author": {
+    "line": "日下 武紀 ／ Takenori Kusaka",
+    "name": "Takenori Kusaka",
+    "links": [{ "label": "GitHub", "url": "https://github.com/Takenori-Kusaka" }, { "label": "Zenn", "url": "https://zenn.dev/takenori_kusaka" }]
+  },
   "footer": "ピットイン方式の提案｜根拠は標準本文(作業中の版、2026-12-17 時点)",
   "refs": [
     {
