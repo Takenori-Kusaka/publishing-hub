@@ -8,7 +8,7 @@
     "name": "Takenori Kusaka",
     "links": [{ "label": "GitHub", "url": "https://github.com/Takenori-Kusaka" }, { "label": "Zenn", "url": "https://zenn.dev/takenori_kusaka" }]
   },
-  "footer": "ピットイン方式の提案｜根拠は標準本文(作業中の版、2026-12-17 時点)",
+  "footer": "ピットイン方式の提案｜根拠は標準本文(作業中の版、2026-12-19 時点)",
   "refs": [
     {
       "key": "std",
@@ -21,9 +21,13 @@
     {
       "key": "rec",
       "label": "記録"
+    },
+    {
+      "key": "ext",
+      "label": "外部の文書"
     }
   ],
-  "//refs": "根拠の行のラベル。std = 標準本文の章・節、annex = 附属書と手引き、rec = 暫定の印(EV-NNNN)と根拠の水準",
+  "//refs": "根拠の行のラベル。std = 標準本文の章・節、annex = 附属書と手引き、rec = 暫定の印(EV-NNNN)と根拠の水準、ext = 標準の外の文書(DS-930 など)",
   "stages": null,
   "titleMax": 34,
   "signature": "process-compass / PIT-IN",
