@@ -3,12 +3,12 @@
   "topic": "pit-in-process-v3",
   "title": "ピットイン方式の提案",
   "status": "published",
-  "slides": 194,
+  "slides": 196,
   "parts": [
     {
       "file": "deck/m00.mjs",
       "section": "要旨",
-      "slides": 16
+      "slides": 17
     },
     {
       "file": "deck/m01.mjs",
@@ -83,7 +83,7 @@
     {
       "file": "deck/m14.mjs",
       "section": "Part 15 よくある質問",
-      "slides": 16
+      "slides": 17
     },
     {
       "file": "deck/m99.mjs",
@@ -92,7 +92,7 @@
     }
   ],
   "source": {
-    "sha256": "bdea4e3cad24c154172871f54c0857966caeca269ae5f70e94b742837bddf1f3",
+    "sha256": "d862392a8b2bde8e4750024247bdfdcbdbffa1e55732014f568ebebdab806623",
     "files": [
       "deck.json",
       "deck/m00.mjs",
@@ -119,9 +119,9 @@
     "name": "Process Compass「AI協調型ソフトウェア開発プロセス標準」標準本文(作業中の版)",
     "repository": "https://github.com/Takenori-Kusaka/process-compass",
     "path": "src/content/docs",
-    "commit": "ddaed6e0",
+    "commit": "67e1dfd4",
     "version": "作業中の版(未発行)",
-    "confirmedAt": "2026-12-09"
+    "confirmedAt": "2026-12-19"
   },
   "license": {
     "canon": "CC BY 4.0",
