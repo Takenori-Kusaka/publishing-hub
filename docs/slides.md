@@ -159,7 +159,7 @@ pptx の組み立てと原稿の検査は、Node だけで動きます(CI でも
 
 ```bash
 npm run slides:build -- <題材>
-powershell -ExecutionPolicy Bypass -File .claude/skills/slide-deck/scripts/qa.ps1 -Topic <題材>       # .tmp/slides/<題材>/qa/ に sNNN.png と overflow.txt
+powershell -ExecutionPolicy Bypass -File .claude/skills/slide-deck/scripts/qa.ps1 -Topic <題材>       # .tmp/slides/<題材>/qa/ に sNNN_<Part>-<順>.png と overflow.txt
 powershell -ExecutionPolicy Bypass -File .claude/skills/slide-deck/scripts/export.ps1 -Topic <題材>   # .tmp/slides/<題材>/export/ に PDF と png/
 ```
 
