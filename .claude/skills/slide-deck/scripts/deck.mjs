@@ -10,7 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { ROOT, layoutFrom, makeLib, prepIcons, iconNames } from './lib.mjs';
+import { ROOT, layoutFrom, makeLib, prepIcons, iconNames, fillCanon } from './lib.mjs';
+
+export { fillCanon };
 
 export const SLIDES_DIR = 'slides';
 export const OUT_DIR = '.tmp/slides';
@@ -61,44 +63,91 @@ export function loadConfig(topic) {
   return JSON.parse(fs.readFileSync(abs(`${SLIDES_DIR}/${topic}/deck.json`), 'utf8'));
 }
 
-/** Part files in build order: deck.json "parts" if given, otherwise deck/p*.mjs sorted by name. */
+/**
+ * Part files in build order: deck.json "parts" if given, otherwise deck/p*.mjs sorted by name.
+ * An entry of "parts" is a file name ("p03") or { "file": "p03", "part": "plan" }. Entries with "part" are numbered
+ * Parts: they get the numbers partStart, partStart+1, … in this order (deck.json "partStart", default 1), and a Part
+ * file reads them with L.no() / L.no('plan'), so inserting a Part renumbers the labels and the cross-references.
+ * A listed file that does not exist yet is returned with missing: true (the build skips it and warns).
+ */
 export function listParts(topic, config = loadConfig(topic)) {
   const dir = abs(`${SLIDES_DIR}/${topic}/deck`);
   const found = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^p\d+[a-z]?\.mjs$/.test(f)).sort() : [];
-  const names = Array.isArray(config.parts) && config.parts.length ? config.parts.map((p) => `${p}.mjs`.replace(/\.mjs\.mjs$/, '.mjs')) : found;
-  return names.map((f) => {
+  const listed = Array.isArray(config.parts) && config.parts.length;
+  const entries = listed ? config.parts.map((p) => (typeof p === 'string' ? { file: p } : p)) : found.map((f) => ({ file: f }));
+  const start = Number.isInteger(config.partStart) ? config.partStart : 1;
+  const ids = new Set();
+  let next = start;
+  return entries.map((e) => {
+    if (!e || typeof e.file !== 'string' || !/^[a-z0-9][a-z0-9-]*(\.mjs)?$/.test(e.file)) throw new Error(`deck.json の parts の項目 ${JSON.stringify(e)} は "pNN" か { "file": "pNN", "part": "<id>" } にします(英小文字・数字・ハイフン)`);
+    const f = e.file.endsWith('.mjs') ? e.file : `${e.file}.mjs`;
+    let no = null;
+    if (e.part !== undefined) {
+      if (typeof e.part !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(e.part)) throw new Error(`deck.json の parts の part「${e.part}」は英小文字・数字・ハイフンにします`);
+      if (ids.has(e.part)) throw new Error(`deck.json の parts に part「${e.part}」が 2 つあります`);
+      ids.add(e.part);
+      no = next++;
+    }
     const rel = `${SLIDES_DIR}/${topic}/deck/${f}`;
-    if (!fs.existsSync(abs(rel))) throw new Error(`deck.json の parts にある ${f} が ${SLIDES_DIR}/${topic}/deck/ にありません`);
-    return { name: f.replace(/\.mjs$/, ''), rel, file: abs(rel) };
+    return { name: f.replace(/\.mjs$/, ''), rel, file: abs(rel), id: e.part ?? null, no, missing: !fs.existsSync(abs(rel)) };
   });
 }
 
-/** Hash of the manuscript: deck.json and every Part file, with line endings normalised. */
-export function sourceHash(topic) {
-  const files = [`${SLIDES_DIR}/${topic}/deck.json`, ...listParts(topic).map((p) => p.rel)];
+/** The canon (source document) fields of meta.json: name, version, commit, confirmedAt … ({} when there is no meta.json). */
+export function readCanon(topic) {
+  const p = abs(`${SLIDES_DIR}/${topic}/meta.json`);
+  if (!fs.existsSync(p)) return {};
+  const c = JSON.parse(fs.readFileSync(p, 'utf8')).canon;
+  return c && typeof c === 'object' ? c : {};
+}
+
+/**
+ * Hash of the manuscript: deck.json, every Part file (line endings normalised) and meta.json "canon",
+ * because the canon fields are printed on the slides ({canon.<key>} in deck.json, L.canon in a Part).
+ */
+export function sourceHash(topic, canon = readCanon(topic)) {
+  const files = [`${SLIDES_DIR}/${topic}/deck.json`, ...listParts(topic).filter((p) => !p.missing).map((p) => p.rel)];
   const h = crypto.createHash('sha256');
   for (const f of files) h.update(`${posix(f)}\0${lf(fs.readFileSync(abs(f), 'utf8'))}\0`);
+  h.update(`meta.json#canon\0${JSON.stringify(Object.keys(canon).sort().map((k) => [k, canon[k]]))}\0`);
   return { sha256: h.digest('hex'), files: files.map(posix) };
 }
 
 /**
  * Run the Part files against a fresh library.
  * @param {string} topic
- * @param {{ only?: string[]|null, icons?: boolean }} [opt] icons:false builds the structure only (no react / sharp)
+ * @param {{ only?: string[]|null, icons?: boolean, canon?: object }} [opt] icons:false builds the structure only (no react / sharp).
+ *   canon: the meta.json "canon" to print (default: read meta.json); meta.mjs passes the value it is about to write
  */
-export async function assemble(topic, { only = null, icons = true } = {}) {
-  const config = loadConfig(topic);
-  let parts = listParts(topic, config);
+export async function assemble(topic, { only = null, icons = true, canon = readCanon(topic) } = {}) {
+  const canonMissing = new Set();
+  const config = fillCanon(loadConfig(topic), canon, canonMissing);
+  const all = listParts(topic, config);
+  let parts = all;
   if (only) {
-    const missing = only.filter((n) => !parts.some((p) => p.name === n));
+    const missing = only.filter((n) => !parts.some((p) => p.name === n && !p.missing));
     if (missing.length) throw new Error(`Part ${missing.join(', ')} が ${SLIDES_DIR}/${topic}/deck/ にありません`);
     parts = parts.filter((p) => only.includes(p.name));
   }
-  if (icons) await prepIcons(iconNames(parts.map((p) => fs.readFileSync(p.file, 'utf8')).join('\n')));
-  const L = makeLib(config, { icons });
+  if (icons) await prepIcons(iconNames(parts.filter((p) => !p.missing).map((p) => fs.readFileSync(p.file, 'utf8')).join('\n')));
+  const L = makeLib(config, { icons, canon, canonMissing });
+  // Part numbers from the order of deck.json "parts" (listParts): L.no() is this Part's, L.no('plan') another's.
+  // A missing Part keeps its number, so the numbers do not move when it is written later.
+  const numbers = new Map(all.filter((p) => p.id).map((p) => [p.id, p.no]));
+  L.no = (id) => {
+    const key = id ?? L.partId;
+    if (!key) throw new Error(`L.no() は、deck.json の parts で { "file": "${L.part}", "part": "<id>" } と番号を持つ Part の中で使います`);
+    if (!numbers.has(key)) throw new Error(`L.no('${key}'): deck.json の parts に part「${key}」がありません(${[...numbers.keys()].join(', ') || 'part を持つ項目なし'})`);
+    return numbers.get(key);
+  };
   const map = [];
   for (const p of parts) {
+    if (p.missing) {
+      map.push({ part: p.name, file: posix(p.rel), from: L.slides.length + 1, to: L.slides.length, slides: 0, section: null, missing: true });
+      continue;
+    }
     L.part = p.name;
+    L.partId = p.id;
     const from = L.slides.length + 1;
     const mod = await import(pathToFileURL(p.file).href);
     if (typeof mod.default !== 'function') throw new Error(`${p.rel} は export default (L) => { … } の形にします`);
@@ -107,7 +156,7 @@ export async function assemble(topic, { only = null, icons = true } = {}) {
     map.push({ part: p.name, file: posix(p.rel), from, to: L.slides.length, slides: mine.length, section: mine.find((s) => s.section)?.section || null });
   }
   L.finish?.(); // what needs the whole deck: the Part map on each divider (its dots follow the number of Parts)
-  return { topic, config, parts, L, map };
+  return { topic, config, parts, L, map, canonMissing: [...canonMissing] };
 }
 
 const len = (s) => [...String(s || '')].length;
@@ -146,7 +195,7 @@ export function findProblems(slides, config = {}) {
 
 /** Slide map as text: which slide numbers belong to which Part file, and every title. */
 export function slideMapText(map, slides) {
-  const head = map.map((m) => `${m.part}\t${m.slides ? `${m.from}-${m.to}` : '-'}\t${m.slides}`);
+  const head = map.map((m) => `${m.part}\t${m.slides ? `${m.from}-${m.to}` : '-'}\t${m.missing ? '未作成' : m.slides}`);
   const titles = slides.map((s) => `S${s.n}\t${s.part}\t${s.kind}\t${s.title}`);
   return `${head.join('\n')}\n\n${titles.join('\n')}\n`;
 }
