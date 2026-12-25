@@ -1,0 +1,83 @@
+{
+  "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
+  "topic": "text-search-tool-vetting",
+  "title": "AI エージェントの検索は grep のままでよいか",
+  "status": "ready",
+  "slides": 29,
+  "parts": [
+    {
+      "file": "deck/p01.mjs",
+      "section": "Part 1 増える量",
+      "slides": 4
+    },
+    {
+      "file": "deck/p02.mjs",
+      "section": "Part 2 審査",
+      "slides": 6
+    },
+    {
+      "file": "deck/p03.mjs",
+      "section": "Part 3 ドキュメントの索引",
+      "slides": 4
+    },
+    {
+      "file": "deck/p04.mjs",
+      "section": "Part 4 日本語での検索",
+      "slides": 7
+    },
+    {
+      "file": "deck/p05.mjs",
+      "section": "Part 5 会話記録",
+      "slides": 2
+    },
+    {
+      "file": "deck/p06.mjs",
+      "section": "Part 6 危ない grep を止める",
+      "slides": 2
+    },
+    {
+      "file": "deck/p07.mjs",
+      "section": "Part 7 使い分けとセットアップ",
+      "slides": 4
+    }
+  ],
+  "source": {
+    "sha256": "446a99647b3abdb255d8d8bfd77a193b62179ffda84bbb9563d41ccba8f232bd",
+    "files": [
+      "deck.json",
+      "deck/p01.mjs",
+      "deck/p02.mjs",
+      "deck/p03.mjs",
+      "deck/p04.mjs",
+      "deck/p05.mjs",
+      "deck/p06.mjs",
+      "deck/p07.mjs"
+    ]
+  },
+  "tokensSha256": "cc941659b7416b3186e32cc3749435997e6728420ef7515319d3bc711ccf0bca",
+  "canon": {
+    "name": "記事「AI エージェントの検索は grep のままでよいか」",
+    "repository": "Takenori-Kusaka/publishing-hub",
+    "path": "articles/grep-oom-search-tool-vetting.md",
+    "commit": "58fc8c0f7ca2ecd66ff469573f39ded646907f90",
+    "version": "下書き",
+    "confirmedAt": "2026-12-26"
+  },
+  "license": {
+    "canon": "同じ筆者の記事",
+    "attribution": "日下 武紀「AI エージェントの検索は grep のままでよいか」",
+    "changes": "記事を要約し、図と表に組み直した"
+  },
+  "docswell": {
+    "url": null,
+    "id": null,
+    "publishedAt": null,
+    "replacedAt": null
+  },
+  "export": {
+    "at": "2026-12-25",
+    "sourceSha256": "446a99647b3abdb255d8d8bfd77a193b62179ffda84bbb9563d41ccba8f232bd",
+    "slides": 29,
+    "pdfSha256": "294a2b6fc75dcf3605f025d556692b9fcb4932f64ef7f31483fe12f867f5c396"
+  }
+}
