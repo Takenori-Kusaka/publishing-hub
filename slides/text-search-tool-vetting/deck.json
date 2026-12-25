@@ -1,0 +1,31 @@
+{
+  "//": "題材ごとの設定。書式は .claude/skills/slide-deck/references/setup.md 4 節。枚数やハッシュは meta.json(meta.mjs が書く)",
+  "title": "AI エージェントの検索は grep のままでよいか",
+  "subtitle": ["増えるドキュメントと会話記録の検索に、", "索引を足し、grep と使い分ける形にした記録"],
+  "subject": "AI コーディングエージェントを毎日動かしている開発者が、リポジトリのドキュメントと会話記録の検索を grep のままにするかを決めるための資料。元は同じ題の記事",
+  "author": {
+    "line": "日下 武紀 ／ Takenori Kusaka",
+    "name": "Takenori Kusaka",
+    "links": [{ "label": "GitHub", "url": "https://github.com/Takenori-Kusaka" }, { "label": "Zenn", "url": "https://zenn.dev/takenori_kusaka" }]
+  },
+  "footer": "AI エージェントの検索は grep のままでよいか｜1 台の PC での記録({canon.confirmedAt} 時点)",
+  "refs": [
+    { "key": "art", "label": "記事" },
+    { "key": "ext", "label": "外部の文書" }
+  ],
+  "//refs": "art = 元の記事の章・節。ext = 記事が引いている外部の文書(事後報告、Issue、先行する記事)",
+  "stages": null,
+  "parts": [
+    { "file": "p01", "part": "volume" },
+    { "file": "p02", "part": "vetting" },
+    { "file": "p03", "part": "docs" },
+    { "file": "p04", "part": "japanese" },
+    { "file": "p05", "part": "chatlog" },
+    { "file": "p06", "part": "guard" },
+    { "file": "p07", "part": "routing" }
+  ],
+  "signature": "search / GREP-TO-INDEX",
+  "reader": {
+    "knownTerms": ["AI", "PC", "CLI", "GPU", "MCP", "MB", "GB", "npm", "grep", "git", "jsonl", "SQLite", "Windows", "GitHub", "Zenn", "RTX", "CLAUDE"]
+  }
+}
