@@ -13,7 +13,7 @@ subject:
     - 会話記録
 canonical:
   - path: articles/grep-oom-search-tool-vetting.md
-    sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+    sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
 reviewer:
   kind: agent
   fact_session_id: fact-final-41829562
@@ -225,47 +225,47 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「会話記録は 96MB でした」とし、数 MB の行の記述を外した
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: C05
     decision: 削る
     rule: AGENTS-2.3-2
     fix: "`-o` に触れる文を、投稿から消した"
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: C08
     decision: 削る
     rule: AGENTS-2.3-2
     fix: Bluesky からも、条件を並べる文を消した
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: F01
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 条件の一覧と、その導入の文を消し、正本にある事実を文で書いた
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「会話記録への grep」に替え、正本の題と同じ言い方にした
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: cold.unintelligible[0]
     decision: 削る
     rule: prose-standard
     fix: 回数の指定に触れる文を消した。事故との関係を言えない細部で、対処も変わらない
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: cold.unintelligible[1]
     decision: 削る
     rule: prose-standard
     fix: Bluesky も同じ
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: prose-standard
     fix: 「会話記録への grep」に替えた
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: cold.unintelligible[3]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 条件の一覧を消した。なぜ増えるかの仕組みは、正本が切り分けていない
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: cold.unintelligible[4]
     decision: 不採用
     rule: prose-standard
@@ -274,12 +274,12 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 68GB を、最初の文に入れた
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: cold.bounce_points[1]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 条件の一覧を消した
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: cold.bounce_points[2]
     decision: 不採用
     rule: prose-standard
@@ -292,27 +292,27 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 「会話記録への grep」にそろえた
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: edit.cuts[2]
     decision: 直す
     rule: prose-standard
     fix: 68GB を、最初の文に入れた
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: edit.cuts[3]
     decision: 直す
     rule: prose-standard
     fix: カードの説明を「フックの設定と、会話記録を SQLite の索引から探す手順です。」にした
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: edit.patterns[0]
     decision: 直す
     rule: prose-standard
     fix: カードの説明から、題と同じ部分を外した
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
   - finding: edit.patterns[1]
     decision: 直す
     rule: prose-standard
     fix: LinkedIn を、事故、止め方、理由の 3 つの段落にした
-    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+    fixed_in_sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
 summary:
   verdict: go-with-fixes
   top_risks:
