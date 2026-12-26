@@ -6,7 +6,7 @@
 
 ## 1. 全体像
 
-`npm run check`（[scripts/lint/check-all.mjs](../scripts/lint/check-all.mjs)）が 16 の段階を順に実行し、途中で失敗しても最後まで走って全体像を 1 回で見せます。結果は `.tmp/lint/report.md` にまとまり、CI の Step Summary に貼られます。
+`npm run check`（[scripts/lint/check-all.mjs](../scripts/lint/check-all.mjs)）が 17 の段階を順に実行し、途中で失敗しても最後まで走って全体像を 1 回で見せます。結果は `.tmp/lint/report.md` にまとまり、CI の Step Summary に貼られます。
 
 | 段階 | 何を見るか | 実装 | 規則の置き場 |
 | --- | --- | --- | --- |
@@ -26,6 +26,7 @@
 | `review` | 公開前のセルフレビューの記録（R1〜R8。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
 | `skills` | スキルの写し（`.claude/skills/<名前>/`）が、写した版の記録（ファイルごとの SHA-256）と一致する。正本 kusaka-ai-skills を取りに行かずに比べる | `scripts/skills-check.mjs` | `.claude/skills/manifest.json` |
+| `deploy` | main への取り込みの頻度と、下書きの取り込み（DP1〜DP3。Zenn が配る `articles/`・`books/` を変える取り込みは 24 時間に 1 回まで、下書きの記事は取り込まない、取り込みの総数は 24 時間に 3 回が目安） | `scripts/lint/check-deploy.mjs` | `lint/policies/deploy.json`、`origin/main` の履歴 |
 
 媒体と対象ファイルの対応は [lint/channels.json](../lint/channels.json) にあります。スライドの原稿（`slides/`）は媒体の台帳に入れていません。校正と用語の検査はかからず、`slides` の段階が原稿を検査します。
 
@@ -255,7 +256,7 @@ node scripts/lint/check-terms.mjs --fix              # T1 を置換（Markdown �
 ### コマンド
 
 ```bash
-npm run check          # 16 段階すべて。レポートは .tmp/lint/report.md（--only terms,zenn で段階を絞れる）
+npm run check          # 17 段階すべて。レポートは .tmp/lint/report.md（--only terms,zenn で段階を絞れる）
 npm test               # SNS・linter・derive・スライドの道具のユニットテスト
 npm run lint           # 校正だけ（lint:zenn / lint:qiita / lint:note / lint:social / lint:docs）
 npm run check:terms    # 用語統一
@@ -281,6 +282,21 @@ npm run slides:check   # スライドの原稿（題材を渡すと 1 つだけ�
 | `social-publish` | 毎日 09:00 JST の予定の定期実行（遅れることも、その回が動かないこともある）/ main での手動 | 定期実行では予定日を過ぎた未投稿の原稿を 1 本選ぶ → `social:validate`（対象の原稿だけ）と status・revision の gate → 台帳を `social-ledger` から復元 → 投稿（Environment `social-production`）→ 台帳へ追記 |
 
 Zenn の同期は GitHub 連携が直接行うため、validate の失敗は Zenn へのデプロイを止めません。Qiita と note は gate です。
+
+### main への取り込みの頻度（DP1〜DP3）
+
+Zenn は、`main` への push のたびにデプロイします。原稿を変えない取り込みでもデプロイは走り、止める手段はこのリポジトリの側にありません。止められるのは、取り込む前だけです。`npm run check` の `deploy` 段階（単独では `npm run deploy:check`）が、取り込む前の変更を `origin/main` の履歴と比べます。
+
+| 規則 | 内容 | 強度 |
+| --- | --- | --- |
+| DP1 | Zenn が配る場所（`articles/`、`books/`）を変える取り込みが、直近 24 時間にすでに 1 件あるのに、この変更も同じ場所を変える | エラー |
+| DP2 | 下書き（`published: false`）の記事を、`main` へ取り込もうとしている | エラー |
+| DP3 | `main` への取り込みが、直近 24 時間にすでに 3 件ある | 警告 |
+
+- 数は `lint/policies/deploy.json` にあります。持ち主が決めた運用の値で、Zenn が公開している制限ではありません。Zenn は制限の数を公開していません（2026-12-26 に公式の説明を調べた範囲）
+- 起きたこと（2026-12-26）: 1 本の記事のために、3 時間で 5 本の PR を `main` へ取り込み、うち 3 本が同じ下書きを書き換えました。公開の取り込みで、Zenn が「自動投稿の可能性」を検出し、人の操作による確認を求めました
+- CI の `validate` は `main` への取り込みを止める門ではないので、この検査の結果は、取り込む人と、取り込みを頼む AI が読みます（AGENTS.md 1 章）
+- `main` への push の後の実行では、取り込む前の変更が無いので、何も指摘しません
 
 ### 人の確認（H1）
 
