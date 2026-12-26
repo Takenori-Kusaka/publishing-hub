@@ -6,7 +6,7 @@
 
 ## 1. 全体像
 
-`npm run check`（[scripts/lint/check-all.mjs](../scripts/lint/check-all.mjs)）が 16 の段階を順に実行し、途中で失敗しても最後まで走って全体像を 1 回で見せます。結果は `.tmp/lint/report.md` にまとまり、CI の Step Summary に貼られます。
+`npm run check`（[scripts/lint/check-all.mjs](../scripts/lint/check-all.mjs)）が 17 の段階を順に実行し、途中で失敗しても最後まで走って全体像を 1 回で見せます。結果は `.tmp/lint/report.md` にまとまり、CI の Step Summary に貼られます。
 
 | 段階 | 何を見るか | 実装 | 規則の置き場 |
 | --- | --- | --- | --- |
@@ -22,6 +22,7 @@
 | `note` | note バリアントの構造（生コード禁止、物語の要素） | `scripts/lint/check-note.mjs` | `lint/policies/note.json` |
 | `variants` | 媒体間の非対称（重複率、節構成、タイトル、導線） | `scripts/lint/check-variants.mjs` | `lint/policies/variants.json` |
 | `social` | SNS 原稿のスキーマ・意味検査・編集規則 | `scripts/social/validate.mjs` + `editorial.mjs` | `social/schema/`, `lint/policies/social.json` |
+| `channels` | 公開した記事が、Qiita・note・LinkedIn・Bluesky にも漏れなく出るか（CH1〜CH4） | `scripts/lint/check-channels.mjs` | `lint/policies/channels.json` |
 | `slides` | スライドの原稿（SL1〜SL17。作業環境のパス、表現、題の長さ、根拠の行、発表者ノート、色と斜体、メタ情報、表紙の開示、参照だけ・ノートだけ・未説明の記号、密度、型の偏り。[slides.md](slides.md) 12 章） | `.claude/skills/slide-deck/scripts/check.mjs`（kusaka-ai-skills のスキル `slide-deck` の写し） | `slides/<題材>/deck.json`, `lint/policies/expressions.json`, `brand/dist/tokens.flat.json` |
 | `review` | 公開前のセルフレビューの記録（R1〜R8。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
@@ -226,6 +227,19 @@ V2 / V2b / V7 は文字列の同一性しか見ないため、言い換えただ
 | V12 | リポジトリのファイルを抜粋した節に、その部品について正本が書く限界（照合リストの `required_caveats`）がある | エラー |
 | V13 | 削った文や書き換えた文を受けていた接続の語（同じ理由で・そのため・しかし・ただし など）を残さない。原稿の直前の版（コミット前は HEAD、コミット後は原稿を最後に変えたコミットの親）と比べ、接続の語で始まる文が変わらないのに直前の文が変わっていれば報告する。git の履歴がなければ省く | エラー |
 
+### 3.5.1 媒体の漏れ: CH1〜CH4
+
+公開する記事（`articles/*.md` の `published: true`）は、Qiita・note・LinkedIn・Bluesky の全部に出すのが既定です（2026-12-26 のオーナーの決定。記事だけを公開して、派生物を忘れる漏れがあったため）。本の章は対象外です。
+
+| 規則 | 内容 | 強度 |
+| --- | --- | --- |
+| CH1 | 公開のスイッチが立った派生物が無い媒体がある。LinkedIn と Bluesky は別々に数える | エラー |
+| CH2 | 登録に理由が無い、記事が無い、媒体の名前が違う | エラー |
+| CH3 | 後で出すと登録した媒体（`pending`）が、まだ出ていない | 警告 |
+| CH4 | 登録した媒体に、もう派生物がある（登録を消す） | 警告 |
+
+題材が合わずに出さない媒体は、[lint/policies/channels.json](../lint/policies/channels.json) の `exempt` に理由を書きます。検査が見るのは原稿のスイッチまでで、実際に投稿されたかは見ません。マージの後に各 URL を確かめる手順（AGENTS.md 1 章）は、これまでどおり要ります。
+
 ### 3.6 生成AIの利用の開示
 
 原稿は生成AIが作成・改訂するため、読者にその事実を示します。文言と置き場所は、学術出版・報道機関・EU AI Act などの一次資料に倣って決めました（[ai-disclosure.md](ai-disclosure.md)）。規則は [lint/policies/disclosure.json](../lint/policies/disclosure.json)、実装は `scripts/lint/disclosure.mjs` にあり、Z8・Q11・N9（冒頭の告知と、残った末尾の宣言）と SOCIAL_AI_DISCLOSURE_UNNEEDED（SNS の本文には書かない）として各チェッカーから呼ばれます。検査が見るのは、告知が書いてあるか、どこにあるか、宣言の見出しの節が残っていないかだけです。
@@ -292,6 +306,7 @@ publish-qiita・publish-note・social-publish は、公開の直前に `scripts/
 
 - **本を追加した**: `lint/policies/zenn.json` の `books` に genre を登録する。作品が記述規範を宣言するなら `conventions` に書く。固有の造語は `lint/terms/<book>.yaml` を作り、`index.yaml` にスコープを足す。長い固有名詞は `lint/textlint/zenn.json` の漢字連続の許可リストへ。
 - **記事を追加した**: `type` で genre が決まる。付録なら `genre_overrides`。
+- **記事を公開する**: Qiita・note・SNS（LinkedIn と Bluesky の両方）の原稿を同じ PR に入れる。出さない媒体は `lint/policies/channels.json` に理由を書く（CH1）。
 - **Qiita 派生物を追加した**: `platforms/qiita/public/<id>.md`。`<id>` を正本 `articles/<id>.md` か SNS 原稿の id に揃えると variants が対応づける。
 - **note 派生物を追加した**: `platforms/note/public/<id>.md` に frontmatter（source、canonical_url、status: draft）を書く。
 - **SNS 原稿を追加した**: `status: draft` で作り、`npm run social:validate` を通す。

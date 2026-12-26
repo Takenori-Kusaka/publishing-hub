@@ -15,7 +15,7 @@
 
    - **AI は `main` へ直接 push しません。** 作業はブランチで行い、PR を出します。マージを人が行うことが承認です。`main` にブランチの保護は無いので、`main` へ直接 push すれば、マージを経ずに公開されます。
    - **人だけが行うのは、`main` への PR のマージです。** 例外は、次の項目の 1 つだけです。 公開のワークフローは、`main` への push（マージ）か、定期実行（SNS の拾い漏れ）か、手動の起動で動きます。
-   - **例外: 書籍の回の記事の PR は、AI がマージしてよい（`book-study-auto-merge`）:** 2026-12-26 のオーナーの決定です。tech-study-kit の無人の回（`/book-study auto`）が出した、その本の新しい記事（Zenn・Qiita・note・SNS）の PR だけが対象です。マージは、tech-study-kit の `scripts/book-loop/loop.py merge` で行います。この道具が、ブランチの名前（`feat/book-<slug>`）、変えたファイルがその本の原稿・画像・査読の記録と `lint/policies/review.json` だけであること、CI の `validate` が通っていることを確かめ、確かめた版だけをマージします。公開の前の確認は、別の担当による査読の記録（2.3 の手順 12）と、tech-study-kit の `playbook/09-book-rounds.md`「公開の条件」が受け持ちます。規約・検査・ワークフローの変更、公開済みの記事の改訂、ほかの作業の PR は、これまでどおり人がマージします。この項目を `main` から消せば、自動のマージは止まります。
+   - **例外: 書籍の回の記事の PR は、AI がマージしてよい（`book-study-auto-merge`）:** 2026-12-26 のオーナーの決定です。tech-study-kit の無人の回（`/book-study auto`）が出した、その本の新しい記事（Zenn・Qiita・note・SNS）の PR だけが対象です。マージは、tech-study-kit の `scripts/book-loop/loop.py merge` で行います。この道具が、ブランチの名前（`feat/book-<slug>`）、変えたファイルがその本の原稿・画像・査読の記録と `lint/policies/review.json`（Qiita か note に出さない本では `lint/policies/channels.json` も）だけであること、CI の `validate` が通っていることを確かめ、確かめた版だけをマージします。公開の前の確認は、別の担当による査読の記録（2.3 の手順 12）と、tech-study-kit の `playbook/09-book-rounds.md`「公開の条件」が受け持ちます。規約・検査・ワークフローの変更、公開済みの記事の改訂、ほかの作業の PR は、これまでどおり人がマージします。この項目を `main` から消せば、自動のマージは止まります。
    - **公開のワークフローの手動起動（`social-publish.yml`、`publish-note.yml` と `publish-qiita.yml` の手動実行）は、AI が行ってよい:** 2026-09-23 のオーナーの決定です。原稿の中身はマージで承認されており、起動はその後の機械的な操作だからです。同日、オーナーの指示で AI が `social-publish.yml` を起動し、`ganbari-anti-engagement-2026-09` を Bluesky へ投稿しました（実行 35798280923。台帳に `published` が残っています）。
      - **起動は `main` からだけです。** 3 本とも、`main` 以外のブランチからの起動を最初のジョブで止めます（`social-publish.yml` は、`source_sha` が `main` に含まれる 40 桁の SHA であることも確かめます）。止める段を含まない古いブランチのワークフローのファイルから起動すると、この段は効きません。それでも note と SNS の投稿のジョブは止まります。ジョブが紐づく GitHub Environment（`note-production`、`social-production`）で、使えるブランチ（Deployment branches）を `main` だけに限っているためです（2026-09-22 に設定、GitHub の API で確認。リポジトリのファイルには現れません）。Environment を使わない Qiita の同期は止まりません（正本 9 章）。SNS の定期実行は、GitHub の決まりで既定ブランチ（`main`）のワークフローのファイルだけが動きます。
      - **IMPORTANT: すべての媒体は、マージしたら即時に公開します（SNS を含む）。** 2026-11-14 のオーナーの決定です。マージしたのに SNS が予定日まで出ない事態が 5 回ほど繰り返され、そのたびに「予定日の規則に従った」と答えていたためです。`social-publish.yml` は `social/posts/*.yaml` が変わった `main` への push で動き、次の 4 つをすべて満たす原稿を 1 本投稿します。① `status: ready` ② `campaign.expires_at` が今より後 ③ その媒体が `enabled: true` ④ その媒体とその原稿に台帳の記録が 1 件も無い。`campaign.publish_after` は投稿を止めません（並べる順にだけ使います）。ただし、原稿の `source.canonical_url`（Zenn の記事）が開けるまでは投稿しません。マージの直後は最大 10 分待ち、開けなければ次の定期実行で確かめ直します。**Zenn は投稿数の上限（記事は直近 24 時間の投稿数で判定、上限の値は非公開）で記事を出さないことがあります。** 2026-11-14 に、同じ日の 2 本目の記事が止まりました。止まった記事は、上限が解けた後の `main` への次の push で反映されます（変更が無くても反映されます）。新しい記事のマージは、前の記事の公開から 24 時間あけます。1 回のマージで 2 本以上が ready になったときの 2 本目以降は、毎日 09:00 JST の定期実行で 1 本ずつ出ます。
@@ -46,6 +46,7 @@
 - **Zenn（正本）:** 題材はシステムに限らず広義の技術すべて。本ごとに genre（engineering / process / research / companion / essay）を `lint/policies/zenn.json` に登録し、genre が要求する要素（動作するコード・図・GitHub への導線・一次資料への出典など）と、作品が宣言した記述規範（例: 『未来予測の設計図』の序論・射程と本質・出典形式）を満たすこと。
 - **Qiita（課題解決バリアント）:** `platforms/qiita/public/<id>.md`。技術選定理由の見出し、実装から逐語で取ったコード 1 箇所以上、公式ドキュメントへの外部リンク 1 ホスト以上、冒頭 40 行以内に正本（Zenn）または GitHub への導線。正本と同一の文が 30% を超えると重複コンテンツとしてエラー。
 - **note（思想・ナラティブバリアント）:** `platforms/note/public/<id>.md`。正本のコピーではなく、意思決定の物語として別に書く。コードブロック・インラインコード・Mermaid・表・脚注は禁止。本文に正本（`canonical_url`）への導線を置く。
+- **媒体の漏れ:** 記事を公開するときは、Qiita・note・LinkedIn・Bluesky の全部に出します。4 つの派生物は、記事と同じ PR に入れます。題材が合わずに出さない媒体は、`lint/policies/channels.json` の `exempt` に理由を書きます（検査 CH1〜CH4）。
 - **用語統一:** 題材別の辞書（`lint/terms/*.yaml`）に従う。表記を決めたら辞書に書き、自動検出の警告（長音・和欧間スペース）を消す。また、辞書に `latin_policy` を定義することで、固有名詞以外の英字語の出現比率（T4）を検査・制限できます。
 - **ブランド:** 色・書体・語調・図の作法の正本は個人ブランド基盤 kusaka-brand（複製は `brand/`、`npm run brand:check` で乖離を検査、`npm run brand:sync <パス>` で更新）。声は「率直・根拠を示す・静か・翻訳者」。丹（朱系の赤）は「人が触る場所」にだけ使い、強調に使わない。斜体を使わず、太字は UI の要素名だけ。
 - **キービジュアル・節図:** 一目でわかる図は、手書き SVG テンプレート（`images/<題材>/<名前>.svg`、占位子 `{{color.ai.800}}`）を `npm run figures:svg` で PNG に描く。ソース・PNG・メタ情報の 3 点をコミットし、主ラベルは自然幅 × 1/32 以上（S1〜S6、`docs/diagrams.md`）。
@@ -98,8 +99,8 @@ SNS の投稿原稿（YAML）の数値と検査は `lint/policies/social.json` �
 **実行には Node 20 以降が必要です（CI は 22）。** 古い Node では、検査の中身ではなく構文解析の段階で落ちるため「errors 0 なのに失敗」という読み解けない結果になります（`check-zenn.mjs` の絵文字判定が使う正規表現の `v` フラグと、`@atproto/api` の import 属性が、どちらも Node 20 以降の構文です）。`npm run check` は最初に版を確かめ、古ければその旨を出して止まります。
 
 ```bash
-# 1. 全検査（媒体別校正・構成・図の可読性と再現性・日本語・用語統一・正本の構造・Qiita/note/SNS バリアント・媒体間の非対称・スライドの原稿・査読の記録・ブランドの複製・スキルの写し）
-#    16 段階すべてがエラー 0 であること。レポートは .tmp/lint/report.md
+# 1. 全検査（媒体別校正・構成・図の可読性と再現性・日本語・用語統一・正本の構造・Qiita/note/SNS バリアント・媒体間の非対称・媒体の漏れ・スライドの原稿・査読の記録・ブランドの複製・スキルの写し）
+#    17 段階すべてがエラー 0 であること。レポートは .tmp/lint/report.md
 npm run check
 
 # 2. SNS配信原稿（YAML）のスキーマ・セマンティクス・編集規則の検査（check にも含まれる）

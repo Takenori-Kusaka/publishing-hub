@@ -33,6 +33,7 @@
     "social:test": "node --test \"test/social/**/*.test.mjs\"",
     "social:check": "npm run social:validate && npm run social:test",
     "social:publish": "node scripts/social/cli.mjs publish",
+    "check:channels": "node scripts/lint/check-channels.mjs",
     "check:review": "node scripts/lint/check-human-review.mjs --channel qiita",
     "derive:index": "node scripts/derive/index.mjs",
     "derive:calibrate": "node scripts/derive/calibrate.mjs",
