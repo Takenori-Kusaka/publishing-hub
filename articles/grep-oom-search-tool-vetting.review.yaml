@@ -559,32 +559,32 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「名前を直に書いて呼ぶ grep コマンドは、対象を問わず止まります」に直し、止まらない形(引用符の中、パス付き、別の道具)を書いた
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: C26
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 通した範囲を書いた(フックのスクリプトと会話記録の検索は、作り物の会話記録で通した。qmd の節は、動かしたときの記録)
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: C37
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「262 文書のコレクションで」を戻し、比べられない 12.9 秒を外した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 表の「数 MB の行があり、」を消した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: F02
     decision: 削る
     rule: prose-standard
     fix: 表の理由の記録へ行かせる文を消した。読み手が手順を進めるのに、記録は要らない(2 回目の編集の読みの指摘)
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 食い違う文を消し、止まらない形を並べる 1 文に替えた
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: F04
     decision: 不採用
     rule: AGENTS-1
@@ -593,17 +593,17 @@ adoption:
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 手で打つ取り込みのコマンドは記事に無いので、表の行を消した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: prose-standard
     fix: 「シェルのコマンドは、対象を読み取らず、名前だけで判定する」と書き、食い違う文を消した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: prose-standard
     fix: trigram の段落を消し、「2 文字以下の語は LIKE で探します」の 1 文にした
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.unintelligible[2]
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -612,7 +612,7 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: フォルダの名前を `ls ~/.claude/projects` で確かめる、と書いた
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.unintelligible[4]
     decision: 不採用
     rule: prose-standard
@@ -629,22 +629,22 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 止まる範囲と、止まらない形を、節の最初の段落と表の後に書いた。失うもの(パイプの grep)は、その段落で先に伝えている
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: qmd の節に、言い回しが一致しない質問 3 つでの結果を足した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: prose-standard
     fix: 同上。費用の後に、見返りに当たる結果を置いた
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.bounce_points[3]
     decision: 直す
     rule: prose-standard
     fix: 署名の確認の、出るはずの結果を足した。「標的になっています」の出どころは、記録のフォルダにある
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.bounce_points[4]
     decision: 不採用
     rule: prose-standard
@@ -653,7 +653,7 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 測定の話を qmd の節の頭(見返りと費用)に移し、記事の最後を手順のコマンドにした
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: cold.bounce_points[6]
     decision: 不採用
     rule: prose-standard
@@ -662,12 +662,12 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 冒頭を、使わせるもの(Grep ツール)と止めるもの(シェルの grep コマンド)に書き分けた
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.cuts[1]
     decision: 直す
     rule: prose-standard
     fix: 主語を「シェルのコマンドは」にし、食い違う文を消した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.cuts[2]
     decision: 不採用
     rule: prose-standard
@@ -676,7 +676,7 @@ adoption:
     decision: 削る
     rule: prose-standard
     fix: 「リポジトリの中を語で探す手は、Grep ツールに残ります。」を消した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.cuts[4]
     decision: 不採用
     rule: prose-standard
@@ -689,7 +689,7 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 表から、止める経路の行を外し、表の後の 1 文にした
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.cuts[7]
     decision: 不採用
     rule: prose-standard
@@ -698,17 +698,17 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: HINT の書き換えを、番号つきの手順の 3 に入れた
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.cuts[9]
     decision: 削る
     rule: prose-standard
     fix: trigram の解説の段落を消した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.cuts[10]
     decision: 削る
     rule: prose-standard
     fix: スクリプトの中の動きの番号つきの一覧を消し、1 文にした
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.cuts[11]
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -717,27 +717,27 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 測定の話を qmd の節の頭に移し、比べられない数を外した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.cuts[13]
     decision: 削る
     rule: prose-standard
     fix: FTS5 へのリンクを外した
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.patterns[0]
     decision: 直す
     rule: prose-standard
     fix: 表の導入の文を、2 か所とも、独立の段落にした
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.patterns[1]
     decision: 直す
     rule: prose-standard
     fix: フックの判定と 2 文字以下の語の食い違いを無くし、止まるものの説明を表の所にまとめた
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
   - finding: edit.patterns[2]
     decision: 直す
     rule: prose-standard
     fix: 止める側の呼び名を「grep コマンド」にそろえた
-    fixed_in_sha256: bb028225db2ba708b5ed162eabacd7556a23500cf835757a6147b97756e2fa2b
+    fixed_in_sha256: ae10fd8a6a370028f4f830ceb73dd67989f7f35b514173059923d1b9e35ae538
 summary:
   verdict: go-with-fixes
   top_risks:
@@ -746,4 +746,4 @@ summary:
     - Claude Code のセッションの中で、フックが実際に止める所は通していない。フックのスクリプトに、同じ形の入力を渡して確かめた。本文の冒頭に書いた
     - qmd の節の手順(update、embed、query)は、この記事の設定の例のままでは通していない。筆者のコレクションで動かした記録による
   reviewed_at: 2026-12-26
-  note: "出典のある書き方の基準(docs/prose-standard.md)と、手順の骨組みで組み直した版の査読。機械の検査(check_prose.mjs --type 手順)が 0 件になってから読ませた。1 回目: 事実の査読は主張 44 件(止める 1、直す 5)、読者役は主張を 1 文で言い直し、読んだ後にできることを 4 つ挙げた。編集の読みは「直せば読める」で、削れる箇所 14 件。全件に採否を書いた。2 回目(直した版): 編集の読みは「直せば読める」で 17 件、直した箇所の事実の照合は 7 項目のうち 4 つが合い、残りを直した。2 回目の指摘と採否は docs/records/reviews/zenn--grep-oom-search-tool-vetting/round3.md にある。読みは 2 回で止めた。本文は 3,414 字で、この 14 日の最初の査読が読んだ版(14,966 字)より短い。2026-12-27 に、スライドの照合が見つけた欠け(フックを確かめた範囲、ハイブリッド検索の説明、別の道具の例、検索の時間が 1 回の測定であること、質問 3 つの結果の限り)を、本文に足した"
+  note: "出典のある書き方の基準(docs/prose-standard.md)と、手順の骨組みで組み直した版の査読。機械の検査(check_prose.mjs --type 手順)が 0 件になってから読ませた。1 回目: 事実の査読は主張 44 件(止める 1、直す 5)、読者役は主張を 1 文で言い直し、読んだ後にできることを 4 つ挙げた。編集の読みは「直せば読める」で、削れる箇所 14 件。全件に採否を書いた。2 回目(直した版): 編集の読みは「直せば読める」で 17 件、直した箇所の事実の照合は 7 項目のうち 4 つが合い、残りを直した。2 回目の指摘と採否は docs/records/reviews/zenn--grep-oom-search-tool-vetting/round3.md にある。読みは 2 回で止めた。本文は 3,414 字で、この 14 日の最初の査読が読んだ版(14,966 字)より短い。2026-12-27 に、スライドの照合が見つけた欠け(フックを確かめた範囲、ハイブリッド検索の説明、別の道具の例、検索の時間が 1 回の測定であること、質問 3 つの結果の限り)を、本文に足した。同じ日に、スライドの埋め込みと、その案内の 1 文を足した(本文のほかの文は変えていない)"
