@@ -5,7 +5,7 @@ source:
   type: article
   path: articles/harness-release-gate-guide.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide
-  title: "スキルを出す前の「出荷の門」の作り方 ― 表 3 行・場面 1 つ・台本 3 本から始める"
+  title: "自作スキルを配る前の検査の作り方 ― 採点を先に試し、合格を「効いた」と書かない"
   revision: "b471aee69eaff8e2250bf8d7699af53eb4f4dd61"
   subject_terms:
     - AI コーディングエージェント
@@ -42,7 +42,7 @@ linkedin:
     始めるなら、直近の失敗を 1 つ選び、してほしくないことを 1 行、してほしいことを 2 行、表に書くところからを提案します。ここで勧めた進め方の効果は、どれも測っていません。記事に、最初の検査の作り方、採点の読み違いの一覧、時間の見積もり方をまとめています。
   article:
     url: https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide
-    title: "スキルを出す前の「出荷の門」の作り方 ― 表 3 行・場面 1 つ・台本 3 本から始める"
+    title: "自作スキルを配る前の検査の作り方 ― 採点を先に試し、合格を「効いた」と書かない"
     description: "自作のスキルや規則を、出す前に確かめる検査の作り方。採点の読み違いの直し方、合格と効果の違い、期間と費用の見積もり。"
     thumbnail: images/harness-release-gate/pass-not-effect-square.png
     alt: 「合格は『効いた』ではない」という題の図。合格で言えることは、決めた線を満たした。合格だけでは言えないことは、スキルなしより良い。実例の 6 ロールはどれも合格し、効果はどのロールでも未確定
@@ -66,5 +66,5 @@ bluesky:
         合格だけでは「効いた」とは書けません。公開プロジェクト pit-crew で検査した 6 つの役割のスキルは、やり直しを経て全部合格しましたが、効果はどれも未確定です。自分のスキル 1 つで始める手順を、記事にまとめました。
       external:
         url: https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide
-        title: "スキルを出す前の「出荷の門」の作り方 ― 表 3 行・場面 1 つ・台本 3 本から始める"
+        title: "自作スキルを配る前の検査の作り方 ― 採点を先に試し、合格を「効いた」と書かない"
         description: "最初の検査の作り方、採点の読み違いの直し方、合格と効果の違い、期間と費用の見積もり。"
