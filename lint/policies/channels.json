@@ -11,7 +11,5 @@
     "articles/family-link-chrome-pwa-installability.md": { "channels": ["qiita", "note"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" },
     "articles/what-is-enterprise-harness.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" }
   },
-  "pending": {
-    "articles/grep-oom-search-tool-vetting.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "2026-12-26 に記事だけを公開した。派生物は未作成で、これから出す" }
-  }
+  "pending": {}
 }
