@@ -1,7 +1,6 @@
 {
-  "//": "main への取り込みの頻度の上限(scripts/lint/check-deploy.mjs の DP1〜DP3)。数は、このリポジトリの持ち主が決める運用の値で、Zenn が公開している制限ではない。Zenn は制限の数を公開していない(2026-12-26 に公式の説明を調べた範囲)。変えるときは、理由を AGENTS.md 1 章に書く",
+  "//": "main への取り込みの頻度の上限(scripts/lint/check-deploy.mjs の DP1・DP2)。数は、このリポジトリの持ち主が決める運用の値で、Zenn が公開している制限ではない。Zenn は制限の数を公開していない(2026-12-26 に公式の説明を調べた範囲)。変えるときは、理由を AGENTS.md 1 章に書く",
   "windowHours": 24,
   "zennPaths": ["articles/", "books/"],
-  "zennMergesPerWindow": 1,
-  "mergesPerWindow": 3
+  "zennMergesPerWindow": 1
 }

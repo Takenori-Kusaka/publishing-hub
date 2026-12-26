@@ -1,4 +1,4 @@
-// main への取り込みの頻度と、下書きの取り込みを検査する(DP1〜DP3)。
+// Zenn が配る場所(articles/、books/)への取り込みの頻度と、下書きの取り込みを検査する(DP1・DP2)。
 //
 //   node scripts/lint/check-deploy.mjs [--base origin/main] [--strict]
 //
@@ -7,7 +7,9 @@
 //
 //   DP1 Zenn が配る場所(articles/、books/)を変える取り込みが、直近の時間の窓の中で上限に達している。エラー
 //   DP2 下書き(published: false)の記事を、main へ取り込もうとしている。エラー
-//   DP3 main への取り込みの総数が、直近の時間の窓の中で上限に達している。警告
+//
+// Zenn が配らない場所(platforms/、social/、slides/、scripts/ など)だけを変える取り込みは、数えない。
+// その取り込みでも Zenn のデプロイは走るが、Zenn の側で変わるファイルが無い(デプロイ履歴に「更新されたファイルはありません」と出る)。
 //
 // 値は lint/policies/deploy.json。上限の数は、このリポジトリの持ち主が決めた運用の値で、Zenn が公開している制限ではない。
 // 起きたこと(2026-12-26): 1 本の記事のために、3 時間で 5 本の PR を main へ取り込み、うち 3 本が同じ下書きを書き換えた。
@@ -56,9 +58,6 @@ export function evaluate({ changed = [], drafts = [], recent = [], policy, now =
   for (const f of drafts) {
     out.push({ severity: 'error', code: 'DP2', message: `${f} は下書き(published: false)です。下書きは main へ取り込みません。main への push のたびに Zenn がデプロイするので、下書きの取り込みと直しの取り込みが、そのまま更新の回数になります。査読の記録がそろい、公開のスイッチを立てる PR で、1 回で取り込みます` });
   }
-  if (changed.length && inWindow.length >= policy.mergesPerWindow) {
-    out.push({ severity: 'warning', code: 'DP3', message: `main への取り込みが、直近 ${policy.windowHours} 時間に ${inWindow.length} 件あります(目安 ${policy.mergesPerWindow} 件)。原稿を変えない取り込みでも、Zenn はデプロイします。急がない変更は、まとめるか、日を改めます。直近の取り込み: ${list(inWindow)}` });
-  }
   return out;
 }
 
@@ -102,7 +101,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const p of found) console.log(`  ${p.severity === 'error' ? '✖' : '⚠'} [${p.code}] ${p.message}`);
     const errors = found.filter((p) => p.severity === 'error').length;
     const warnings = found.length - errors;
-    console.log(`deploy: main に入っていない変更 ${g.changed.length} ファイル、直近 ${policy.windowHours} 時間の取り込み ${g.recent.length} 件`);
+    const zenn = g.recent.filter((r) => r.files.some((f) => policy.zennPaths.some((p) => f.startsWith(p)))).length;
+    console.log(`deploy: main に入っていない変更 ${g.changed.length} ファイル、直近 ${policy.windowHours} 時間に ${policy.zennPaths.join('・')} を変えた取り込み ${zenn} 件`);
     console.log(`errors ${errors}, warnings ${warnings}`);
     if (errors || (warnings && args.includes('--strict'))) process.exit(1);
   }

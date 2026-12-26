@@ -26,7 +26,7 @@
 | `review` | 公開前のセルフレビューの記録（R1〜R8。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
 | `skills` | スキルの写し（`.claude/skills/<名前>/`）が、写した版の記録（ファイルごとの SHA-256）と一致する。正本 kusaka-ai-skills を取りに行かずに比べる | `scripts/skills-check.mjs` | `.claude/skills/manifest.json` |
-| `deploy` | main への取り込みの頻度と、下書きの取り込み（DP1〜DP3。Zenn が配る `articles/`・`books/` を変える取り込みは 24 時間に 1 回まで、下書きの記事は取り込まない、取り込みの総数は 24 時間に 3 回が目安） | `scripts/lint/check-deploy.mjs` | `lint/policies/deploy.json`、`origin/main` の履歴 |
+| `deploy` | Zenn が配る場所への取り込みの頻度と、下書きの取り込み（DP1・DP2。`articles/`・`books/` を変える取り込みは 24 時間に 1 回まで、下書きの記事は取り込まない） | `scripts/lint/check-deploy.mjs` | `lint/policies/deploy.json`、`origin/main` の履歴 |
 
 媒体と対象ファイルの対応は [lint/channels.json](../lint/channels.json) にあります。スライドの原稿（`slides/`）は媒体の台帳に入れていません。校正と用語の検査はかからず、`slides` の段階が原稿を検査します。
 
@@ -283,15 +283,14 @@ npm run slides:check   # スライドの原稿（題材を渡すと 1 つだけ�
 
 Zenn の同期は GitHub 連携が直接行うため、validate の失敗は Zenn へのデプロイを止めません。Qiita と note は gate です。
 
-### main への取り込みの頻度（DP1〜DP3）
+### Zenn が配る場所への取り込みの頻度（DP1・DP2）
 
-Zenn は、`main` への push のたびにデプロイします。原稿を変えない取り込みでもデプロイは走り、止める手段はこのリポジトリの側にありません。止められるのは、取り込む前だけです。`npm run check` の `deploy` 段階（単独では `npm run deploy:check`）が、取り込む前の変更を `origin/main` の履歴と比べます。
+Zenn は、`main` への push のたびにデプロイします。止める手段はこのリポジトリの側に無く、止められるのは、取り込む前だけです。数えるのは、Zenn が配る場所（`articles/`、`books/`）を変える取り込みだけです。派生物（`platforms/`、`social/`）、スライド、検査や道具だけを変える取り込みは、数えません。その取り込みでもデプロイは走りますが、Zenn の側で変わるファイルがありません（デプロイ履歴に「更新されたファイルはありません」と出ます）。`npm run check` の `deploy` 段階（単独では `npm run deploy:check`）が、取り込む前の変更を `origin/main` の履歴と比べます。
 
 | 規則 | 内容 | 強度 |
 | --- | --- | --- |
 | DP1 | Zenn が配る場所（`articles/`、`books/`）を変える取り込みが、直近 24 時間にすでに 1 件あるのに、この変更も同じ場所を変える | エラー |
 | DP2 | 下書き（`published: false`）の記事を、`main` へ取り込もうとしている | エラー |
-| DP3 | `main` への取り込みが、直近 24 時間にすでに 3 件ある | 警告 |
 
 - 数は `lint/policies/deploy.json` にあります。持ち主が決めた運用の値で、Zenn が公開している制限ではありません。Zenn は制限の数を公開していません（2026-12-26 に公式の説明を調べた範囲）
 - 起きたこと（2026-12-26）: 1 本の記事のために、3 時間で 5 本の PR を `main` へ取り込み、うち 3 本が同じ下書きを書き換えました。公開の取り込みで、Zenn が「自動投稿の可能性」を検出し、人の操作による確認を求めました

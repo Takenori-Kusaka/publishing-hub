@@ -66,7 +66,7 @@ export const STAGES = [
   { id: 'review', title: '公開前のセルフレビューの記録(R1〜R8)', cmd: ['scripts/lint/check-review.mjs', '--strict'], report: true },
   { id: 'brand', title: 'ブランド基盤の複製が正本と一致する', cmd: ['scripts/brand-sync.mjs', '--check'] },
   { id: 'skills', title: 'スキルの写しが manifest の記録と一致する', cmd: ['scripts/skills-check.mjs'] },
-  { id: 'deploy', title: 'main への取り込みの頻度と、下書きの取り込み(DP1〜DP3)', cmd: ['scripts/lint/check-deploy.mjs'] },
+  { id: 'deploy', title: 'Zenn が配る場所への取り込みの頻度と、下書きの取り込み(DP1・DP2)', cmd: ['scripts/lint/check-deploy.mjs'] },
 ];
 
 function countFromOutput(out) {
