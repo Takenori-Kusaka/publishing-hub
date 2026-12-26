@@ -14,6 +14,10 @@ AI コーディングエージェントの検索を、探すものに合わせ�
 
 読み手は、Claude Code を毎日使い、検索の出力が長い、目当ての文書が出ないと感じている人です。grep と SQLite を使えることと、Python、uv、npm が入っていることを前提にします。フックのスクリプトは、Claude Code が渡すのと同じ形の入力を渡して確かめました。Claude Code のセッションの中で止まる所は、通していません。会話記録の検索は、作り物の会話記録で通しました。どちらも Windows 11 と Git Bash です。qmd は、Windows 11 と RTX 4060 の PC で動かしました。
 
+同じ手順を図と表にまとめたスライド（16 枚）です。
+
+@[docswell](https://www.docswell.com/s/takenori_kusaka/ZL3WPP-text-search-tool-vetting)
+
 ## 使い分けを決める
 
 検索を、探すものと場所で分けます。表に出る qmd は、文書を PC の中だけで検索する CLI です。`qmd query` は、キーワードでの検索と、意味の近さでの検索を組み合わせた、ハイブリッド検索のコマンドです。

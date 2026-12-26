@@ -2,7 +2,7 @@
   "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "text-search-tool-vetting",
   "title": "grep と索引を使い分ける",
-  "status": "ready",
+  "status": "published",
   "slides": 16,
   "parts": [
     {
@@ -48,13 +48,13 @@
   "docswell": {
     "url": "https://www.docswell.com/s/takenori_kusaka/ZL3WPP-text-search-tool-vetting",
     "id": "ZL3WPP",
-    "publishedAt": null,
-    "replacedAt": null
+    "publishedAt": "2026-12-27",
+    "replacedAt": "2026-12-27"
   },
   "export": {
     "at": "2026-12-26",
     "sourceSha256": "4f81dda7859a5439f995d5fbe26e0683f22b8626cfd831b80d554a76391c742c",
     "slides": 16,
-    "pdfSha256": "ac31facc7b63bbf7c79d9d7b463554f6b0fbb8c98f4c4105ff38e7d26fe6349a"
+    "pdfSha256": "469ae63d6f59a08e5b3618b897e85ec8aea3613e27a5ad84df5f0e550ea282bb"
   }
 }
