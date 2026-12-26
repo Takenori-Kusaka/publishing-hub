@@ -1,0 +1,749 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/1
+subject:
+  path: articles/grep-oom-search-tool-vetting.md
+  sha256: 3c317027faf8f4128b4d6cffc0e2a4c153193a25efb3fa2500b8444f7746e7f7
+  reviewed_commit: 79151ae7f8cd6cd5fc7c97d7a9dcb8b03520280c
+  reviewed_snapshot: docs/records/reviews/zenn--grep-oom-search-tool-vetting/3c31702.txt
+  medium: zenn
+  terms:
+    - grep
+    - qmd
+    - 索引
+    - AI エージェント
+    - Claude Code
+canonical: []
+reviewer:
+  kind: agent
+  fact_session_id: fact-zenn-grep-oom-20261226-f5313926
+  cold_session_id: cold-grep-oom-20261226-r7k2m9
+  writer_session_id: writer-claude-f5313926-20261226
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+  persona_cold: 検索から来た、実務 5 年ほどのソフトウェア開発者。AI コーディングエージェントを毎日使い、GPU の無いノート PC で仕事をしている。qmd と FTS5 は名前を聞いたことがある程度
+premortem: |
+  (1) 5.3 節は「訂正」の節なのに、見出しと結論が「npm 11 は」と版を広げ、しかも出典に付けた npm 11 の公式の説明は「既定で止める」と逆を書いている。訂正の訂正が要る。
+  (2) 冒頭の枠組み「索引に替えると、読み直すのは変わった分だけ」が、採用した会話記録のスクリプト(検索のたびにフォルダの jsonl を全部読む)と合わない。差分読みは、廃止した自作版の性質である。
+  (3) 執筆セッションがその場で測った数(291 ファイル・0.5 秒、7 章の表、8.6 節の時間)に記録が無く、章どうしで食い違う(search の 0.3 秒と 0.5〜0.6 秒、query の約 30 秒と 19.5 秒)。先行する記事のリンク 1 本は 404 になっている。
+fact_review:
+  claims:
+    - id: C01
+      quote: Claude Code が 96MB の会話記録に grep を 1 回かけ、メモリを 68GB まで使い、Windows がメモリ不足で止まりました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "Why: 2026-12-25, a grep with a long -o match on a 96MB conversation log grew to 68GB"
+      severity: 任意
+      reason: 日付、96MB、68GB が一致。
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 2026-12-25、Claude Code に、会話記録の中にあるメールを探させました。
+      status: unsupported
+      source: ""
+      source_quote: ""
+      severity: 直す
+      reason: 「メールを探させた」は、示された元(選定の記録、フック、スクリプト、ルール)のどこにも無い。事故の説明に要らない細部で、会話記録にメールが入っていることを公開の記事で明かすことにもなる。「会話記録の中の文を探させました」のように、元にある範囲へ戻す。メールの中身には触れていないので「止める」にはしていない。
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: grep -o "探す語[^\"]\{0,3000\}" 会話記録.jsonl
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: '`grep -o "...[^\"]\{0,3000\}"` を96MBの jsonl に実行し、grep.exe が68GBまで膨張して Windows がメモリ不足で停止した。'
+      severity: 任意
+      reason: -o、0〜3000 の回数指定、96MB、grep.exe、68GB が一致。
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 約 200MB。最大のファイルは 96MB。1 行が 3MB を超える行もある
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: 用途（日本語 Markdown 約250ファイル＋会話記録 約200MB の部分一致検索）には FTS5 trigram で足りる。
+      severity: 任意
+      reason: 約 200MB と 96MB は記録と一致。「3MB を超える行」は選定の記録に無いが、査読者が 2026-12-26 に python で 1 行ずつ数えて確かめた(最大の行は 3.21MB、3MB を超える行は 1 つ、5MB を超える行は 0)。同じ日の時点で、当該の会話記録のフォルダは 6 ファイル・合計 135.6MB・最大 99.9MB で、12-25 時点の「約 200MB」は再現できなかった(時点が違うので食い違いとはしない)。
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 日本語の Markdown が約 250 ファイル。索引に入れたのは、YAML と Python を含めて 262 文書（1 つのリポジトリの数）
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: 埋め込み：262文書・1698チャンクで 3分52秒。
+      severity: 任意
+      reason: 約 250 は同じ記録の「日本語 Markdown 約250ファイル」と一致。262 は qmd status の表示(当該コレクション 262 ファイル)とも一致。
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 索引の作成は 3.0 秒、変更がないときの差分更新は 0.2 秒、検索は差分更新込みで 0.2 秒でした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: 実測：索引の作成は 3.0 秒、変更がないときの差分更新は 0.2 秒。検索は差分更新込みで 0.2 秒。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: npm に悪性の版が公開され、利用者の PC の AI CLI に秘密情報を探させた
+      status: supported
+      source: https://nx.dev/blog/s1ngularity-postmortem
+      source_quote: On August 26, 2025, malicious versions of several Nx packages were published to npm.
+      severity: 任意
+      reason: 時期(2025-08)と内容が一致。同じページは、手元の AI ツール(Claude、Gemini)に機微な情報を探させようとした、と書く。ページの表記は「S1ngularity」(頭が大文字)。
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 自己増殖する npm のワーム
+      status: supported
+      source: https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem
+      source_quote: A self-replicating worm—publicly known as “Shai-Hulud”—has compromised over 500 packages.
+      severity: 任意
+      reason: CISA の注意喚起は 2025-09-23 付け。表の「2025-09〜11」のうち 10〜11 月の分は、このリンク先には無い(選定の記録の「Shai-Hulud（2025-09〜11）」に基づく)。
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 悪性の MCP サーバが初めて報告された
+      status: supported
+      source: https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html
+      source_quote: the first-ever instance of a malicious Model Context Protocol (MCP) server spotted in the wild
+      severity: 任意
+      reason: 記事は「実際に見つかった最初の例とされる」という伝聞の形。原稿の「初めて報告された」は範囲内。ページは直接は開けず(403)、本文の抽出で確かめた。
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: エージェント向けの skill の公開の場に、悪性のものが大量に公開された
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: 悪性 skill の大量公開（2026-01〜02）。
+      severity: 直す
+      reason: 記録とは一致する。ただしリンク先の Snyk の調査(2026-02-05 公開)が人手で確かめた悪性のものは 76 件("76 malicious payloads")で、調べた 3,984 件のうち重大な問題を 1 つ以上含むものが 534 件、という数である。悪性のものがいつ公開されたかは書いていない。「大量に」を、リンク先の数(76 件)に置き換える。
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: スター 約 3.2 万、コントリビューター 約 102 人、npm の provenance あり
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "**qmd 2.9.0**（tobi/qmd、★32k、コントリビューター約102人、npm provenance あり）"
+      severity: 任意
+      reason: 2026-12-26 に GitHub のページで見たスターは 32.3k。コントリビューターの数と provenance は、外部では確かめていない。
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: コントリビューター 約 81 人、依存 7 つ
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: コントリビューター約81人、依存7つ
+      severity: 任意
+      reason: 外部では確かめていない。
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: "`npm audit signatures` で、157 パッケージの署名と、35 パッケージの attestation（出どころの証明）を確かめました。"
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "`npm audit signatures` で 157 パッケージの署名、35 パッケージの attestation を確認した。"
+      severity: 任意
+      reason: npm の公式の説明も、このコマンドが署名と provenance の attestation を確かめると書く(https://docs.npmjs.com/cli/v11/commands/npm-audit)。
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 記録では「npm 11 の既定で、install script（node-llama-cpp と tree-sitter-*）は実行されていない」でした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: npm 11 の既定で install script（node-llama-cpp と tree-sitter-*）は実行されていない。
+      severity: 任意
+      reason: かぎ括弧の中は、読点と助詞を足した程度の違い。
+      rule: V11
+    - id: C15
+      quote: どちらも次の警告が出たうえで、スクリプトは実行されました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:"
+      severity: 任意
+      reason: 査読者が npm 11.20.0 で再現した。執筆セッションの試験の記録は、示された元に無い。プロジェクトへのインストールでは、同じ警告が出て、スクリプトが書くはずのファイルが出来た。グローバルインストールは再現していない(手元の環境を変えるため)。試験の手順と出力を、作業記録に残すことを勧める。
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: "訂正: npm 11 は install script を実行する"
+      status: contradicts
+      source: https://docs.npmjs.com/cli/v11/commands/npm-install-scripts
+      source_quote: Dependency install scripts are blocked by default.
+      severity: 止める
+      reason: 原稿が 5.3 節で出典に付けた npm 11 の公式の説明(2026-12-26 の時点で、版の表示は 11.21.3)は「依存の install script は既定で止める」「allowScripts に無いものは黙って飛ばす」と書いており、見出しの逆である。一方、GitHub の告知は "All these changes are available behind warnings in npm today on 11.16.0 or newer"(11.16.0 以降は警告だけ)と書き、査読者の再現(11.20.0)でも実行された。確かめられたのは 11.20.0 の動きだけで、11.21 以降は確かめていない。見出し、冒頭の結論の 5 つ目(「npm 11 は install script を既定で実行しない」という記録は誤りだった)、14 章を「npm 11.20.0 では」に絞り、リンク先の説明が手元の動きと違うことを書く(または、そのリンクを npm 12 の告知の出典から外す。このページに npm 12 への言及は無い)。
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: npm は、install script の扱いを npm 12 で変えると告知している
+      status: supported
+      source: https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12/
+      source_quote: "`npm install` will no longer execute `preinstall`, `install`, or `postinstall` scripts from dependencies"
+      severity: 任意
+      reason: 2026-06-09 付けの告知。裏付けるのは 2 本のリンクのうちこちらだけで、もう 1 本(npm 11 の install-scripts の説明)は npm 12 に触れていない。
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: 差分の更新は、291 ファイルを対象にしていた時点で 0.5 秒（262 文書との違いの理由は、確かめていない）
+      status: unsupported
+      source: ""
+      source_quote: ""
+      severity: 止める
+      reason: 291 ファイルも 0.5 秒も、選定の記録、設定、スクリプトのどこにも無い。索引に入れた数は 262(記録と qmd status)、査読者が同じ型と除外で数えた数は 266 で、291 に合う数が 1 つも無い。原稿自身も違いを説明できていない。出どころ(いつ、どのコマンドの、どの出力か)を記録に残して示すか、この数を外す。qmd update は査読では実行していない。執筆セッションの測定の記録(slides/text-search-tool-vetting/research/measurements-2026-12-26.md)にもこの数は無く、同じ記録は「qmd update の時間」を測っていないことに挙げている。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: 筆者の環境の文書は 267 ファイルで約 2.9MB です
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "結果: 266 ファイル、2.94MB（md 203、yml 11、yaml 5、py 47）"
+      severity: 任意
+      reason: 設定と同じ型(md、yml、yaml、py)で、設定の除外と qmd の既定の除外を外して数えると 266 ファイル・2.94MB。1 ファイルの差は、数えた時点か除外の違いの範囲。元の記録には無い数なので、数え方を記録に残すことを勧める。
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: PC 全体で 1 つの `index.sqlite` を持ち、その中を「コレクション」で区切ります。
+      status: supported
+      source: https://github.com/tobi/qmd/blob/v2.9.0/README.md
+      source_quote: "Index stored in: `~/.cache/qmd/index.sqlite`"
+      severity: 任意
+      reason: 既定ではそのとおり。README には名前つきの索引(--index)とプロジェクトの中の索引(qmd init)もあり、「1 つ」は既定の話。原稿は同じ節で qmd init に触れているので、範囲内。
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: "`qmd init` がプロジェクトの中に索引を作る、と qmd のヘルプにある"
+      status: supported
+      source: https://github.com/tobi/qmd/blob/v2.9.0/README.md
+      source_quote: A **project-local** index created with `qmd init` lives at `.qmd/index.yml`
+      severity: 任意
+      reason: qmd 2.9.0 のヘルプ(qmd --help)にも「Create a project-local .qmd index」とある。
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: 8 章の試験では、言い換えの質問 3 つが、キーワード検索では 3 つとも 0 件でした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: キーワード検索は、空白なしの自然文を語句として扱うので、言い回しが一致しないと0件になる。
+      severity: 任意
+      reason: 記録の比較の表でも、search の列は 3 行とも 0 件。
+      rule: AGENTS-2.3-2
+    - id: C23
+      quote: 質問の文をそのまま入れたときの `qmd search` の Recall@5（上位 5 件に正解が入る割合）は 0.000 でした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/prior-art.md
+      source_quote: 日本語のコーパスで、grep(キーワード、語ごとの和、行数順)0.666、qmd search(キーワード)0.402、qmd search(質問の文)0.000、qmd vsearch(質問の文)0.628、qmd query(質問の文)0.863
+      severity: 任意
+      reason: 記事の実物(2026-12-26 に開いた)の表とも一致。104 ノートと 20 問も一致。
+      rule: AGENTS-2.3-2
+    - id: C24
+      quote: qmd は日本語の連なりを 1 文字ずつ空けて索引し、質問も同じ処理をして、完全に一致する語句として探します。
+      status: supported
+      source: https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search
+      source_quote: qmd は日本語（CJK）の連なりを 1 文字ずつ空けて索引し、問いの側も同じ処理をして「完全一致のフレーズ」として検索します。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C25
+      quote: grep（語ごとの和。語のどれかを含む文書を拾う）が 0.666、`qmd search` が 0.402 でした。
+      status: supported
+      source: https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search
+      source_quote: grep（語ごとの OR、行数順）
+      severity: 任意
+      reason: 記事の表の値は 0.666 と 0.402。prior-art.md の追記とも一致。
+      rule: AGENTS-2.3-2
+    - id: C26
+      quote: 質問の文をそのまま入れたハイブリッド検索（`qmd query`）は 0.863 でした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/prior-art.md
+      source_quote: 0.863 は、その記事の中で別の値(日本語に特化した埋め込みを直接測った、キーワード入力の値)にも出てくる。スライドと記事では、qmd query(質問の文)の値として引いた
+      severity: 直す
+      reason: 値は合う。ただしこの 0.863 は、qmd の既定の埋め込みのモデル(embeddinggemma-300M)での値である(記事は「qmd の既定モデル embeddinggemma-300M は日本語で 0.628」と書く)。筆者は 8.1 節でモデルを Qwen3-Embedding に替えているので、筆者の構成の値ではない。この条件が落ちている。7 章と、8.4 節の「数字は、3.3 節の 1 つ目の記事にあります」に、モデルが違うことを足す。
+      rule: AGENTS-2.3-4
+    - id: C27
+      quote: その記事は、エージェントに探させると差はほぼ無い、とも書いています。
+      status: supported
+      source: https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search
+      source_quote: 検索器としての grep は同義語と日英の表記ゆれを落とすが、エージェントに探させると差はほぼない
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C28
+      quote: （Rererr、2026-10-04）
+      status: supported
+      source: https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search
+      source_quote: 2026/10/04に公開
+      severity: 任意
+      reason: 題名も一字ずつ一致。
+      rule: V11
+    - id: C29
+      quote: "[エージェント型検索とdocs as codeで回す社内ナレッジ設計](https://zenn.dev/yusaj/articles/agentic-search-docs-as-code)"
+      status: unsupported
+      source: ""
+      source_quote: ""
+      severity: 止める
+      reason: 2026-12-26 に 2 つの手段で開いて、どちらも 404(Not Found)だった。同じ日に、同じ手段で 1 つ目の記事は開けた。検索サービスの索引には同じ URL と題名が残っているので、公開の後で消えたか、非公開になった可能性がある。prior-art.md でも読んだ範囲は「抜粋」で、「grep で足りる範囲の見立て」という要約を、記事の実物で確かめられなかった。公開の前に URL を確かめ直し、開けなければこの行を外す。
+      rule: AGENTS-2.3-2
+    - id: C30
+      quote: その記事は、意味での検索を常駐させて速くした構成である。
+      status: supported
+      source: https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search
+      source_quote: 常駐サーバ：ruri をロードしたまま Unix ソケットで待つ。
+      severity: 任意
+      reason: 「意味での検索を先に引き、外れたら grep に落とす」も、その記事のルールの文例と合う。
+      rule: AGENTS-2.3-2
+    - id: C31
+      quote: qmd の README に、中国語・日本語・韓国語のような多言語の文書では、初期設定のモデルの対応が限られる、とあるためです。
+      status: supported
+      source: https://github.com/tobi/qmd/blob/v2.9.0/README.md
+      source_quote: This is useful for multilingual corpora (e.g. Chinese, Japanese, Korean) where
+      severity: 任意
+      reason: 続く行は「`embeddinggemma-300M` has limited coverage.」。
+      rule: AGENTS-2.3-2
+    - id: C32
+      quote: 既定の CUDA では、再ランキングの途中でプロセスが落ちました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "**GPU**：CUDA では再ランキングの途中で落ちる（qmd の Issue #1149 と同じ症状）。`QMD_LLAMA_GPU=vulkan` なら RTX 4060 で動く。"
+      severity: 任意
+      reason: "Issue #1149 の題名は vsearch で CUDA のエラーが時々出る、というもの。再ランキングの途中で落ちる例と、Vulkan なら落ちないことは、その Issue のコメントにある。GPU が RTX 4060 であることは、査読者も手元で確かめた。"
+      rule: AGENTS-2.3-2
+    - id: C33
+      quote: "| 埋め込みの作成 | 3 分 52 秒 | 262 文書、1698 チャンク |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: 埋め込み：262文書・1698チャンクで 3分52秒。
+      severity: 任意
+      reason: 2026-12-26 の索引は 258 文書・1634 チャンク(埋め込みの後で文書が変わったため)。記録の時点の値とは食い違わない。
+      rule: AGENTS-2.3-2
+    - id: C34
+      quote: "| ハイブリッド検索の 2 回目以降 | 1 回あたり約 30 秒 | |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: ハイブリッド検索 `qmd query`：初回はモデル取得で約5分。2回目以降は1回あたり約30秒。
+      severity: 任意
+      reason: 8.6 節の 19.5 秒との関係は F03。
+      rule: AGENTS-2.3-2
+    - id: C35
+      quote: クエリの展開（質問を言い換えて検索を増やす段）は、英語で言い換えを作っていた。日本語ではあまり効いていない可能性がある（未検証）
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: クエリ展開は英語で言い換えを作っていた（hyde）。日本語ではあまり効いていない可能性がある。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C36
+      quote: qmd の README には、GPU を使わせない指定（環境変数 `QMD_FORCE_CPU=1`、オプション `--no-gpu`）がある。
+      status: supported
+      source: https://github.com/tobi/qmd/blob/v2.9.0/README.md
+      source_quote: "| `QMD_FORCE_CPU` | unset | Set to `1`/`true` to force CPU mode before any CUDA/Vulkan/Metal probing. Equivalent CLI flag: `--no-gpu`. |"
+      severity: 任意
+      reason: "`--no-rerank` は README に「Skip LLM reranking (RRF scores only; faster on CPU)」とある。"
+      rule: AGENTS-2.3-2
+    - id: C37
+      quote: CPU は Ryzen 7 3700X、メモリは 32GB
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "CPU: AMD Ryzen 7 3700X 8-Core Processor"
+      severity: 任意
+      reason: 搭載メモリは 31.9GB と表示された。OS は Windows 11 Pro。
+      rule: AGENTS-2.3-2
+    - id: C38
+      quote: "| `search`（キーワード） | 0.5〜0.6 秒 | 2 回測った |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "結果: 0.51 秒と 0.55 秒"
+      severity: 任意
+      reason: GPU を切らずに 2 回測って 0.51 秒と 0.55 秒。桁は合う。元の記録は無い。7 章の「およそ 0.3 秒」との食い違いは F02。
+      rule: AGENTS-2.3-2
+    - id: C39
+      quote: "| `query`（再ランキングあり） | 390.5 秒 | 同じ PC で、ほかの作業が動いていた |"
+      status: unsupported
+      source: ""
+      source_quote: ""
+      severity: 直す
+      reason: 8.6 節の表の vsearch(12.5〜16.8 秒)、query --no-rerank(12.9 秒)、query(390.5 秒)と、続く段落の 19.5 秒、6.4 秒、3.6 秒は、執筆セッションがその場で測った値である。執筆セッションの記録はある(slides/text-search-tool-vetting/research/measurements-2026-12-26.md)。査読では再現していない(指示による)。390.5 秒は、ほかの作業が動いていた 1 回の値なので、「6 分を超えた」を一般の目安として読ませない書き方にする。
+      rule: AGENTS-2.3-2
+    - id: C40
+      quote: モデルのファイルは 3 つで約 2.6GB ある。
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "合計: 2,560,742,688 バイト（約 2.56GB）"
+      severity: 任意
+      reason: qmd のモデルの置き場にある 3 つのファイルの大きさの合計は 2,560,742,688 バイト(約 2.56GB)。元の記録は無い。
+      rule: AGENTS-2.3-2
+    - id: C41
+      quote: qmd は質問の言い換えと再ランキングの結果を索引に残すので、同じ質問の 2 回目は短くなります
+      status: supported
+      source: https://github.com/tobi/qmd/blob/v2.9.0/README.md
+      source_quote: llm_cache              -- Cached LLM responses (query expansion, rerank scores)
+      severity: 任意
+      reason: 残すことは README にある。短くなった秒数(6.4 秒、3.6 秒)は記録が無い。
+      rule: AGENTS-2.3-2
+    - id: C42
+      quote: "| 語を 2 つ | どちらかを含む: 18、両方を含む: 1 | 1（両方を含む文書だけ） |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "結果: 8 つとも、執筆したセッションの記録と同じ数だった"
+      severity: 任意
+      reason: 1 回目の査読では、語が記録に無く再現できなかったので unsupported・直すとした。その後、執筆セッションの測定の記録に語が載ったので、査読者が同じ 8 つの語で数え直し、8 つとも同じ数になった(語 1 つの 7 通りは 1〜6 で両方が一致、語 2 つは、どちらかを含む 18・両方を含む 1・qmd search が返した数 1)。根拠が変わったので supported に上げた。
+      rule: AGENTS-2.3-2
+    - id: C43
+      quote: 索引に替えると、読み直すのは変わった分だけになる
+      status: contradicts
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: python -I -X utf8 scripts/chat_to_ndjson.py "$SRC" | sqlite-utils insert "$DB" msgs - --nl --pk uuid --ignore
+      severity: 止める
+      reason: 会話記録の側では成り立たない。採用した検索のスクリプトは、検索のたびに取り出しのスクリプトを呼び、取り出しのスクリプトは「for path in sorted(Path(folder).glob("*.jsonl")):」でフォルダの jsonl を毎回ぜんぶ、1 行ずつ読む。差分になるのは索引へ足す分(--pk uuid --ignore)だけである。「取り込み済みのバイト位置から追記分だけを読む」のは、3 章で廃止した自作版の性質だった。1 章の「変わった分だけを読み直し、検索は索引を引くだけ」、9.1 節の「検索のたびに、新しい発言だけが足される」も、読む量については同じ誤解を招く。会話記録は、検索のたびに全部を 1 行ずつ読み直すこと(メモリは 1 行分で済むが、読む量は減っていないこと)を、9 章と 11 章の限界に書く。
+      rule: AGENTS-2.3-4
+    - id: C44
+      quote: 取り込むのは、ユーザーとアシスタントの発言の本文だけ。ツールの呼び出しと結果、思考は入れない
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "per message: uuid, session, timestamp, role, text. Tool calls/results and thinking are skipped."
+      severity: 任意
+      reason: 9.1 節のコードの抜粋は、実装の 13〜28 行と一字ずつ一致。5MB と、改行で終わらない行を飛ばすことも実装どおり。
+      rule: AGENTS-2.3-5
+    - id: C45
+      quote: 2 文字以下の語は trigram の索引に当たらないので、LIKE の検索に切り替えます。
+      status: supported
+      source: https://www.sqlite.org/fts5.html
+      source_quote: Substrings consisting of fewer than 3 unicode characters do not match any rows when used with a full-text query.
+      severity: 任意
+      reason: 9.2 節のコードの抜粋は、実装の 15〜26 行と一字ずつ一致。
+      rule: AGENTS-2.3-5
+    - id: C46
+      quote: "| Bash、PowerShell | grep、egrep、fgrep、zgrep、rg、findstr、Select-String を含むコマンド（パイプの先も） | 止める |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "- Bash / PowerShell: block grep, egrep, fgrep, zgrep, rg, findstr, Select-String."
+      severity: 任意
+      reason: 10.1 節のコードの抜粋は、実装の 27〜42 行と一字ずつ一致。Grep ツールの 3 行も実装どおり。ただし Grep ツールは、path を指定しない呼び出しを調べない(実装は「if target:」のときだけリポジトリの中かを見る)。筆者の使い方では作業の場所がリポジトリなので、表の範囲内とした。
+      rule: AGENTS-2.3-5
+    - id: C47
+      quote: 止めるときは終了コード 2 で終わり、標準エラーに「代わりに使うコマンド」を書く。この文は Claude に見える
+      status: supported
+      source: https://code.claude.com/docs/en/hooks
+      source_quote: Exit with code 2 to block the action.
+      severity: 任意
+      reason: 実装の説明にも「Exit code 2 = block; stderr is shown to Claude.」とある。
+      rule: AGENTS-2.3-2
+    - id: C48
+      quote: 最初の版は、コミットメッセージのような文章に grep という語があるだけで止めてしまったので、直した
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "fix(hooks): 引用符やヒアドキュメント内の文章では検索コマンドの遮断をしない"
+      severity: 任意
+      reason: 「コミットメッセージのような文章」というきっかけの細部は、履歴の題名からは確かめられない。
+      rule: AGENTS-2.3-2
+    - id: C49
+      quote: "- 語が分かっている: Grep ツール（リポジトリの中だけ。出力は件数かファイル名に絞る）か、qmd search に語を 1 つか 2 つ"
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "## Text search (grep for known terms, qmd for vague questions, index only for conversation logs)"
+      severity: 任意
+      reason: いまのルールの文と、フックが返す案内の文は、13 章の形と合う。
+      rule: AGENTS-2.3-2
+    - id: C50
+      quote: "| 会話記録の専用の道具（claude-history、claude-code-log、convo、clio など） | 不合格 | 実質 1 人の開発であることなど |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: 会話記録の専用ツール（claude-history、claude-code-log、convo、clio など）は、実質1人の開発であることなどから不合格。
+      severity: 任意
+      reason: 4.3 節のほかの行(ugrep、Meilisearch、Tantivy と lindera、Zoekt、Recoll と DocFetcher、mergestat-lite、gitbase、Dolt、Fossil)も記録と一致。記録にある「どちらもメンテがほぼ止まっている」は原稿に無いが、落としても意味は変わらない。
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 動きます。qmd は GPU を必須にしていません。
+      severity: 直す
+      reason: 節の題の問い「GPU が無い PC でも動くか」に「動きます」と言い切っているが、同じ節の末尾と 11 章は「GPU を積んでいない PC での動作」を確かめていないと書く。確かめたのは、GPU のある PC で GPU を切った場合だけである。README にあるのは CPU を強制する指定で、「GPU が無ければ CPU で動く」という文は README に見つけられなかった。「GPU を切っても動いた。GPU の無い PC では試していない」の順に書く。13 章の 3「GPU が無い PC では、ハイブリッド検索に `--no-rerank` を付ける」も、試していない環境への手順になっている。
+      rule: AGENTS-2.3-4
+    - id: F02
+      quote: "`qmd search` は 1 回およそ 0.3 秒だった"
+      severity: 直す
+      reason: 8.6 節の表では、同じ `search` が 0.5〜0.6 秒である。キーワード検索はモデルも GPU も使わないと原稿が書いているので、GPU を切ったことでは差を説明できない。査読者が GPU を切らずに 2 回測ると 0.51 秒と 0.55 秒だった。0.3 秒の出どころ(測り方が違うのか)を示すか、0.5 秒前後にそろえる。8.6 節の「キーワード検索だけなら、速さは変わらない」も、原稿の中の 2 つの数では変わっているように読める。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: 十数秒で返り、筆者の環境の GPU ありの `query` と同じ程度の待ち時間になる
+      severity: 直す
+      reason: GPU ありの `query` の時間が、章によって違う。8.3 節、冒頭の結論、8.5 節、12 章、13 章のルールの文は「1 回およそ 30 秒」(2026-12-25 の記録)、8.6 節は「初めての質問で 19.5 秒、同じ質問の 2 回目は 6.4 秒」(2026-12-26)。12.9 秒と比べている相手がどちらなのかが読めず、30 秒と比べるなら「同じ程度」ではない。2 日の値の違いを 1 文で説明し(質問が違う、キャッシュの有無など。分からなければ分からないと書く)、「およそ 30 秒」を使う箇所を見直す。
+      rule: AGENTS-2.3-2
+    - id: F04
+      quote: ここで「世界初でないなら、自作ではなく既存を採用するべきだ」と指摘を受けました。
+      severity: 直す
+      reason: かぎ括弧で引いているが、記録の文は「世界初でないなら自作ではなく既存を採用」で、「するべきだ」は足された語である。また記録では、これは筆者自身の原則として書かれている。記事の語り手は筆者なので、「指摘を受けました」だと、筆者がほかの人から指摘されたように読める。だれがだれに言ったのかを合わせ(筆者がエージェントに指摘した、など)、かぎ括弧の中は記録の語にそろえる。
+      rule: V11
+    - id: F05
+      quote: 選定のときに挙げた事例は次のとおりです。
+      severity: 直す
+      reason: 記録は 5 件を挙げていて、5 件目の「TeamPCP / LiteLLM 1.82.7〜1.82.8（2026-03）」が表に無い。「次のとおり」は全部を挙げた形なので、「主な事例」とするか、5 件目を出典つきで足す。
+      rule: AGENTS-2.3-2
+    - id: F06
+      quote: "- リポジトリの検索は、`qmd update` のあとに `qmd search`。当たった文書は `qmd get` で読む"
+      severity: 直す
+      reason: "10.2 節は、これをリポジトリのルールに「書きました」と書くが、13 章は、そのルールを 2026-12-26 に「語で探すときは qmd」から使い分けの形へ書き換えたと書く。いまのルールは「Known term, in this repo: the Grep tool」で始まり、10.2 節の箇条書きとは違う。10.2 節が書き換える前の形であることを 1 文足すか、13 章の形にそろえる。"
+      rule: AGENTS-2.3-2
+    - id: F07
+      quote: 目当ての文書は 2 位。1 位は無関係で、その仕組みを実装したコードは出ない。外した
+      severity: 任意
+      reason: 記録の評価は 3 段(良い・おおむね良い・その下)の一番下の印で、「外した」という語ではない。目当ての文書は 2 位に出ているので、「外した」は記録より強い。「半分だけ当たった」程度の語にすると、記録と合う。
+      rule: AGENTS-2.3-2
+    - id: F08
+      quote: GNU grep が 1 行をメモリに持つことは知られていますが
+      severity: 任意
+      reason: 出典が無い。prior-art.md の 11 番(GNU grep の不具合の報告と手引き)が元だが、そこでも読んだ範囲は「要約」である。出典を 1 つ付けるか、「と言われていますが」に弱める。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - 原稿の中の、個人の転職活動、関係のない企業名、人名、メールの内容、私生活に触れる記述は、全文を読んで探した。見つかったのは C02 の「メールを探させました」だけ(中身には触れていない)。8.4 節の質問の文と文書の名前は伏せてあり、6.2 節の設定と 9.2 節のスクリプトも、場所と名前が置き換えか省略になっている
+    - 7 章の表の数は、2 回目の作業で再現した(C42)。7 章の「1 回およそ 0.3 秒」は再現していない(査読者の値は 0.51 秒と 0.55 秒、執筆セッションの記録は 0.24〜0.28 秒)
+    - 8.6 節の vsearch、query --no-rerank、query(再ランキングあり)、GPU ありの query の時間は、再実行していない。qmd embed と qmd update も実行していない。search だけ 2 回動かした
+    - npm のグローバルインストールでの install script の実行、npm 11.21 以降と npm 12 での動きは、確かめていない。再現したのは npm 11.20.0 のプロジェクトへのインストール 1 回だけ
+    - コントリビューターの数(約 102、約 81)、依存 7 つ、署名 157 と attestation 35、provenance の有無は、記録と合うことまでを見た。数え直していない
+    - 会話記録の「約 200MB」は、2026-12-26 の時点の当該フォルダ(6 ファイル、135.6MB)では再現できなかった。12-25 の時点の値は確かめられない
+    - 3.3 節の 2〜4 番の記事は、題名、URL、要旨までを実物で確かめた。本文の細部は読んでいない。5 番の記事は 404 で読めなかった(C29)
+    - The Hacker News の記事は直接は開けず(403)、本文の抽出で確かめた。Snyk、Nx、CISA、GitHub の告知、npm と SQLite と Claude Code の公式の説明は、要点の文だけを確かめた
+    - 4.3 節の候補の性質(Dolt が全文検索の索引を持つ、Fossil が FTS5 の trigram を内蔵する、など)は、記録と合うことまでを見た。各道具の一次情報は開いていない
+    - GNU grep が 1 行をメモリに持つこと、68GB まで膨らんだ仕組みは、確かめていない(原稿も未検証と書いている)
+    - "qmd の Issue #1149 がいま開いているか閉じているか、qmd の processor の仕組みは、確かめていない"
+    - docs/self-review.md と lint/policies/expressions.json に照らした表現の検査(呼び名の揺れ、禁止の表現)は、していない。事実の突き合わせを優先した
+    - mermaid の図と表が、Zenn の画面でどう見えるかは見ていない
+    - 直前の版との差は、8.6 節の追加と、11 章と 13 章の 1 行ずつだけだった。それより前の版で消えた記述は見ていない
+cold_read:
+  first_lines_given: 18
+  first_lines_note: 冒頭 18 行(題、リード 3 段落、結論 6 つ、前提の段落)だけで、主題・想定読者・結論が分かった。「設計メモや議事録のような日本語のドキュメントがリポジトリに増えてきた人」が自分に当たると判断できた。ただし qmd と sqlite-utils が何の道具かは、冒頭では分からない。GPU は RTX 4060 とあり、GPU の無い PC の読者は「自分は対象外か」と一度思う(答えは 8.6 節まで出ない)。
+  subject_identified: AI エージェントの検索を grep と索引(qmd、sqlite-utils)で使い分ける話
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: リポジトリのドキュメントには qmd の索引を足し
+      why: qmd が何か(何をする道具で、誰が作り、どう入れるか)の説明が冒頭に無い。一文の説明が出るのは 6 章の頭で、それまで 5 章分を「名前だけ知っている道具」のまま読むことになる。
+    - quote: 会話記録は sqlite-utils の索引だけで探し
+      why: sqlite-utils が何の道具か(SQLite を操作するコマンド、という程度の一言)が、最後まで書かれていない。9 章でいきなり sqlite-utils query のコマンドが出る。
+    - quote: 言い回しが曖昧なときは qmd のハイブリッド検索
+      why: 「ハイブリッド検索」が何と何の組み合わせかは 8.1 節まで出ない。結論の箇条書きの中で、定義なしに 2 回使われている。
+    - quote: 両方を組み合わせて再ランキングするハイブリッド検索
+      why: 「再ランキング」の説明が無い。8.6 節で --no-rerank を付けるかどうかが GPU の無い PC の要点になるのに、省くと何を失うのかが想像できない。
+    - quote: 埋め込みのモデルは、初期設定の embeddinggemma から Qwen3-Embedding-0.6B に替えました
+      why: 「埋め込み」の説明が無い。ベクトル検索との関係も書かれていない。モデルの名前が 2 つ並ぶが、どちらも知らないので、替えた意味が量れない。
+    - quote: 262 文書、1698 チャンク
+      why: 「チャンク」の説明が無い。
+    - quote: grep（エージェントの検索のツール）か、qmd
+      why: 「エージェントの検索のツール」が Claude Code の Grep ツールのことで、シェルの grep コマンドとは別扱い、という区別が 10.1 節まで分からない。1 章の図にも「リポジトリの中の grep」と「シェルの grep」が説明なしに並ぶ。「grep を捨てない」と「grep をフックで止める」が、ここまで矛盾して見える。
+    - quote: graphify（この記事では扱わない）
+      why: 知らない道具の名前が、説明もリンクも無く表に出る。6.2 節の設定にも graphify-out が出るが、何の出力かは分からない。
+    - quote: 291 ファイルを対象にしていた時点で 0.5 秒（262 文書との違いの理由は、確かめていない）
+      why: 文書の数が 約 250、262、267、291 と 4 通り出る。どれが自分の規模と比べる数なのか分からない。違いの理由を確かめていない、と本文も書いている。
+    - quote: 既定の CUDA では、再ランキングの途中でプロセスが落ちました
+      why: CUDA と Vulkan が何かの説明が無い。GPU の無い PC の読者には関係が無い節だが、関係が無いと判断できる一言も無い。
+    - quote: npm の provenance あり
+      why: provenance は 4.2 節の表で一度説明されるが、「あり」だと何が保証され、何が保証されないのかが分からない。4.2 節の「ソースコード」の観点(通信、テレメトリ)で qmd と sqlite-utils を見た結果が、5.1 節の表にも本文にも見当たらない。
+  bounce_points:
+    - quote: grep と意味での検索を組み合わせる、という結論そのものは、この記事が初めてではありません。
+      why: 3.3 節。先行する記事の表が 5 行並んだ後にこの一文が来て、「なら 1 つ目の記事を読めばよいのでは」と思った。検索から来た読者には、先行記事との差分の説明は本題の前に置かれた寄り道に見える。
+    - quote: mergestat-lite と gitbase は、git の中身を SQL で問い合わせる道具です。
+      why: 4.3 節の後半。知らない道具の名前が 4 つ続き、結論は「全部を満たすものはありませんでした」。自分の選択に影響しないので読み飛ばした。
+    - quote: 最初の対応は、検索の自作でした。
+      why: 3 章。やめた自作の経緯と測定値(3.0 秒、0.2 秒)が続く。「何を入れればよいか」を知りたい読者には、採用されなかった案の詳細は後回しでよい。3.1 節と 3.2 節を流し読みした。
+    - quote: 止めるには、インストールのときに `--ignore-scripts` を付ける。付けた状態で qmd が動くかは未検証
+      why: 5.3 節。「入れて危なくないのか」を知りたくて読んでいたのに、安全に入れる手順が確かめられていないと分かった。13 章のセットアップにも --ignore-scripts は出ない。ここで「自分で確かめるしかないのか」と止まった。
+    - quote: この量では、grep が遅くて困っていたわけではありません。
+      why: 6.1 節。「検索が遅い」と感じて来た読者には、速さの答えが無いことがここで確定する。出力の長さについても、どれだけ短くなったかの数字は無い。
+    - quote: hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf
+      why: 8.1 節から 8.4 節。モデルの設定、CUDA と Vulkan、GPU での時間が続く。GPU の無い PC の読者は 8.6 節まで自分の話が出ないので、8.2〜8.3 節を読み飛ばした。8.6 節が先に見えていれば読み方が変わる。
+    - quote: 書き換えたばかりで、この形で使った実績はありません（効果は未検証）。
+      why: 13 章。11 章の「確かめていないこと」11 項目に続いて、勧められている使い分けそのものに実績が無いと 3 回目に読む(11 章、12 章、13 章)。正直だが、真似してよいかの判断材料が減る。
+    - quote: "## 11. 限界と、確かめていないこと"
+      why: 構成。限界の章(11)が、使い分けの結論(12)とセットアップ(13)の前にある。11 章の中で「12 章の使い分けを続けたときの効果は」と、まだ読んでいない章を指す。使い分けの表を探して先へ飛んだ。約 540 行のうち、自分が次に使うのは 12 章の表と 13 章の手順と 10.1 節だった。
+    - quote: Claude Code に、会話記録の中にあるメールを探させました。
+      why: 筆者の個人的な事情に触れていると感じた箇所(1)。メールの中身は書かれていないが、会話記録にメールが入っていること、それを探したことが分かる。事故の説明には「会話記録の中の語を探させた」で足りる。
+    - quote: "[Takenori-Kusaka/publishing-hub](https://github.com/Takenori-Kusaka/publishing-hub)"
+      why: 筆者の個人的な事情に触れていると感じた箇所(2)。筆者の名前と読めるアカウント名が本文に出る。意図した記載なら問題は無いが、挙げておく。私生活、仕事探し、特定の会社や他人の名前に当たる記述は、ほかには見当たらなかった。
+    - quote: ここで「世界初でないなら、自作ではなく既存を採用するべきだ」と指摘を受けました。
+      why: 筆者の個人的な事情に触れていると感じた箇所(3、軽い)。誰からの指摘かは書かれておらず、人は特定できない。読者としては、誰の指摘かが分からないことより、「世界初でないなら」という基準が唐突に感じた。
+  figure_note: "画像([画像: …] の alt)は無い。図は 1 章の mermaid のコード 1 つだけで、これを図として読んだ。"
+  figure_only_subject: エージェントの検索の経路。ドキュメントは qmd の索引、会話記録は sqlite-utils の索引、リポジトリの中の grep は通し、シェルの grep はフックで止める
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 結びの「まとめ」7 項目は、どれも本文の章と対応していて、新しい主張は無い。最後の一文は「止めるのは、危ない経路だけにする」で、フックを全面禁止にせず絞れ、と言っている。次の行き先は 12 章の表と 13 章の手順で分かる(量が小さいうちは grep のまま、会話記録だけは grep させない、増えてきたら qmd を版を固定して入れる)。ただし、この読者像には答えの無い問いが残る。(a) どのくらいの量から索引を足すべきかの目安(「増えてきたら」としか無い)。(b) エージェントに返る出力やトークンが、実際にどれだけ減ったか。(c) qmd がソースコードの観点(通信、テレメトリ)でどうだったか、モデルのダウンロードは審査の対象か。(d) --ignore-scripts を付けて qmd が動くか。(e) フックを Claude Code の設定のどこに、どう登録するか。block_grep.py は抜粋で、そのままでは動かない。(f) 会話記録を sqlite-utils に入れるコマンド(表の作成、FTS の有効化)。9 章は取り出しと検索のスクリプトの抜粋だけ。(g) macOS や Linux でも同じ事故と同じ手順になるか。(h) qmd を入れずに、フックだけを入れる最小の対策でよいか。
+adoption:
+  - finding: C16
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 見出しと冒頭の結論、14 章を npm 11.20.0 に絞った。公式の説明(既定で止める)と手元の動きが合わないこと、11.21 以降は未検証であることを 5.3 節に書いた。GitHub の告知(11.16.0 以降は警告)を分けて引いた
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: C43
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 冒頭の結論、1 章、9.1 節を直した。qmd は変わったファイルだけを索引に入れ直すが、会話記録の取り込みは検索のたびに全部を 1 行ずつ読むことを書き、11 章の限界にも足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: C18
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 291 ファイル・0.5 秒は出どころが無いので外し、qmd update の時間は記録に残していないと書いた
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: C29
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 開けないリンクの行を、3.3 節の表から外した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: C02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「会話記録の中の文を探させました」に直した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: C10
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「大量に」を、リンク先の調査が確かめた数(76 件)に置き換えた
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: C26
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 0.863 が qmd の初期設定のモデルでの値で、筆者の構成の値ではないことを、7 章と 8.4 節に足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: C39
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 測定の記録(slides/text-search-tool-vetting/research/measurements-2026-12-26.md)を残し、参考の節から指した。390.5 秒は 1 回だけの値で目安にならないと書いた
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: C42
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 同じ測定の記録に、入れた語と数を残し、7 章から指した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「GPU を切った状態では、動きました。GPU を積んでいない PC では、試していません」に直した。13 章の手順 3 も、試した範囲の書き方に直した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 7 章を「1 回 0.3〜0.6 秒」にし、2 つの測定の値であることを書いた。8.6 節の「速さは変わらない」を外した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: F03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 8.3 節に、2026-12-25 の約 30 秒と翌日の 19.5 秒の両方を書き、ほかの箇所を「1 回に 20〜30 秒」にそろえた。8.6 節の比べる相手を、同じ日の 19.5 秒と明記した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: F04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 3.2 節を、筆者が自分の原則に照らしてやめた、という向きに直し、かぎ括弧の中を記録の語にそろえた。見出しも直した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: F05
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「主なものは次のとおり」に直した(5 件目は、公開の出典を確かめていないので足していない)
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: F06
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 10.2 節に、事故の当日に書いた最初の形であり、翌日に 13 章の形へ書き換えたことを足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: F07
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「外した」を「1 位を外した」に直した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: F08
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「知られていますが」を「と言われていますが」に弱めた
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 冒頭に、qmd が何の道具かを 1 文で足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 冒頭に、sqlite-utils が何の道具かを 1 文で足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 冒頭の結論に、ハイブリッド検索の説明を括弧で足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 8.1 節に、再ランキングの説明を足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 8.1 節に、埋め込みとベクトル検索の説明を足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[5]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 8.1 節に、チャンクの説明を足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[6]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 冒頭に、この記事の「grep」が指す 2 つ(エージェントの Grep ツールと、シェルの grep コマンド)の段落を足し、12 章の表の語もそろえた
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[7]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: graphify に、何の道具かを括弧で足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[8]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 291 を外した(C18)。267 と 262 の違いは 6.1 節に書いてある
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[9]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 8.2 節に CUDA と Vulkan の説明を足し、8.1 節に GPU の無い読者への 8.6 節の案内を足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.unintelligible[10]
+    decision: 不採用
+    rule: "オーナーの決定(2026-12-25 の依頼: 未検証のことは「未検証」と書く。数値は一次資料の値だけを使う)"
+    fix: qmd を「ソースコード」の観点で見た結果の詳細は、元の記録に無く、書けば元に無い主張になる。11 章に「この記事には載せていない」と書いた
+  - finding: cold.bounce_points[0]
+    decision: 不採用
+    rule: "オーナーの決定(2026-12-25 の依頼: 記事の筋は、事故、自作の失敗、審査、採用、検索の試験、再発防止。先行する記事との違いを書く)"
+    fix: 先行する記事を挙げ、結論が重なることを書くのは、オーナーの決定である。冒頭に、結論だけを知りたい読者への 12 章の案内を足した
+  - finding: cold.bounce_points[1]
+    decision: 不採用
+    rule: "オーナーの決定(2026-12-25 の依頼: 記事の筋は、事故、自作の失敗、審査、採用、検索の試験、再発防止。先行する記事との違いを書く)"
+    fix: 比べた候補は、審査の章の中身である。削ると、採用の理由が読めなくなる
+  - finding: cold.bounce_points[2]
+    decision: 不採用
+    rule: "オーナーの決定(2026-12-25 の依頼: 記事の筋は、事故、自作の失敗、審査、採用、検索の試験、再発防止。先行する記事との違いを書く)"
+    fix: 自作してやめた経緯は、記事の筋の 2 つ目である
+  - finding: cold.bounce_points[3]
+    decision: 不採用
+    rule: "オーナーの決定(2026-12-25 の依頼: 未検証のことは「未検証」と書く。数値は一次資料の値だけを使う)"
+    fix: --ignore-scripts を付けた qmd の動作は確かめていない。確かめていない手順を、セットアップに書かない
+  - finding: cold.bounce_points[4]
+    decision: 不採用
+    rule: "オーナーの決定(2026-12-25 の依頼: 未検証のことは「未検証」と書く。数値は一次資料の値だけを使う)"
+    fix: 速さと出力の量は測っていない。11 章に、測っていないことを 2 行足した
+  - finding: cold.bounce_points[5]
+    decision: 直す
+    rule: docs/social-editorial-guide.md 2.0
+    fix: 8.1 節の頭に、GPU の無い PC の読者は 8.6 節を先に読める、と足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.bounce_points[6]
+    decision: 不採用
+    rule: "オーナーの決定(2026-12-25 の依頼: 未検証のことは「未検証」と書く。数値は一次資料の値だけを使う)"
+    fix: 使った実績が無いことは、事実である。弱めない
+  - finding: cold.bounce_points[7]
+    decision: 直す
+    rule: docs/publishing-model.md §1
+    fix: 章の順は変えていない(スライドの根拠の行が章の番号を指している)。冒頭に、使い分けの表は 12 章にあり、結論だけならそこから読める、と足した
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.bounce_points[8]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「会話記録の中の文を探させました」に直した(C02)
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: cold.bounce_points[9]
+    decision: 不採用
+    rule: docs/publishing-model.md §1
+    fix: 原稿を管理している公開のリポジトリへのリンクで、著者が意図して載せている
+  - finding: cold.bounce_points[10]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 3.2 節を書き直した(F04)
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+  - finding: writer:記事 13 章へのフックの登録の例
+    decision: 直す
+    rule: docs/publishing-model.md §1
+    fix: 読者役の「答えの無い問い」のうち、フックの登録の方法に、設定のファイルの例を足した(筆者の設定の形。スクリプトの場所は置き換えた)
+    fixed_in_sha256: 15ced85d5831d67fe658b7ec1be4f6579e22665bee962a615b8fb0a8423c91ce
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 7 章の表と 8.6 節の時間は、執筆したセッションが 1 回ずつ測った値で、別の担当は再現していない(測定の記録は残した)
+    - npm の install script の動きは 11.20.0 でしか確かめていない。公式の説明は逆のことを書いている
+    - 事実の出どころの多くは、筆者の非公開の作業記録である。読み手は確かめられない
+    - 会話記録の「約 200MB」は、査読の時点で再現できなかった(11 章に書いた)
+  reviewed_at: 2026-12-26
+  note: "fact: 主張 50 件。止める 4 件(C16・C43 は直し、C18・C29 は削った)、直す 11 件と任意 2 件は全部直した。cold: 分からない語 11 件のうち 10 件を直し(1 件は削除)、1 件は元の記録に無いので不採用。離脱点 11 件のうち 4 件を直し、7 件は理由つきで不採用。fact の「確かめなかった範囲」に、コントリビューターの数・依存の数・署名の数の数え直し、npm のグローバルインストール、先行する記事 2〜4 番の本文がある"
