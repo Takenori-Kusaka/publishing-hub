@@ -25,6 +25,7 @@ ignorePublish: false
 ここで紹介するのは、採点のほうを先に試す手順です。答えの分かっている操作をシェルスクリプトで流し、合否が思ったとおりに出るかを見ます。この操作の列を「台本」と呼びます。モデルを動かすのは、台本が 3 本とも思ったとおりになってからです。
 
 - 正本（Zenn）: [自作スキルを配る前の検査の作り方 ― 採点を先に試し、合格を「効いた」と書かない](https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide)
+- スライド（88 枚）: [スキルを出す前の「出荷の門」](https://www.docswell.com/s/takenori_kusaka/KVJGW2-harness-release-gate-guide)
 - コードの一式（MIT）: [harness-release-gate-guide の examples/first-gate](https://github.com/Takenori-Kusaka/harness-release-gate-guide/tree/main/examples/first-gate)
 
 2026-12-26 に Windows の Git Bash で、台本 3 本と採点が動くことを確かめました。エージェントに仕事をさせる試行と、macOS では確かめていません。

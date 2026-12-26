@@ -155,4 +155,6 @@ pit-crew も、検査した 6 つの役割はどれも合格しましたが、�
 
 途中で困ったら、[スライド](https://takenori-kusaka.github.io/harness-release-gate-guide/)に困りごとからの入口があります（落ちたときは [51](https://takenori-kusaka.github.io/harness-release-gate-guide/#s51)、報告の書き方は [66](https://takenori-kusaka.github.io/harness-release-gate-guide/#s66)、回し直すときは [68](https://takenori-kusaka.github.io/harness-release-gate-guide/#s68)）。
 
+@[docswell](https://www.docswell.com/s/takenori_kusaka/KVJGW2-harness-release-gate-guide)
+
 [^calc]: 各試行が独立で、成功率が一定ならの計算です。56〜69 は、差が無いのに有ると言う誤りを 5% 以下に抑え、有る差を 80% の確率で見つける条件です（Fisher の正確検定。56 は良くなる向きだけ、69 は両方の向き）。
