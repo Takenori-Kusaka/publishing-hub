@@ -40,8 +40,8 @@ export function coldTextOf(raw, file) {
   }
   const { frontmatter, body } = splitFrontmatter(raw);
   const title = frontmatter?.title || path.basename(file);
-  // 脚注の定義と Zenn の告知の枠は読者役に渡さない(読者に見える本文だけ)
-  const text = body.replace(/^\[\^[^\]]+\]:.*$/gm, '').replace(/^:::message\n[\s\S]*?\n:::$/m, '').trim();
+  // 脚注の定義、Zenn の告知の枠、HTML のコメントは読者役に渡さない(読者に見える本文だけ)
+  const text = body.replace(/^\[\^[^\]]+\]:.*$/gm, '').replace(/^:::message\n[\s\S]*?\n:::$/m, '').replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*\n\n?/gm, '').trim();
   return `# ${title}\n\n${text}\n`;
 }
 
