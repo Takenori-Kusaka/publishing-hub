@@ -22,7 +22,7 @@
     }
   ],
   "source": {
-    "sha256": "ac90cea34d4ab660d68626bb8b9bef687b3b854754e89fc77fac63fc6fb103e2",
+    "sha256": "c10a92c291b9d537a9e0758394497413e243266191db957d4e3addda41eb7c91",
     "files": [
       "deck.json",
       "deck/p01.mjs",
@@ -35,7 +35,7 @@
     "name": "記事「AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める」",
     "repository": "Takenori-Kusaka/publishing-hub",
     "path": "articles/grep-oom-search-tool-vetting.md",
-    "commit": "58fc8c0f7ca2ecd66ff469573f39ded646907f90",
+    "commit": "80c34471680b4ed5f2f385f64727cbc94eb4c37f",
     "version": "2026-12-26 の原稿",
     "confirmedAt": "2026-12-26"
   },
