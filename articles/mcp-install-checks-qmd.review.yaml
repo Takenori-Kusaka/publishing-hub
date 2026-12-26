@@ -1,0 +1,575 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: articles/mcp-install-checks-qmd.md
+  sha256: ab98a474e0022dcb811dfced7a6718ee93d70dc85f407aa7662515ec36235f51
+  reviewed_commit: 89fbbcf061379bc46e358dc573a4785d22aa0540
+  reviewed_snapshot: docs/records/reviews/zenn--mcp-install-checks-qmd/ab98a47.txt
+  rereviewed_commits:
+    - 699aac637b03eca77a7a6a02c9577629357f38ea
+  medium: zenn
+  terms:
+    - MCP サーバ
+    - npm
+    - install script
+    - qmd
+    - 確認
+canonical: []
+reviewer:
+  kind: agent
+  fact_session_id: fact-mcp-abad9913
+  cold_session_id: cold-mcp-80110147
+  writer_session_id: writer-claude-f5313926-20261227-mcp
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: MCP サーバや CLI を npm で気軽に入れている、実務 4 年の開発者。qmd は知らない
+  editorial_session_id: edit-mcp-eeb79682
+  persona_editorial: 同じ人物。使える時間は 4 分
+brief:
+  reader: Claude Code などのエージェントに、MCP サーバや CLI を npm で入れている開発者。入れる前に何を確かめればよいかの決まりを持っていない
+  after_reading: 元の記事の 8 つの確認を開いて、自分の道具に当てはめられる。依存の install script まで調べ、まず止めて入れるかどうかを決められる
+  claim: 道具の本体だけを見ても入れるときに何が走るかは分からないので、依存まで調べ、まず止めて入れる。
+  supports:
+    - 元の記事(8 つの確認)の要点
+    - qmd に当てはめた結果。本体に script は無いが、依存の 7 つにあった
+    - npm 11 の警告の読み違いと、止めて入れても動いた実測
+  history_reason: 警告を「止めた知らせ」と読み違えた失敗だけを書く。読み手も同じ読み違いをしうる。原因が分かっていて、避ける方法を本文が示す
+  approved_at: 2026-12-27
+  approved_by: オーナー
+premortem: |
+  (1) 元の記事の見出しにある 3 つの分け方を、筆者が考えたものとして書いたため、元の著者か読み手から指摘を受ける。
+  (2) 署名と来歴の証明を区別せず、署名があれば元のコミットまで分かると読ませる。
+  (3) 小さな条件での実測(Windows、文書 1〜2 件)や、日によって変わる数を、条件を落として一般の結果のように読ませる。
+fact_review:
+  claims:
+    - id: C01
+      quote: この分け方と言い回しは、筆者によるものです。
+      status: contradicts
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: "Checks 1–3: is this the real project?"
+      severity: 止める
+      reason: "元の記事は、見出しで 1〜3、4〜6、7〜8 に分けている。4〜6 の見出しは「Checks 4–6: who built it, and what runs on install」、7〜8 は「Checks 7–8: pin it, then read the tarball」。原稿の表の区切りはこれと同じで、分け方は元の著者のもの。直し方の案(言い換え): 「8 つの確認は、元の記事の見出しに沿って、3 つに分けられます。表の言い回しは、筆者によるものです。」"
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 署名と来歴の証明が示すのは、どのリポジトリの、どのコミットから作られたかです。
+      status: contradicts
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: It tells you which repo and workflow built the tarball.
+      severity: 止める
+      reason: "この文の主語は provenance(来歴の証明)で、署名ではない。registry の署名で分かるのは、registry が配ったものと同じかどうかで、元のリポジトリやコミットは分からない。原稿の表でも、署名は 157、来歴の証明は 35 と差があり、残りはコミットまでたどれない。直し方の案(消す): 「署名と」を消し、「来歴の証明が示すのは、…」にする。"
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
+      status: unsupported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: ""
+      severity: 止める
+      reason: "題は 8 つを試したと読めるが、結果の表にあるのは 2、3、4、5、8 で、6 は後の節で自作のパッケージを使って試している。1 と 7 の結果は、原稿にも記録にも無い。直し方の案(消す): 題から「8 つの」を消す。残すなら、表の前で、1 と 7 は載せていないと断る。"
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 確かめたのは、文書 1 つの小さな索引です。
+      status: contradicts
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "| `QMD_FORCE_CPU=1 qmd query --no-rerank`（文書 2 つ） | 動いた |"
+      severity: 直す
+      reason: "記録には、文書 2 つでの query と、ファイル 2 つでの embed もある。加えて、モデルのファイルは取り込み済みのものを使っており、macOS と Linux は確かめていない。直し方の案(言い換え): 「確かめたのは、Windows で、文書 1〜2 件の小さな索引です。モデルは、取り込み済みのものを使いました。」"
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 7 つのパッケージのうち 2 つが、script なしでは読み込めなかったと報告しています。
+      status: supported
+      source: https://jacar.es/en/fix-npm-install-scripts-not-yet-covered-by-allowscripts
+      source_quote: Of seven packages tested on npm 12.2.3, two fail to load
+      severity: 直す
+      reason: "数は合う。落ちている条件が 2 つある。測ったのは npm 12.2.3 と arm64 の Linux で、筆者の Windows と npm 11 とは違う。また 7 つのうち sharp は、もともと script を持たない。直し方の案(言い換え): 「npm 12 と Linux で試した 7 つのうち 2 つが」。"
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 157 パッケージの署名と、35 パッケージの来歴の証明が確かめられた
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "- `npm audit signatures`: 157 パッケージの署名と、35 パッケージの来歴の証明が確かめられた"
+      severity: 直す
+      reason: "記録とは合う。査読で同じ版の qmd を、同じ版の Node.js と npm で空のプロジェクトに入れ直すと、158 と 36 だった(2026-12-27)。差の理由は確かめていない。lockfile なしでは依存の版が動くためと推測する。直し方の案(言い換え): 数を消して「依存を含めて署名が確かめられた。来歴の証明があるのは一部」とするか、数に測った日を付ける。"
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: REA という MCP サーバの README を写したリポジトリが、トロイの木馬と判定される Windows の実行ファイルを配っていた、という事例です。
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: the copy reused REA's README
+      severity: 任意
+      reason: 元の記事では、issue の報告として書かれている。判定は Microsoft Defender と、VirusTotal の 45 のうち 8。「と報告された事例です」にすると、伝聞であることが残る。
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 元の記事は、2026 年 10 月に見つかった偽のリポジトリを題材にしています。
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: On October 13, 2026, a user opened
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 4. 来歴の証明を見て、空のフォルダに script を止めて入れ、署名を確かめる
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: install it into a scratch folder without running scripts
+      severity: 任意
+      reason: 中身と順は元の記事と合う。
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: 7. `@latest` をやめ、確かめた版に固定する
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: Pin the version you checked
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 8. 配布されたファイルを、リポジトリの同じ版と比べる
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: Check out the release tag, or the commit the provenance attestation names.
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: Claude Code や Codex などの設定ファイルでの版の固定の書き方もあります。
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: The pinned entry in Claude Code and Codex, with a placeholder package
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: 元の記事も、この限りを断っています。
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: Whether that code is safe is still your call.
+      severity: 任意
+      reason: 元の記事の断りは、来歴の証明についてのもの。C02 を直せば、指す範囲も合う。
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 個人のアカウント `tobi` の、2025 年 12 月に作られたリポジトリ
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: 作成は 2025-12-08、fork ではない、持ち主は個人のアカウント `tobi`
+      severity: 任意
+      reason: GitHub の API で確かめ直し、一致した。
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: 証明が示すコミットは、リポジトリの `v2.9.0` のタグと同じ
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: リポジトリの `v2.9.0` のタグと同じコミット
+      severity: 任意
+      reason: registry の証明の内容とタグを確かめ直し、一致した。
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: 本体には、入れるときに走る script が無い
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "`prepare` だけ。registry から名前で入れるときは走らない"
+      severity: 任意
+      reason: registry から名前で入れる場合の話。確認 5 のコマンドを打つと prepare が表示されるので、読み手が戸惑う可能性はある。
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: 違いは、TypeScript から組み立てた JavaScript のフォルダだけ
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: 配布物だけにあるのは `dist`。ほかに、内容の違うファイルは無い
+      severity: 任意
+      reason: 比較をやり直し、一致した。dist には、JavaScript のほかに型の定義(.d.ts)と JSON も入っている。
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: 7 つのパッケージが script を持っていました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: 止めた script を持つ依存は 7 つ（`npm install-scripts ls`）
+      severity: 任意
+      reason: 入れ直して、同じ 7 つと同じ版が出ることを確かめた。省略した tree-sitter の 4 つも数が合う。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: npm 11.20.0 は、警告を出したうえで script を実行していました。グローバルインストールでも同じです。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: グローバルインストールでも、警告が出たうえで実行された。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: npm 12 では、許可していない script は既定で走りません。
+      status: supported
+      source: https://jacar.es/en/fix-npm-install-scripts-not-yet-covered-by-allowscripts
+      source_quote: npm 12.2.3 prints
+      severity: 任意
+      reason: 同じ行に、script を飛ばして終了コード 0 で終わるとある。元の記事の確認 6 とも合う。筆者は npm 12 を試していないので、出どころを添えると実測と区別できる。
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: キーワード検索も、意味での検索も動きました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "| `qmd query --no-rerank`、`qmd query`（どちらも Vulkan） | 動いた |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: "`dist` が、`v2.9.0` のコミットから GitHub Actions で組み立てられたことを示すからです。"
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "`refs/tags/v2.9.0`、`.github/workflows/publish.yml`"
+      severity: 任意
+      reason: 証明が直接示すのは、パッケージ全体がこの workflow から公開されたこと。タグの版の publish.yml を読み、公開の前に npm run build を実行していることを確かめた。
+      rule: AGENTS-2.3-2
+    - id: C23
+      quote: script は、本体のものも依存のものも、入れる人の権限で走ります。
+      status: unsupported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: ""
+      severity: 任意
+      reason: "一般には正しいが、渡された出どころには無い。元の記事にある権限の話は、エージェントがサーバを動かすときのもの。直し方の案(消す): この文を消しても、次の文だけで節の要点は伝わる。"
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 同じリポジトリを指していた
+      severity: 直す
+      reason: "元の記事は、この欄は公開者が自由に書けるので、これだけでは証明にならず、確認 4 で裏付けると断っている。原稿はこの断りを落としており、表だけを読むと本物の証拠に見える。直し方の案(言い換え): 「同じリポジトリを指していた(公開者の自己申告なので、裏付けは確認 4)」。"
+      rule: AGENTS-2.3-4
+    - id: F02
+      quote: 1. 名前を、検索の結果ではなく、本家の README やサイトから取る
+      severity: 任意
+      reason: 退けた候補。元の見出しに近いが、見出しと本文をまとめた要約で、逐語の翻訳ではない。ほかの 7 行も要点の言い換えに留まる。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: 確認 5 を本体だけに行うと、qmd は問題なしに見えます。
+      severity: 任意
+      reason: 退けた候補。元の記事の確認 5 のコマンドは本体の欄だけを読むので、筆者の補足として正しい。元の記事が依存を見落としていると決めつけてもいない。
+      rule: AGENTS-2.3-2
+    - id: F04
+      quote: 後から当てはめた結果は、次のとおりでした。
+      severity: 任意
+      reason: 退けた候補。節の題と表の見出しに qmd とあり、元の記事の内容と筆者の実測は区別できる。例外は C01 と C20。
+      rule: AGENTS-2.3-2
+    - id: F05
+      quote: npm 11.20.0 は、警告を出して走らせた
+      severity: 止める
+      reason: "書き直し後の版への指摘。列の題は「qmd 2.9.0 での結果」だが、記録で実行を確かめたのは自作のパッケージで、qmd は script を止めて入れている。直し方の案(言い換え): 「使っているのは npm 11.20.0 で、走らせる版(自作のパッケージで確認)」。"
+      rule: AGENTS-2.3-2
+    - id: F06
+      quote: この分け方と、次の表の言い回しは、筆者によるものです。
+      severity: 直す
+      reason: "書き直し後の版への指摘。C01 の残り。確認 4 を「本物か」に移したので区切りは元の記事と違うが、元の記事が見出しで 1〜3、4〜6、7〜8 に分けていることは伝わらない。直し方の案(言い換え): 「元の記事の 3 つの区切りをもとに、筆者が確認 4 を移し、言い回しを変えました。」"
+      rule: AGENTS-2.3-2
+    - id: F07
+      quote: "# 名前を挙げたパッケージの install script だけが走る"
+      severity: 直す
+      reason: "書き直し後の版への指摘。npm 11 で自作のパッケージを使った記録とは合う。npm 12 では、jacar.es の記事によると、先に許可しないと npm rebuild は script を飛ばし、成功の表示で終わる。直し方の案(言い換え): コメントの頭に「npm 11 では、」を付ける。"
+      rule: AGENTS-2.3-2
+    - id: F08
+      quote: GitHub Actions で作られたことを示し、この隙間を埋めます。
+      severity: 直す
+      reason: "書き直し後の版への指摘。前の版の「手がかりになります」より強い。証明が示すのは作られた場所と元のコミットで、dist の中身を確かめたことにはならない。直し方の案(消す): 「、この隙間を埋めます」を消し、「示します」で結ぶ。"
+      rule: AGENTS-2.3-4
+    - id: F09
+      quote: README の名前と同じ（`@tobilu/qmd`）
+      severity: 任意
+      reason: 書き直し後の版への指摘。記録には無い結果。v2.9.0 の README を読み、同じ名前であることは確かめた。記録に 1 行足すとよい。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - 査読中に原稿が書き直された。C01〜C23 と F01〜F04 の引用は、写し docs/records/reviews/zenn--mcp-install-checks-qmd/ab98a47.txt のもの。F05〜F09 は書き直し後の版のもので、その版は変わった箇所だけを読んだ
+    - 警告が出たうえで postinstall が実行されることは、再実行せず、記録と jacar.es の記事で照合した
+    - script を止めた qmd で検索が動くことは、再実行せず、記録とだけ照合した
+    - npm 12 の動作は実行せず、2 本の記事の記述とだけ照合した
+    - REA の issue、VirusTotal、npm の公式文書は開かず、元の記事の記述とだけ照合した
+    - 署名の数が 157 から 158、来歴の証明の数が 35 から 36 に変わった理由
+    - 筆者の体験(警告を読み違えていた、script を止めるのをためらっていた)の真偽
+cold_read:
+  first_lines_given: 5
+  subject_identified: MCP サーバや CLI を npm で入れる前の確認(8 つの確認を qmd 2.9.0 で試した記録。npm で道具を入れる開発者向け)
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 4. 来歴の証明を見て、空のフォルダに script を止めて入れ、署名を確かめる
+      why: 「来歴の証明」と「署名」が、ここでも結果の表でも説明されない。何を示すものかは最後の節で初めて分かる。1 行に 3 つの作業が入り、script の止め方もこの時点では書かれていない。
+    - quote: "| 4. 署名 | 157 パッケージの署名と、35 パッケージの来歴の証明が確かめられた |"
+      why: 157 と 35 の差が何を意味するか書かれていない。残りに来歴の証明が無いのは普通なのか、問題なのかを判断できない。157 が入ったパッケージの全部かどうかも分からない。
+    - quote: "| 8. リポジトリとの比較 | 違いは、TypeScript から組み立てた JavaScript のフォルダだけ |"
+      why: この違いが合格なのか懸念なのか、表では分からない。最後の節まで読むと、実際に動くコードがこのフォルダだと分かり、「だけ」の印象と逆になる。
+    - quote: "7 packages have install scripts not yet covered by allowScripts:"
+      why: allowScripts が何で、どこに書く設定かの説明が無い。
+    - quote: 確認 6 は、筆者が間違えていた所でした。
+      why: 結果の表に確認 6 の行が無く、番号の中身を忘れているので、前の表まで戻って読み直した。確認 1 と 7 は、表にも本文にも結果が無く、省いた理由も書かれていない。
+  bounce_points:
+    - quote: 実際に確認するときは、元の記事を開いて進めてください。
+      why: 手順を知りたい読者は、ここで英語の元の記事へ移る。来歴の証明や署名を確かめるコマンドは、この記事の最後まで出てこない。
+    - quote: 筆者は、まず止めて入れ、動かなかったときに、その script を読んで許すかを決めることにしました。
+      why: いちばんまねしたい手順だが、script をどこで読むか、1 つだけ許すにはどう打つかが書かれていない。動かなかったときに手が止まる。
+    - quote: npm 11 を使っている間は、自分で `--ignore-scripts` を付ける必要があります。
+      why: 普段の入れ方である npx や、エージェントの設定ファイルからの起動で、どう付けるのかが書かれていない。元の記事の題は npx なのに、npx の場合に触れていない。
+  claim_restated: npm で道具を入れるときは、本体に script が無くても依存の script が自分の権限で走り、npm 11 は警告を出すだけで止めないので、まず --ignore-scripts で入れて依存まで調べるべきだが、それで分かるのは出どころまでで安全かどうかではない。
+  claim_can_be_restated: true
+  can_do_after: 空のプロジェクトに --ignore-scripts を付けて入れ、npm install-scripts ls で依存の script を一覧できる。npm 11 の警告を、止めた知らせと読まなくなる。署名と来歴の証明の確認、script を 1 つだけ許す操作は、この記事だけではできない。
+  figure_only_subject: 図は無い
+  next_step_clear: false
+  ending_natural: true
+  ending_note: 最後の節は、確認 8 で残ったフォルダの話を受けて自然に続く。ただし最後の一文「それでも、元のコードを信じるかどうかの判断は、使う人に残ります。」は判断を読者に返すだけで、次にすることを示さない。次の行き先は、記事の中ほどにある元の記事への案内だけ。
+editorial_read:
+  minutes_given: 4
+  gist_after_skim: npm で道具を入れるときは、本体だけでなく依存の script まで見る。npm 11 の警告は実行を止めないので、自分で --ignore-scripts を付ける。来歴の証明で分かるのは出どころまでで、安全かどうかは分からない。主張は冒頭と見出しで言えた。ただし、npm 11 の話は冒頭に無く、見出しまで読まないと分からない。
+  needed_share: 70
+  cuts:
+    - quote: qmd は、筆者がすでに使っている道具です。
+      kind: 重複
+      why: 冒頭に「筆者が使っている文書検索の CLI、qmd 2.9.0」とある。消しても、次の文の「後から当てはめた」で、入れた後の確認だと伝わる。
+    - quote: 実際に確認するときは、元の記事を開いて進めてください。
+      kind: 参照だけ
+      why: 直前の文が、元の記事にコマンドと設定の書き方があることを伝えている。行くかどうかは、それだけで読み手が決められる。
+    - quote: "| 4. 署名 | 157 パッケージの署名と、35 パッケージの来歴の証明が確かめられた |"
+      kind: 読み手に要らない細部
+      why: 157 と 35 は筆者の環境での件数で、後の節で使われない。残りのパッケージに証明が無いことをどう受け取るかの説明も無く、読み手は数から何も決められない。結果を 1 行残すなら「署名は確かめられた」で足りる。
+    - quote: "| 本物か | 2. リポジトリの持ち主と、作られた日を見る |"
+      kind: 形のそろわない箇条書きと表
+      why: 問いと確認の 2 列しか無く、左の列は同じ問いを 2〜3 行ずつ繰り返す。基準では、表は属性が 3 つ以上のときに使う。3 つの問いを項目にした箇条書きか、番号つきの 8 項目にすれば、繰り返しが消える。
+    - quote: "| 3. npm からの参照 | 同じリポジトリを指していた |"
+      kind: 形のそろわない箇条書きと表
+      why: この表も確認と結果の 2 列だけである。前の表に「qmd での結果」の列を足せば、属性が 3 つの表 1 つにまとまり、読み手が番号で 2 つの表を往復せずに済む。
+    - quote: 後から当てはめた結果は、次のとおりでした。
+      kind: 基準
+      why: 「箇条書きと表」の、表の前にそれが何かを言う決まりに照らすと足りない。題と冒頭は 8 つを試したと読めるのに、表には 1、6、7 が無く、理由も無い。6 は後の節に出るが、1 と 7 はどこにも結果が無い。当てはめた番号をこの文で言うか、結果を書く。
+    - quote: 確認 6 は、筆者が間違えていた所でした。
+      kind: 基準
+      why: 「段落」の、最初の文で中心を言う決まりに当たる。最初の文だけを読む人に残るのは筆者の間違いで、npm 11.20.0 が警告を出しても script を実行することは 4 文目まで出ない。
+    - quote: script を止めると道具が壊れそうで、筆者は付けるのをためらっていました。
+      kind: 基準
+      why: 「段落」の、最初の文で中心を言う決まりに当たる。中心は、7 つを全部止めても検索が動いたことである。ためらった気持ちを消しても、結果と次の段落の方針は残る。
+    - quote: npm 11 の警告は、止めた知らせではない
+      kind: 基準
+      why: 「見出し」の、解説の見出しは名詞の句で書く決まりに当たる。後半の 4 つの見出しが文の形で、前半の 2 つと形がそろわない。拾い読みでは要点が伝わる利点があるので、直す優先度は低い。
+    - quote: "| 入れるときに何が走るか | 4. 来歴の証明を見て、空のフォルダに script を止めて入れ、署名を確かめる |"
+      kind: 基準
+      why: 「語と文」の、語は最初に出た所で定義する決まりに当たる。来歴の証明と署名が何を示すかは、最後の節まで説明が無い。また、1 つの確認に 3 つの動作が入り、そのうち 2 つは、左の列の「何が走るか」への答えになっていない。
+    - quote: それでも、元のコードを信じるかどうかの判断は、使う人に残ります。
+      kind: 重複
+      why: 同じ節の最初の段落の「中身が安全かどうかは示しません」を、言い換えて繰り返している。消すと、節は来歴の証明で分かることの説明で終わり、失うものは無い。
+  patterns:
+    - pattern: 結果より先に、筆者の思い込みや気持ちを置く
+      examples:
+        - 確認 6 は、筆者が間違えていた所でした。
+        - 筆者はこれを、実行を止めた知らせだと読んでいました。
+        - script を止めると道具が壊れそうで、筆者は付けるのをためらっていました。
+      why: 学んだことを書く記事なので、誤解を 1 回書くのは読み手の教訓になる。しかし段落の頭に置くと、読み手が要る事実が後ろへ下がる。事実を先に言い、誤解は 1 文だけ後に添える。
+    - pattern: 確認を番号だけで呼び、読み手を表へ戻らせる
+      examples:
+        - 確認 5 を本体だけに行うと、qmd は問題なしに見えます。
+        - 確認 6 は、筆者が間違えていた所でした。
+        - qmd では、確認 8 で残ったフォルダ（`dist`）が、実際に動くコードでした。
+      why: 番号の中身を覚えている読み手はいない。「入れるときに走る script を本体だけで見ると」のように、中身で呼べば戻らずに読める。
+  rewrite:
+    quote: 確認 6 は、筆者が間違えていた所でした。npm 11 で道具を入れると、確認していない script がある、という警告が出ます。
+    rewritten: npm 11.20.0 は、確認していない script があると警告を出したうえで、その script を実行します。自作のパッケージで試した結果で、グローバルインストールでも同じでした。筆者は、この警告を、実行を止めた知らせだと読み違えていました。
+  structure_note: 要るのは、依存の script、npm 11 の警告、止めて入れた結果の 3 節と、最後の節の前半で、読み手はここから入れ方を変えられる。元の記事の要点の節は、紹介の記事なので要るが、表は縮められる。qmd の結果の表は、後の節で使う行(5 と 8、来歴の証明)のほかは、読み手の行動につながりにくい。章の順は、要点、当てはめ、学んだことの順で、作業の記録の順にはなっていない。ただし、読み手がすぐ行動を変えられる npm 11 の話が 4 番目の節にあり、冒頭に予告も無い。冒頭のいちばんの学びに、警告が出ても script は走ることを 1 文足すとよい。
+  verdict: 直せば読める
+  verdict_note: 主張は言え、本文は短く、章の順も崩れていない。直す所は、2 つの表の統合と欠けた番号の扱い、段落の最初の文、重複の削除である。候補にして退けたものは 3 つある。「この分け方と言い回しは、筆者によるものです。」は、元の記事の内容と筆者の整理を読み手が区別するのに要る。「確かめたのは、文書 1 つの小さな索引です。」は、結果を自分の場合に当てはめるための条件で、1 回しか出ない。「元の記事も、この限りを断っています。」は、元の記事の要点の紹介に当たるので残してよい。
+adoption:
+  - finding: C01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 3 つの区切りが元の記事のものだと書いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: C02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: コミットまで示すのは来歴の証明だけ、と書き分けた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: C03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 表に、1・6・7 を含む 8 つ全部の結果を入れた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: C04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「文書 1〜2 つ」にした
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: C05
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: npm 12.2.3 と Linux(arm64)での結果だと書いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: C06
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 157 と 35 の数を消した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: C23
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: npm の script が入れる人の権限で走ることは、紹介した先行記事(safeguard.sh)と npm の仕組みのとおりで、記録の調査にある
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 公開者が自由に書ける欄で、4 で裏づけることを書いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: F02
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 査読が自分で退けた候補。要点の言い換えに留まる
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 査読が自分で退けた候補。元の記事が見落としているとは書いていない
+  - finding: F04
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 査読が自分で退けた候補。表の列で、元の記事と筆者の結果を分けた
+  - finding: F05
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: qmd の結果の列から、自作のパッケージの結果を外した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: F06
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 元の記事の区切りに沿うと書いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: F07
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: npm 11 での話とし、npm 12 では先に許可することを足した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: F08
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 「隙間を埋めます」を消した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: F09
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 調査の記録に、README の名前の行を足した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 来歴の証明の意味を、表の前に書いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: cold.unintelligible[1]
+    decision: 削る
+    rule: prose-standard
+    fix: 157 と 35 の数を消した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 「だけ」をやめ、動くコードであることを最後の節に書いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: allowScripts の説明を足した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 番号だけで呼ぶのをやめ、8 つ全部の結果を表に入れた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: cold.bounce_points[0]
+    decision: 不採用
+    rule: "オーナーの決定(2026-12-27: 元の記事を尊重し、要点をまとめる)"
+    fix: 確認ごとのコマンドは元の記事に任せる。この記事に写すと、紹介の範囲を超える
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 読む場所と、1 つだけ実行するコマンドを書いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: cold.bounce_points[2]
+    decision: 直す
+    rule: prose-standard
+    fix: npx で起動するときの書き方が元の記事にあることを案内した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: prose-standard
+    fix: 文を消した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: prose-standard
+    fix: 文を消した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[2]
+    decision: 削る
+    rule: prose-standard
+    fix: 数を消した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 2 つの表を、3 列の 1 つの表にした
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 同じ
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[5]
+    decision: 直す
+    rule: prose-standard
+    fix: 8 つ全部の結果を入れた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[6]
+    decision: 直す
+    rule: prose-standard
+    fix: 事実を段落の最初に置いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[7]
+    decision: 削る
+    rule: prose-standard
+    fix: 裏づけの無い気持ちの文を消した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[8]
+    decision: 直す
+    rule: prose-standard
+    fix: 後半の見出しを名詞の句にした
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[9]
+    decision: 直す
+    rule: prose-standard
+    fix: 語の説明を表の前に置いた
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.cuts[10]
+    decision: 削る
+    rule: prose-standard
+    fix: 最後の文を消した
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 事実を先に置き、読み違いは 1 文にした
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 確認を中身で呼んだ
+    fixed_in_sha256: 7080c8ea9692d0296ca18f666c5d766db61a3132c4b29edb7909a8155f84e508
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 最後の直し(2 回目の読みへの直し)の後の版は、別の担当に読ませていない
+    - 元の記事の要点の紹介である。確認ごとのコマンドは写さず、元の記事へ案内している
+  reviewed_at: 2026-12-27
+  growth:
+    added_for:
+      - C03
+      - C05
+      - F01
+      - F07
+      - cold.unintelligible[0]
+      - cold.unintelligible[3]
+      - cold.bounce_points[1]
+    could_not_cut: 用語の説明、8 つ全部の結果、install script を 1 つだけ実行する方法は、どれも読者役と査読が欠けていると指摘した。先に、2 つの表を 1 つにし、気持ちの文と数と重複を消した
+  note: "2 回目の編集の読みは「読める」で、指摘 7 件と型 1 件。直した 6 件: 行動を冒頭に移した、分け方の説明を縮めた、表の 3 と 6 を短くした、数を先に置く文と、限りの断りの重なりを消した。採らなかった 2 件: npm の警告の読み違いの 1 文(読み手も同じ読み違いをしうるので残す)、表の結果を後の節で説明する重なり(学びの中身なので残す)"
