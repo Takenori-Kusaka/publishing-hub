@@ -64,7 +64,7 @@ export const STAGES = [
   { id: 'social', title: 'SNS 原稿(スキーマ・意味検査・編集規則)', cmd: ['scripts/social/cli.mjs', 'validate'] },
   { id: 'channels', title: '全部の媒体への漏れ(Qiita・note・LinkedIn・Bluesky)', cmd: ['scripts/lint/check-channels.mjs'], report: true },
   { id: 'slides', title: 'スライドの原稿(根拠の行・ノート・色・メタ情報・参照だけ・未説明の記号)', cmd: ['.claude/skills/slide-deck/scripts/check.mjs', '--root=.', '--density-legacy=pit-in-process', '--review-legacy=pit-in-process,pit-in-process-v3'], report: true },
-  { id: 'review', title: '公開前のセルフレビューの記録(R1〜R8)', cmd: ['scripts/lint/check-review.mjs', '--strict'], report: true },
+  { id: 'review', title: '公開前のセルフレビューの記録(R1〜R13)', cmd: ['scripts/lint/check-review.mjs', '--strict'], report: true },
   { id: 'brand', title: 'ブランド基盤の複製が正本と一致する', cmd: ['scripts/brand-sync.mjs', '--check'] },
   { id: 'skills', title: 'スキルの写しが manifest の記録と一致する', cmd: ['scripts/skills-check.mjs'] },
 ];
