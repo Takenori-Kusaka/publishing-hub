@@ -48,10 +48,12 @@ postinstall がファイルを 1 つ書くだけの、自作のパッケージ�
 | `qmd --version`、`collection add`、`update`、`search` | 動いた |
 | `qmd embed` | 動いた（文書 1 つ） |
 | `qmd query --no-rerank`、`qmd query`（どちらも Vulkan） | 動いた |
+| `qmd embed --chunk-strategy auto`（Markdown と Python のファイルを 1 つずつ） | 動いた。`qmd status` は、構文での区切りを active と示した |
+| `QMD_FORCE_CPU=1 qmd query --no-rerank`（文書 2 つ） | 動いた |
 
 - 止めた script を持つ依存は 7 つ（`npm install-scripts ls`）: better-sqlite3、node-llama-cpp、tree-sitter の 5 つ
 - `npm audit signatures`: 157 パッケージの署名と、35 パッケージの来歴の証明が確かめられた
-- 確かめていないこと: コードのファイルを構文で区切る機能（tree-sitter を使う）、macOS と Linux、CPU だけの動作、npm 12
+- 確かめていないこと: Python のほかの言語のファイル、macOS と Linux、npm 12、大きな索引
 
 ### 配布物の中の通信先
 
