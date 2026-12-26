@@ -22,11 +22,11 @@ linkedin:
   enabled: true
   actor: member
   text: |-
-    コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。会話記録は、Claude Code がセッションごとに残すファイルです。
+    コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、Windows がメモリ不足で止まりました。grep のメモリは、68GB まで増えていました。
 
-    会話記録は 96MB でした。実行した grep には、一致した部分だけを出す -o と、大きな繰り返しの回数の指定が付いていました。
+    会話記録への grep は、ツールの実行前に走る仕組み（フック）で止めています。
 
-    会話記録は増え続けるので、会話記録への grep を、ツールの実行前に走る仕組み（フック）で止めています。
+    会話記録は、Claude Code がセッションごとに残すファイルです。このときは 96MB あり、増え続けるので、コマンドの書き方には頼りませんでした。
   article:
     url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
     title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
@@ -40,7 +40,7 @@ bluesky:
     - ja
   posts:
     - text: |-
-        Claude Code が、自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて Windows が止まりました。grep には、一致した部分だけを出す -o と、大きな繰り返しの回数の指定が付いていました。
+        Claude Code が、自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。
 
         会話記録への grep を、ツールの実行前に走るフックで止めています。
       external:

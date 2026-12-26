@@ -73,3 +73,22 @@ qmd 2.9.0 を入れたフォルダの中で `npm audit signatures` を実行し�
 
 35 packages have verified attestations
 ```
+
+## フックのスクリプトが止めない形
+
+別の担当が、同じスクリプトに 32 通りの呼び出しを渡して確かめた結果である。次の形は、終了コード 0 で通った。
+
+| 渡した呼び出し | 通った理由 |
+| --- | --- |
+| `/usr/bin/grep x .`、`./grep x .`、`\grep x .` | 名前の前に、パスや記号が付いている |
+| `bash -c "grep x ."`、`"grep" x .` | 引用符の中は見ない |
+| ヒアドキュメントの中の `grep x .` | ヒアドキュメントの本文は見ない |
+| `echo "don't" && grep foo . && echo "can't"` | 単引用符の対の間を、引用符の中として消す |
+| PowerShell の `sls foo a.jsonl` | `Select-String` の別名は、名前の一覧に無い |
+| `awk '/x/' a.jsonl`、`sed -n '/x/p' a.jsonl` | grep の仲間ではない |
+
+逆に、`ls | sort > grep` のように、grep という名前のファイルへ書くだけのコマンドは止まった。
+
+## 会話記録のフォルダ
+
+会話記録は、`~/.claude/projects` の下に、プロジェクトごとのフォルダに分かれて置かれていた。`ls ~/.claude/projects` で、フォルダの名前を確かめられる。
