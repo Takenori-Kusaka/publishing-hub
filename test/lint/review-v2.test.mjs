@@ -135,3 +135,7 @@ test('pack: SNS の原稿(YAML)から、正本のパスを取り出せる', asyn
   const { canonicalOf } = await import('../../scripts/review/pack.mjs');
   assert.strictEqual(canonicalOf('social/posts/pit-in-process-overview.yaml'), 'articles/pit-in-process-overview.md');
 });
+
+test('bodyChars: 読み手に見えない HTML のコメントは、長さに数えない', () => {
+  assert.strictEqual(bodyChars('本文です。\n\n<!-- 出典: scripts/x.mjs -->\n'), bodyChars('本文です。\n'));
+});

@@ -217,9 +217,9 @@ export function baselineSnapshot(subject, cycleDays, { list = listFiles, read = 
   return exists(txt) ? { path: txt, text: read(txt) } : null;
 }
 
-/** 本文の字数(frontmatter とコードのブロックを除き、空白を数えない)。R13 が、査読が読んだ版と今の版を比べる */
+/** 本文の字数(frontmatter、コードのブロック、HTML のコメントを除き、空白を数えない)。R13 が、査読が読んだ版と今の版を比べる */
 export function bodyChars(text) {
-  return [...String(text || '').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, '').replace(/\s+/g, '')].length;
+  return [...String(text || '').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, '')].length;
 }
 
 /**

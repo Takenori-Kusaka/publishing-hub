@@ -5,7 +5,7 @@ source:
   type: article
   path: articles/grep-oom-search-tool-vetting.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
-  title: AI エージェントの検索は grep のままでよいか ― grep と索引の使い分けと、止める grep
+  title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
   revision: 227a93d0404de5434fff0073121b3c94011c790d
   subject_terms:
     - Claude Code
@@ -33,11 +33,9 @@ linkedin:
     - 会話記録: 自作の SQLite の全文検索の索引だけ
 
     語が分かっているときは、索引のキーワード検索より grep のほうが広く拾うので、grep は残しています。
-
-    この使い分けは始めたばかりで、続けたときの効果は確かめていません。
   article:
     url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
-    title: AI エージェントの検索は grep のままでよいか ― grep と索引の使い分けと、止める grep
+    title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
     description: grep と索引の使い分けの表、qmd と会話記録の索引の入れ方、grep を止めるフックの設定です。
   hashtags:
     - ClaudeCode
@@ -55,5 +53,5 @@ bluesky:
         語が分かっているときは grep のほうが広く拾うので、grep は残しています。言い回しが曖昧なときは索引を引く検索、会話記録は SQLite の索引だけ、と分けました。
       external:
         url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
-        title: AI エージェントの検索は grep のままでよいか ― grep と索引の使い分けと、止める grep
+        title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
         description: grep と索引の使い分けの表、qmd と会話記録の索引の入れ方、grep を止めるフックの設定です。
