@@ -3,7 +3,7 @@
   "topic": "text-search-tool-vetting",
   "title": "grep と索引を使い分け、会話記録への grep を止める",
   "status": "draft",
-  "slides": 13,
+  "slides": 15,
   "parts": [
     {
       "file": "deck/p01.mjs",
@@ -13,16 +13,16 @@
     {
       "file": "deck/p02.mjs",
       "section": "Part 2 止める",
-      "slides": 3
+      "slides": 4
     },
     {
       "file": "deck/p03.mjs",
       "section": "Part 3 探す",
-      "slides": 6
+      "slides": 7
     }
   ],
   "source": {
-    "sha256": "55d1859b2adb8877c6a6b2237f8951ba4783553bffdf7108ffa8cebe22934e8a",
+    "sha256": "ac90cea34d4ab660d68626bb8b9bef687b3b854754e89fc77fac63fc6fb103e2",
     "files": [
       "deck.json",
       "deck/p01.mjs",

@@ -20,7 +20,7 @@
       }
     ]
   },
-  "footer": "grep と索引の使い分け｜{canon.confirmedAt} 時点の記事から",
+  "footer": "grep と索引の使い分け｜記事: zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting",
   "refs": [
     {
       "key": "art",
@@ -71,7 +71,15 @@
       "Vulkan",
       "CSV",
       "README",
-      "PowerShell"
+      "PowerShell",
+      "uv",
+      "CLAUDE.md",
+      "HINT",
+      "SRC"
     ]
-  }
+  },
+  "fonts": {
+    "mono": "Consolas"
+  },
+  "//fonts": "既定の BIZ UDGothic は、PowerPoint の書き出しで下線(_)が見えなくなる。コードを写せなくなるので、Consolas にする"
 }
