@@ -1,62 +1,38 @@
 {
   "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "text-search-tool-vetting",
-  "title": "AI エージェントの検索は grep のままでよいか",
+  "title": "grep と索引を使い分け、会話記録への grep を止める",
   "status": "draft",
-  "slides": 29,
+  "slides": 13,
   "parts": [
     {
       "file": "deck/p01.mjs",
-      "section": "Part 1 増える量",
+      "section": "Part 1 使い分け",
       "slides": 4
     },
     {
       "file": "deck/p02.mjs",
-      "section": "Part 2 審査",
-      "slides": 6
+      "section": "Part 2 止める",
+      "slides": 3
     },
     {
       "file": "deck/p03.mjs",
-      "section": "Part 3 ドキュメントの索引",
-      "slides": 4
-    },
-    {
-      "file": "deck/p04.mjs",
-      "section": "Part 4 日本語での検索",
-      "slides": 7
-    },
-    {
-      "file": "deck/p05.mjs",
-      "section": "Part 5 会話記録",
-      "slides": 2
-    },
-    {
-      "file": "deck/p06.mjs",
-      "section": "Part 6 危ない grep を止める",
-      "slides": 2
-    },
-    {
-      "file": "deck/p07.mjs",
-      "section": "Part 7 使い分けとセットアップ",
-      "slides": 4
+      "section": "Part 3 探す",
+      "slides": 6
     }
   ],
   "source": {
-    "sha256": "eccd1f9f1444d8306178bcd15784e9a4b963d51ece5abedca11f4a53552c6b99",
+    "sha256": "55d1859b2adb8877c6a6b2237f8951ba4783553bffdf7108ffa8cebe22934e8a",
     "files": [
       "deck.json",
       "deck/p01.mjs",
       "deck/p02.mjs",
-      "deck/p03.mjs",
-      "deck/p04.mjs",
-      "deck/p05.mjs",
-      "deck/p06.mjs",
-      "deck/p07.mjs"
+      "deck/p03.mjs"
     ]
   },
   "tokensSha256": "cc941659b7416b3186e32cc3749435997e6728420ef7515319d3bc711ccf0bca",
   "canon": {
-    "name": "記事「AI エージェントの検索は grep のままでよいか」",
+    "name": "記事「AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める」",
     "repository": "Takenori-Kusaka/publishing-hub",
     "path": "articles/grep-oom-search-tool-vetting.md",
     "commit": "58fc8c0f7ca2ecd66ff469573f39ded646907f90",
