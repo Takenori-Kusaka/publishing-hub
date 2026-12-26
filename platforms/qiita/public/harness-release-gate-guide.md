@@ -177,7 +177,7 @@ for i in 1 2 3; do bash saiten.sh ari.sh $i; bash saiten.sh nashi.sh $i; done
 
 したことを数えるときは、成功した操作だけを数えます。禁じたことは、失敗した試みも数えます。
 
-見つけた読み違いは、台本にして残します。通るはずの台本だけを増やすと採点が甘くなるので、落ちるはずの台本と組で足します。ほかの例は、[スライドの 57 枚目から](https://takenori-kusaka.github.io/harness-release-gate-guide/#s57)にまとまっています。
+見つけた読み違いは、台本にして残します。通るはずの台本だけを増やすと採点が甘くなるので、落ちるはずの台本と組で足します。ほかの例は、[スライドの 51 枚目から](https://takenori-kusaka.github.io/harness-release-gate-guide/#s51)にまとまっています。
 
 # この採点が見落とすもの
 
