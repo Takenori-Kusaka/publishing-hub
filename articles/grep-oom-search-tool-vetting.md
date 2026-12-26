@@ -97,7 +97,7 @@ models:
 
 ```bash
 qmd update                                   # 変わったファイルを索引に入れる
-qmd embed                                    # 埋め込みを作る（262 文書で 3 分 52 秒）
+qmd embed                                    # 埋め込みを作る
 qmd query "言い回しが曖昧な質問" -c my-repo --files -n 10   # 当たった文書の一覧だけを返す
 qmd get <検索結果に出た文書の ID>                          # 読むと決めた 1 件を読む
 ```
