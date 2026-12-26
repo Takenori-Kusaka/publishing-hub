@@ -48,3 +48,18 @@ timestamp,role,session,snippet
 - 2 文字の語（索引）は、`LIKE` の側で返った
 - 記事に載せた、手で打つコマンド（取り込み、`enable-fts`、全文検索、`LIKE`）でも、同じ発言が返った
 - `SRC` が会話記録の無いフォルダを指していると、`Error: no such table: msgs` で止まった
+
+## 環境変数 PYTHONUTF8 を付けない場合
+
+日本語の Windows（Python の標準の文字コードが cp932）で、`PYTHONUTF8` を設定せずに取り込みのコマンドを実行すると、`sqlite-utils insert` が文字コードの誤りで止まった（終了コード 1）。`chatsearch.sh` は、中で `export PYTHONUTF8=1` を実行するので止まらない。
+
+## フックのスクリプトを、手で確かめるコマンド
+
+```text
+$ echo '{"tool_name":"Bash","tool_input":{"command":"grep -r foo ."}}' | python -X utf8 scripts/hooks/block_grep.py; echo "終了コード: $?"
+シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（2026-12-25 のメモリ枯渇事故の再発防止）。
+代わりに:
+  Grep ツール（path をリポジトリ内に。出力は files_with_matches か count に絞る）  # 語が分かっているとき
+（中略。全部で 8 行）
+終了コード: 2
+```

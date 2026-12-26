@@ -17,13 +17,13 @@ ignorePublish: false
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-Claude Code の会話記録（jsonl）への grep を PreToolUse フックで止め、会話記録は SQLite の全文検索（FTS5）の索引から探させる手順です。会話記録に grep をかけて PC のメモリを使い切った人と、使い切りそうな人に向けています。Windows 11 と Git Bash で確かめました。
+Claude Code の会話記録（jsonl）への grep を PreToolUse フックで止め、会話記録は SQLite の全文検索（FTS5）の索引から探させる手順です。会話記録に grep をかけて PC のメモリを使い切った人と、使い切りそうな人に向けています。
 
-スクリプト 3 本の全文は、[スクリプトの全文を載せた文書](https://github.com/Takenori-Kusaka/publishing-hub/blob/main/slides/text-search-tool-vetting/research/source-excerpt.md)にあります。リポジトリの中の検索を grep と索引に分ける話は、[Zenn の記事](https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting)に書きました。
+前提は、Python と uv が入っていることです。Windows 11 と Git Bash で確かめました。スクリプト 3 本は、[この記事のスクリプトのフォルダ](https://github.com/Takenori-Kusaka/publishing-hub/tree/main/slides/text-search-tool-vetting/research/scripts)から取ります。リポジトリの中の検索を grep と索引に分ける手順は、[Zenn の記事](https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting)に書きました。
 
 ## 起きる条件を確かめる
 
-会話記録は、メッセージ 1 つが 1 行の jsonl です。ツールの出力が長いと、その 1 行が数 MB になることがあります。手元のいちばん大きいファイルは 96MB で、3MB を超える行がありました。エージェントは、そこへ次の grep を流しました。
+会話記録には、数 MB の行があります。エージェントが 96MB の会話記録に次の grep を実行したとき、grep.exe は 68GB までメモリを取り、Windows はメモリ不足で止まりました。
 
 <!-- 出典: articles/grep-oom-search-tool-vetting.md -->
 
@@ -31,15 +31,9 @@ Claude Code の会話記録（jsonl）への grep を PreToolUse フックで止
 grep -o "探す語[^\"]\{0,3000\}" 会話記録.jsonl
 ```
 
-grep.exe は 68GB までメモリを取り、Windows はメモリ不足で止まりました。そろっていた条件は次のとおりで、どれが主な原因かは切り分けていません。
+## 止める範囲を設計する
 
-- 1 行が大きい jsonl
-- 一致した部分だけを出す `-o`
-- 大きな回数の指定（`\{0,3000\}`）
-
-## なぜ、書き方の注意ではなくフックで止めるのか
-
-会話記録は増え続けるので、コマンドの書き方には頼りません。会話記録に届く経路を、ツールの実行前に走る [PreToolUse フック](https://code.claude.com/docs/en/hooks)で閉じます。フックは、呼ばれたツールと対象で、止めるか通すかを決めます。
+フックを入れると、エージェントがシェルで実行する grep の仲間は、対象を問わず全部止まります。`git log | grep` のようなパイプも止まります。フックがコマンドの対象を読み取らず、名前だけで判定するためです。リポジトリの中を語で探す手は、Claude Code が持つ検索のツール（Grep ツール）に残ります。
 
 | 呼ばれたツール | 対象 | フックの動き |
 | --- | --- | --- |
@@ -48,11 +42,12 @@ grep.exe は 68GB までメモリを取り、Windows はメモリ不足で止ま
 | Grep ツール | リポジトリの外 | 止める |
 | Grep ツール | リポジトリの中 | 通す |
 
-シェルの側は、フックがコマンドから対象のファイルを読み取らないので、名前でまとめて止めます（`git log | grep` のようなパイプも通りません）。Claude Code が持つ検索のツール（Grep ツール）は、会話記録へ届く経路になるリポジトリの外を止め、リポジトリの中を語で探す手として残します。
+フックが見るのはコマンドの名前と対象だけなので、別の道具で同じ読み方をされると止まりません。
 
 ## フックを登録する
 
-リポジトリの `.claude/settings.json` に、次の設定を足します。
+1. スクリプトのフォルダの `hooks/block_grep.py` を、リポジトリの `scripts/hooks/block_grep.py` に置きます。スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。
+2. リポジトリの `.claude/settings.json` に、次の設定を足します。`<リポジトリ>` は、リポジトリの場所に置き換えます。
 
 <!-- 出典: articles/grep-oom-search-tool-vetting.md -->
 
@@ -69,95 +64,72 @@ grep.exe は 68GB までメモリを取り、Windows はメモリ不足で止ま
 }
 ```
 
-`block_grep.py` は、全文を載せた文書の 2 節から写して、リポジトリの `scripts/hooks/` に置きます。次は、判定の部分の抜粋です（写して使うものではありません）。
+3. スクリプトに、grep を呼ぶ入力を渡して確かめます。
 
-<!-- 出典: slides/text-search-tool-vetting/research/source-excerpt.md -->
+<!-- 出典: articles/grep-oom-search-tool-vetting.md -->
 
-```python
-REPO = Path(__file__).resolve().parents[2]  # scripts/hooks/ -> repo root
-# ...
-SHELL_SEARCH = re.compile(
-    r"(^|[\s|;&(`$])((e|f|z)?grep|rg|findstr)(\.exe)?(?=\s|$)|Select-String", re.IGNORECASE
-)
-# ...
-def block(msg: str):
-    print(msg, file=sys.stderr)
-    sys.exit(2)
-# ...
-    tool = data.get("tool_name", "")
-    inp = data.get("tool_input") or {}
-    if tool in ("Bash", "PowerShell"):
-        cmd = strip_text(inp.get("command", ""))
-        if SHELL_SEARCH.search(cmd):
-            block(HINT)
-    elif tool == "Grep":
-        target = str(inp.get("path") or "")
-        glob = str(inp.get("glob") or "")
-        if ".jsonl" in target or ".jsonl" in glob or ".claude" in target.replace("\\", "/").split("/"):
-            block(HINT)
-        if target:
-            p = Path(target)
-            if not p.is_absolute():
-                p = Path(data.get("cwd") or REPO) / p
-            try:
-                p.resolve().relative_to(REPO)
-            except ValueError:
-                block(HINT)
+```bash
+echo '{"tool_name":"Bash","tool_input":{"command":"grep -r foo ."}}' | python -X utf8 scripts/hooks/block_grep.py; echo "終了コード: $?"
 ```
 
-抜粋で省いた所に、次の 2 つがあります。
+止まれば、代わりのコマンドを並べた文が出て、終了コードが 2 になります。この文はエージェントにも見えます。
 
-- `HINT`: 代わりのコマンドを並べた文。終了コード 2 で止めるときに標準エラーへ書かれ、エージェントに見える
-- `strip_text`: 引用符の中とヒアドキュメントを外す関数。コミットメッセージに grep という語があるだけでは止めない
+```text
+シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（2026-12-25 のメモリ枯渇事故の再発防止）。
+代わりに:
+（以下、代わりのコマンドが続く）
+終了コード: 2
+```
 
-フックが見ているのは、コマンドの名前と対象です。別の道具で同じ読み方をされると、止まりません。
+4. スクリプトの `HINT`（この文の中身）を、自分のリポジトリのコマンドに書き換えます。
 
-## 会話記録を索引に入れる
+## 会話記録を索引から探す
 
-会話記録から発言の本文だけを取り出し、[sqlite-utils](https://sqlite-utils.datasette.io/) で SQLite の [FTS5](https://www.sqlite.org/fts5.html) に入れます。取り出しのスクリプト `chat_to_ndjson.py` は、全文を載せた文書の 3 節から写します。
+1. [sqlite-utils](https://sqlite-utils.datasette.io/) を入れます。
 
 <!-- 出典: articles/grep-oom-search-tool-vetting.md -->
 
 ```bash
 uv tool install sqlite-utils==4.4
-export PYTHONUTF8=1   # 日本語の Windows では、これが無いと取り込みが止まる
-
-# 検索の前に、毎回流す。会話記録は ~/.claude/projects/<プロジェクト>/ にある
-python chat_to_ndjson.py <会話記録のフォルダ> \
-  | sqlite-utils insert chat.db msgs - --nl --pk uuid --ignore
-# 初回だけ
-sqlite-utils enable-fts chat.db msgs text --fts5 --tokenize trigram --create-triggers
 ```
 
-`chat_to_ndjson.py` の動きは、次のとおりです。
-
-- jsonl を 1 行ずつ読み、5MB を超える行と書きかけの行を飛ばす
-- 発言の本文だけを出し、ツールの呼び出しと結果を入れない
-- メッセージの ID を主キーにして、同じ発言を 2 度入れない
-
-索引の方式の trigram は文字を 3 つずつに切るので、単語の切れ目が無い日本語でも部分一致で探せます。
-
-## 索引から探す
-
-3 文字以上の語は、全文検索で探し、一致した所の前後だけを返させます。
+2. スクリプトのフォルダの `chat_to_ndjson.py` と `chatsearch.sh` を、リポジトリの `scripts/` に置きます。
+3. `chatsearch.sh` の `SRC` を、自分の会話記録のフォルダ（`~/.claude/projects/<プロジェクト>`）に書き換えます。
+4. 探す語を渡して実行します。
 
 <!-- 出典: articles/grep-oom-search-tool-vetting.md -->
 
 ```bash
-sqlite-utils query chat.db "select m.timestamp, m.role,
-    snippet(msgs_fts, 0, '【', '】', ' … ', 24) as snippet
-  from msgs_fts join msgs m on m.rowid = msgs_fts.rowid
-  where msgs_fts match :q order by rank limit 10" -p q '"探す語"' --csv
+bash scripts/chatsearch.sh "フック"
 ```
 
-2 文字以下の語は trigram の索引に当たらないので、`LIKE` で探します。
+一致した所の前後だけが、CSV で返ります。次は、作り物の会話記録で実行した結果です。
 
-<!-- 出典: articles/grep-oom-search-tool-vetting.md -->
+```text
+timestamp,role,session,snippet
+2026-12-26T01:00:00Z,user,a,検索の道具を選び直したい。【フック】の設定を見せて
+2026-12-26T01:00:05Z,assistant,a,【フック】は PreToolUse に登録します。索引は … 
+```
+
+`chatsearch.sh` は、検索のたびに会話記録を取り込み、SQLite の [FTS5](https://www.sqlite.org/fts5.html) の索引に足してから探します。次は、その取り込みの部分です。
+
+<!-- 出典: slides/text-search-tool-vetting/research/scripts/chatsearch.sh -->
 
 ```bash
-sqlite-utils query chat.db "select timestamp, role,
-    substr(text, max(1, instr(text, :w) - 40), 120) as snippet
-  from msgs where text like :q order by timestamp desc limit 10" -p w "語" -p q "%語%" --csv
+python -I -X utf8 scripts/chat_to_ndjson.py "$SRC" | sqlite-utils insert "$DB" msgs - --nl --pk uuid --ignore
+if ! sqlite-utils tables "$DB" | python -I -c "import sys; sys.exit(0 if 'msgs_fts' in sys.stdin.read() else 1)"; then
+  sqlite-utils enable-fts "$DB" msgs text --fts5 --tokenize trigram --create-triggers
+fi
 ```
 
-エージェントには、取り込みと検索をまとめた `chatsearch.sh`（全文を載せた文書の 4 節）を使わせます。`HINT` が、エージェントをこのスクリプトへ案内します。
+- `chat_to_ndjson.py`: 発言の本文だけを取り出す。5MB を超える行と、書きかけの行は飛ばす
+- `--pk uuid --ignore`: メッセージの ID を主キーにして、取り込み済みの発言を重ねて入れない
+- `--tokenize trigram`: 文字を 3 つずつに切って索引する。単語の切れ目が無い日本語でも、部分一致で探せる
+
+## 詰まりやすい所
+
+| 起きること | 原因 | 直し方 |
+| --- | --- | --- |
+| `Error: no such table: msgs` で止まる | `SRC` が、会話記録の無いフォルダを指している | `SRC` を直す |
+| 2 文字以下の語が、全文検索に当たらない | trigram は、3 文字に満たない語を索引しない | `chatsearch.sh` は、2 文字以下の語を `LIKE` で探す |
+| コマンドの出力やエラーの文が見つからない | ツールの呼び出しと結果は、索引に入れていない | 発言の本文にある語で探す |

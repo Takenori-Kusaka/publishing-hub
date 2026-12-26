@@ -286,3 +286,20 @@ models:
 | 質問 2 | 0件 | 無関係な文書が上位 | 目当ての文書が2位。ただし1位は無関係：△ |
 | 質問 3 | 0件 | 関連する分野の文書 | 関連する文書が1位：○ |
 
+
+## 9. フックの登録（.claude/settings.json の hooks のうち、block_grep.py の分）
+
+リポジトリの場所は `<リポジトリ>` に置き換えています。同じファイルにある、ほかの道具のフックは写していません。
+
+````json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Grep",
+        "hooks": [{ "type": "command", "command": "python -X utf8 <リポジトリ>/scripts/hooks/block_grep.py" }]
+      }
+    ]
+  }
+}
+````
