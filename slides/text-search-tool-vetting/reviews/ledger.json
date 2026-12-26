@@ -554,7 +554,7 @@
     {
       "kind": "factcheck",
       "file": "reviews/fc/checker-3.md",
-      "reviewedSha256": "4f81dda7859a5439f995d5fbe26e0683f22b8626cfd831b80d554a76391c742c",
+      "reviewedSha256": "a0aedc90fee52772085f2a7a8091e489320d2738a134f302a6dd5914e6966d6d",
       "findings": [
         {
           "id": "302",
