@@ -2,7 +2,7 @@
   "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "text-search-tool-vetting",
   "title": "grep と索引を使い分ける",
-  "status": "draft",
+  "status": "ready",
   "slides": 16,
   "parts": [
     {
@@ -53,8 +53,8 @@
   },
   "export": {
     "at": "2026-12-26",
-    "sourceSha256": "eccd1f9f1444d8306178bcd15784e9a4b963d51ece5abedca11f4a53552c6b99",
-    "slides": 29,
-    "pdfSha256": "d82d3477fb1ee43c9d61e2f2d2a225c4157c5b9148f9a318426cf62870934354"
+    "sourceSha256": "4f81dda7859a5439f995d5fbe26e0683f22b8626cfd831b80d554a76391c742c",
+    "slides": 16,
+    "pdfSha256": "ac31facc7b63bbf7c79d9d7b463554f6b0fbb8c98f4c4105ff38e7d26fe6349a"
   }
 }
