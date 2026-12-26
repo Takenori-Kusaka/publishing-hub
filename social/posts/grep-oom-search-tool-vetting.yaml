@@ -30,7 +30,7 @@ linkedin:
   article:
     url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
     title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
-    description: grep を止めるフックの設定と、会話記録を SQLite の索引から探す手順です。
+    description: フックの設定と、会話記録を SQLite の索引から探す手順です。
   hashtags:
     - ClaudeCode
     - AIエージェント
@@ -46,4 +46,4 @@ bluesky:
       external:
         url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
         title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
-        description: grep を止めるフックの設定と、会話記録を SQLite の索引から探す手順です。
+        description: フックの設定と、会話記録を SQLite の索引から探す手順です。

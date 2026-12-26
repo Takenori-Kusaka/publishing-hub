@@ -63,3 +63,13 @@ $ echo '{"tool_name":"Bash","tool_input":{"command":"grep -r foo ."}}' | python 
 （中略。全部で 8 行）
 終了コード: 2
 ```
+
+## qmd の配布物の署名の確認
+
+qmd 2.9.0 を入れたフォルダの中で `npm audit signatures` を実行した結果は、次のとおりである。
+
+```text
+157 packages have verified registry signatures
+
+35 packages have verified attestations
+```
