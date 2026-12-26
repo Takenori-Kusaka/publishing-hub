@@ -81,3 +81,7 @@ postinstall がファイルを 1 つ書くだけの、自作のパッケージ�
   tree-sitter-rust@0.24.0 (install: node-gyp rebuild)
   tree-sitter-typescript@0.23.2 (install: node-gyp rebuild)
 ```
+
+### 止めた install script を、1 つだけ実行する
+
+自作のパッケージ 2 つ（`dep-a` と `dep-b`。どちらも postinstall がファイルを 1 つ書く）を `--ignore-scripts` で入れ、`npm rebuild dep-a` を実行した。`dep-a` の postinstall だけが実行された。グローバルに入れた道具の依存でも、`npm rebuild -g dep-a` で同じ結果になった。qmd の依存では試していない（止めたままで動いたため）。
