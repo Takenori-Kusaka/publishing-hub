@@ -1,0 +1,17 @@
+{
+  "//": "公開した記事(articles/*.md の published: true)を、Qiita・note・LinkedIn・Bluesky にも漏れなく出すための規則。scripts/lint/check-channels.mjs が CH1〜CH4 を検査する。",
+  "//principle": "全部の媒体に出すのが既定(2026-12-26 のオーナーの決定)。記事だけを公開して、派生物を忘れる漏れがあったため。出さないときは exempt に理由を書く。後で出すなら pending に書く(警告が残り続ける)。",
+  "min_reason_chars": 10,
+  "exempt": {
+    "articles/srb-appendix-bibliography.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "本の付録(書誌の一覧)。単独の読み物ではないので、本の章から案内する" },
+    "articles/srb-appendix-bibliography-2.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "本の付録(書誌の一覧の後半)。単独の読み物ではないので、本の章から案内する" },
+    "articles/srb-appendix-engineer-role.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "本の付録。単独の読み物ではないので、本の章から案内する" },
+    "articles/srb-appendix-glossary.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "本の付録(用語集)。単独の読み物ではないので、本の章から案内する" },
+    "articles/d2-tala-diagrams-standard.md": { "channels": ["note", "linkedin", "bluesky"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" },
+    "articles/family-link-chrome-pwa-installability.md": { "channels": ["qiita", "note"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" },
+    "articles/what-is-enterprise-harness.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" }
+  },
+  "pending": {
+    "articles/grep-oom-search-tool-vetting.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "2026-12-26 に記事だけを公開した。派生物は未作成で、これから出す" }
+  }
+}
