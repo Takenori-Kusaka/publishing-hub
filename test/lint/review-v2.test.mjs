@@ -130,3 +130,8 @@ test('方針: 2 の検査が始まる日と、値がある', () => {
   assert.strictEqual(v2.brief.supports_max, 3);
   assert.deepStrictEqual([...v2.editorial_read.allowed_inputs_exact].sort(), ['prose_standard', 'subject_body_only']);
 });
+
+test('pack: SNS の原稿(YAML)から、正本のパスを取り出せる', async () => {
+  const { canonicalOf } = await import('../../scripts/review/pack.mjs');
+  assert.strictEqual(canonicalOf('social/posts/pit-in-process-overview.yaml'), 'articles/pit-in-process-overview.md');
+});

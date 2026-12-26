@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { readText, splitFrontmatter } from '../lint/lib.mjs';
+import { readText, readYaml, splitFrontmatter } from '../lint/lib.mjs';
 import { hashOf } from '../lint/check-review.mjs';
 import { previousVersion } from '../lint/git-baseline.mjs';
 
