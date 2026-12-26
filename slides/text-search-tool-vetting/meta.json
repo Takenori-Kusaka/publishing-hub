@@ -3,7 +3,7 @@
   "topic": "text-search-tool-vetting",
   "title": "grep と索引を使い分ける",
   "status": "draft",
-  "slides": 15,
+  "slides": 16,
   "parts": [
     {
       "file": "deck/p01.mjs",
@@ -18,11 +18,11 @@
     {
       "file": "deck/p03.mjs",
       "section": "Part 3 探す",
-      "slides": 7
+      "slides": 8
     }
   ],
   "source": {
-    "sha256": "39bc217547b32837857644adc5084c03eae4f39f265eb38e68381508ef1d4f43",
+    "sha256": "4f81dda7859a5439f995d5fbe26e0683f22b8626cfd831b80d554a76391c742c",
     "files": [
       "deck.json",
       "deck/p01.mjs",
@@ -35,13 +35,14 @@
     "name": "記事「AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める」",
     "repository": "Takenori-Kusaka/publishing-hub",
     "path": "articles/grep-oom-search-tool-vetting.md",
-    "commit": "0e91fab8a7f4e4d1c9b222dfd113416ea62198a7",
-    "version": "2026-12-26 の原稿",
-    "confirmedAt": "2026-12-26"
+    "commit": "b06b82d867b8804cbf6be5838227ed147462ab85",
+    "version": "2026-12-27 の版",
+    "confirmedAt": "2026-12-27",
+    "url": "https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting"
   },
   "license": {
     "canon": "同じ筆者の記事",
-    "attribution": "日下 武紀「AI エージェントの検索は grep のままでよいか」",
+    "attribution": "日下 武紀「AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める」",
     "changes": "記事を要約し、図と表に組み直した"
   },
   "docswell": {

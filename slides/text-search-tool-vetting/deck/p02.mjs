@@ -9,11 +9,11 @@ export default (L) => {
   {
     const s = L.content('フックは、スクリプトを置き、設定に登録する', {
       lead: '.claude/settings.json に、PreToolUse のフックとして書く',
-      notes: 'フックの入れ方の前半です。1 つ目に、スクリプト block_grep.py を、リポジトリの scripts/hooks/ に置きます。スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。2 つ目に、リポジトリの .claude/settings.json に、下の設定を足します。PreToolUse は、ツールを呼ぶ前に走るフックです。対象のツールは、Bash、PowerShell、Grep です。リポジトリと書いた所は、自分のリポジトリの場所に置き換えます。',
+      notes: 'フックの入れ方の前半です。1 つ目に、スクリプト block_grep.py を、リポジトリの scripts/hooks/ に置きます。スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。2 つ目に、リポジトリの .claude/settings.json に、下の設定を足します。フックは、Claude Code がツールを呼ぶ前にスクリプトを走らせる仕組みです。対象のツールは、Bash、PowerShell、Grep です。リポジトリと書いた所は、自分のリポジトリの場所に置き換えます。',
       refs: { art: '「grep をフックで止める」の手順 1〜2' },
     });
     L.flow(s, [
-      { t: '1 置く', d: 'block_grep.py を、リポジトリの\nscripts/hooks/ に' },
+      { t: '1 置く', d: 'block_grep.py(記事が案内するフォルダにある)\nを、リポジトリの scripts/hooks/ に置く' },
       { t: '2 登録する', d: 'リポジトリの .claude/settings.json に、\n下の設定を足す' },
     ], { x: X, y: 2.05, w: W, h: 1.25, tSize: 17, dSize: 13 });
     L.code(s, '{\n  "hooks": {\n    "PreToolUse": [\n      {\n        "matcher": "Bash|PowerShell|Grep",\n        "hooks": [{ "type": "command", "command": "python -X utf8 <リポジトリ>/scripts/hooks/block_grep.py" }]\n      }\n    ]\n  }\n}', { x: X, y: 3.55, w: W, h: 2.6, fontSize: 13 });
@@ -21,17 +21,17 @@ export default (L) => {
 
   // 2. 確かめて書き換える(型: 手順とコード)
   {
-    const s = L.content('入れたら、止まることを確かめ、返す文を書き換える', {
+    const s = L.content('スクリプトが止めることを確かめ、返す文を書き換える', {
       lead: '止まれば、代わりのコマンドの文が出て、終了コードが 2 になる',
-      notes: 'フックの入れ方の後半です。3 つ目に、スクリプトに grep コマンドを呼ぶ入力を渡して、確かめます。止まれば、代わりのコマンドを並べた文が出て、終了コードが 2 になります。この文はエージェントにも見えるので、エージェントは次の手を選べます。4 つ目に、その文を、自分のリポジトリのコマンドと理由に書き換えます。スクリプトの中の HINT という変数です。筆者が確かめたのは、スクリプトに、Claude Code が渡すのと同じ形の入力を渡した範囲です。',
+      notes: 'フックの入れ方の後半です。3 つ目に、スクリプトに grep コマンドを呼ぶ入力を渡して、確かめます。止まれば、代わりのコマンドを並べた文が出て、終了コードが 2 になります。この文はエージェントにも見えるので、エージェントは次の手を選べます。4 つ目に、その文を、自分のリポジトリのコマンドと理由に書き換えます。スクリプトの中の HINT という変数です。筆者が確かめたのは、スクリプトに、Claude Code が渡すのと同じ形の入力を渡した範囲です。Claude Code のセッションの中で止まる所は、通していません。',
       refs: { art: '「grep をフックで止める」の手順 3〜4、冒頭の 2 つ目の段落' },
     });
     L.flow(s, [
       { t: '3 確かめる', d: 'スクリプトに、grep コマンドを呼ぶ\n入力を渡す' },
-      { t: '4 書き換える', d: '返す文(スクリプトの HINT)を、\n自分のコマンドと理由に' },
+      { t: '4 書き換える', d: '返す文(スクリプトの変数 HINT)を、\n自分のコマンドと理由に替える' },
     ], { x: X, y: 2.05, w: W, h: 1.25, tSize: 17, dSize: 13 });
-    L.code(s, 'echo \'{"tool_name":"Bash","tool_input":{"command":"grep -r foo ."}}\' | python -X utf8 scripts/hooks/block_grep.py; echo "終了コード: $?"\n\nシェルの grep 系と、会話記録・リポジトリ外への Grep は止めています(以下略)\n終了コード: 2', { x: X, y: 3.55, w: W, h: 1.6, fontSize: 11 });
-    L.note(s, 'warn', 'スクリプトに、Claude Code が渡すのと同じ形の入力を渡して確かめた', { x: X, y: 5.4, w: W, h: 0.75, size: 14, label: '確かめた範囲' });
+    L.code(s, '# Git Bash で\necho \'{"tool_name":"Bash","tool_input":{"command":"grep -r foo ."}}\' | python -X utf8 scripts/hooks/block_grep.py; echo "終了コード: $?"\n\nシェルの grep 系と、会話記録・リポジトリ外への Grep は止めています(以下略)\n終了コード: 2', { x: X, y: 3.55, w: W, h: 1.6, fontSize: 11 });
+    L.note(s, 'warn', 'スクリプトに、Claude Code が渡すのと同じ形の入力を渡して確かめた。\nClaude Code のセッションの中で止まる所は、通していない', { x: X, y: 5.3, w: W, h: 0.95, size: 14, label: '確かめた範囲' });
   }
 
   // 3. 止めるもの・通すもの(型: 表)
@@ -54,7 +54,7 @@ export default (L) => {
   // 4. 止めない形(型: 分岐の図)
   {
     const s = L.content('フックには、止めない形がある', {
-      lead: '引用符の中、パス付き、別名、別の道具は通る。ルールにも、代わりの手順と理由を書く',
+      lead: '引用符の中、パスを付けた呼び出し、別名、別の道具は通る',
       notes: 'フックの限界です。スクリプトは、引用符の中を見ません。コミットメッセージに grep という語があるだけで止めないためです。そのかわり、引用符やヒアドキュメントの中に書いた grep コマンドは、止まりません。パスを付けて呼んだ grep コマンドも、止まりません。PowerShell の Select-String の別名である sls も、名前の一覧に無いので、止まりません。awk や sed のような別の道具で、同じ読み方をされた場合も、止まりません。フックは止めるだけなので、代わりの手順と理由は、ルールに書きます。',
       refs: { art: '「grep をフックで止める」の表の後の段落、手順を通した記録' },
     });
