@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# 会話記録の全文検索（sqlite-utils 4.4 + FTS5 trigram）。検索の前に差分を取り込む。
+#   scripts/chatsearch.sh "検索語" [件数]
+# 3文字以上は全文検索、2文字以下は LIKE。索引は .cache/chat.db（gitignore、消しても作り直せる）。
+set -euo pipefail
+cd "$(dirname "$0")/.."
+DB=.cache/chat.db
+SRC="$HOME/.claude/projects/<project>"
+export PYTHONUTF8=1
+mkdir -p .cache
+python -I -X utf8 scripts/chat_to_ndjson.py "$SRC" | sqlite-utils insert "$DB" msgs - --nl --pk uuid --ignore
+if ! sqlite-utils tables "$DB" | python -I -c "import sys; sys.exit(0 if 'msgs_fts' in sys.stdin.read() else 1)"; then
+  sqlite-utils enable-fts "$DB" msgs text --fts5 --tokenize trigram --create-triggers
+fi
+Q="$1"; N="${2:-10}"
+if [ "${#Q}" -ge 3 ]; then
+  # FTS5 phrase search; return only a short snippet per message
+  sqlite-utils query "$DB" "select m.timestamp, m.role, substr(m.session,1,8) as session,
+      replace(snippet(msgs_fts, 0, '【', '】', ' … ', 24), char(10), ' ') as snippet
+    from msgs_fts join msgs m on m.rowid = msgs_fts.rowid
+    where msgs_fts match :q order by rank limit :n" -p q "\"${Q//\"/\"\"}\"" -p n "$N" --csv
+else
+  sqlite-utils query "$DB" "select timestamp, role, substr(session,1,8) as session,
+      replace(substr(text, max(1, instr(text, :w) - 40), 120), char(10), ' ') as snippet
+    from msgs where text like :q order by timestamp desc limit :n" -p w "$Q" -p q "%$Q%" -p n "$N" --csv
+fi

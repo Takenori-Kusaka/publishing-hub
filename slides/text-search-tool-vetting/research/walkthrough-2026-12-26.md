@@ -1,0 +1,50 @@
+# 手順を通した記録（2026-12-26）
+
+記事の手順を、空のフォルダと作り物の会話記録で通した記録である。使ったスクリプトは [scripts/](scripts/) の 3 本で、[出どころの抜粋](source-excerpt.md)の 2〜4 節と同じ中身である。環境は Windows 11、Git Bash、Python 3、sqlite-utils 4.4。
+
+確かめていないことが 1 つある。Claude Code を起動して、フックが実際に呼ばれる所は通していない。フックのスクリプトに、Claude Code が渡すのと同じ形の JSON を標準入力で渡して確かめた。
+
+## フックのスクリプト
+
+`scripts/hooks/block_grep.py` に、ツールの呼び出しを表す JSON を渡した結果は、次のとおりである。
+
+| 渡した呼び出し | 終了コード | 標準エラー |
+| --- | --- | --- |
+| Bash で `grep -r foo .` | 2 | 代わりのコマンドの文（8 行） |
+| Bash で `git log --oneline \| grep fix` | 2 | 同じ文 |
+| Bash で `git commit -m "stop grep on logs"` | 0 | なし |
+| Bash で `ls -la` | 0 | なし |
+| Grep ツールで、リポジトリの中の `scripts` | 0 | なし |
+| Grep ツールで、対象の指定なし | 0 | なし |
+| Grep ツールで、`logs/a.jsonl` | 2 | 同じ文 |
+| Grep ツールで、リポジトリの外（`..`） | 2 | 同じ文 |
+
+止めたときの標準エラーの先頭 3 行は、次のとおりである。
+
+```text
+シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（2026-12-25 のメモリ枯渇事故の再発防止）。
+代わりに:
+  Grep ツール（path をリポジトリ内に。出力は files_with_matches か count に絞る）  # 語が分かっているとき
+```
+
+## 会話記録の検索
+
+作り物の会話記録は 1 ファイルで、発言が 3 つ、ツールの結果だけの行が 1 つ、改行で終わらない書きかけの行が 1 つある。`scripts/chatsearch.sh` の `SRC` を、このファイルのあるフォルダに書き換えて実行した。
+
+```text
+$ bash scripts/chatsearch.sh "フック"
+timestamp,role,session,snippet
+2026-12-26T01:00:00Z,user,a,検索の道具を選び直したい。【フック】の設定を見せて
+2026-12-26T01:00:05Z,assistant,a,【フック】は PreToolUse に登録します。索引は … 
+
+$ bash scripts/chatsearch.sh "索引"
+timestamp,role,session,snippet
+2026-12-26T01:02:00Z,user,a,索引の版は 4.4 でよいか
+2026-12-26T01:00:05Z,assistant,a,フックは PreToolUse に登録します。索引は SQLite の全文検索です。
+```
+
+- 索引に入った発言は 3 つで、ツールの結果だけの行と、書きかけの行は入らなかった
+- 2 回続けて実行しても、発言の数は 3 つのままだった
+- 2 文字の語（索引）は、`LIKE` の側で返った
+- 記事に載せた、手で打つコマンド（取り込み、`enable-fts`、全文検索、`LIKE`）でも、同じ発言が返った
+- `SRC` が会話記録の無いフォルダを指していると、`Error: no such table: msgs` で止まった
