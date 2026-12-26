@@ -10,7 +10,7 @@ export default (L) => {
     kicker: 'AI AGENT SEARCH',
     lines: [
       'AI コーディングエージェントを毎日動かしている開発者に向けた資料',
-      L.fill('{canon.name}({canon.version})にもとづく。事実は 2026-12-25 と 2026-12-26 に 1 台の PC で行った作業の記録'),
+      L.fill('{canon.name}({canon.confirmedAt} 時点の原稿)にもとづく。事実は 2026-12-25 と 2026-12-26 に 1 台の PC で行った作業の記録'),
     ],
   });
 

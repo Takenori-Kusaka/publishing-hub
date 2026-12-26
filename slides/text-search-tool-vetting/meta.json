@@ -42,7 +42,7 @@
     }
   ],
   "source": {
-    "sha256": "446a99647b3abdb255d8d8bfd77a193b62179ffda84bbb9563d41ccba8f232bd",
+    "sha256": "eccd1f9f1444d8306178bcd15784e9a4b963d51ece5abedca11f4a53552c6b99",
     "files": [
       "deck.json",
       "deck/p01.mjs",
@@ -60,7 +60,7 @@
     "repository": "Takenori-Kusaka/publishing-hub",
     "path": "articles/grep-oom-search-tool-vetting.md",
     "commit": "58fc8c0f7ca2ecd66ff469573f39ded646907f90",
-    "version": "下書き",
+    "version": "2026-12-26 の原稿",
     "confirmedAt": "2026-12-26"
   },
   "license": {
@@ -69,15 +69,15 @@
     "changes": "記事を要約し、図と表に組み直した"
   },
   "docswell": {
-    "url": null,
-    "id": null,
+    "url": "https://www.docswell.com/s/takenori_kusaka/ZL3WPP-text-search-tool-vetting",
+    "id": "ZL3WPP",
     "publishedAt": null,
     "replacedAt": null
   },
   "export": {
-    "at": "2026-12-25",
-    "sourceSha256": "446a99647b3abdb255d8d8bfd77a193b62179ffda84bbb9563d41ccba8f232bd",
+    "at": "2026-12-26",
+    "sourceSha256": "eccd1f9f1444d8306178bcd15784e9a4b963d51ece5abedca11f4a53552c6b99",
     "slides": 29,
-    "pdfSha256": "294a2b6fc75dcf3605f025d556692b9fcb4932f64ef7f31483fe12f867f5c396"
+    "pdfSha256": "d82d3477fb1ee43c9d61e2f2d2a225c4157c5b9148f9a318426cf62870934354"
   }
 }

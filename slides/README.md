@@ -34,7 +34,7 @@ slides/<題材>/
 | [pit-in-process](pit-in-process/) | Process Compass の標準本文(本文 8 章と附属書 9 編) | 旧版(171 枚)。伝わらなかったので作り直した(docs/slides.md 13 章)。Docswell の URL は 3 版へ移した |
 | [pit-in-process-v2](pit-in-process-v2/) | 同上。開発リーダーが品質保証部へ持ち込む提案資料 | 作り直し(253 枚、draft) |
 | [pit-in-process-v3](pit-in-process-v3/) | 同上。品質保証部へ持ち込む提案資料(読み手の側から書き直した 3 版) | 3 版(194 枚、公開済み) |
-| [text-search-tool-vetting](text-search-tool-vetting/) | 記事「AI エージェントの検索は grep のままでよいか」(`articles/grep-oom-search-tool-vetting.md`) | 29 枚、書き出し済み。Docswell への公開は未了 |
+| [text-search-tool-vetting](text-search-tool-vetting/) | 記事「AI エージェントの検索は grep のままでよいか」(`articles/grep-oom-search-tool-vetting.md`) | 29 枚、書き出し済み。Docswell にはアップロード済みで、非公開。記事を公開した後に公開する |
 
 ## コマンド
 
