@@ -1,3 +1,4 @@
+type: "手順"
 reader: "Claude Code に会話記録を grep させて、メモリを使い切った、または使い切りそうな開発者"
 after_reading: "会話記録への grep をフックで止められる。会話記録を SQLite の全文検索の索引に入れて、そこから探させられる"
 claim: "会話記録への grep は、フックで止めて、SQLite の全文検索の索引から探させる。"
