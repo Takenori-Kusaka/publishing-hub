@@ -7,7 +7,7 @@
 ## 読むもの(これ以外は開かない)
 
 - 原稿の本文だけを収めた 1 ファイル: `{{cold_input}}`
-- 読みやすさの基準: `docs/prose-standard.md`
+- 書き方の基準: `.claude/skills/article-write/references/prose-standard.md`
 
 リポジトリのほかのファイル、正本、前の版、査読の記録、リンク先、ウェブは見ません。書き手の事情を知ると、要らない文を「事情があって書いた文」として読んでしまいます。
 

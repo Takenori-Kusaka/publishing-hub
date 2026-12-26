@@ -1,0 +1,10 @@
+{
+  "//": "文章の検査(P1〜H3、D1、型ごとの S1〜S4・E1)の対象。scripts/lint/check-prose.mjs が、スキル article-write の scripts/check_prose.mjs を呼ぶ。決まりと出典は .claude/skills/article-write/references/prose-standard.md。",
+  "//scope": "対象は、査読の記録が review-record/2 の原稿(出典のある基準で書いた原稿)。それより前の原稿は、書き直すときに対象になる。対象の原稿は、types に文書の型を書く。型が無いと PR1 で止まる。",
+  "types": {
+    "articles/grep-oom-search-tool-vetting.md": "手順",
+    "social/posts/grep-oom-search-tool-vetting.yaml": "告知"
+  },
+  "type_values": ["手順", "解説", "リファレンス", "チュートリアル", "告知"],
+  "//告知": "SNS の投稿など、記事へ案内する短い文。型ごとの決まりは無く、型を問わない決まりだけを見る。"
+}
