@@ -1,7 +1,7 @@
 {
   "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "text-search-tool-vetting",
-  "title": "grep と索引を使い分け、会話記録への grep を止める",
+  "title": "grep と索引を使い分ける",
   "status": "draft",
   "slides": 15,
   "parts": [
@@ -22,7 +22,7 @@
     }
   ],
   "source": {
-    "sha256": "c10a92c291b9d537a9e0758394497413e243266191db957d4e3addda41eb7c91",
+    "sha256": "39bc217547b32837857644adc5084c03eae4f39f265eb38e68381508ef1d4f43",
     "files": [
       "deck.json",
       "deck/p01.mjs",
@@ -35,7 +35,7 @@
     "name": "記事「AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める」",
     "repository": "Takenori-Kusaka/publishing-hub",
     "path": "articles/grep-oom-search-tool-vetting.md",
-    "commit": "80c34471680b4ed5f2f385f64727cbc94eb4c37f",
+    "commit": "0e91fab8a7f4e4d1c9b222dfd113416ea62198a7",
     "version": "2026-12-26 の原稿",
     "confirmedAt": "2026-12-26"
   },

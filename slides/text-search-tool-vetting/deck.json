@@ -1,9 +1,9 @@
 {
   "//": "題材ごとの設定。書式は .claude/skills/slide-deck/references/setup.md 4 節。枚数やハッシュは meta.json(meta.mjs が書く)",
-  "title": "grep と索引を使い分け、会話記録への grep を止める",
+  "title": "grep と索引を使い分ける",
   "subtitle": [
     "Claude Code の検索を、Grep ツール、qmd、SQLite の索引に分け、",
-    "シェルの grep コマンドをフックで止める手順"
+    "会話記録への grep をフックで止める手順"
   ],
   "subject": "AI コーディングエージェントを毎日動かしている開発者が、エージェントの検索を grep と索引に分け、会話記録への grep をフックで止めるための手順。元は同じ筆者の記事",
   "author": {
