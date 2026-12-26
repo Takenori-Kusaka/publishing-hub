@@ -149,10 +149,10 @@ qmd の行は、qmd を入れてから足します。
 
 費用は、約 2.6GB のモデルのファイルと、検索の時間です。262 文書のコレクションで、GPU（RTX 4060、Vulkan）を使った検索は 19.5 秒でした（1 回の測定）。
 
-1. 版を固定して入れ、配布物の署名を確かめます。
+1. 版を固定し、install script を止めて入れ、配布物の署名を確かめます。npm 11 は、確認していない install script も、警告を出すだけで実行します。止めて入れても、`qmd search`、`qmd embed`、`qmd query` は動きました。
 
 ```bash
-npm install -g @tobilu/qmd@2.9.0
+npm install -g --ignore-scripts @tobilu/qmd@2.9.0
 cd "$(npm root -g)/@tobilu/qmd" && npm audit signatures   # 入れたフォルダの中で確かめる
 ```
 

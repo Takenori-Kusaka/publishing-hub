@@ -67,14 +67,14 @@ export default (L) => {
   // 5. qmd を入れる(型: 手順とコード)
   {
     const s = L.content('qmd は、版を固定して入れ、署名を確かめる', {
-      lead: '署名が確かめられると、確かめたパッケージの数が出る',
-      notes: 'qmd の入れ方の 1 つ目です。qmd は、文書を PC の中だけで検索する CLI で、npm で入れます。入れ方は 5 つの手順で、この枚はその 1 つ目です。版を固定して入れ、配布物の署名を確かめます。確かめるコマンドは、入れたフォルダの中で実行します。署名が確かめられると、確かめたパッケージの数が出ます。下の数は、qmd 2.9.0 を入れたときのものです。',
+      lead: 'npm 11 は install script を実行するので、止めて入れる',
+      notes: 'qmd の入れ方の 1 つ目です。qmd は、文書を PC の中だけで検索する CLI で、npm で入れます。入れ方は 5 つの手順で、この枚はその 1 つ目です。版を固定し、install script を止めて入れ、配布物の署名を確かめます。npm 11 は、確認していない install script も、警告を出すだけで実行します。止めて入れても、検索は動きました。署名を確かめるコマンドは、入れたフォルダの中で実行します。署名が確かめられると、確かめたパッケージの数が出ます。下の数は、qmd 2.9.0 を入れたときのものです。',
       refs: { art: '「qmd で文書の索引を作る」の手順 1' },
     });
     L.flow(s, [
-      { t: '1 入れる', d: '版を固定して入れ、入れたフォルダの中で、\n署名を確かめる' },
+      { t: '1 入れる', d: '版を固定し、install script を止めて入れ、\n入れたフォルダの中で署名を確かめる' },
     ], { x: X, y: 2.05, w: W, h: 1.25, tSize: 17, dSize: 13 });
-    L.code(s, '# Git Bash で\nnpm install -g @tobilu/qmd@2.9.0\ncd "$(npm root -g)/@tobilu/qmd" && npm audit signatures\n\n157 packages have verified registry signatures\n35 packages have verified attestations', { x: X, y: 3.55, w: W, h: 1.9, fontSize: 13 });
+    L.code(s, '# Git Bash で\nnpm install -g --ignore-scripts @tobilu/qmd@2.9.0\ncd "$(npm root -g)/@tobilu/qmd" && npm audit signatures\n\n157 packages have verified registry signatures\n35 packages have verified attestations', { x: X, y: 3.55, w: W, h: 1.9, fontSize: 13 });
   }
 
   // 6. 設定を書く(型: コード)
