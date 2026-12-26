@@ -550,7 +550,26 @@
           "reason": "1 回目の指摘の確認の行。直っている"
         }
       ]
+    },
+    {
+      "kind": "factcheck",
+      "file": "reviews/fc/checker-3.md",
+      "reviewedSha256": "4f81dda7859a5439f995d5fbe26e0683f22b8626cfd831b80d554a76391c742c",
+      "findings": [
+        {
+          "id": "302",
+          "summary": "S13(p03-5)qmd は、版を固定して入れ、署名を確かめる / 発表者ノート / 「止めて入れても、検索は動きました。」 / 記事:152「止めて入れても",
+          "decision": "fix",
+          "reason": "ノートに、記事と同じ範囲を書いた"
+        },
+        {
+          "id": "301",
+          "summary": "(記事)「qmd で文書の索引を作る」の手順 1 / 動いたという文 / 記事:152「止めて入れても、`qmd search`、`qmd embed`、`qm",
+          "decision": "fix",
+          "reason": "足りなかった試験(CPU だけ、Python のファイル)を行い、動いたことを記録に足した。記事には、試した範囲(Windows 11、文書 1〜2 つ)を書いた"
+        }
+      ]
     }
   ],
-  "fixedInSha256": "4f81dda7859a5439f995d5fbe26e0683f22b8626cfd831b80d554a76391c742c"
+  "fixedInSha256": "163cc245a90d6c52e01286b0199997783e59027a4590e092891329d4444dee83"
 }
