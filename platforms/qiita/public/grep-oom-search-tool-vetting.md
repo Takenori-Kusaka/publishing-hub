@@ -19,14 +19,14 @@ ignorePublish: false
 
 Claude Code の会話記録（jsonl）に grep をかけて PC のメモリを使い切った人と、使い切りそうな人に向けた手順です。会話記録への grep はフックで止め、探すときは SQLite の全文検索（FTS5）の索引を引かせます。
 
-- リポジトリの中の検索も含めた使い分け（Zenn）: [Zenn の記事](https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting)
-- フックと取り込みのスクリプトの全文: [出どころの抜粋](https://github.com/Takenori-Kusaka/publishing-hub/blob/main/slides/text-search-tool-vetting/research/source-excerpt.md)
+- リポジトリの中の検索も含めた使い分け: [Zenn の記事](https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting)
+- スクリプトの全文: [出どころの抜粋](https://github.com/Takenori-Kusaka/publishing-hub/blob/main/slides/text-search-tool-vetting/research/source-excerpt.md)
 
-確かめた環境は、2026 年 12 月の Windows 11 と Git Bash です。macOS と Linux では試していません。
+確かめた環境は、2026 年 12 月の Windows 11 と Git Bash です。macOS と Linux では試していません。コードの 1 行目のコメントは出典の印なので、写すときは消します。
 
 ## 起きること
 
-会話記録は、メッセージ 1 つが 1 行の jsonl です。ツールの出力が長いと、その 1 行が数 MB になります。手元のいちばん大きいファイルは 96MB で、3MB を超える行がありました。
+会話記録は、メッセージ 1 つが 1 行の jsonl です。ツールの出力が長いと、その 1 行が数 MB になることがあります。手元のいちばん大きいファイルは 96MB で、3MB を超える行がありました。
 
 そこへ、エージェントが次の grep を流しました。
 
@@ -48,15 +48,15 @@ grep.exe は 68GB までメモリを取り、Windows はメモリ不足で止ま
 | 呼ばれたツール | 対象 | フックの動き |
 | --- | --- | --- |
 | Bash、PowerShell | `grep`、`egrep`、`fgrep`、`zgrep`、`rg`、`findstr`、`Select-String` を含むコマンド | 止める |
-| Grep ツール | jsonl と、`.claude` のフォルダ | 止める |
+| Grep ツール | jsonl と、`.claude` のフォルダ（リポジトリの中でも） | 止める |
 | Grep ツール | リポジトリの外 | 止める |
 | Grep ツール | リポジトリの中 | 通す |
 
-シェルの側は、grep の仲間をまとめて止めます。フックがシェルのコマンドから対象のファイルを読み取らず、コマンドの名前で判定するためです。`git log | grep` のようなパイプも通りません。語で探す手は、対象を引数で受け取る Grep ツールに残します。
+シェルの側を名前でまとめて止めるのは、フックがシェルのコマンドから対象のファイルを読み取らないためです。`git log | grep` のようなパイプも通りません。リポジトリの外への Grep ツールも止めます。会話記録へ届く経路になるためです。リポジトリの中を語で探す手は、Claude Code が持つ検索のツール（Grep ツール）に残します。
 
 ## フックを登録する
 
-リポジトリの `.claude/settings.json` に登録します。先頭のコメント行は出典の印なので、写すときは消します。
+リポジトリの `.claude/settings.json` に登録します。`<リポジトリ>` は、リポジトリの場所に置き換えます。
 
 ```jsonc
 // articles/grep-oom-search-tool-vetting.md
@@ -72,7 +72,7 @@ grep.exe は 68GB までメモリを取り、Windows はメモリ不足で止ま
 }
 ```
 
-スクリプトの判定の部分です。`HINT` は、代わりに使うコマンドを並べた文です。
+`block_grep.py` の全文は出典の 2 節にあります。次は判定の部分で、省いた所に `HINT`（代わりのコマンドを並べた文）と `strip_text` があります。
 
 ```python
 # 出典: https://github.com/Takenori-Kusaka/publishing-hub/blob/b471aee69eaff8e2250bf8d7699af53eb4f4dd61/slides/text-search-tool-vetting/research/source-excerpt.md
@@ -107,13 +107,12 @@ def block(msg: str):
                 block(HINT)
 ```
 
-- 終了コード 2 が「止める」の合図です。標準エラーに書いた文はエージェントに見えるので、エージェントは代わりのコマンドに進めます
-- `strip_text` は、コマンドの中の引用符で囲んだ部分とヒアドキュメントを外します。コミットメッセージに grep という語があるだけでは止まりません
-- `REPO` は、スクリプトの置き場所の 2 つ上のフォルダです。置き場所を変えるときは、ここを合わせます
+- 終了コード 2 で止まります。標準エラーの `HINT` はエージェントに見えるので、代わりのコマンドに進めます
+- `strip_text` が引用符の中とヒアドキュメントを外すので、コミットメッセージに grep という語があるだけでは止まりません
 
 ## 会話記録を索引に入れて探す
 
-会話記録から発言の本文だけを取り出し、SQLite の [FTS5](https://www.sqlite.org/fts5.html) に入れます。道具は [sqlite-utils](https://sqlite-utils.datasette.io/) です。
+会話記録から発言の本文だけを取り出し、SQLite の [FTS5](https://www.sqlite.org/fts5.html) に入れます。道具は [sqlite-utils](https://sqlite-utils.datasette.io/) です。取り出しのスクリプト `chat_to_ndjson.py` は、出典の 3 節から写します。
 
 ```bash
 # articles/grep-oom-search-tool-vetting.md
@@ -127,11 +126,10 @@ python chat_to_ndjson.py <会話記録のフォルダ> \
 sqlite-utils enable-fts chat.db msgs text --fts5 --tokenize trigram --create-triggers
 ```
 
-`chat_to_ndjson.py` の動きは次のとおりです。
-
-- 1 行ずつ読みます。5MB を超える行と、改行で終わっていない書きかけの行は読み飛ばします
-- 出すのは、ユーザーとアシスタントの発言の本文です。ツールの呼び出しと結果は索引に入りません
-- 主キーはメッセージの ID です。同じ発言が索引に 2 度入ることはありません
+- 1 行ずつ読み、5MB を超える行と書きかけの行は飛ばします
+- 索引に入るのは発言の本文だけです。ツールの呼び出しと結果は入りません
+- 主キーはメッセージの ID なので、同じ発言は 2 度入りません
+- trigram は、文字を 3 つずつに切って索引する方式です。単語の切れ目が無い日本語でも、部分一致で探せます
 
 検索は、一致した所の前後だけを返させます。
 
@@ -143,14 +141,11 @@ sqlite-utils query chat.db "select m.timestamp, m.role,
   where msgs_fts match :q order by rank limit 10" -p q '"探す語"' --csv
 ```
 
-エージェントには、取り込みと検索を 1 つにまとめたスクリプトだけを使わせます（出どころの抜粋の 4 節）。
+取り込みと検索は `chatsearch.sh`（出典の 4 節）にまとめてあります。`HINT` が、エージェントをこのスクリプトへ案内します。
 
 ## 当たる落とし穴
 
-- **日本語の Windows の文字コード:** `PYTHONUTF8=1` を付けずに流すと、取り込みが途中で止まります
-- **3 文字に満たない語:** trigram は文字を 3 つずつに切って索引するので、2 文字以下の語は全文検索に当たりません。次の `LIKE` で探します
-- **取り込みの時間:** 索引に増えるのは新しい発言だけですが、jsonl は毎回すべて読みます
-- **フックの範囲:** 見ているのはコマンドの名前と対象です。別の道具で同じ読み方をされると、止まりません
+2 文字以下の語は、3 文字ずつ切る trigram の索引に当たりません。`LIKE` で探します。
 
 ```bash
 # articles/grep-oom-search-tool-vetting.md
@@ -158,3 +153,7 @@ sqlite-utils query chat.db "select timestamp, role,
     substr(text, max(1, instr(text, :w) - 40), 120) as snippet
   from msgs where text like :q order by timestamp desc limit 10" -p w "語" -p q "%語%" --csv
 ```
+
+フックが見ているのは、コマンドの名前と対象です。別の道具で同じ読み方をされると、止まりません。
+
+リポジトリの中の検索の使い分けは、冒頭の Zenn の記事にあります。
