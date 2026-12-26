@@ -63,6 +63,7 @@ postinstall がファイルを 1 つ書くだけの、自作のパッケージ�
 
 | 確認 | コマンド | 結果 |
 | --- | --- | --- |
+| 名前 | qmd の README の、入れ方のコマンドを読んだ | `@tobilu/qmd` で、入れた名前と同じ |
 | 持ち主と作成日 | `gh api repos/tobi/qmd` | 作成は 2025-12-08、fork ではない、持ち主は個人のアカウント `tobi` |
 | npm からの参照 | `npm view @tobilu/qmd repository.url` | `git+https://github.com/tobi/qmd.git` |
 | 来歴の証明 | registry の attestations を取り、SLSA の内容を読んだ | `refs/tags/v2.9.0`、`.github/workflows/publish.yml`、コミット `aa247d0ee2e5dc3b83e1270714c0f06ca94e2514`。リポジトリの `v2.9.0` のタグと同じコミット |
