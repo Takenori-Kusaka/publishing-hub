@@ -6,7 +6,7 @@ source:
   path: articles/grep-oom-search-tool-vetting.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
   title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
-  revision: 76384a1c7538608f03e5706972ef880ad5a0e729
+  revision: 61a6b45527f56ef627f5c61e6633f0fe3bc00caf
   subject_terms:
     - Claude Code
     - grep
