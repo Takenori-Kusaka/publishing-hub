@@ -1,0 +1,58 @@
+# 道具の審査の記事: 先行する記事と、実行した記録（2026-12-27）
+
+別の記事に分ける予定だった「エージェントに使わせる道具を、入れる前に審査する手順」について、書く前に先行する記事を調べ、載せる予定のコマンドを実行した。同じ内容の記事がすでにあったので、本文は書いていない。
+
+## 先行する記事
+
+次の 3 本は、本文を読んで確かめた。
+
+| 記事 | 扱っていること | 予定していた主張との重なり |
+| --- | --- | --- |
+| [Before You npx an MCP Server: 8 Checks That Would Have Caught the Fake REA Repo](https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o) | リポジトリの持ち主と作成日、来歴の証明、空のフォルダへの `--ignore-scripts` でのインストール、`npm audit signatures`、install script、npm 11 と 12 の違い、版の固定、配布物と源の比較 | 読み手、手順、npm 11 での注意が、ほぼ同じ |
+| [How do you vet an npm package before you install it?](https://safeguard.sh/resources/blog/npm-how-to-vet-a-package-before-you-install-it) | install script、公開者と来歴、依存の数、要るかどうかの 4 点と、入れる手順 | 4 点で確かめるという組み立てが同じ |
+| [Fix: install scripts not yet covered by allowScripts](https://jacar.es/en/fix-npm-install-scripts-not-yet-covered-by-allowscripts) | npm 11 は警告を出して実行し、npm 12 は止める。パッケージごとの実測 | 「警告は、止めたという意味ではない」が同じ。実測は、こちらより広い |
+
+日本語では、[MCPサーバーを野良で入れると何が起きるか](https://zenn.dev/kenimo49/articles/mcp-server-wild-install-risk) などが、入れる前の確認を扱っている。検索の結果の抜粋だけを読んだ。
+
+## 残る違い
+
+- qmd 2.9.0 が、install script を止めた状態で動くかの実測。見つけた範囲の記事には無かった
+- 日本語で、手順を通して書いたもの。見つけた範囲には、上の 1 本目と同じ広さのものは無かった
+
+どちらも、1 本の記事の主張を支えるには足りない。前者は、[検索の記事](../../../articles/grep-oom-search-tool-vetting.md)の qmd の入れ方に、`--ignore-scripts` を足せば伝わる。
+
+## 実行した記録
+
+環境は Windows 11、Git Bash、Node.js 26.13.0、npm 11.20.0。`ignore-scripts` の設定は既定の `false`。
+
+### 警告と実行
+
+postinstall がファイルを 1 つ書くだけの、自作のパッケージで確かめた。
+
+| 入れ方 | 警告 | postinstall |
+| --- | --- | --- |
+| `npm install <tarball>` | 出た | 実行された |
+| `npm install --ignore-scripts <tarball>` | 出なかった | 実行されなかった |
+| `npm install -g <tarball>` | 出た | 実行された |
+| `npm install -g --ignore-scripts <tarball>` | 出なかった | 実行されなかった |
+| `npm install -g --strict-allow-scripts <tarball>` | 誤り（`ESTRICTALLOWSCRIPTS`）で止まった | 実行されなかった |
+
+グローバルインストールでも、警告が出たうえで実行された。[以前の測定](reviewer-measurements-2026-12-26.md)では、グローバルインストールは試していなかった。
+
+### install script を止めた qmd
+
+`npm install -g --ignore-scripts @tobilu/qmd@2.9.0` で、空の場所に入れた。索引と設定の場所も、普段とは別の空の場所にした。モデルのファイルは、取り込み済みのものを使った。
+
+| コマンド | 結果 |
+| --- | --- |
+| `qmd --version`、`collection add`、`update`、`search` | 動いた |
+| `qmd embed` | 動いた（文書 1 つ） |
+| `qmd query --no-rerank`、`qmd query`（どちらも Vulkan） | 動いた |
+
+- 止めた script を持つ依存は 7 つ（`npm install-scripts ls`）: better-sqlite3、node-llama-cpp、tree-sitter の 5 つ
+- `npm audit signatures`: 157 パッケージの署名と、35 パッケージの来歴の証明が確かめられた
+- 確かめていないこと: コードのファイルを構文で区切る機能（tree-sitter を使う）、macOS と Linux、CPU だけの動作、npm 12
+
+### 配布物の中の通信先
+
+`dist` の JavaScript から、通信先になりうる URL を探した。見つかったのは、モデルを取り込む huggingface.co と、設定で遠隔の並べ直しを選んだときに使う api.typesafe.ai である。telemetry、analytics、sentry、posthog の語は無かった。語で探しただけで、コードの全部は読んでいない。
