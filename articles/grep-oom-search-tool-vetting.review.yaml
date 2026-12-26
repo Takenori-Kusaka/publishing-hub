@@ -3,22 +3,22 @@
 schema: review-record/2
 subject:
   path: articles/grep-oom-search-tool-vetting.md
-  sha256: 523096c77ab7000f21908b52dad198702fe752f93875c620a99e98226bbdb686
-  reviewed_commit: 47a95d4caed9ef4c976abc989c380e66532ad332
-  reviewed_snapshot: docs/records/reviews/zenn--grep-oom-search-tool-vetting/523096c.txt
+  sha256: 150bca1762d9f6c12398a9365b0a3555a5f8fa84ef5e89c44233bda2b17c8189
+  reviewed_commit: db91ab650db9cb79bc650273478a88d2413179a7
+  reviewed_snapshot: docs/records/reviews/zenn--grep-oom-search-tool-vetting/150bca1.txt
   medium: zenn
   terms:
     - grep
     - 索引
-    - AI コーディングエージェント
     - Claude Code
-    - 使い分け
+    - フック
+    - 検索
 canonical: []
 reviewer:
   kind: agent
-  fact_session_id: fact-zenn-grep-oom-rewrite-20261226-b7e41c9a
-  cold_session_id: cold-rewrite-20261226-k7m2qx
-  writer_session_id: writer-claude-f5313926-20261226-rewrite
+  fact_session_id: fact-final-70649584
+  cold_session_id: cold-zenn-final-48213796
+  writer_session_id: writer-claude-f5313926-20261226-standard
   allowed_inputs:
     fact:
       - subject
@@ -29,9 +29,9 @@ reviewer:
     editorial:
       - subject_body_only
       - prose_standard
-  persona_cold: 検索から来た、実務 5 年ほどのソフトウェア開発者。AI コーディングエージェントを毎日使い、GPU の無いノート PC で仕事をしている。qmd は名前を聞いたことがある程度
-  editorial_session_id: edread-rewrite-20261226-k7q2mz
-  persona_editorial: 同じ人物。知りたいのは「自分は何を変えればよいか」。この記事に使える時間は 5 分
+  persona_cold: 検索から来た、実務 5 年ほどの開発者。Claude Code を毎日使い、エージェントの検索の出力が長い、目当ての文書が出ないと感じている。qmd とフックは知らない
+  editorial_session_id: edit-zenn-final-48217359
+  persona_editorial: 同じ人物。使える時間は 5 分
 brief:
   reader: Claude Code などの AI コーディングエージェントを毎日使う開発者。リポジトリに設計メモや議事録が増え、エージェントの検索で出力が長い、目当てが出ない、と感じている。grep と SQLite は使える。qmd は知らない
   after_reading: 自分のエージェントの検索を、語は grep、曖昧な問いは索引、会話記録は索引だけ、に分けるルールと設定を書ける。大きな会話記録への grep をフックで止められる
@@ -43,727 +43,707 @@ brief:
   history_reason: 書く経緯は、会話記録への grep でメモリを使い切った事故だけ。読み手も同じ条件で起こしえて、条件が分かっていて、避ける方法(フック)を本文が示す。自作してやめた経緯、npm の版の違い、先行する記事との比較、採らなかった候補は書かない。道具の審査は、別の記事に分ける
   approved_at: 2026-12-26
   approved_by: オーナー
-premortem: |
-  (1) 「入れ方」のコマンドは、元のスクリプトを読み手向けに書き換えたものである。書き換えで、文字コードの指定(PYTHONUTF8)、実行する場所(npm audit signatures)、スクリプトの置き場所の前提(フックの REPO)が落ち、読み手の Windows で動かない、または別の範囲に効く。
-  (2) 短くした文で条件が落ち、断定になっている。「自然な文を入れると 0 件」(元は、言い回しが一致しないとき)、「1 回に 20〜30 秒」(元は 2 回目以降で、GPU あり。初回はモデルの取得で約 5 分)、「Grep は速い」(速さは測っていない)。
-  (3) GPU の時間の表は、別々の記録・別々の質問・別々の回数の値を 1 つの表に並べている。3 つの質問の表は、公開する抜粋から省かれていて、読み手も査読も辿れない。
+premortem: (1) フックが止める範囲を広く書きすぎ、読み手が「grep は全部止まる」と信じたまま、引用符の中やパス付きの grep が会話記録に届く。 (2) 時間や大きさの数(19.5 秒、12.9 秒、2.6GB、5MB、96MB、68GB)が、測った条件を落として一人歩きする。 (3) 書き直しで手順の形にしたとき、置く場所・設定・出るはずの結果がスクリプトと通した記録からずれ、読み手が同じ結果を出せない。
 fact_review:
   claims:
     - id: C01
-      quote: 筆者の環境では、最大のファイルが 96MB、最大の行が 3MB を超えていました。
+      quote: エージェントが 96MB の会話記録に次の grep を実行したとき、grep.exe のメモリは 68GB まで増え、Windows がメモリ不足で止まりました。
       status: supported
-      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
-      source_quote: 最大の行は 3.21MB。3MB を超える行は 1 つ、5MB を超える行は 0
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: を96MBの jsonl に実行し、grep.exe が68GBまで膨張して Windows がメモリ不足で停止した。
       severity: 任意
-      reason: 96MB は source-excerpt.md のルールとフックの説明(2026-12-25 の値)と一致。3MB を超える行は、前の版の査読の担当の数え直しと一致。同じ数え直しでは、2026-12-26 の最大のファイルは 99.9MB だった(時点の違いで、食い違いとはしない)。前の版と同じ値。
+      reason: 96MB、68GB、Windows のメモリ不足は、出どころ 6 節と同じ。事故そのものは、筆者の記録でしか確かめられない。
       rule: AGENTS-2.3-2
     - id: C02
       quote: grep -o "探す語[^\"]\{0,3000\}" 会話記録.jsonl
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: '`grep -o "...[^\"]\{0,3000\}"` を96MBの jsonl に実行し、grep.exe が68GBまで膨張して Windows がメモリ不足で停止した。'
+      source_quote: '`grep -o "...[^\"]\{0,3000\}"` を96MBの jsonl に実行し'
       severity: 任意
-      reason: -o、0〜3000 の回数の指定が一致。前の版と同じ。
+      reason: -o、否定の文字クラス、回数の指定 0〜3000 は出どころと同じ。語とファイル名だけを置き換えている。
       rule: AGENTS-2.3-2
     - id: C03
-      quote: grep.exe のメモリは 68GB まで増え、Windows がメモリ不足で止まりました。
+      quote: 会話記録には、数 MB の行があります。
       status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: grep.exe が68GBまで膨張して Windows がメモリ不足で停止した。
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "- 最大の行は 3.21MB。3MB を超える行は 1 つ、5MB を超える行は 0"
       severity: 任意
-      reason: 68GB、grep.exe、メモリ不足での停止が一致。
+      reason: 裏付けは、事故の翌日(2026-12-26)にフォルダ全体で測った値で、3MB を超える行は 1 つだけ。事故の時点の 96MB のファイルにその行があったかは、記録に無い。因果の読まれ方は F01 に書いた。
       rule: AGENTS-2.3-2
     - id: C04
-      quote: エージェントに会話記録の中の文を探させたところ、エージェントは次の形の grep を実行しました。
-      status: unsupported
-      source: ""
-      source_quote: ""
-      severity: 任意
-      reason: "公開する抜粋(source-excerpt.md)にあるのは「96MB の会話記録に長い -o の一致の grep をかけた」ことまでで、だれが何を探させたかは無い。前の版の同じ文(前の査読の直しで入った言い回し)を引き継いだもので、書き直しで変わってはいない。直し方の案: (消す)「エージェントは、会話記録に次の形の grep を実行しました。」まで縮める。エージェントが実行したことも抜粋には明記が無いので、抜粋の側に 1 行(だれが実行したか)を足すほうが確かである。原稿は長くならない。"
+      quote: フックを入れると、エージェントがシェルで実行する grep の仲間は、対象を問わず全部止まります。
+      status: contradicts
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: r"(^|[\s|;&(`$])((e|f|z)?grep|rg|findstr)(\.exe)?(?=\s|$)|Select-String", re.IGNORECASE
+      severity: 止める
+      reason: '「全部」はスクリプトの動きと合わない。査読でスクリプトに JSON を渡して確かめた結果、次の 4 つは終了コード 0 で通った。(1) パスを付けた呼び方 `/usr/bin/grep -r foo .`(名前の前が `/` なので正規表現に当たらない) (2) 引用符の中のコマンド `bash -c "grep -o foo ~/.claude/projects/x/a.jsonl"`(strip_text が引用符の中を消す) (3) `\grep foo a.jsonl` (4) PowerShell の別名 `sls foo a.jsonl`。(2) は会話記録に届く。直し方の案(言い換え): 「全部」を消し、「名前で直に呼んだ grep の仲間は、対象を問わず止まります」とする。通る形は、節の最後の文(F03)を言い換えて 1 文で示す。'
       rule: AGENTS-2.3-2
     - id: C05
-      quote: ルールに「会話記録に grep を使わない」と書いても、同じ形のコマンドを組み立てることがあります。
-      status: unsupported
-      source: ""
-      source_quote: ""
-      severity: 直す
-      reason: "ルールを書いた後に、エージェントが同じ形の grep を組み立てた、という記録は、4 つの元のどれにも無い。前の版は「ルールを書くだけでは、エージェントは同じ手を使うことがあります」で、書き直しで「同じ形のコマンドを組み立てる」と具体になった。起きたことの報告に読める。直し方の案: (消す)この 1 文を消し、「エージェントは、1 つの作業の中で何度も検索します。会話記録は増え続けるので、書き方に頼らず、経路そのものを止めます。」とつなぐ。(言い換えるなら)「ルールに書いても、守られる保証はありません。」"
+      quote: "`git log | grep` のようなパイプも止まります。"
+      status: supported
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: "| Bash で `git log --oneline \\| grep fix` | 2 | 同じ文 |"
+      severity: 任意
+      reason: 通した記録と同じ。査読でも `cat a | xargs grep foo` と `git grep foo` が終了コード 2 になることを確かめた。
       rule: AGENTS-2.3-2
     - id: C06
-      quote: "`qmd search` は、複数の語を入れると、全部を含む文書だけを返します。"
+      quote: スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。
       status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: "`qmd search` returns only documents with all of them."
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: "REPO = Path(__file__).resolve().parents[2]  # scripts/hooks/ -> repo root"
       severity: 任意
-      reason: 筆者のルールの文面と一致。先行する記事(公開の URL を開いて確かめた)も「複数の語を全部 AND で結ぶ」と書いている。筆者の環境での確かめは 2 語の 1 組だけ(C09)。
+      reason: parents[2] は、scripts/hooks/block_grep.py から見て hooks、scripts の上のフォルダ。hooks のフォルダから 2 つ上で合う。
       rule: AGENTS-2.3-2
     - id: C07
-      quote: 筆者のリポジトリ（267 ファイル、約 2.9MB）で数えると、次のようになりました。
+      quote: '"matcher": "Bash|PowerShell|Grep",'
       status: supported
-      source: slides/text-search-tool-vetting/research/measurements-2026-12-26.md
-      source_quote: 数えたのは 267 ファイル、2,930,114 バイトです。
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: '"matcher": "Bash|PowerShell|Grep",'
       severity: 任意
-      reason: 一致。前の版の査読の担当の数え直しは 266 ファイル、2.94MB(除外の取り方の違い)。当たる数は 8 つとも同じだった。
+      reason: 出どころ 9 節の設定と、1 字ずつ同じ。
       rule: AGENTS-2.3-2
     - id: C08
-      quote: "| 語を 1 つ（7 つの語で試した） | 1〜6 | 同じ |"
+      quote: '"hooks": [{ "type": "command", "command": "python -X utf8 <リポジトリ>/scripts/hooks/block_grep.py" }]'
       status: supported
-      source: slides/text-search-tool-vetting/research/measurements-2026-12-26.md
-      source_quote: "| サプライチェーン | 6 | 6 |"
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: '"hooks": [{ "type": "command", "command": "python -X utf8 <リポジトリ>/scripts/hooks/block_grep.py" }]'
       severity: 任意
-      reason: 7 つの語の値は 5、3、1、1、3、6、1 で、1〜6 の範囲。7 つとも qmd search の数と同じ。前の版の表と同じ値。
+      reason: 出どころ 9 節と同じ。Claude Code を起動して、この設定でフックが呼ばれる所は、通した記録に無い(C26 と not_checked)。
       rule: AGENTS-2.3-2
     - id: C09
-      quote: "| 語を 2 つ | どちらかを含む: 18、両方を含む: 1 | 1 |"
+      quote: "echo '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"grep -r foo .\"}}' | python -X utf8 scripts/hooks/block_grep.py; echo \"終了コード: $?\""
       status: supported
-      source: slides/text-search-tool-vetting/research/measurements-2026-12-26.md
-      source_quote: "| 索引 差分（2 語） | どちらかを含む: 18、両方を含む: 1 | 1 |"
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: "$ echo '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"grep -r foo .\"}}' | python -X utf8 scripts/hooks/block_grep.py; echo \"終了コード: $?\""
       severity: 任意
-      reason: 一致。2 語の組は 1 つだけである。表の上の文「語が分かっているときは、grep のほうが広く拾います」は、語が 1 つのときは同数なので、厳密には「語を並べたときは」。表が直後にあるので、任意。
+      reason: "通した記録と同じコマンド。査読でも Git Bash で実行し、8 行の文と「終了コード: 2」が出た。"
       rule: AGENTS-2.3-2
     - id: C10
-      quote: 日本語のノート 104 件と質問 20 問で測った記事も、同じ向きの結果を出しています
+      quote: 止まれば、代わりのコマンドを並べた文が出て、終了コードが 2 になります。この文はエージェントにも見えるので、エージェントは次の手を選べます。
       status: supported
-      source: slides/text-search-tool-vetting/research/prior-art.md
-      source_quote: 日本語の 104 ノート、20 問で、grep・qmd search・vsearch・query を Recall@5 で比べる
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: Exit code 2 = block; stderr is shown to Claude.
       severity: 任意
-      reason: 公開の URL(https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search)を 2026-12-26 に開いて確かめた。104 ノート、20 問、Recall@5(「上位 5 件に正解が何割入るか、を問ごとに出して平均」)が本文にある。
+      reason: 終了コード 2 と標準エラーは、スクリプトの block() と同じ。「エージェントにも見える」は、スクリプトの説明文が根拠で、Claude Code の上では確かめていない。
       rule: AGENTS-2.3-2
     - id: C11
-      quote: キーワードを入れたとき、上位 5 件に正解が入る割合は、語のどれかを含む文書を拾う grep が 0.666、`qmd search` が 0.402 でした。
+      quote: シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（2026-12-25 のメモリ枯渇事故の再発防止）。
       status: supported
-      source: slides/text-search-tool-vetting/research/prior-art.md
-      source_quote: grep(キーワード、語ごとの和、行数順)0.666、qmd search(キーワード)0.402
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: '"シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（2026-12-25 のメモリ枯渇事故の再発防止）。\n"'
       severity: 任意
-      reason: 公開の URL の表と一致(grep（語ごとの OR、行数順）キーワード 0.666、qmd search（BM25）キーワード 0.402)。初期設定の埋め込みのモデルでの値、という前の版の断りは、qmd search(モデルを使わない)の値だけを引く今の版では要らない。
+      reason: 記事の出力の例の 3 行は、HINT の先頭 3 行と同じ。
       rule: AGENTS-2.3-2
     - id: C12
-      quote: "`qmd search` に自然な文を入れると、0 件になります。"
-      status: contradicts
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: キーワード検索は、空白なしの自然文を語句として扱うので、言い回しが一致しないと0件になる。
-      severity: 止める
-      reason: "元の記録の条件「言い回しが一致しないと」が落ち、いつも 0 件になる、という断定になった。前の版は「文書の言い回しと一致しなければ、0 件です」。査読の担当が 2026-12-26 に、文書に逐語で在る 16 字の空白の無い文を qmd search に入れると、1 件が返った(読み取りだけ。索引は変えていない)。先行する記事も「日本語に対しては部分文字列の一致しかできず」と書いている。直し方の案: (言い換える)「`qmd search` に、文書に無い言い回しの文を入れると、0 件になります。」字数はほぼ変わらない。使い分けの結論は変わらない。"
+      quote: "| Bash、PowerShell | `grep`、`egrep`、`fgrep`、`zgrep`、`rg`、`findstr`、`Select-String` を含むコマンド | 止める |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: "- Bash / PowerShell: block grep, egrep, fgrep, zgrep, rg, findstr, Select-String."
+      severity: 任意
+      reason: 7 つの名前は、正規表現と同じ。査読で 5 つ(zgrep、egrep、fgrep、rg、findstr)を並べたコマンドと Select-String が終了コード 2 になることを確かめた。「含む」の範囲は C04 を参照。
       rule: AGENTS-2.3-2
     - id: C13
-      quote: この規模では、grep の速さにも困りません。
-      status: unsupported
-      source: ""
-      source_quote: ""
-      severity: 直す
-      reason: "grep の速さの記録は無い。measurements-2026-12-26.md は「grep コマンドは実行していません」と書いている。前の版は「この量では、grep が遅くて困っていたわけではありません」「何秒速くなったかは測っていません」と、測っていないことを添えていた。直し方の案: (消す)この 1 文を消す。次の文「grep を残す理由は、準備が要らず、広く拾えることです。」だけで節は閉じる。F06 と合わせて直す。"
+      quote: "| Grep ツール | jsonl のファイルと、`.claude` のフォルダ（リポジトリの中でも） | 止める |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: 'if ".jsonl" in target or ".jsonl" in glob or ".claude" in target.replace("\\", "/").split("/"):'
+      severity: 任意
+      reason: path か glob に .jsonl があるとき、path の区切りの 1 つが .claude のときに止まる。査読で path `.claude` と glob `*.jsonl` が終了コード 2 になることを確かめた。path がリポジトリの最上位で、その下に .claude があるだけのときは通る。
       rule: AGENTS-2.3-2
     - id: C14
-      quote: "| 質問 2 | 0 件 | 無関係な文書が上位 | 目当ての文書は 2 位。1 位は無関係 |"
-      status: unsupported
-      source: ""
-      source_quote: ""
-      severity: 直す
-      reason: "3 つの質問の表は、前の版の表と同じ中身(評価の語「良い」「おおむね良い」「1 位を外した」を削っただけ)で、書き直しで変わってはいない。ただし元の表は、source-excerpt.md が「省いたもの」として写していない(検索の試験に使った質問の文と当たった文書の名前の表)。抜粋に残っているのは所見の 2 行(言い換えでも関連する文書に届く。ただし外すこともある)だけで、質問ごとの順位(3 つの文書が上位、2 位、1 位)は、読み手も査読も辿れない。直し方の案: 原稿は変えず、抜粋に、質問の文と文書の名前を伏せた形の 3 行の表を足す。原稿を縮めるなら、表を消して「3 つとも、キーワード検索は 0 件。ハイブリッド検索は、2 つで関連する文書が 1 位、1 つで目当ての文書が 2 位でした。」の 1 文にする。"
+      quote: "| Grep ツール | リポジトリの外 | 止める |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: p.resolve().relative_to(REPO)
+      severity: 任意
+      reason: path を指定したときは合う(`..` が終了コード 2)。path を指定しない Grep は、cwd がリポジトリの外でも終了コード 0 で通る(査読で cwd を外にして確かめた)。プロジェクトの設定で使う分には、cwd はリポジトリの中なので、止めるほどではない。
       rule: AGENTS-2.3-2
     - id: C15
-      quote: ただし 1 位を外すこともあり、1 回に 20〜30 秒かかります。
+      quote: "| Grep ツール | リポジトリの中 | 通す |"
       status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: ハイブリッド検索 `qmd query`：初回はモデル取得で約5分。2回目以降は1回あたり約30秒。
-      severity: 直す
-      reason: "30 秒は 2026-12-25 の記録、20 秒は翌日の 19.5 秒(GPU あり、初めての質問、1 回)で、幅は合う。落ちた条件が 2 つある。(a) GPU(Vulkan)を使ったときの値である。(b) 初回は、モデルの取得で約 5 分かかった(前の版の 8.3 節にあった)。読み手が最初に qmd query を打つと、約 2.6GB の取得が始まる。直し方の案: (言い換える)「入れ方」の節の末尾の「モデルのファイルは 3 つで、約 2.6GB あります。」を「モデルのファイルは 3 つで約 2.6GB あり、初回は取得に約 5 分かかりました。」にする。十数字増える分は、同じ節の「エージェントに返る出力が短くなります。」(前の文で言えている)を消して埋める。"
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: "| Grep ツールで、リポジトリの中の `scripts` | 0 | なし |"
+      severity: 任意
+      reason: 通した記録と同じ。査読でも終了コード 0。
       rule: AGENTS-2.3-2
     - id: C16
+      quote: コマンドの中の引用符で囲んだ部分は見ないので、コミットメッセージに grep という語があるだけでは止まりません。
+      status: supported
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: '| Bash で `git commit -m "stop grep on logs"` | 0 | なし |'
+      severity: 任意
+      reason: 通した記録と同じ。査読でも終了コード 0。同じ仕組みで、引用符の中に書いた grep のコマンドも通る(C04)。
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: uv tool install sqlite-utils==4.4
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "`uv tool install sqlite-utils==4.4`"
+      severity: 任意
+      reason: 版の番号 4.4 は、出どころ 1 節と同じ。
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: 3. `chatsearch.sh` の `SRC` を、自分の会話記録のフォルダ（`~/.claude/projects/<プロジェクト>`）に書き換えます。
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/chatsearch.sh
+      source_quote: SRC="$HOME/.claude/projects/<project>"
+      severity: 任意
+      reason: 変数の名前と場所の形は、スクリプトと同じ。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: 2. スクリプトのフォルダの `chat_to_ndjson.py` と `chatsearch.sh` を、リポジトリの `scripts/` に置きます。
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/chatsearch.sh
+      source_quote: python -I -X utf8 scripts/chat_to_ndjson.py "$SRC" | sqlite-utils insert "$DB" msgs - --nl --pk uuid --ignore
+      severity: 任意
+      reason: chatsearch.sh は、自分の 1 つ上のフォルダへ移り、scripts/chat_to_ndjson.py を呼ぶ。2 本を scripts/ に置く手順で合う。査読でも、この置き方で動いた。
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: 2026-12-26T01:00:05Z,assistant,a,【フック】は PreToolUse に登録します。索引は …
+      status: supported
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: 2026-12-26T01:00:05Z,assistant,a,【フック】は PreToolUse に登録します。索引は …
+      severity: 任意
+      reason: 記事の出力の 3 行は、通した記録と同じ。査読でも、同じ形の作り物の会話記録を別のフォルダに作り、同じ 3 行が返ることを確かめた。
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: 1. 会話記録を 1 行ずつ読み、ユーザーとアシスタントの発言の本文だけを取り出す。5MB を超える行と、書きかけの行は飛ばす
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/chat_to_ndjson.py
+      source_quote: 'if len(raw) > MAX_LINE_BYTES or not raw.endswith(b"\n"):'
+      severity: 任意
+      reason: MAX_LINE_BYTES は 5_000_000 バイトで、5MB と合う。改行で終わらない行を飛ばす。査読で、5.1MB の行と書きかけの行が索引に入らないことを確かめた(発言の数は 3)。
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: 2. 取り出した発言を索引に足す。メッセージの ID を主キーにして、取り込み済みの発言は重ねて入れない
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/chatsearch.sh
+      source_quote: sqlite-utils insert "$DB" msgs - --nl --pk uuid --ignore
+      severity: 任意
+      reason: --pk uuid と --ignore で合う。査読で 3 回続けて実行し、発言の数が 3 のままであることを確かめた。
+      rule: AGENTS-2.3-2
+    - id: C23
+      quote: 3. 3 文字以上の語は全文検索で、2 文字以下の語は `LIKE` で探す
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/chatsearch.sh
+      source_quote: if [ "${#Q}" -ge 3 ]; then
+      severity: 任意
+      reason: 分かれ目は 3 文字で合う。査読で、2 文字の「索引」が LIKE の側の形(【】の無い行)で返ることを確かめた。
+      rule: AGENTS-2.3-2
+    - id: C24
+      quote: 索引の方式は trigram です。文字を 3 つずつに切って索引するので、単語の切れ目が無い日本語でも部分一致で探せますが、2 文字以下の語は当たりません。
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/chatsearch.sh
+      source_quote: sqlite-utils enable-fts "$DB" msgs text --fts5 --tokenize trigram --create-triggers
+      severity: 任意
+      reason: trigram の指定はスクリプトと同じ。2 文字以下が当たらないことは、出どころ 1 節の「自作版の弱点（2文字以下の語、巨大な1行）」と、スクリプトが LIKE に分けていることが根拠。
+      rule: AGENTS-2.3-2
+    - id: C25
+      quote: "| `Error: no such table: msgs` で止まる | `SRC` が、会話記録の無いフォルダを指している | `SRC` を直す |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: "- `SRC` が会話記録の無いフォルダを指していると、`Error: no such table: msgs` で止まった"
+      severity: 任意
+      reason: 通した記録と同じ。査読でも、空のフォルダを指して同じ文と終了コード 1 が出た。索引がすでにあるときは、この文は出ない(初回だけ)。
+      rule: AGENTS-2.3-2
+    - id: C26
+      quote: 手順は、Windows 11 と Git Bash で確かめました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: 確かめていないことが 1 つある。Claude Code を起動して、フックが実際に呼ばれる所は通していない。
+      severity: 直す
+      reason: "環境は合う。範囲が広がっている。通した記録にあるのは、フックのスクリプトに JSON を渡した確認と、会話記録の検索だけ。Claude Code がフックを呼ぶ所は通していないと、記録が自分で書いている。qmd の節(入れる、署名、設定、update、embed、検索)も、通した記録に無い(測定の記録と選定の記録が出どころ)。直し方の案(言い換え): 「フックのスクリプトと会話記録の検索は、Windows 11 と Git Bash で、作り物の会話記録を使って通しました」。"
+      rule: AGENTS-2.3-2
+    - id: C27
+      quote: "| 取り込みが、文字コードの誤りで止まる | 日本語の Windows で、スクリプトを使わずに取り込みのコマンドを手で打った | `export PYTHONUTF8=1` を先に実行する |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: 日本語の Windows（Python の標準の文字コードが cp932）で、`PYTHONUTF8` を設定せずに取り込みのコマンドを実行すると、`sqlite-utils insert` が文字コードの誤りで止まった（終了コード 1）。
+      severity: 任意
+      reason: 通した記録と同じ。査読では再現していない。
+      rule: AGENTS-2.3-2
+    - id: C28
+      quote: "| コマンドの出力やエラーの文が見つからない | ツールの呼び出しと結果は、索引に入れていない | 発言の本文にある語で探す |"
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/chat_to_ndjson.py
+      source_quote: "per message: uuid, session, timestamp, role, text. Tool calls/results and thinking are skipped."
+      severity: 任意
+      reason: スクリプトは type が text の部分だけを取り出す。査読で、ツールの結果だけにある語(zzzerror)が 0 件になることを確かめた。
+      rule: AGENTS-2.3-2
+    - id: C29
+      quote: モデルのファイルを 3 つ、合わせて約 2.6GB 取り込みます。
+      status: supported
+      source: slides/text-search-tool-vetting/research/measurements-2026-12-26.md
+      source_quote: qmd のキャッシュのフォルダにあるモデルのファイルは 3 つで、639,153,184 バイト、639,150,592 バイト、1,282,438,912 バイトです。合わせて約 2.6GB です。
+      severity: 任意
+      reason: 3 つ、約 2.6GB は測定の記録と同じ。査読者の記録の合計は 2,560,742,688 バイト（約 2.56GB）で、丸めれば合う。
+      rule: AGENTS-2.3-2
+    - id: C30
       quote: npm install -g @tobilu/qmd@2.9.0
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: 導入時の安全策：版を固定（npm `@tobilu/qmd@2.9.0`、`uv tool install sqlite-utils==4.4`）。
+      source_quote: 版を固定（npm `@tobilu/qmd@2.9.0`、`uv tool install sqlite-utils==4.4`）
       severity: 任意
-      reason: 版の固定は一致。README の入れ方(npm install -g @tobilu/qmd)とも合う。次の行の npm audit signatures は F01。
+      reason: パッケージの名前と版 2.9.0 は、出どころ 1 節と同じ。
       rule: AGENTS-2.3-2
-    - id: C17
+    - id: C31
+      quote: 'cd "$(npm root -g)/@tobilu/qmd" && npm audit signatures   # 入れたフォルダの中で確かめる'
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "`npm audit signatures` で 157 パッケージの署名、35 パッケージの attestation を確認した。"
+      severity: 任意
+      reason: 出どころにあるのは `npm audit signatures` を使ったことまでで、実行する場所は書いていない。査読で、この PC(npm 11.20.0、qmd 2.9.0)の Git Bash で記事のとおりに実行し、署名 157、attestation 35 が出た。コマンドは通る。
+      rule: AGENTS-2.3-2
+    - id: C32
+      quote: AI ツールの配布の経路は、攻撃の標的になっています。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "- 2025〜2026年は AI ツールの配布経路そのものが攻撃の主な標的。依存ゼロの自作版がいちばん安全。主な事例："
+      severity: 任意
+      reason: 出どころ 1 節の文と合う。事例の 1 つずつは確かめていない。
+      rule: AGENTS-2.3-2
+    - id: C33
       quote: qmd の README に、初期設定のモデルは日本語などでの対応が限られる、とあります。
       status: supported
-      source: https://github.com/tobi/qmd/blob/v2.9.0/README.md
-      source_quote: This is useful for multilingual corpora (e.g. Chinese, Japanese, Korean) where
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "- 埋め込みモデルは Qwen3-Embedding-0.6B。README に、日本語などでは初期設定の embeddinggemma の精度が限られるとあるため。"
       severity: 任意
-      reason: README の続きは「`embeddinggemma-300M` has limited coverage.」。手元の 2.9.0 の README と、タグ v2.9.0 の README が同じであることを確かめた。README はモデルの替え方を環境変数 QMD_EMBED_MODEL で示し、index.yml の models.embed も設定の例にある。
+      reason: 査読で README(2026-12-26 の main)を読んだ。Custom Embedding Model の節に、多言語(中国語、日本語、韓国語)の文書では embeddinggemma-300M の「limited coverage」とある。記事の「対応が限られる」のほうが、出どころの「精度が限られる」より README に近い。
       rule: AGENTS-2.3-2
-    - id: C18
-      quote: "embed: hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf"
+    - id: C34
+      quote: "  embed: hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf"
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: "embed: hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf"
+      source_quote: "  embed: hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf"
       severity: 任意
-      reason: models の 3 行と pattern は、抜粋の設定と逐語で一致。原稿は、コレクションを 1 つにし、ignore の 2 行を省き、名前と場所を置き換えている。置き場所 ~/.config/qmd/index.yml は README の既定と一致。
+      reason: models の 3 行と pattern は、出どころ 7 節と 1 字ずつ同じ。コレクションの名前と場所だけを置き換え、ignore を省いている。
       rule: AGENTS-2.3-2
-    - id: C19
-      quote: "qmd embed                                    # 埋め込みを作る（262 文書で 3 分 52 秒）"
+    - id: C35
+      quote: "# ~/.config/qmd/index.yml（Windows でも同じ場所）"
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: 埋め込み：262文書・1698チャンクで 3分52秒。
+      source_quote: "- **設定**（`~/.config/qmd/index.yml`）："
       severity: 任意
-      reason: 一致。前の版にあった「GPU を使った値である」が落ちている。GPU を切ったときの qmd embed の時間は、測定の記録の「測っていないこと」にある。「確かめていないこと」の GPU の行で読み手は気づけるので、任意。足すなら括弧の中を「GPU ありで、262 文書に 3 分 52 秒」に言い換える。
+      reason: 出どころは筆者の Windows の PC の記録。査読で、この PC のその場所に index.yml があることを確かめた(中身は開いていない)。README も既定の場所を同じに書いている。
       rule: AGENTS-2.3-2
-    - id: C20
-      quote: Windows の CUDA では、ハイブリッド検索の途中でプロセスが落ちました
+    - id: C36
+      quote: "付けないと CUDA が使われ、筆者の環境では検索の途中でプロセスが落ちました（[qmd の Issue #1149](https://github.com/tobi/qmd/issues/1149) と同じ症状）。"
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: "**GPU**：CUDA では再ランキングの途中で落ちる（qmd の Issue #1149 と同じ症状）。`QMD_LLAMA_GPU=vulkan` なら RTX 4060 で動く。"
+      source_quote: "- **GPU**：CUDA では再ランキングの途中で落ちる（qmd の Issue #1149 と同じ症状）。`QMD_LLAMA_GPU=vulkan` なら RTX 4060 で動く。"
       severity: 任意
-      reason: "記録と合う(記録は「再ランキングの途中」で、原稿は「ハイブリッド検索の途中」。範囲を広げただけで、食い違いではない)。Issue #1149 を開いて確かめた: Windows 11、qmd 2.9.0、CUDA で断続的に落ち、Vulkan と CPU では落ちない、という報告で、題は vsearch での CUDA error。筆者の環境で出たエラーの文面は記録に無いので、「同じ症状」かどうかは査読では確かめられない。QMD_LLAMA_GPU と QMD_FORCE_CPU は README の環境変数の表にある。"
+      reason: "落ちたことと Issue の番号は出どころと同じ。Issue #1149 は実在し、題名は Windows の CUDA での誤りと、Vulkan と CPU では安定、という内容(2026-12-26 に確認)。「付けないと CUDA が使われ」は、出どころに文が無い。README の表で QMD_LLAMA_GPU の既定が auto であることからの読みである。"
       rule: AGENTS-2.3-2
-    - id: C21
-      quote: "| `qmd search` | 0.5 秒 | 0.5 秒 |"
-      status: supported
-      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
-      source_quote: "結果: 0.51 秒と 0.55 秒"
-      severity: 直す
-      reason: "値の元はある。ただし条件が合わない。(a) 「GPU あり（Vulkan）」の 0.5 秒の元は、前の版の査読の担当の記録で、条件は「GPU を切る指定は付けていません」まで。Vulkan の指定を付けたとは書いていない。2 回測った値である。(b) この記録は、原稿の「出どころ」に載っていない。載っている measurements-2026-12-26.md の qmd search は「1 回 0.24〜0.28 秒」(GPU の指定なし、-n 300)と、GPU を切った 0.6 秒・0.5 秒で、読み手が辿ると 0.5 秒の出どころが見つからない。(c) GPU を切った側は 0.6 秒と 0.5 秒の 2 回で、原稿は小さいほうを載せている。前の版は「0.3〜0.6 秒」「0.5〜0.6 秒。2 回測った」と幅で書いていた。直し方の案: (消す)qmd search の行を表から消し、「`qmd search` はモデルを使わず、GPU の指定にかかわらず 1 回 0.6 秒以内でした。」の 1 文にする(0.24〜0.28、0.51、0.55、0.6、0.5 の全部を含む)。表が 1 行減るので、長くならない。"
-      rule: AGENTS-2.3-2
-    - id: C22
-      quote: "| `qmd query` | 19.5 秒 | 390.5 秒 |"
+    - id: C37
+      quote: 1 回の検索にかかった時間は、GPU（RTX 4060、Vulkan）で 19.5 秒、GPU を使わず `--no-rerank` を付けて 12.9 秒でした。どちらも 1 回の測定です。
       status: supported
       source: slides/text-search-tool-vetting/research/measurements-2026-12-26.md
       source_quote: "| `QMD_LLAMA_GPU=vulkan qmd query` | 索引を作り直す手間を減らす方法 | 19.5 秒 |"
-      severity: 任意
-      reason: 19.5 秒は、2 回目の組の、初めての質問での値。390.5 秒は、1 回目の組(ほかの作業が動いていた)の値で、原稿は表の下にその条件を残している。390.5 秒は同じ質問の 3 回目で、19.5 秒とは質問が違う。この点は F08。
+      severity: 直す
+      reason: "19.5 秒と 12.9 秒は、測定の記録の 2 回目の組と同じ。条件が 3 つ落ちている。(1) 対象は 262 文書のコレクション (2) 測ったコマンドは `-n 5` で、記事のコマンドは `-n 10` (3) 2 つは別の質問で、コマンドの起動とモデルの読み込みを含む。文書の数が違う読み手は、この秒数を自分の環境の見込みにできない。直し方の案(言い換え): 「262 文書のコレクションで、1 回の検索にかかった時間は…」と、対象の大きさを 1 句で戻す。"
       rule: AGENTS-2.3-2
-    - id: C23
-      quote: "| `qmd query --no-rerank` | 測っていない | 12.9 秒 |"
+    - id: C38
+      quote: GPU を使わないときは、`QMD_FORCE_CPU=1` と、候補を並べ直す段を省く `--no-rerank` を付けます。
       status: supported
       source: slides/text-search-tool-vetting/research/measurements-2026-12-26.md
       source_quote: "| `QMD_FORCE_CPU=1 qmd query --no-rerank` | 会話の記録を探すときの注意 | 12.9 秒 |"
       severity: 任意
-      reason: 12.9 秒は一致(初めての質問、1 回)。GPU ありで --no-rerank を付けた測定は、2 つの測定の記録のどちらにも無く、「測っていない」と合う。
+      reason: 環境変数とオプションは測定の記録と同じ。README にも QMD_FORCE_CPU と --no-rerank(再ランキングを省く)がある。
       rule: AGENTS-2.3-2
-    - id: C24
-      quote: モデルのファイルは 3 つで、約 2.6GB あります。
+    - id: C39
+      quote: "- 語で当たらない、言い回しが曖昧: qmd query（1 回に 20〜30 秒）"
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "- ハイブリッド検索 `qmd query`：初回はモデル取得で約5分。2回目以降は1回あたり約30秒。"
+      severity: 任意
+      reason: 約 30 秒(出どころ)と 19.5 秒(測定の記録)を合わせた幅。GPU を Vulkan で使ったときの値で、GPU を切って再ランキングを残すと 390.5 秒という記録もある。ルールの例なので、任意とした。
+      rule: AGENTS-2.3-2
+    - id: C40
+      quote: "| リポジトリの中の、語が分かっているもの | Claude Code が持つ Grep ツール。出力は、件数かファイル名に絞らせる | 準備が要らず、語が複数あるときに、どれかを含む文書を広く拾える |"
       status: supported
       source: slides/text-search-tool-vetting/research/measurements-2026-12-26.md
-      source_quote: 合わせて約 2.6GB です。
+      source_quote: "| 索引 差分（2 語） | どちらかを含む: 18、両方を含む: 1 | 1 |"
       severity: 任意
-      reason: 一致。前の版の査読の担当の数え直しは 2,560,742,688 バイト(約 2.56GB)。
+      reason: 「どれかを含む文書を広く拾える」は、2 語の測定(どちらか 18、両方 1)と、出どころ 5 節の「Grep with `a|b` finds documents with either term」が根拠。
       rule: AGENTS-2.3-2
-    - id: C25
-      quote: uv tool install sqlite-utils==4.4
+    - id: C41
+      quote: "| リポジトリの中の、言い回しが曖昧なもの | qmd のハイブリッド検索（`qmd query`） | 文書に無い言い回しでも、近い内容の文書に届くことがある |"
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: "> - 導入時の安全策：版を固定（npm `@tobilu/qmd@2.9.0`、`uv tool install sqlite-utils==4.4`）。"
+      source_quote: "- ベクトル検索とハイブリッド検索は、言い換えでも関連する文書に届く。ただし外すこともある。"
       severity: 任意
-      reason: 一致。手元の sqlite-utils は 4.4。
+      reason: 「届くことがある」は、出どころの「ただし外すこともある」を保っている。
       rule: AGENTS-2.3-2
-    - id: C26
-      quote: sqlite-utils enable-fts chat.db msgs text --fts5 --tokenize trigram --create-triggers
+    - id: C42
+      quote: qmd は、文書を PC の中だけで検索する CLI で、`qmd query` がそのハイブリッド検索のコマンドです。
+      status: supported
+      source: https://github.com/tobi/qmd/blob/main/README.md
+      source_quote: QMD combines BM25 full-text search, vector semantic search, and LLM re-ranking—all running locally via node-llama-cpp with GGUF models.
+      severity: 任意
+      reason: README(2026-12-26 の main)の冒頭と合う。モデルは最初に HuggingFace から取り込むので、通信が 1 度も無いわけではない(記事も「取り込みます」と書いている)。リポジトリの中の出どころには、PC の中だけで動くという文は無い。
+      rule: AGENTS-2.3-2
+    - id: C43
+      quote: "qmd update   # 変わったファイルを索引に入れる"
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: sqlite-utils enable-fts "$DB" msgs text --fts5 --tokenize trigram --create-triggers
+      source_quote: 語を 1〜2 個（qmd update で差分更新）
       severity: 任意
-      reason: オプションは一致。原稿は、索引のファイル名を chat.db にし、元のスクリプトの「msgs_fts が無いときだけ」の分岐を外している。外した結果は F03。文字コードを UTF-8 にした状態では、一時フォルダの小さな jsonl で、取り込み、索引の作成、トリガーでの追従(後から足した発言が全文検索に出る)が動いた。
+      reason: qmd update が差分の取り込みであることは、出どころ 2 節の HINT と 5 節のルールにある。査読では実行していない。
       rule: AGENTS-2.3-2
-    - id: C27
-      quote: jsonl を 1 行ずつ読む。5MB を超える行と、書きかけの行は飛ばす
+    - id: C44
+      quote: "qmd get <検索結果に出た文書の ID>                                              # 読むと決めた 1 件を読む"
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: 'if len(raw) > MAX_LINE_BYTES or not raw.endswith(b"\n"):'
+      source_quote: "qmd get <qmd://<collection>/...>                   # 1件を読む"
       severity: 任意
-      reason: MAX_LINE_BYTES は 5_000_000。改行で終わらない行を飛ばす。一時フォルダで、書きかけの行を入れた jsonl で確かめた。「ツールの呼び出しと結果は入れない」「メッセージの ID を主キーにする」もコードと合う(type が text の部分だけを出す。--pk uuid --ignore)。
+      reason: 出どころは qmd:// の形で渡している。README には、検索結果に出る docid(#abc123 の形)でも読めるとある。どちらも通る。
       rule: AGENTS-2.3-2
-    - id: C28
-      quote: 3 文字に満たない語は索引に当たらないので、2 文字以下の語は `LIKE` で探します。
-      status: supported
-      source: https://www.sqlite.org/fts5.html
-      source_quote: Substrings consisting of fewer than 3 unicode characters do not match any rows when used with a full-text query.
-      severity: 任意
-      reason: SQLite の説明と一致。一時フォルダの索引で、2 字の語の全文検索が 0 件、LIKE では当たることを確かめた。元のスクリプトの分岐(3 文字以上は全文検索、2 文字以下は LIKE)とも合う。
-      rule: AGENTS-2.3-2
-    - id: C29
-      quote: '"matcher": "Bash|PowerShell|Grep",'
-      status: supported
-      source: https://code.claude.com/docs/en/hooks
-      source_quote: The matcher `Bash|PowerShell` covers the [PowerShell tool](#powershell) as well as Bash.
-      severity: 任意
-      reason: "設定の JSON は、前の版と逐語で同じ。source-excerpt.md には設定のファイルの写しが無いので、筆者の設定そのものとは突き合わせていない。形(hooks、PreToolUse、matcher、type: command、command)は、フックの説明の例と合う。"
-      rule: AGENTS-2.3-2
-    - id: C30
-      quote: 止めるときは、終了コード 2 で終わり、標準エラーに代わりのコマンドを書きます。
-      status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: Exit code 2 = block; stderr is shown to Claude.
-      severity: 任意
-      reason: コード(print(msg, file=sys.stderr); sys.exit(2))と一致。フックの説明にも「Exit with code 2 to block the action.」「The message that comes with the block is your hook's stderr.」とある。抜粋のスクリプトを一時フォルダに写して入力を与え、事故のときの形の grep が終了コード 2 になり、コミットメッセージに grep を含む git commit が通ることを確かめた。
-      rule: AGENTS-2.3-2
-    - id: C31
-      quote: r"(^|[\s|;&(`$])((e|f|z)?grep|rg|findstr)(\.exe)?(?=\s|$)|Select-String", re.IGNORECASE
-      status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: r"(^|[\s|;&(`$])((e|f|z)?grep|rg|findstr)(\.exe)?(?=\s|$)|Select-String", re.IGNORECASE
-      severity: 任意
-      reason: SHELL_SEARCH と block() の抜粋は、抜粋のコードと逐語で一致。表の 7 つのコマンドの名前(grep、egrep、fgrep、zgrep、rg、findstr、Select-String)も一致。
-      rule: AGENTS-2.3-2
-    - id: C32
-      quote: "| Grep ツール | リポジトリの中 | 通す |"
-      status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: "- Grep tool: allowed inside this repo (ripgrep, for code); blocked on conversation logs"
-      severity: 任意
-      reason: 大筋は一致。細部は F04(「リポジトリ」はスクリプトの置き場所で決まる)と F05(リポジトリの中でも止まる場合、外でも通る場合)。
-      rule: AGENTS-2.3-2
-    - id: C33
-      quote: "- 理由: 96MB の jsonl に長い一致の指定をかけて、メモリを使い切った"
-      status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: "Why: 2026-12-25, a shell search with a long `-o` match over a 96MB jsonl exhausted Windows memory."
-      severity: 任意
-      reason: 一致。ルールの文面は、筆者のルール(英語)の写しではなく、読み手向けの例として書かれている。前の版にあった「か、qmd search に語を 1 つか 2 つ」が 1 行目から消えているが、使い分けの表(語が分かっているものは Grep ツール)と揃えた結果で、事実の変更ではない。
-      rule: AGENTS-2.3-2
-    - id: C34
-      quote: ルールを書き換えたばかりで、使った実績が無い
-      status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: "## 5. リポジトリのルール（CLAUDE.md の検索の節。2026-12-26 に書き換えた後の形）"
-      severity: 任意
-      reason: 書き換えた日は抜粋の見出しと合う。「実績が無い」は、前の版の「この形で使った実績はありません」を引き継いだ、筆者の申告である。
-      rule: AGENTS-2.3-2
+  candidates_rejected:
+    - "「5MB を超える行」が 5MiB(5,242,880 バイト)ではないか: スクリプトは 5_000_000 バイトで、5MB と書いて誤りではない。退けた。"
+    - "「置き場所の 2 つ上」が 1 つずれていないか: parents[2] は scripts/hooks/ の 2 つ上で合う。research/scripts/hooks/ に置いたまま動かすと、research のフォルダがリポジトリとして扱われた(その中の scripts は通り、`..` は止まった)。退けた。"
+    - '`cd "$(npm root -g)/@tobilu/qmd" && npm audit signatures` が、Windows の Git Bash で通らないのではないか: 実行して、署名 157、attestation 35 が出た。退けた。'
+    - "Git Bash の `${#Q}` がバイト数を返し、日本語の 1 文字の語が全文検索の側に入るのではないか: 2 文字の「索引」が LIKE の側で返った。退けた。"
+    - "記事の出力の例が、スクリプトの今の出力と違うのではないか: 作り物の会話記録で実行し、3 行とも同じだった。退けた。"
+    - "記事の 3 本のスクリプトが、出どころの抜粋と違うのではないか: 改行をそろえて比べ、3 本とも同じだった。退けた。"
   findings:
     - id: F01
-      quote: npm audit signatures
-      severity: 止める
-      reason: '動かないコマンド。コードブロックは、npm install -g の次の行に npm audit signatures を置いている。この順に打つと、署名は確かめられない。査読の担当が npm 11.20.0 で試した結果: (a) 依存の無いフォルダでは「npm error found no installed dependencies to audit」。(b) -g を付けると「npm error code EAUDITGLOBAL」「`npm audit signatures` does not support global packages」。(c) グローバルに入った qmd のフォルダ(npm root -g の下の @tobilu/qmd)の中で打つと「audited 157 packages」「157 packages have verified registry signatures」「35 packages have verified attestations」で、選定の記録の 157 と 35 に一致した。前の版は、コードブロックに入れず、文で「npm audit signatures で確かめました」と書いていた。直し方の案: (言い換える)2 行目を `cd "$(npm root -g)/@tobilu/qmd" && npm audit signatures` にする。行は増えない。読み手の作業中のプロジェクトで打つと、そのプロジェクトの依存を調べた結果が出て、qmd を確かめたと取り違える。'
+      quote: "| 会話記録 | SQLite の全文検索の索引 | 数 MB の行があり、grep をかけるとメモリを使い切ることがある |"
+      severity: 直す
+      reason: "行の大きさが原因だと読める並びになっている(次の節の「会話記録には、数 MB の行があります。」の直後に事故の文が来る所も同じ)。原因は切り分けていない。直前の版には「どれがどれだけ効いたかは切り分けていません」があり、書き直しで消えた。prior-art.md の 11 番も「事故の原因の候補。今回の切り分けはしていない」と書いている。直し方の案(消す): 表の理由から「数 MB の行があり、」を消し、「96MB の記録への grep で、メモリを使い切ったことがある」とする。消さないなら、事故の文に「原因は切り分けていません」の 1 句を戻し、同じ節の「会話記録には、数 MB の行があります。」を表の説明と重なる文として削る。"
       rule: AGENTS-2.3-2
     - id: F02
-      quote: python chat_to_ndjson.py <会話記録のフォルダ> \
-      severity: 止める
-      reason: "動かないコマンド。原稿が前提にしている Windows 11(日本語の既定の文字コードは cp932)で、このとおりに打つと取り込めない。査読の担当が、一時フォルダの小さな jsonl で試した結果(Git Bash、python の既定の出力は cp932、PYTHONUTF8 は未設定): (a) 発言に絵文字があると、スクリプトが「UnicodeEncodeError: 'cp932' codec can't encode character」で止まり、表が出来ない。(b) 日本語だけの発言でも、sqlite-utils insert が入力を UTF-8 として読めずにエラーで終わり、表が出来ない(続く enable-fts は「Error: no such table: msgs」)。(c) PYTHONUTF8=1 を付けると、取り込み、索引の作成、2 つの検索の SQL が動いた。検索の側も、PYTHONUTF8 が無いと、結果に絵文字があるときに --csv の出力で同じエラーになる。元のスクリプト(抜粋の 4 節)には `export PYTHONUTF8=1` と `python -I -X utf8` があり、書き換えで落ちた。直し方の案: (足す)コードブロックの先頭に `export PYTHONUTF8=1` の 1 行を足す。同じ節から削れる文: 「メモリに持つのは 1 行分ですが、読む量は減りません。」(前の文「検索のたびに jsonl を全部読みます」で言えている)。PowerShell での動きは試していない。"
+      quote: 表の理由の元にした測定は、[測定の記録](https://github.com/Takenori-Kusaka/publishing-hub/blob/main/slides/text-search-tool-vetting/research/measurements-2026-12-26.md)にあります。
+      severity: 直す
+      reason: "リンク先の測定の記録にあるのは、表の 1 行目(語が複数のときの数)と qmd の時間だけ。3 行目の「数 MB の行」は reviewer-measurements-2026-12-26.md の 7 節、2 行目の「届くことがある」は source-excerpt.md の 1 節と 8 節にある。読み手がリンクをたどっても、2 行目と 3 行目の根拠は見つからない。直し方の案(言い換え): リンクを research のフォルダに替えるか、「語が複数あるときの数は、測定の記録にあります」と範囲を合わせる。なお、測定の記録の冒頭は、前の題名と「7 章」「8.6 節」を指したままである。"
       rule: AGENTS-2.3-2
     - id: F03
-      quote: sqlite-utils enable-fts chat.db msgs text --fts5 --tokenize trigram --create-triggers
+      quote: フックが見るのはコマンドの名前と対象だけなので、別の道具で同じ読み方をされると止まりません。
       severity: 直す
-      reason: 'このコードブロックを 2 回目に実行すると、この行が「Error: table "msgs_fts" already exists」で終了コード 1 になる(一時フォルダで確かめた。データは壊れず、新しい発言はトリガーで全文検索に入る)。本文は「この取り込みは、検索のたびに」と、くり返し実行する前提で書いている。元のスクリプトは、msgs_fts が無いときだけこの行を実行する。直し方の案: (言い換える)この行の末尾に `# 初回だけ` と書くか、取り込みの 2 行と別のコードブロックに分ける。'
+      reason: "2 点が合わない。(1) 同じ節の前の文は「フックがコマンドの対象を読み取らず、名前だけで判定するためです」と書いていて、「名前と対象」と食い違う(対象を見るのは Grep ツールのときだけ)。(2) 通るのは「別の道具」だけではない。同じ grep でも、パスを付けた呼び方と、引用符の中に書いたコマンドは通る(C04 で確かめた)。直し方の案(言い換え): この文を「パスを付けて呼んだ grep、引用符の中に書いたコマンド、別の道具での同じ読み方は止まりません」に替える。C04 の直しと合わせて、文は増えない。"
       rule: AGENTS-2.3-2
     - id: F04
-      quote: '"hooks": [{ "type": "command", "command": "python -X utf8 <スクリプトの場所>/block_grep.py" }]'
-      severity: 直す
-      reason: "条件の欠落。スクリプトは、自分の置き場所の 2 つ上のフォルダを「リポジトリ」とみなす(抜粋のコード: `REPO = Path(__file__).resolve().parents[2]  # scripts/hooks/ -> repo root`)。原稿の表の「リポジトリの中 / 外」は、スクリプトを <リポジトリ>/scripts/hooks/ に置いたときだけ成り立つ。読み手が「出どころ」の全文を別の場所(たとえばホームの下の設定のフォルダ)に置くと、通す範囲が変わる。査読の担当が一時フォルダで確かめた(2 つ上のフォルダの下が、通る範囲になった)。直し方の案: (言い換える)`<スクリプトの場所>` を `<リポジトリ>/scripts/hooks` に替える。字数はほぼ変わらない。"
+      quote: "[この記事のスクリプトのフォルダ](https://github.com/Takenori-Kusaka/publishing-hub/tree/main/slides/text-search-tool-vetting/research/scripts)"
+      severity: 任意
+      reason: "査読の時点で、origin/main に research/scripts/ は無い(作業ブランチにだけある)。測定の記録は main にある。記事は published: true なので、スクリプトのフォルダが同じ PR で main に入ってから公開される順であることを、公開の前に確かめる。フォルダの 3 本は、source-excerpt.md の 2〜4 節と 1 字ずつ同じである(査読でスクリプトを書いて比べた)。"
       rule: AGENTS-2.3-2
     - id: F05
-      quote: "| Grep ツール | 会話記録（jsonl、会話記録のフォルダ） | 止める |"
+      quote: 日本語の Windows で、スクリプトを使わずに取り込みのコマンドを手で打った
       severity: 任意
-      reason: 表とコードの細かな違い。(a) 止まるのは、path か glob に .jsonl を含む検索の全部と、path に .claude というフォルダを含む検索の全部で、リポジトリの中の .jsonl と .claude も止まる。(b) path を省いた Grep は、作業フォルダがリポジトリの外でも通る(一時フォルダで確かめた)。(c) シェルの側は、git grep も止まり、引用符の中の grep(bash -c "grep …")と、PowerShell の別名 sls は通る。(c) は「確かめていないこと」の最後の行(別の道具で同じ読み方をすれば、止まらない)で読み手に伝わっている。直すなら、(言い換える)対象の欄を「jsonl と .claude のフォルダ」にする。
-      rule: AGENTS-2.3-2
-    - id: F06
-      quote: "| リポジトリの中の、語が分かっているもの | エージェントの Grep ツール | 速く、準備が要らない。複数の語のどれかを含む文書を、広く拾える |"
-      severity: 直す
-      reason: "「速く」の元が無い。選定の記録の「速い。モデル不要」は qmd search についての文で(「語句がわかっているとき：`qmd search`（速い。モデル不要）」)、前の版の表も「エージェントの Grep ツールか、`qmd search`」の行に「速く、モデルが要らない」と書いていた。書き直しで、Grep ツールだけの性質になった。Grep ツールや grep の時間は、どの記録にも無い。直し方の案: (消す)「速く、」を消して「準備が要らない。複数の語のどれかを含む文書を、広く拾える」にする。C13 の文も消す。"
-      rule: AGENTS-2.3-2
-    - id: F07
-      quote: この取り込みは、検索のたびに jsonl を全部読みます。
-      severity: 直す
-      reason: "原稿の手順と合わない。「検索のたびに取り込む」のは、元の検索のスクリプト(chatsearch.sh。検索の前に取り込みを呼ぶ)の動きで、原稿はそのスクリプトを載せず、取り込みと検索を別々のコマンドとして示している。原稿の手順では、取り込みは読み手が打ったときにだけ走り、打たなければ新しい発言は検索に出ない。直し方の案: (言い換える)「取り込みは、実行のたびに jsonl を全部読みます。検索の前に実行します。」"
-      rule: AGENTS-2.3-2
-    - id: F08
-      quote: どれも 1 回ずつの値で、コマンドの起動とモデルの読み込みを含みます。
-      severity: 直す
-      reason: "表の値は、条件がそろっていない。(a) qmd search は、GPU ありの側も切った側も 2 回測った値である(C21)。(b) qmd query の 3 つのセルは、質問がそれぞれ違う。19.5 秒と 12.9 秒は初めての質問、390.5 秒は同じ質問の 3 回目で、ほかの作業が動いていた。前の版は、行ごとに「2 回測った」「初めての質問」「1 回だけの値」と条件の列を持っていた。直し方の案: (言い換える)「qmd query の値は 1 回ずつで、質問はそれぞれ違います。コマンドの起動とモデルの読み込みを含みます。」qmd search の行を C21 の案で表から外せば、「どれも 1 回ずつ」のままで正しくなる。"
-      rule: AGENTS-2.3-2
-    - id: F09
-      quote: "- 会話記録: 専用のスクリプトだけ。grep を使わない"
-      severity: 任意
-      reason: "呼び名の揺れ。「専用のスクリプト」は、前の版の検索のスクリプト(chatsearch.sh)を指していた語で、今の版はそのスクリプトを載せていない。使い分けの表では「索引だけ（sqlite-utils）」。直すなら、(言い換える)「会話記録: 索引（sqlite-utils）だけ。grep を使わない」。"
-      rule: AGENTS-2.3-2
-    - id: F10
-      quote: "# block_grep.py（抜粋）"
-      severity: 任意
-      reason: コードの抜粋の型(AGENTS.md 2.3 の 5)。SHELL_SEARCH と block() の間にある strip_text() を、印なしで省いている。本文が説明している「引用符で囲んだ部分は見ません」は、省かれた strip_text() の動きである。直すなら、省いた位置に `# ...` の 1 行を置く(空行 1 つと入れ替えれば、行は増えない)。載っている 2 つの部分は、抜粋と逐語で一致。
-      rule: AGENTS-2.3-2
-    - id: F11
-      quote: "| エージェントの会話記録 | 索引だけ（sqlite-utils） | 1 行が数 MB ある。grep をかけると、メモリを使い切ることがある |"
-      severity: 任意
-      reason: 「1 行が数 MB ある」は、数え直しでは 3MB を超える行が 1 つ(最大 3.21MB)。本文の「ツールの長い出力が入った行は、1 行で数 MB になります」も、いつもそうなる、と読める。直すなら、(言い換える)「数 MB の行がある」「数 MB になることがあります」。メモリを使い切ったのは 1 回の出来事で、「ことがある」は合っている。
-      rule: AGENTS-2.3-2
-    - id: F12
-      quote: 版を固定して入れ、配布物の署名を確かめます。
-      severity: 任意
-      reason: 書き直しで落ちた事実の確認。前の版は、npm 11.20.0 が警告を出したうえで install script を実行した、という訂正を載せていた(前の版の査読の担当の記録の 2 節に再現がある)。今の版は install script に触れず、「実行されない」とも書いていないので、誤りは無い。版の固定と署名の確認だけでは、依存の install script は止まらない、という点が読み手に渡らなくなった。主張(使い分けと、止める grep)の外なので、載せない判断は妥当と見る。取りまとめ役が、載せないことを承知しているかだけ確かめる。
-      rule: AGENTS-2.3-2
-    - id: F13
-      quote: my-repo
-      severity: 任意
-      reason: "個人の事情、関係のない組織や人の名前、手元のパス、非公開のリポジトリの名前を探した。候補と、退けた理由: (1) コレクションの名前 my-repo は置き換えた名前で、手元の設定の名前とは違う。(2) ~/.config/qmd/index.yml は README にある既定の場所で、手元のパスではない。(3) 「出どころ」の 2 つの URL は、原稿を管理している公開のリポジトリで、2026-12-26 に開けた(200)。(4) 先行する記事の URL にある書き手の名前は、引いている記事そのものの所在である。(5) <スクリプトの場所>、<リポジトリの場所>、<会話記録のフォルダ> は置き換え済み。該当なし。前の版にあった別の道具の名前(コードの構造を調べる道具)と、スクリプトの相対パス(scripts/…)は、今の版には無い。"
+      reason: 手で打つ取り込みのコマンドは、直前の版にはあったが、今の記事には無い。読み手は、どのコマンドのことかを記事の中で見つけられない。chatsearch.sh は中で PYTHONUTF8 を設定するので、手順どおりの読み手にはこの行は起きない。行ごと消す手がある。通した記録の「記事に載せた、手で打つコマンド」という 1 行も、今の記事とは合わない(記録の側の話で、原稿の誤りではない)。
       rule: AGENTS-2.3-2
   not_checked:
-    - 3 つの質問の表の中身(質問ごとの順位)。元の表は、公開する抜粋から省かれていて、査読の担当は読んでいない。前の版と同じであることだけを確かめた
-    - qmd query、qmd vsearch、qmd embed、qmd update の実行と時間。19.5 秒、12.9 秒、390.5 秒、3 分 52 秒は、記録と照らしただけで、測り直していない
-    - "Windows の CUDA でプロセスが落ちること、Vulkan に切り替えると動くことの再現。筆者の環境で出たエラーの文面が Issue #1149 と同じかどうか"
-    - grep が 68GB まで増えたことの再現と、原因の切り分け
-    - フックを Claude Code に登録したときの動き。確かめたのは、抜粋のスクリプトに入力を与えたときの終了コードと、設定の形がフックの説明の例と合うことまで。筆者の設定のファイルそのものは、抜粋に無いので見ていない
-    - PowerShell で、会話記録の取り込みと検索のコマンドを打ったときの動き(試したのは Git Bash だけ)。macOS と Linux での動き
-    - 筆者の実際の会話記録での取り込み(一時フォルダの 5〜6 行の jsonl で試しただけ。筆者の会話記録と索引には触れていない)
-    - uv tool install と npm install -g の実行(入っている版が 4.4 と 2.9.0 であることだけを見た)
-    - 先行する記事の数値の測り方の妥当性(104、20、0.666、0.402 が記事に書かれていることだけを確かめた)
-    - Mermaid の図が Zenn で描かれること。図の中身が使い分けの表と合うことは読んで確かめた
-    - lint/policies/expressions.json の表現の規則との照合、npm run check の実行
-    - 文の読みやすさ、語が初見の読み手に通じるか(読者役と編集の読みの範囲)
-    - 抜粋(source-excerpt.md)が、非公開の元のファイルと逐語で合っているか
+    - Claude Code を起動して、.claude/settings.json の設定でフックが実際に呼ばれ、止めた文がエージェントに見える所(スクリプトに JSON を渡す形でだけ確かめた。matcher の PowerShell というツールの名前も確かめていない)
+    - qmd update、qmd embed、qmd query の実行と、19.5 秒・12.9 秒の測り直し(測定の記録との照合だけ)
+    - CUDA で落ちることの再現と、QMD_LLAMA_GPU を付けないときに CUDA が選ばれること
+    - 96MB、68GB の事故そのもの(筆者の記録の写しとの照合だけ。source-excerpt.md が非公開のリポジトリの原文と同じかも確かめていない)
+    - PYTHONUTF8 を付けないときに取り込みが止まることの再現
+    - この PC の index.yml の中身が、記事の設定と同じか(場所にファイルがあることだけを見た)
+    - sqlite-utils と FTS5 のリンク先の中身、qmd 2.9.0 より後の版での動き
+    - Windows 11 と Git Bash 以外の環境(macOS、Linux、PowerShell からの実行)
+    - Mermaid の図と表が Zenn でどう表示されるか
+    - AI ツールの配布の経路への攻撃の事例の 1 つずつ
 cold_read:
-  first_lines_given: 12
-  subject_identified: AI コーディングエージェント(Claude Code)の検索での、grep と索引の使い分け
+  first_lines_given: 6
+  subject_identified: AI コーディングエージェント(Claude Code)の検索を grep と索引に分け、会話記録への grep をフックで止める手順
   subject_is_named_in_first_lines: true
   unintelligible:
-    - quote: 大きな会話記録への grep だけは仕組みで止めるのがよい
-      why: 冒頭の 1 文の時点では、「会話記録」が何のファイルか(Claude Code がセッションごとに残す jsonl)と、「仕組み」が何か(フック)が分からない。どちらも説明は後ろの節にある。主張の後半が、最初は像を結ばなかった
-    - quote: grep を捨てずに索引と使い分け
-      why: 冒頭の時点では「索引」が何を指すか(qmd の索引か、SQLite の全文検索か、両方か)が分からない。表まで読むと 2 種類あると分かるが、語としての説明は無い
-    - quote: "| シェルの `grep` コマンドと、リポジトリの外 | フックで止める | 会話記録に届く経路になる |"
-      why: 「フック」の説明が「止め方」の節まで出てこない。また「リポジトリの外」を Grep ツールで探すことまで止める、という意味だと分かったのは、後ろの表を見てから。この行だけでは、何の「リポジトリの外」かが取れなかった
-    - quote: "| 質問 | キーワード検索 | ベクトル検索 | ハイブリッド検索 |"
-      why: 「ベクトル検索」はここで初めて出る語で、説明が無い。前の節の「意味の近さでの検索」と同じものだろうと推測した。この 3 列が、どのコマンドに当たるか(qmd search、qmd query、もう 1 つは何か)も書かれていない。質問 1〜3 の中身も示されていないので、自分の探し物に近いかを判断できない
-    - quote: 日本語の文書を扱うので、埋め込みのモデルを多言語のものに替えます。
-      why: 「埋め込み」の説明が無い。設定には embed・generate・rerank の 3 つのモデルがあるが、文で触れているのは埋め込みだけ。generate が何をするモデルかは、どこにも書かれていない。3 つとも替えたのか、embed だけ替えたのかも分からない
-    - quote: "qmd embed                                    # 埋め込みを作る（262 文書で 3 分 52 秒）"
-      why: この時間が GPU ありの値か、GPU を切った値かが書かれていない。GPU の無い PC の読者には、自分の待ち時間の見当がつかない。また、前の節では 267 ファイルとあり、262 文書との違いの説明が無い
-    - quote: この取り込みは、検索のたびに jsonl を全部読みます。メモリに持つのは 1 行分ですが、読む量は減りません。
-      why: 索引を作ったのに「検索のたびに」全部読む、という意味が取れない。検索の前に毎回取り込みのコマンドを流す運用なのか、新しい会話が増えたときだけ流せばよいのかが分からない。どのくらい時間がかかるかも書かれていない
-    - quote: "- 会話記録: 専用のスクリプトだけ。grep を使わない"
-      why: 「専用のスクリプト」が何を指すか分からない。本文が示した会話記録の検索は sqlite-utils query のコマンド 2 つで、検索用のスクリプトは出てきていない。取り出しの chat_to_ndjson.py のことか、別に検索のスクリプトがあるのか
-    - quote: 止めるときは、終了コード 2 で終わり、標準エラーに代わりのコマンドを書きます。
-      why: 「代わりのコマンド」の実際の文面が示されていない。抜粋のコードは block(msg) の定義だけで、何を msg に入れるかは読者が考えることになる
-    - quote: コマンドの中の引用符で囲んだ部分は見ません。
-      why: 抜粋のコードには、引用符の中を除く処理が見えない。抜粋の正規表現だけを写すと、この動きにならないのではないか、と迷った
-    - quote: uv tool install sqlite-utils==4.4
-      why: uv の説明が無い。pip で入れてもよいのかが分からない(軽い指摘。知っている読者は困らない)
-    - quote: 版を固定して入れ、配布物の署名を確かめます。
-      why: グローバルに入れた直後に npm audit signatures を打つと、何が確かめられるのか(どのフォルダで打つのか、何が出れば合格か)が分からない
+    - quote: フックが見るのはコマンドの名前と対象だけなので、別の道具で同じ読み方をされると止まりません。
+      why: 前の節に「フックがコマンドの対象を読み取らず、名前だけで判定するためです。」とあり、対象を見るのか見ないのかが食い違って読める(Bash と Grep ツールで違うのだと推測したが、書かれていない)。「別の道具」が何を指すのか(cat、python、awk など)も例が無く、止まらないときにメモリの事故がまた起きるのか、どう備えるのかが分からない。
+    - quote: 索引の方式は trigram です。文字を 3 つずつに切って索引するので、単語の切れ目が無い日本語でも部分一致で探せますが、2 文字以下の語は当たりません。詰まりやすい所は、次のとおりです。
+      why: "直前の手順 3 に「2 文字以下の語は `LIKE` で探す」とあるので、2 文字の語(例: 索引、検索)は chatsearch.sh で見つかるのか見つからないのかが決まらない。全文検索では当たらないが LIKE で補う、という意味だと推測したが、文面は「当たりません」で終わっている。"
+    - quote: "- 語で当たらない、言い回しが曖昧: qmd query（1 回に 20〜30 秒）"
+      why: 記事の最後の測定は 19.5 秒と 12.9 秒で、20〜30 秒という数字の出どころが本文に無い。エージェントに渡すルールにどちらの数字を書けばよいか分からない。
+    - quote: 3. `chatsearch.sh` の `SRC` を、自分の会話記録のフォルダ（`~/.claude/projects/<プロジェクト>`）に書き換えます。
+      why: "`<プロジェクト>` に入れる名前の決まり方が書かれていない。リポジトリ名なのか、パスを変換した名前なのか、フォルダを開いて確かめる手順も無い。会話記録がそこにあること自体を、この行で初めて知った。"
+    - quote: qmd は、文書を PC の中だけで検索する CLI で、`qmd query` がそのハイブリッド検索のコマンドです。
+      why: qmd を知らない読者には、「ハイブリッド検索」が何と何の組み合わせかがここでは分からない。説明は 130 行ほど後の qmd の節(キーワードと意味の近さ)まで出てこないので、表と図をその語の意味を知らないまま読むことになる。
+    - quote: "  generate: hf:tobil/qmd-query-expansion-1.7B-gguf/qmd-query-expansion-1.7B-q4_k_m.gguf"
+      why: "`embed` には括弧で説明があるが、`generate` と `rerank` には無い。替えたのは embed だけなのか、この 2 行は初期設定のままで書かなくてもよいのかが分からない。"
+    - quote: 1. スクリプトのフォルダの `hooks/block_grep.py` を、リポジトリの `scripts/hooks/block_grep.py` に置きます。スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。
+      why: 意味は取れた(scripts/hooks の 2 つ上がリポジトリの根)。ただ、別の場所に置くと「リポジトリの中」の判定がずれる、という注意だと読み取るのに数え直しが要った。退けてよい候補。
   bounce_points:
-    - quote: "| `qmd query` | 19.5 秒 | 390.5 秒 |"
-      why: GPU の無いノート PC の読者にとって、ハイブリッド検索が 1 回 390 秒なら使えない、と感じる箇所。記事の前半で繰り返される「1 回に 20〜30 秒」は GPU ありの値だと、ここで初めて分かる。--no-rerank なら 12.9 秒とあるが、--no-rerank を付けたときに結果がどう変わるか(前の節の 3 つの質問でどうなるか)は書かれておらず、自分の環境で勧められる形が判断できない
-    - quote: "- GPU を積んでいない PC での動作。確かめたのは、GPU のある PC で GPU を切った場合だけ"
-      why: 自分の環境(GPU 無し)は確かめられていない、と末尾で知る。冒頭の「GPU は RTX 4060」で薄く気づくが、使い分けの表には GPU が前提だとは書かれていない。qmd を入れる節を読む前に知りたかった
-    - quote: 取り出しのスクリプトは、次のことだけをします。全文は、末尾の「出どころ」にあります。
-      why: コマンドに chat_to_ndjson.py が出てくるのに、中身が記事に無い。ここで手が止まる。リンク先に行かないと、会話記録の索引は作れない
-    - quote: "# block_grep.py（抜粋）"
-      why: フックのスクリプトも抜粋で、正規表現と block 関数しか無い。標準入力からツール名と対象を読む部分、会話記録やリポジトリの外を見分ける部分が無いので、記事だけでは動くものにならない
-    - quote: "- この使い分けを続けたときの効果。ルールを書き換えたばかりで、使った実績が無い"
-      why: "勧めている使い分けは、筆者もまだ使い込んでいない、と最後に分かる。検索の出力が長い・目当ての文書が出ない、という自分の困りごとが減るかどうかは、この記事からは分からない。退けてよい候補: 確かめていないことを書いているだけで、読むのをやめる理由としては弱い"
-    - quote: 値と動きは、2026 年 12 月に、Windows 11 の PC 1 台（GPU は RTX 4060）で確かめたものです。
-      why: "macOS や Linux、GPU の無い PC の読者は、冒頭 3 段落目で「自分の環境の話ではないかもしれない」と感じる。退けてよい候補: 前提を先に書くのは親切でもある"
-  claim_restated: 語が分かっている探し物はエージェントの Grep ツールのままで足りるので索引に置き換えず、言い回しが曖昧で語が当たらないときだけ遅いハイブリッド検索を足し、1 行が数 MB ある会話記録だけは grep がメモリを使い切るおそれがあるので、ルールの文ではなくフックで経路を塞いで SQLite の索引から探させよ、と言っている。
+    - quote: フックを入れると、エージェントがシェルで実行する grep の仲間は、対象を問わず全部止まります。`git log | grep` のようなパイプも止まります。フックがコマンドの対象を読み取らず、名前だけで判定するためです。リポジトリの中を語で探す手は、Grep ツールに残ります。
+      why: 止めたい理由は会話記録だけなのに、パイプの grep まで全部止まる。理由が「名前だけで判定するため」という作りの都合で、失うもの(git log やテスト出力の絞り込み)と比べて見合うのかが書かれていない。毎日使っている者として、ここで導入をためらった。
+    - quote: "| リポジトリの中の、言い回しが曖昧なもの | qmd のハイブリッド検索（`qmd query`） | 文書に無い言い回しでも、近い内容の文書に届くことがある |"
+      why: 自分の困りごと(目当ての文書が出ない)に答える行だが、「届くことがある」の根拠が本文に無く、リンク先の測定の記録に任されている。qmd の節にも検索結果の例が 1 つも無い(chatsearch.sh には出力例がある)。grep で出なかった文書が qmd で出た例が 1 つ欲しい。
+    - quote: "[qmd](https://github.com/tobi/qmd) は、キーワードでの検索（`qmd search`）と、意味の近さでの検索を組み合わせたハイブリッド検索（`qmd query`）を持ちます。モデルのファイルを 3 つ、合わせて約 2.6GB 取り込みます。"
+      why: 2.6GB の取り込みと 1 回 10〜20 秒の検索という費用が示されるが、それで何が見つかるようになるのかの見返りが示されないので、ここで qmd の節を読むのをやめかけた。いつ取り込まれるのか(入れたときか、初回の検索か)も分からない。
+    - quote: 1. 版を固定して入れ、配布物の署名を確かめます。AI ツールの配布の経路は、攻撃の標的になっています。
+      why: 「標的になっています」に根拠も出典も無い。署名の確認がどう出れば合格なのか、失敗したらどうするのかも無いので、言われたとおりに打つだけになる。
+    - quote: 検索を、探すものと場所で分けます。フックは、Claude Code がツールを呼ぶ前にスクリプトを走らせる仕組みです。qmd は、文書を PC の中だけで検索する CLI で、`qmd query` がそのハイブリッド検索のコマンドです。
+      why: 1 文目の「分けます」の直後に、フックと qmd の語の説明が 2 つ続き、段落の話がつながらない。語の説明としては助かったが、置き場所が唐突で読み直した。
+    - quote: 1 回の検索にかかった時間は、GPU（RTX 4060、Vulkan）で 19.5 秒、GPU を使わず `--no-rerank` を付けて 12.9 秒でした。どちらも 1 回の測定です。
+      why: 記事がこの行で終わる。GPU ありの方が遅いという数字が説明なしで置かれ(条件が違うので比べられないのだと推測)、どちらを選べばよいかの一言も無い。
+    - quote: 読み手は、Claude Code を毎日使い、検索の出力が長い、目当ての文書が出ないと感じている人です。grep と SQLite を使えることと、Python、uv、npm が入っていることを前提にします。手順は、Windows 11 と Git Bash で確かめました。
+      why: 自分が読者だとすぐ分かった点は良い。ただ「出力が長い」への答えは、表の「件数かファイル名に絞らせる」と `--files` だけで、節としては扱われない。記事の重心は会話記録への grep を止める事故対策にあり、冒頭で挙げた 2 つの困りごとと重心がずれている。退けてもよい候補。
+  claim_restated: エージェントの検索は、語が分かっていれば Grep ツール、言い回しが曖昧なら qmd のハイブリッド検索、会話記録は SQLite の全文検索の索引、と探すものごとに道具を決め、メモリを使い切る事故につながるシェルの grep はフックで経路ごと止めるべきだ。
   claim_can_be_restated: true
-  can_do_after: "記事だけでできること: (1) 探すものに応じて Grep ツール・qmd query・会話記録の索引のどれを使うかを決められる。(2) qmd を版を固定して入れ、設定のファイルにコレクションと多言語のモデルを書き、update・embed・search・query・get を打てる。(3) 会話記録の SQLite の表に FTS5(trigram)を付け、3 文字以上と 2 文字以下の検索を打てる(表ができていれば)。(4) CLAUDE.md に使い分けのルールを写せる。(5) フックの登録の JSON を写せる。記事だけではできないこと: chat_to_ndjson.py と block_grep.py の全文が無いので、会話記録の取り込みとフックは、リンク先を開かないと動かせない。フックの JSON を書く設定のファイルの名前と場所が書かれていない。止めたときにエージェントへ返す「代わりのコマンド」の文面が無い。会話記録のフォルダの場所が書かれていない。エージェントに Grep の出力を件数かファイル名に絞らせる具体の書き方は、ルールの 1 行だけ。GPU の無い PC では、qmd query に --no-rerank を付ける以外の指針が無く、embed にかかる時間と、--no-rerank での結果の質が分からない。取り込みをいつ流し直すかが分からない。"
-  figure_only_subject: 図(mermaid の分岐)だけを見ると、「探すものが会話記録なら索引だけ、そうでなく語が分かっていれば Grep ツール、分からないか当たらなければハイブリッド検索」という、検索の手段の選び方。grep を止める話(フック)は図には出てこない
+  can_do_after: "フックのスクリプトを置いて settings.json に登録し、スクリプト単体に入力を渡して終了コード 2 を確かめること、CLAUDE.md に使い分けのルールを書くこと、chatsearch.sh で会話記録を語で探すこと、qmd を入れて索引を作り `qmd query` を打つこと、まではできる。できないこと: フックが Claude Code の中で実際に効いていることの確かめ方(単体の確認しか無い)、`SRC` に入れるフォルダ名の決め方、2 文字の語が見つかるかどうかの判断、qmd で目当ての文書が出るようになったかの確かめ方。"
+  figure_only_subject: "`[画像: …]` の図は無い。mermaid の流れ図だけを見ると、「探すものが会話記録か、語が分かっているかで、SQLite の索引・Grep ツール・qmd のハイブリッド検索を選び、Grep で当たらなければ qmd に進む」判断の順だと分かる。フックで止める話は図に無い。"
   next_step_clear: true
-  ending_natural: true
-  ending_note: 結びの段落は無く、「確かめていないこと」の箇条書きと「出どころ」のリンクの一覧で終わる。最後の一文に当たるものは SQLite FTS5 へのリンクで、何かをさせる文ではない。次の行き先は、スクリプトの全文と設定がある「出どころ」の 1 つ目のリンクだと分かる(本文の「全文は、末尾の「出どころ」にあります」から辿れる)。ただし、読者が最初に何から手を付けるか(フックからか、qmd からか)は書かれていない。本文の流れ(使い分け、理由、入れ方、止め方、確かめていないこと)からは、この終わり方は不自然ではない。筆者の個人的な事情に踏み込んだ箇所は見当たらない。筆者の環境の値(最大のファイル 96MB、リポジトリ 267 ファイル)と、出どころの URL に含まれる GitHub のアカウント名だけ。
+  ending_natural: false
+  ending_note: 入れる順(フック、ルール、会話記録の索引、qmd。qmd は語で当たらない検索が増えてから)は冒頭の節にあるので、最初に何をするかは分かる。結びの段落は無く、最後の一文は「どちらも 1 回の測定です。」という測定の但し書きで、読者に何もさせない。全部入れた後に何を確かめればよいか(エージェントが実際に使い分けているか、出力が短くなったか)も書かれていない。
 editorial_read:
   minutes_given: 5
-  gist_after_skim: 主張は言える。語が分かっている検索は Grep ツールのまま、言い回しが曖昧なときだけ qmd のハイブリッド検索(1 回 20〜30 秒)、会話記録の jsonl は SQLite の索引だけで探し、シェルの grep とリポジトリの外への検索はフックで止める。冒頭の 1 文と「使い分け」の表だけで、自分が変えることが 4 つ分かる。拾い読みで分からなかったのは、キーワード検索の qmd search を自分が使うのかどうか(表に出てこないのに、節の最初の文とコマンドの例には出てくる)
+  gist_after_skim: 主張は言える。エージェントの検索を 3 つに分ける。リポジトリの中で語が分かっているものは Grep ツール、言い回しが曖昧なものは qmd のハイブリッド検索、会話記録は SQLite の索引。シェルの grep と、リポジトリの外への Grep ツールは、会話記録に届いてメモリを使い切るのでフックで止める。入れる順はフック、ルール、会話記録の索引、qmd で、qmd は後回しでよい。拾い読みで 1 つ引っかかったのは、冒頭が「grep を使わせる」と言い、次の節の見出しが「grep を止める」と言う点で、使わせるのが Grep ツールだと分かるのは表まで読んでからになる。
   needed_share: 80
   cuts:
-    - quote: W -- "はい" --> G["Grep ツール"]
+    - quote: 語が分かっているときは grep を、言い回しが曖昧で grep に出ないときは索引を使わせます。
+      kind: 基準
+      why: 語と文「同じものを、別の語で呼ばない」の裏返しで、別のものを同じ語で呼んでいる。題と冒頭の grep は、使わせる Grep ツールを指し、同じ題の後半と次の節の grep は、止めるシェルのコマンドを指す。最初の段落しか読まない読み手は、「grep を使わせ、grep を止める」と受け取る。冒頭から Grep ツールと書けば、失うものは無い。
+    - quote: フックがコマンドの対象を読み取らず、名前だけで判定するためです。
+      kind: 基準
+      why: 語と文「同じものを、別の語で呼ばない」。同じ節の終わりに「フックが見るのはコマンドの名前と対象だけなので」とあり、対象を見るのか見ないのかが 2 か所で食い違って読める。シェルのコマンドは名前だけ、Grep ツールは対象を見る、という区別が文に無い。どちらか 1 か所に、ツールごとに分けて書けば足りる。
+    - quote: フックを入れると、エージェントがシェルで実行する grep の仲間は、対象を問わず全部止まります。
       kind: 重複
-      why: 流れ図は、直前の表の 3 つの分かれ方をそのまま描き直している。足しているのは「当たらない → ハイブリッド検索」の矢印 1 本だけで、これは表の 2 行目に「語で当たらないとき」と書けば済む。同じ使い分けは、末尾の CLAUDE.md の例でもう 1 回出るので、表・図・ルールの例で 3 回になっている
-    - quote: この記事の「grep」は、2 つを区別します。
-      kind: 形だけの整理
-      why: 数を先に置くだけの文。続く 2 文(Grep ツールは残す、シェルの grep コマンドは止める)が、そのまま区別を言っている。消しても失うものが無い
-    - quote: エージェントは、1 つの作業の中で何度も検索します。
-      kind: 読み手に要らない細部
-      why: 毎日エージェントを使う読み手は、すでに知っている。段落の主張(ルールに書いても同じコマンドを組み立てるので、経路を止める)は、次の文から始めて成り立つ
-    - quote: "| 語を 1 つ（7 つの語で試した） | 1〜6 | 同じ |"
-      kind: 形だけの整理
-      why: 2 行の表のうち、この行は「差が無い」を言うだけで、試した語の数は書き手の作業の量でしかない。読み手に要るのは 2 行目の「どちらかを含む 18 に対し、返るのは 1」だけで、これは 1 文で書ける。表にする比較が無い
-    - quote: "`qmd search` に自然な文を入れると、0 件になります。qmd は、空白の無い日本語の文を、1 つの語句として探すためです。`qmd search` を使うなら、語を 1 つか 2 つだけ入れます。"
-      kind: 読み手に要らない細部
-      why: 「使い分け」の表は、語が分かっていれば Grep ツール、曖昧なら qmd query と決めていて、qmd search には役割を与えていない。採らなかった道具の使い方を教える段落で、読み手は「結局 qmd search も使うのか」と迷う。grep を残す根拠には、前の段落の数(18 と 1、0.666 と 0.402)で足りている
-    - quote: grep を残す理由は、準備が要らず、広く拾えることです。
+      why: 止めるものと通すものは、手順の後の表(呼ばれたツール、対象、動き)に全部ある。手順の前で文として言い、後で表として言うので、同じことを 2 度読む。表に無いのはパイプの例だけで、それは表の後の文に 1 つ足せば残る。
+    - quote: リポジトリの中を語で探す手は、Grep ツールに残ります。
       kind: 重複
-      why: 冒頭の表の理由の欄(速く、準備が要らない。広く拾える)と、この節の 2 文目(grep のほうが広く拾います)の繰り返し。節の終わりに要るのは、次の文の「出力を件数かファイル名に絞らせます」という行動だけ
-    - quote: "| 質問 1 | 0 件 | 関連する文書が上位 | 関連する 3 つの文書が上位 |"
-      kind: 形だけの整理
-      why: 質問の中身が書かれていないので、「質問 1」「質問 2」「質問 3」の行から読み手が読み取れることが無い。キーワード検索の列は 3 行とも「0 件」。表の後ろの段落(どこにも無い言い回しから届く。ただし 1 位を外すこともある)が結論を全部言っているので、表ごと消しても失わない。残すなら、質問の文を 1 つ、例として見せるほうが効く
-    - quote: ただし 1 位を外すこともあり、1 回に 20〜30 秒かかります。
+      why: 最初の表の 1 行目と、この節の表の「リポジトリの中、通す」の行が、同じことを言っている。消しても、読み手は表から同じことを取れる。
+    - quote: 会話記録には、数 MB の行があります。
       kind: 重複
-      why: 「1 回に 20〜30 秒」は、冒頭の表、ここ、CLAUDE.md の例の 3 か所に出て、さらに計測の表に 19.5 秒がある。この文は「1 位を外すこともある」だけを残せばよい
-    - quote: GPU まわりで、2 つ当たりました。
-      kind: 形だけの整理
-      why: 数を先に置き、かつ書き手の作業の経過(当たった)を語る文。続く 2 つの箇条書きは、条件(Windows の CUDA、GPU を使わせない指定)から始まっていて、この文が無くても読める
-    - quote: GPU を切った `qmd query` の値は、同じ PC でほかの作業が動いていたときのものです。
-      kind: 読み手に要らない細部
-      why: 書き手のその日の事情。この断りが付くと、390.5 秒という数は読み手が自分の場合に当てはめられない。読み手に要るのは「GPU が無いと並べ直しに数分かかるので --no-rerank を付ける」で、それは直前の箇条書きにもう書いてある。数を残すなら断りの要らない値に替え、替えないなら行ごと落とせる
-    - quote: "| `qmd search` | 0.5 秒 | 0.5 秒 |"
-      kind: 読み手に要らない細部
-      why: 役割を与えていない qmd search の速さ。GPU の有無で変わらないことは、読み手の判断を変えない。この行と「測っていない」の欄を除くと、表に残るのは 19.5 秒・12.9 秒・390.5 秒の 3 つの数で、文 1 つで書ける
-    - quote: 全文は、末尾の「出どころ」にあります。
-      kind: 参照だけ
-      why: 末尾へ行かせるだけの文。しかも、直前のコマンドが呼ぶ chat_to_ndjson.py は本文に無いので、読み手はここで手が止まる。文を消して、この場所にスクリプトへのリンクを直接置く。block_grep.py(抜粋)も同じ
-    - quote: "def block(msg: str):"
+      why: 直前の節の表に「数 MB の行があり、grep をかけるとメモリを使い切ることがある」とある。段落の中心は「経路そのものを止めます」なので、基準の段落「最初の文で、その段落の中心を言う」にも当たる。この文を消し、止めるという動作から始めれば、事故の 1 文が理由として後ろに付く。
+    - quote: 判断の順は、次の図のとおりです。
       kind: 重複
-      why: 抜粋の後半 4 行(標準エラーに書いて終了コード 2 で終わる)は、直前の文「終了コード 2 で終わり、標準エラーに代わりのコマンドを書きます」と同じ内容。抜粋で読み手に要るのは、何を grep の仲間とみなすかを示す正規表現だけ
+      why: 図の分かれ道(会話記録か、語が分かっているか)は、直前の表の 3 行と同じである。図にしか無いのは「Grep ツールで当たらなければ qmd」の矢印 1 本で、これは表のセルか 1 文で書ける。5 分の読み手は、同じ使い分けを、冒頭、表、図の 3 回読む。
+    - quote: シェルの `grep` コマンドと、リポジトリの外への Grep ツール
+      kind: 形のそろわない箇条書きと表
+      why: 表の 1 列目は「探すもの」だが、この行だけ探すものではなく、止める経路が入っている。2 列目も、ほかの行は道具で、この行は「フックで止める」という動作である。この行は次の節の表と重なるので、表から外して、表の下の 1 文にできる。
+    - quote: qmd は、文書を PC の中だけで検索する CLI で、`qmd query` がそのハイブリッド検索のコマンドです。
+      kind: 重複
+      why: すぐ下の表のセルに「qmd のハイブリッド検索（`qmd query`）」とあり、qmd の節の最初の文も、`qmd query` がハイブリッド検索だと言い直している。同じ対応を 3 回読む。ここには「文書を PC の中だけで検索する CLI」だけを残せば足りる。段落としても、分け方、フックの定義、qmd の定義の 3 つの話題が並び、基準の段落「1 つの段落は 1 つの話題にする」に当たる。
+    - quote: 文の中のコマンドは、筆者のリポジトリのものです。スクリプトの `HINT` を、自分のリポジトリのコマンドに書き換えます。
+      kind: 基準
+      why: 手順とコード「1 つの手順は 1 つの動作にし、命令の形で始める」。HINT の書き換えは読み手がする動作だが、番号つきの手順の外、確かめた後の段落の中にある。拾い読みでは落ちる。番号つきの手順の 1 つにし、確かめる手順の前に置く。同じ段落の後半は表の導入で、話題が 2 つある。
+    - quote: 索引の方式は trigram です。文字を 3 つずつに切って索引するので、単語の切れ目が無い日本語でも部分一致で探せますが、2 文字以下の語は当たりません。
+      kind: 型に入らない内容
+      why: 手順の型に書かない「解説」に当たる。しかも、直前の動きの 3 番目に「2 文字以下の語は `LIKE` で探す」とあり、2 文字の語が当たるのか当たらないのかが食い違って読める。読み手が使うのに要るのは「2 文字以下の語も探せる」の 1 点で、trigram の仕組みは、消しても手順は変わらない。
+    - quote: "`chatsearch.sh` は、検索のたびに次の順で動きます。"
+      kind: 型に入らない内容
+      why: スクリプトの中の動きの解説で、読み手がする動作ではない。番号つきなので、読み手のする手順の続きに見える。読み手に要るのは、検索のたびに索引が更新されるので別に取り込む手順は無いこと、5MB を超える行は入らないこと、の 2 点で、2 文で書ける。主キーと取り込み済みの話は、消しても失うものが無い。
+    - quote: qmd query（1 回に 20〜30 秒）
+      kind: 基準
+      why: この基準で足した決まり「確かめた条件は、要る所に 1 回書く」。記事の最後の文は、1 回の検索を 19.5 秒と 12.9 秒としており、ルールの例の 20〜30 秒と合わない。読み手は、どちらを自分のルールに写すかを決められない。数をそろえるか、ルールの例から秒数を外す。
+    - quote: 1 回の検索にかかった時間は、GPU（RTX 4060、Vulkan）で 19.5 秒、GPU を使わず `--no-rerank` を付けて 12.9 秒でした。どちらも 1 回の測定です。
+      kind: 基準
+      why: 段落「何を伝えるか、なぜ読み手に要るか、どう使うかに答える」。記事がこの数で終わり、読み手がどう使うかが無い。GPU を使わないほうが短いので、読み手は GPU の設定が要るのかを判断できない。待ち時間の目安として使い分けの表か手順 4 に 1 回書き、並べ直しを省くと何が変わるかを 1 文添えるか、型番を外して目安の数だけにする。
+    - quote: "[FTS5](https://www.sqlite.org/fts5.html)"
+      kind: 要らないリンク
+      why: リンク「なぜそこへ行くのかを書く」。手順は sqlite-utils を入れてスクリプトを走らせるだけで、FTS5 の文書を読まなくても進める。行く理由が書かれていない。語だけ残し、リンクを外しても、読み手は何も失わない。
   patterns:
-    - pattern: 同じ数と理由を、表・本文・ルールの例で言い直す
+    - pattern: 表の導入の文を、別の話題の段落の最後に付ける
       examples:
-        - 文書に無い言い回しでも、近い内容の文書に届く。1 回に 20〜30 秒かかる
-        - ただし 1 位を外すこともあり、1 回に 20〜30 秒かかります。
-        - "語で当たらない、言い回しが曖昧: qmd query（1 回に 20〜30 秒）"
-      why: 冒頭の表が結論と理由を先に全部言っているので、各節が同じ理由をもう 1 度言うと、読み手は新しい情報を探して読み直すことになる。各節には、表に無い根拠(数)と手順だけを書けば足りる。CLAUDE.md の例は写して使う物なので、そこに残すのはよい
-    - pattern: 役割を与えていない qmd search が、本文の各所に出る
+        - スクリプトが止めるものと通すものは、次のとおりです。
+        - 詰まりやすい所は、次のとおりです。
+      why: どちらも、前の文とは別の話題(HINT の書き換え、trigram の説明)の段落の終わりに付いている。段落の最初の文だけを読む読み手は、表が何の表かを取れず、段落の話題も 2 つになる。導入の文は、表の直前に独立させるか、見出しで分かるなら消す。
+    - pattern: 同じ動きを、手順の前の文と、手順の後の表や文とで、2 度言う
       examples:
-        - "`qmd search` を使うなら、語を 1 つか 2 つだけ入れます。"
-        - 'qmd search "語" -c my-repo --files -n 10     # キーワード検索。当たった文書の一覧だけを返す'
-        - "| `qmd search` | 0.5 秒 | 0.5 秒 |"
-      why: 「使い分け」の表と流れ図には Grep ツールと qmd query しか無い。それなのに、根拠の節・コマンドの例・計測の表に qmd search が出るので、読み手は 3 つ目の道具を自分が使うのかどうかを決められない。使わせないなら「grep より狭い」という根拠の 1 段落だけに留め、使わせるなら表に行を足す。どちらかに決める
-    - pattern: 数を先に置いて、箇条書きや表に渡す
+        - フックを入れると、エージェントがシェルで実行する grep の仲間は、対象を問わず全部止まります。
+        - フックが見るのはコマンドの名前と対象だけなので、別の道具で同じ読み方をされると止まりません。
+        - 3 文字以上の語は全文検索で、2 文字以下の語は `LIKE` で探す
+      why: フックの節では、止める範囲が手順の前の段落、表、表の後の段落の 3 か所に分かれ、判定の説明が食い違う。会話記録の節では、2 文字以下の語の扱いが、動きの一覧と次の段落とで食い違う。2 度言うと、言い方の差が矛盾として読まれる。動きは、手順の後の 1 か所にまとめる。
+    - pattern: grep という語が、使わせるものと止めるものの両方を指す
       examples:
-        - この記事の「grep」は、2 つを区別します。
-        - GPU まわりで、2 つ当たりました。
-        - 文書と言い回しが一致しない質問を 3 つ作り、3 つの検索で比べました。
-      why: 数を告げる文は、後ろの中身が読めれば要らない。3 つ目は、書き手がした作業の説明でもあり、質問の中身が無いまま表に渡すので、読み手には手がかりにならない
-    - pattern: その場の数に、測り方の断りを添える
-      examples:
-        - どれも 1 回ずつの値で、コマンドの起動とモデルの読み込みを含みます。
-        - 質問は 3 つだけなので、精度の数字は言えません。
-        - どの条件がどれだけ効いたかは、切り分けていません。
-      why: 1 つずつは短く、判断に効くものもあるので、全部を削れとは言わない(候補として挙げ、cuts には入れなかった)。ただ「確かめていないこと」の節が末尾にあるのに、断りが 3 つの節に散っている。末尾の節へ寄せられるものは寄せ、その場には判断が変わるもの(3 つ目)だけを残すとよい
+        - AI コーディングエージェントの検索を、探すものに合わせて grep と索引に分け、会話記録に届く grep をフックで止める手順です。
+        - フックを入れると、エージェントがシェルで実行する grep の仲間は、対象を問わず全部止まります。
+        - シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています
+      why: 使わせるのは Grep ツール、止めるのはシェルのコマンドだが、題と冒頭は両方を grep と書く。止める側の呼び名も、grep の仲間、grep 系、シェルの `grep` コマンド、と 3 通りある。使わせる側は Grep ツール、止める側は 1 つの呼び名に決める。
   rewrite:
-    quote: "`qmd search` は、複数の語を入れると、全部を含む文書だけを返します。筆者のリポジトリ（267 ファイル、約 2.9MB）で数えると、次のようになりました。"
-    rewritten: "`qmd search` は、複数の語を入れると、全部を含む文書だけを返します。267 ファイル(約 2.9MB)のリポジトリで語を 2 つ入れると、どちらかを含むファイルは 18 あるのに、返ったのは両方を含む 1 件でした。日本語のノート 104 件と質問 20 問で測った記事([溜めたナレッジ、Claude Code はちゃんと読めてる？](https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search))でも、キーワードを入れたときに上位 5 件に正解が入る割合は、語のどれかを含む文書を拾う grep が 0.666、`qmd search` が 0.402 でした。この規模では grep の速さにも困らないので、エージェントには Grep ツールを使わせ、出力を件数かファイル名に絞らせます。(表、自然な文を入れると 0 件になる段落、「grep を残す理由は」の文を落とした。節は見出しと合わせて 3 段落から 1 段落半になる)"
-  structure_note: "章の順は、読み手の問いの順になっている。何を変えるか(使い分けの表)→ なぜ止めるか → なぜ grep のままでよいか → いつ索引を使うか → 入れ方 → 止め方 → 限界、で、作業をした順ではない。冒頭の 1 文が主張、表が行動なので、5 分の読み手は冒頭と表と末尾の CLAUDE.md の例で用が足りる。要る節: 使い分け、止める理由(68GB の事例と 3 つの条件)、入れ方、止め方、確かめていないこと。要らない分は節の単位ではなく、節の中に散っている: 流れ図、根拠の節の 2 つの表、qmd search の使い方、計測の表の半分、理由の言い直し。合わせて本文の 2 割ほど。削りではないが、読み手の手が止まる所が 3 つある。(1) qmd search の位置づけが決まっていない(patterns の 2 つ目)。(2) chat_to_ndjson.py と block_grep.py の本体が本文に無く、末尾のリンクへ行かないとコマンドが動かせない。(3)「この取り込みは、検索のたびに jsonl を全部読みます」の文が、3 行上の「取り込み済みの発言は、索引に重ねて入らない」と並ぶと、検索の前に毎回取り込みを走らせるのか、1 回でよいのかが読み取れない。また、行動の 1 つ「出力を件数かファイル名に絞らせます」が根拠の節の最後の文に埋まっているので、使い分けの表の理由の欄か、節の頭へ上げるとよい"
-  verdict: 読める
-  verdict_note: "主張は冒頭の 1 文で言え、拾い読みだけで行動が 4 つ持ち帰れる。章は読み手の問いの順。執筆の経緯、版の違い、試してやめた案を語る文は見当たらなかった。削れる箇所は 13 件挙げたが、どれも 1 文か表 1 つの大きさで、合わせて 2 割ほど。削らなくても主張は届くので「読める」とした。「直せば読める」に近い側の「読める」で、公開の前に直す価値があるのは、qmd search の位置づけ、スクリプトへのリンクの場所、「検索のたびに全部読みます」の文の 3 つ。候補として検討し、退けたもの: (a)「Claude Code などのエージェントを毎日使う人に向けて書きます」の段落は本文についての案内に近いが、検索から来た読み手が自分向けかを 2 文で決められるので残す。(b)「筆者の環境では、最大のファイルが 96MB、最大の行が 3MB を超えていました」は書き手の環境の数だが、読み手が自分の会話記録の大きさと比べる物差しになり、CLAUDE.md の例の理由とも対応するので残す。(c)「値と動きは、2026 年 12 月に、Windows 11 の PC 1 台」の文は条件を頭に 1 回だけ書く形で、基準どおり。(d)「qmd embed」の注記の「262 文書で 3 分 52 秒」は書き手の数だが、初回の待ち時間の見当になるので残す。(e)「確かめていないこと」の「ルールを書き換えたばかりで、使った実績が無い」は経緯の言い方だが、効果を確かめていないという限界の理由で、1 回だけなので残す。(f)「コミットメッセージに grep という語があるだけで止めないためです」は、フックを入れた読み手が最初に気にする誤検知への答えなので残す"
+    quote: フックを入れると、エージェントがシェルで実行する grep の仲間は、対象を問わず全部止まります。`git log | grep` のようなパイプも止まります。フックがコマンドの対象を読み取らず、名前だけで判定するためです。リポジトリの中を語で探す手は、Grep ツールに残ります。
+    rewritten: シェルのコマンドは、名前だけで判定するので、`git log | grep` のようなパイプも止まります。(この 1 文を、手順の後の表の下に移す。止めるものと通すものは、表が言っているので、手順の前には書かない。)
+  structure_note: 節の順は、使い分けを決める、フック、ルール、会話記録の索引、qmd で、冒頭に書いた入れる順と同じであり、読み手が作業する順になっている。手順の型なので、この順でよい。読み手の問い「どれを使わせるか」には、最初の表が答えている。要るのは、最初の表、各節の番号つきの手順とコード、止めるものと通すものの表、詰まりやすい所の表、ルールの例で、全体の 8 割ほど。要らないのは、表と同じ内容の図、手順の前で表の中身を先に言う段落、chatsearch.sh の中の動きと trigram の解説、最後の測定の段落の型番までの細部。ルールの例は scripts/chatsearch.sh と qmd query を書くが、その 2 つを入れるのは後の節なので、ルールを先に入れた読み手のエージェントは、まだ無いコマンドを案内される。qmd を後回しにする読み手のために、ルールは入れた分だけ書く、と 1 文あると迷わない。
+  verdict: 直せば読める
+  verdict_note: "主張は拾い読みで言え、節は作業の順に並び、各節は動作から始まっている。直す所は 3 つに集まる。1 つ目は、grep という語が使わせるものと止めるものの両方を指すこと。2 つ目は、同じ動きを 2 度言って食い違うこと(フックが対象を見るか、2 文字以下の語が当たるか、検索の秒数)。3 つ目は、読み手のする動作(HINT の書き換え)が番号つきの手順の外にあること。どれも、足さずに、消すか移すかで直る。候補に挙げて退けたもの: (1) 冒頭の「読み手は、Claude Code を毎日使い…」は、基準の冒頭が求める読み手と前提なので残す。(2) 測定の記録へのリンクは、型に入らない内容を別の文書に置いてリンクする形で、行く理由も書いてあるので残す。(3) 「AI ツールの配布の経路は、攻撃の標的になっています。」は、動作の後の 1 文の理由で、署名を確かめる手順を飛ばさせないので残す。(4) CUDA でプロセスが落ちた話は、読み手も同じ環境で起こしうる失敗で、避ける方法(環境変数)が示されているので残す。(5) 「コミットメッセージに grep という語があるだけでは止まりません」は、読み手が誤って止まる心配に答えるので残す。"
 adoption:
   - finding: C04
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 「エージェントが、会話記録に次の形の grep を実行しました」に言い換えた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: C05
-    decision: 削る
-    rule: AGENTS-2.3-2
-    fix: 記録の無い「同じ形のコマンドを組み立てることがあります」を消した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: C12
-    decision: 削る
-    rule: AGENTS-2.3-2
-    fix: 条件の落ちた「自然な文を入れると 0 件」の段落を消した。qmd search は、読み手に使わせないと決めた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: C13
-    decision: 削る
-    rule: AGENTS-2.3-2
-    fix: 記録の無い「この規模では、grep の速さにも困りません」を消した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: C14
+    fix: 「名前を直に書いて呼ぶ grep コマンドは、対象を問わず止まります」に直し、止まらない形(引用符の中、パス付き、別の道具)を書いた
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: C26
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 表を文にまとめた。出どころの抜粋に、名前を伏せた表の要約(8 節)を足した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: C15
+    fix: 通した範囲を書いた(フックのスクリプトと会話記録の検索は、作り物の会話記録で通した。qmd の節は、動かしたときの記録)
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: C37
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 使い分けの表に「GPU を使って」を入れ、GPU を切ったときの値を並べた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: C21
-    decision: 削る
-    rule: AGENTS-2.3-2
-    fix: 計測の表から qmd search の行を外した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    fix: 「262 文書のコレクションで」を戻し、比べられない 12.9 秒を外した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 署名の確認を、入れたフォルダの中で打つ形に言い換えた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    fix: 表の「数 MB の行があり、」を消した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: F02
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 取り込みのコマンドの前に PYTHONUTF8=1 を戻し、同じ節の「メモリに持つのは 1 行分ですが…」を消した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    decision: 削る
+    rule: prose-standard
+    fix: 表の理由の記録へ行かせる文を消した。読み手が手順を進めるのに、記録は要らない(2 回目の編集の読みの指摘)
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: enable-fts に「初回だけ」と書いた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    fix: 食い違う文を消し、止まらない形を並べる 1 文に替えた
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: F04
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: フックの置き場所を <リポジトリ>/scripts/hooks に言い換え、2 つ上をリポジトリとみなすことを書いた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    decision: 不採用
+    rule: AGENTS-1
+    fix: スクリプトのフォルダは、この記事と同じ PR で main に入る。マージの後に、リンクが開けることを確かめる
   - finding: F05
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 止める対象の欄を「jsonl のファイルと、.claude のフォルダ(リポジトリの中でも)」に言い換えた。パイプも止まることを書いた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: F06
     decision: 削る
     rule: AGENTS-2.3-2
-    fix: 使い分けの表の「速く、」を消した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: F07
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 取り込みは検索の前に毎回流すこと、取り込みと検索を 1 つのスクリプトにまとめることを書いた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: F08
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 計測の表をやめ、1 回ずつ測った値として 1 文にした
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: F09
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 取り込みと検索を 1 つのスクリプトにまとめる、と本文に書き、ルールの「専用のスクリプト」が指すものを示した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: F10
-    decision: 削る
-    rule: AGENTS-2.3-2
-    fix: 動かない抜粋のコードを外し、全文の場所(抜粋の 2 節)を示した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: F11
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 「数 MB の行がある」「数 MB になることがあります」に言い換えた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: F12
-    decision: 不採用
-    rule: "オーナーの決定(2026-12-26: 道具の審査は、別の記事に分ける)"
-    fix: install script の動きは、検索の使い分けとは別の主張で、道具の審査の記事で扱う
-  - finding: F13
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: 個人の事情や手元のパスは「該当なし」という確認で、直す所が無い
+    fix: 手で打つ取り込みのコマンドは記事に無いので、表の行を消した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: cold.unintelligible[0]
     decision: 直す
-    rule: docs/prose-standard.md 2
-    fix: 冒頭に、会話記録が何のファイルか、止める仕組みが何かを 1 文ずつ足した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: 「シェルのコマンドは、対象を読み取らず、名前だけで判定する」と書き、食い違う文を消した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: cold.unintelligible[1]
-    decision: 不採用
-    rule: docs/prose-standard.md 1(主張は 1 文)
-    fix: 「索引」の中身は、直後の使い分けの表が 2 つとも示している。冒頭の主張の文に足すと、1 文で言えなくなる
+    decision: 直す
+    rule: prose-standard
+    fix: trigram の段落を消し、「2 文字以下の語は LIKE で探します」の 1 文にした
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: cold.unintelligible[2]
-    decision: 直す
-    rule: docs/prose-standard.md 2
-    fix: 表の行を「リポジトリの外への Grep ツール」に言い換え、列の題を「場面」にした
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: ルールの例は、出どころの記録(約 30 秒)と測定(19.5 秒)の幅のまま「20〜30 秒」とした。1 回の測定に合わせて「約 20 秒」とすると、出どころより強くなる
   - finding: cold.unintelligible[3]
-    decision: 削る
-    rule: docs/prose-standard.md 2.4
-    fix: 質問 3 つの表を文にまとめ、説明の無い「ベクトル検索」の語を外した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: cold.unintelligible[4]
     decision: 直す
-    rule: docs/prose-standard.md 2
-    fix: 替えるのは 3 つのモデルのうち embed だと書いた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: フォルダの名前を `ls ~/.claude/projects` で確かめる、と書いた
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: cold.unintelligible[4]
+    decision: 不採用
+    rule: prose-standard
+    fix: ハイブリッド検索の中身は、qmd の節の最初の文で説明している。最初の表の前に足すと、後回しにする道具の説明が冒頭を長くする
   - finding: cold.unintelligible[5]
     decision: 不採用
-    rule: "オーナーの決定(2026-12-25 の依頼: 未検証のことは「未検証」と書く)"
-    fix: 埋め込みを作ったときの GPU の指定は、記録に無い。書けば、記録に無い主張になる
-  - finding: cold.unintelligible[6]
-    decision: 直す
-    rule: docs/prose-standard.md 2
-    fix: 取り込みは検索の前に毎回流すこと、索引に足されるのは新しい発言だけであることを、1 文ずつにした
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: cold.unintelligible[7]
-    decision: 直す
-    rule: docs/prose-standard.md 2
-    fix: 取り込みと検索を 1 つのスクリプトにまとめる、と本文に書いた(F09)
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: cold.unintelligible[8]
-    decision: 直す
-    rule: docs/prose-standard.md 2.3
-    fix: 代わりのコマンドの文面を含むスクリプトの全文の場所(抜粋の 2 節)を、その場に示した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: cold.unintelligible[9]
-    decision: 削る
-    rule: docs/prose-standard.md 2.5
-    fix: 引用符を除く処理が見えない抜粋のコードを外した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: cold.unintelligible[10]
-    decision: 不採用
-    rule: docs/prose-standard.md 2.5
-    fix: uv は、入れ方の 1 行にだけ出る道具の名前で、説明を足すと本筋から外れる。pip で入るかは確かめていない
-  - finding: cold.unintelligible[11]
-    decision: 直す
     rule: AGENTS-2.3-2
-    fix: 署名の確認を、入れたフォルダの中で打つ形に言い換えた(F01)
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    fix: generate と rerank の値が初期設定と同じかどうかは、出どころに無い。「embed を多言語のものに替えます」と書いてある
+  - finding: cold.unintelligible[6]
+    decision: 不採用
+    rule: prose-standard
+    fix: 読者役が「意味は取れた」とした候補。置き場所は手順 1 に書いてある
   - finding: cold.bounce_points[0]
     decision: 直す
-    rule: docs/prose-standard.md 2.3
-    fix: 使い分けの表の行に、GPU を使ったときと切ったときの待つ時間を並べ、冒頭近くで分かるようにした
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: 止まる範囲と、止まらない形を、節の最初の段落と表の後に書いた。失うもの(パイプの grep)は、その段落で先に伝えている
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: cold.bounce_points[1]
-    decision: 不採用
-    rule: "オーナーの決定(2026-12-25 の依頼: 未検証のことは「未検証」と書く)"
-    fix: GPU を積んでいない PC では確かめていない。確かめていないことを、動くように書かない
+    decision: 直す
+    rule: prose-standard
+    fix: qmd の節に、言い回しが一致しない質問 3 つでの結果を足した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: cold.bounce_points[2]
     decision: 直す
-    rule: docs/prose-standard.md 2.3
-    fix: スクリプトの全文の場所を、末尾ではなく、その場に示した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: 同上。費用の後に、見返りに当たる結果を置いた
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: cold.bounce_points[3]
-    decision: 削る
-    rule: docs/prose-standard.md 2.5
-    fix: 動かない抜粋のコードを外した(F10)
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    decision: 直す
+    rule: prose-standard
+    fix: 署名の確認の、出るはずの結果を足した。「標的になっています」の出どころは、記録のフォルダにある
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: cold.bounce_points[4]
     decision: 不採用
-    rule: "オーナーの決定(2026-12-25 の依頼: 未検証のことは「未検証」と書く)"
-    fix: 使った実績が無いことは事実である。弱めない
+    rule: prose-standard
+    fix: 語は最初に出る所で定義する(基準の「語と文」)。表で使う前に置く必要がある
   - finding: cold.bounce_points[5]
+    decision: 直す
+    rule: prose-standard
+    fix: 測定の話を qmd の節の頭(見返りと費用)に移し、記事の最後を手順のコマンドにした
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: cold.bounce_points[6]
     decision: 不採用
-    rule: docs/prose-standard.md 2.5
-    fix: 確かめた環境は、値の条件として 1 回だけ書く。読者役も、退けてよい候補として挙げている
+    rule: prose-standard
+    fix: 「出力が長い」への答えは、表の「件数かファイル名に絞らせる」と、検索の `--files` にある。節を足すと、同じことを 2 度言うことになる
   - finding: edit.cuts[0]
     decision: 直す
-    rule: docs/linting.md Z3
-    fix: 図は残した(Zenn の正本は、図を 1 つ以上求める。lint/policies/zenn.json の Z3)。表に無い「シェルの grep をフックが止め、Grep ツールへ戻す」を図に入れた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: edit.cuts[1..8]
-    decision: 削る
-    rule: docs/prose-standard.md 2.3・2.4
-    fix: 数を先に置く文、裏づけの無い文、語の数の表、自然な文の段落、理由の言い直し、質問の表、時間の言い直し、「2 つ当たりました」を消した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: edit.cuts[9]
+    rule: prose-standard
+    fix: 冒頭を、使わせるもの(Grep ツール)と止めるもの(シェルの grep コマンド)に書き分けた
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: edit.cuts[1]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 「ほかの作業と並行」の 6 字に縮めた。値の条件なので、消さない
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: 主語を「シェルのコマンドは」にし、食い違う文を消した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: edit.cuts[2]
+    decision: 不採用
+    rule: prose-standard
+    fix: 入れると起きる変化は、手順の前に伝える(骨組みの「入れると起きる変化を、最初の文で」)。表は、その内訳
+  - finding: edit.cuts[3]
+    decision: 削る
+    rule: prose-standard
+    fix: 「リポジトリの中を語で探す手は、Grep ツールに残ります。」を消した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: edit.cuts[4]
+    decision: 不採用
+    rule: prose-standard
+    fix: 表の「数 MB の行があり、」を消したので、重複ではなくなった
+  - finding: edit.cuts[5]
+    decision: 不採用
+    rule: Z3
+    fix: 技術の記事には図が 1 つ以上要る(検査 Z3)。図にしか無い「Grep ツールで当たらなければ qmd」の順も残る
+  - finding: edit.cuts[6]
+    decision: 直す
+    rule: prose-standard
+    fix: 表から、止める経路の行を外し、表の後の 1 文にした
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: edit.cuts[7]
+    decision: 不採用
+    rule: prose-standard
+    fix: 表で使う語は、表の前で定義する(検査 D1)。qmd の節の最初の文は、キーワードでの検索との違いを言っている
+  - finding: edit.cuts[8]
+    decision: 直す
+    rule: prose-standard
+    fix: HINT の書き換えを、番号つきの手順の 3 に入れた
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: edit.cuts[9]
+    decision: 削る
+    rule: prose-standard
+    fix: trigram の解説の段落を消した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: edit.cuts[10]
     decision: 削る
-    rule: docs/prose-standard.md 2.5
-    fix: 計測の表から qmd search の行を外した(C21)
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: スクリプトの中の動きの番号つきの一覧を消し、1 文にした
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: edit.cuts[11]
-    decision: 直す
-    rule: docs/prose-standard.md 2.3
-    fix: 「末尾の出どころにあります」を、その場のリンクに替えた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 出どころの記録は約 30 秒、測定は 19.5 秒で、幅のある「20〜30 秒」が両方に合う。本文の測定には、文書の数と GPU の条件を付けた
   - finding: edit.cuts[12]
+    decision: 直す
+    rule: prose-standard
+    fix: 測定の話を qmd の節の頭に移し、比べられない数を外した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+  - finding: edit.cuts[13]
     decision: 削る
-    rule: docs/prose-standard.md 2.3
-    fix: block() の 4 行を含む抜粋のコードを外した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: FTS5 へのリンクを外した
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: edit.patterns[0]
     decision: 直す
-    rule: docs/prose-standard.md 2.3
-    fix: 「1 回に 20〜30 秒」を、使い分けの表とルールの例の 2 か所に絞った
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: 表の導入の文を、2 か所とも、独立の段落にした
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: edit.patterns[1]
     decision: 直す
-    rule: docs/prose-standard.md 1
-    fix: qmd search は読み手に使わせないと決め、根拠の 1 段落だけに残した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: フックの判定と 2 文字以下の語の食い違いを無くし、止まるものの説明を表の所にまとめた
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
   - finding: edit.patterns[2]
     decision: 直す
-    rule: docs/prose-standard.md 2.4
-    fix: 数を先に置く言い方を 3 か所消した
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
-  - finding: edit.patterns[3]
-    decision: 直す
-    rule: docs/prose-standard.md 2.3
-    fix: 測り方の断りを、時間の 1 文と、末尾の節に寄せた
-    fixed_in_sha256: 4214c87ce68288a85f948cc8002cb7a43beadc6f4ae5a830cea15657e725f443
+    rule: prose-standard
+    fix: 止める側の呼び名を「grep コマンド」にそろえた
+    fixed_in_sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
 summary:
   verdict: go-with-fixes
   top_risks:
-    - 最後の直し(2 回目の読みの指摘への直し)の後の版は、別の担当に読ませていない
-    - 時間の値は、どれも 1 回ずつ測ったものである。GPU を積んでいない PC では確かめていない
-    - 事実の出どころの多くは、筆者の非公開の記録の抜粋である。抜粋が元と合うことは、前の版の査読の担当が確かめた
-    - 使い分けを続けたときの効果は、測っていない
+    - 最後の直し(2 回目の読みと事実の照合への直し)の後の版は、別の担当に読ませていない。機械の検査は通っている
+    - 題は「会話記録への grep をフックで止める」と言い切るが、フックには止めない形がある(引用符やヒアドキュメントの中、パス付き、別の道具)。本文の表の後に書いた
+    - Claude Code を起動して、フックが実際に呼ばれる所は通していない。フックのスクリプトに、同じ形の入力を渡して確かめた
+    - qmd の節の手順(update、embed、query)は、この記事の設定の例のままでは通していない。筆者のコレクションで動かした記録による
   reviewed_at: 2026-12-26
-  note: "主張から書き直した版の査読。書き直す前の版は、編集の読みの判定が「書き直す」だった。1 回目: 事実の査読は主張 34 件(止める 3、直す 10。動かないコマンド 2 つを含む)、読者役は主張を 1 文で言い直せた、編集の読みは「読める」で削れる箇所 13 件。全件に採否を書いた。2 回目(直した版を、新しい担当 2 つに読ませた): 編集の読みは「読める」で削れる箇所 6 件、読者役は主張を言い直せた。2 回目の指摘と採否は docs/records/reviews/zenn--grep-oom-search-tool-vetting/round2.md にある。本文は、査読が最初に読んだ書き直しの版(4,447 字)より長くなっていない(4,434 字)。書き直す前の版は 14,966 字だった"
+  note: "出典のある書き方の基準(docs/prose-standard.md)と、手順の骨組みで組み直した版の査読。機械の検査(check_prose.mjs --type 手順)が 0 件になってから読ませた。1 回目: 事実の査読は主張 44 件(止める 1、直す 5)、読者役は主張を 1 文で言い直し、読んだ後にできることを 4 つ挙げた。編集の読みは「直せば読める」で、削れる箇所 14 件。全件に採否を書いた。2 回目(直した版): 編集の読みは「直せば読める」で 17 件、直した箇所の事実の照合は 7 項目のうち 4 つが合い、残りを直した。2 回目の指摘と採否は docs/records/reviews/zenn--grep-oom-search-tool-vetting/round3.md にある。読みは 2 回で止めた。本文は 3,414 字で、この 14 日の最初の査読が読んだ版(14,966 字)より短い"
