@@ -3,7 +3,7 @@ title: "AI エージェントの検索は grep のままでよいか ― 索引�
 emoji: "🔎"
 type: "tech"
 topics: ["claudecode", "sqlite", "npm", "security", "search"]
-published: false
+published: true
 ---
 
 :::message
