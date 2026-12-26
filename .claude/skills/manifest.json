@@ -39,11 +39,44 @@
         "scripts/text.mjs": "c04692db3a9cf0ee40d0b354686b0fd9de2dfec1b65c1cfc5a3033348af03ae8",
         "scripts/theme.mjs": "e5a6338f20b2d35854eb24d21bc886e2bf8f0ea217aed025bcf70a9b9d23648b"
       }
+    },
+    "article-write": {
+      "plugin": "writing",
+      "commit": "93263cb9d6ec0123a6df65f6e38ed2706bc996b2",
+      "uncommittedChanges": false,
+      "files": {
+        "SKILL.md": "b9b3312c5019300966abcca955d4efa228517ec70366c259689dab458f01390b",
+        "references/brief-template.md": "9daa490f6011be92e485ba125ad943ea14aec56d5840a1dd9d8ca03341cbd7b6",
+        "references/fact-check-request.md": "b968ce3eccf063ec7aa5fe11545dd56f489efc103eb9ff8b1dfb0a6523f286c6",
+        "references/prose-standard.md": "1579e91aa35e7ddf96798c2881aca03a7a7c9a752fcff6eb5b5092e781f3b9ad",
+        "references/skeletons.md": "4ec423c172bd793fd1997320d9463ec74fbdd665168be95423f5411bfd11c9f9",
+        "scripts/check_brief.py": "0d2138ce20162ae4d472ab6ba835cf23e7e7b946c346808474749fdc5fc7ca4a",
+        "scripts/check_prose.mjs": "760594b8b3e8ce4cd1924923185978a044dafe28a2f4afc62fe90132f50c039f"
+      }
+    },
+    "editorial-read": {
+      "plugin": "writing",
+      "commit": "93263cb9d6ec0123a6df65f6e38ed2706bc996b2",
+      "uncommittedChanges": false,
+      "files": {
+        "SKILL.md": "ef57ec4063cd8c2daa66f0ec7dcaac8b33fa44285890dfb9d15b894e4ebdff9e",
+        "references/request-template.md": "0cb55a1e12c452b8e102c558bde0bc8974aa6b9196dd1ae717e2f5eb22112306"
+      }
+    },
+    "cold-read": {
+      "plugin": "review",
+      "commit": "93263cb9d6ec0123a6df65f6e38ed2706bc996b2",
+      "uncommittedChanges": false,
+      "files": {
+        "SKILL.md": "9331223bfed6ed87eb0edffcc43ac7a802d0a166de1d979c94db6cdea05a37b1",
+        "references/request-templates.md": "ed31d0cc16f2dcb46810bab46d4d1b94a8657d77e8fc088274fa118e5f0cdb53",
+        "scripts/compare_size.py": "d6a3d3e4099c567920f6171f7bfa70081100790530fbd382fb30b8978b5dcbe2"
+      }
     }
   },
   "source": {
     "name": "kusaka-ai-skills",
-    "commit": "a202869e0f6785593573af0e818d08edfdae12b0",
+    "commit": "93263cb9d6ec0123a6df65f6e38ed2706bc996b2",
     "uncommittedChanges": false
   }
 }

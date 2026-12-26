@@ -1,0 +1,322 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/grep-oom-search-tool-vetting.yaml
+  sha256: 2f01f15655d39b7975b8bc589168ab05acf6540132cb6f3dbae2521e9497e74a
+  reviewed_commit: 828146b0c658fe3f785bcc5e2cf06a076e44e6ac
+  reviewed_snapshot: docs/records/reviews/social--grep-oom-search-tool-vetting/2f01f15.txt
+  medium: social
+  terms:
+    - Claude Code
+    - grep
+    - 会話記録
+canonical:
+  - path: articles/grep-oom-search-tool-vetting.md
+    sha256: 37f118f6a2e92a5e30e3dcdb9dfb15987852756f75853d2f4362a39a1dc85470
+reviewer:
+  kind: agent
+  fact_session_id: fact-final-41829562
+  cold_session_id: cold-social-final-48302917
+  writer_session_id: writer-claude-f5313926-20261226-standard
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: タイムラインで偶然見かけた開発者。書き手もリンク先も知らない
+  editorial_session_id: edit-social-final-48271593
+  persona_editorial: 同じ人物。使える時間は 1 分
+brief:
+  reader: タイムラインで見かけた、AI コーディングエージェントを使う開発者
+  after_reading: 自分のエージェントが、同じ条件で会話記録に grep をかけうるかを確かめられる。止め方は記事で読める
+  claim: エージェントが会話記録にかけた grep がメモリを使い切ったので、会話記録に届く grep をフックで止めた。
+  supports:
+    - 事故の数(96MB、68GB)
+    - 止め方(ツールの実行前に走るフック)
+  history_reason: 書く経緯は、会話記録への grep でメモリを使い切った事故だけ。読み手が同じ条件で起こしえる。検索の使い分けと設定は、記事に任せる
+  approved_at: 2026-12-26
+  approved_by: オーナー
+premortem: (1) 正本の書き直しで消えた文(条件の一覧と、切り分けていないという断り)に、投稿だけが寄りかかったまま残る。 (2) 要約で、数 MB の行と 96MB のファイルが 1 つの事実に結ばれ、条件の一覧が原因の説明として読まれる。 (3) 96MB、68GB の数や、フックが止める範囲が、正本より強い言い方になる。
+fact_review:
+  claims:
+    - id: C01
+      quote: コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、Windows がメモリ不足で止まりました。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: エージェントが 96MB の会話記録に次の grep を実行したとき、grep.exe のメモリは 68GB まで増え、Windows がメモリ不足で止まりました。
+      severity: 任意
+      reason: 正本の事故の文と合う。正本は「エージェントが」と書き、Claude Code と名指ししていない。正本の全体が Claude Code の設定の記事なので、読みとして通る。
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 会話記録は、Claude Code がセッションごとに残すファイルです。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: 会話記録は、エージェントがセッションごとに残す jsonl のファイルで、索引からだけ探させます。
+      severity: 任意
+      reason: 正本の説明と合う。
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: grep のメモリは、68GB まで増えていました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: を96MBの jsonl に実行し、grep.exe が68GBまで膨張して Windows がメモリ不足で停止した。
+      severity: 任意
+      reason: 68GB は正本と出どころ 6 節で同じ。
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: "- 96MB の会話記録に、数 MB の行がある"
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: 会話記録には、数 MB の行があります。
+      severity: 直す
+      reason: 96MB と「数 MB の行」は、どちらも正本にある。ただし正本は、会話記録の一般の性質として数 MB の行を書いていて、事故の 96MB のファイルにその行があったとは書いていない(直前の版の「最大のファイルが 96MB、最大の行が 3MB を超えていました」は、書き直しで消えた)。投稿は 2 つを 1 つの条件に結んでいる。直し方は F01 にまとめた。
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: "- grep に、一致した部分だけを出す -o が付いている"
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: grep -o "探す語[^\"]\{0,3000\}" 会話記録.jsonl
+      severity: 直す
+      reason: "-o が付いていたことは、正本のコマンドにある。「一致した部分だけを出す」という -o の説明は、今の正本にも source-excerpt.md にも無い(直前の版にはあった)。grep の仕様としては正しいが、派生物に足せるのは正本にある文だけである。直し方の案(消す): 「一致した部分だけを出す」を消し、「grep に -o が付いている」とする。"
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: "- grep に、大きな回数の指定が入っている"
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "`grep` で大きな回数指定（`\\{0,1000\\}` など）や `-o` の長い一致を使わない。"
+      severity: 任意
+      reason: 正本のコマンドの回数の指定 0〜3000 と、出どころ 6 節の「大きな回数指定」に合う。
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: 会話記録は増え続けるので、会話記録に届く grep を、ツールの実行前に走る仕組み（フック）で止めています。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: 会話記録は増え続けるので、コマンドの書き方に頼らず、経路そのものを止めます。
+      severity: 任意
+      reason: 理由と手段は正本と同じ。フックの説明は、正本の「フックは、Claude Code がツールを呼ぶ前にスクリプトを走らせる仕組みです。」と合う。
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: Claude Code が、自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて Windows が止まりました。数 MB の行、一致した部分だけを出す -o、大きな回数の指定が重なっていました。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: エージェントが 96MB の会話記録に次の grep を実行したとき、grep.exe のメモリは 68GB まで増え、Windows がメモリ不足で止まりました。
+      severity: 直す
+      reason: 1 文目の 96MB、68GB、Windows が止まったことは正本と合う。2 文目は C04・C05・F01 と同じで、3 つが「重なっていた」とまとめる文と -o の説明が、今の正本に無い。
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 会話記録に届く grep を、ツールの実行前に走るフックで止めています。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: フックは、Claude Code がツールを呼ぶ前にスクリプトを走らせる仕組みです。
+      severity: 任意
+      reason: 正本の題名と、フックの説明に合う。
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: "description: grep を止めるフックの設定と、会話記録を SQLite の索引から探す手順です。"
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: AI コーディングエージェントの検索を、探すものに合わせて grep と索引に分け、会話記録に届く grep をフックで止める手順です。
+      severity: 任意
+      reason: 正本にある 2 つの節(フック、会話記録の索引)の要約で、足した事実は無い。
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: "title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める"
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: 'title: "AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める"'
+      severity: 任意
+      reason: 題名は正本と 1 字ずつ同じ(3 か所とも)。
+      rule: AGENTS-2.3-2
+  candidates_rejected:
+    - "「Claude Code が」は正本に無い主語ではないか: 正本は「エージェントが」と書くが、記事の読み手も設定も Claude Code で、別のエージェントを指す読みは無い。任意にとどめた。"
+    - "「Windows が止まりました」(Bluesky)は「メモリ不足で」が落ちていないか: 同じ文に「メモリが 68GB まで増えて」があり、範囲は変わっていない。退けた。"
+    - "「会話記録は増え続ける」は正本に無い因果ではないか: 正本に同じ句がある。退けた。"
+    - "revision の値が、査読した正本と違うのではないか: db91ab6 は正本の最後のコミットで、作業ツリーの正本に未コミットの変更は無い。退けた。"
+  findings:
+    - id: F01
+      quote: そろっていた条件は、次のとおりです。
+      severity: 直す
+      reason: "今の正本には、事故の条件を 3 つ並べる文が無い。直前の版の「重なっていた条件は、1 行が大きい jsonl、一致した部分だけを出す `-o`、大きな回数の指定の 3 つで、どれがどれだけ効いたかは切り分けていません」が、書き直しで消えた。投稿の本文は直前の版から変わっていないので、条件の一覧だけが残り、切り分けていないという断りの無いまま、原因の一覧として読める。Bluesky の「重なっていました」も同じ。直し方の案(消す・言い換える): 「そろっていた条件」という見出しの文を消し、正本にある事実だけを並べる。例:「実行した grep には、-o と大きな回数の指定が付いていました。会話記録には、数 MB の行があります。」。正本の側に条件の文を戻すなら、投稿はそのままでよいが、正本が長くなる。"
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: 会話記録に届く grep を、ツールの実行前に走る仕組み（フック）で止めています。
+      severity: 任意
+      reason: 正本の査読で、フックを通る grep の呼び方(引用符の中、パス付き)があると指摘した。正本がその範囲を書き直しても、この文は「止めています」のままで矛盾しないが、「すべて止まる」とは読ませない今の書き方を保つ。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - 正本(articles/grep-oom-search-tool-vetting.md)の事実そのもの(正本の査読の記録に書いた。ここでは、投稿が正本と source-excerpt.md の範囲に収まるかだけを見た)
+    - 正本が査読の指摘で直された後に、投稿がその版と合うか(revision の値を含む)
+    - 文字数、ハッシュタグ、リンクのカードなど、媒体の決まり(social:validate の範囲)
+    - canonical_url の先が公開されているか、publish_after の日時が妥当か
+    - audience と campaign の欄(投稿の本文として出ない欄)
+cold_read:
+  first_lines_given: 2
+  subject_identified: Claude Code の grep によるメモリ不足の事故
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: grep に、大きな回数の指定が入っている
+      why: 何の回数かが書かれていない。正規表現の繰り返し回数なのか、-m や -A のような行数の指定なのか、読者は決められない。3 つの条件のうち、自分の環境に当てはまるかを確かめられないのはこの 1 つ。
+    - quote: 数 MB の行、一致した部分だけを出す -o、大きな回数の指定が重なっていました。
+      why: Bluesky でも「大きな回数の指定」が何の回数か分からない。-o には説明が付いているのに、回数には付いていない。
+    - quote: 会話記録は増え続けるので、会話記録に届く grep を、ツールの実行前に走る仕組み（フック）で止めています。
+      why: 「会話記録に届く grep」の「届く」が、会話記録のファイルを対象にする grep のことか、フォルダごとの検索でたまたま含まれる grep のことか決まらない。また「止めています」の主語がなく、書き手の対処の報告なのか、読者への勧めなのかが取れない。
+    - quote: そろっていた条件は、次のとおりです。
+      why: "3 つが全部そろうと起きるのか、どれか 1 つでも危ないのかが書かれていない。96MB のファイルでなぜ 68GB になるのかの仕組みも投稿の中にはない(退けてよい候補: SNS の長さでは仕組みをリンク先に回すのは妥当。ただし「そろうと起きる」の一言はない)。"
+    - quote: "リンクカード: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める"
+      why: 「索引」が本文に一度も出てこないので、カードの題で初めて現れる。grep を止めた後に会話記録をどう探すのかは、次の行の「SQLite の索引」まで読まないと分からない。本文だけ読むと、止めて終わりに見える。
+  bounce_points:
+    - quote: コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、Windows がメモリ不足で止まりました。会話記録は、Claude Code がセッションごとに残すファイルです。grep のメモリは、68GB まで増えていました。
+      why: 事故の文の直後に用語の説明が入り、いちばん強い数字の 68GB が 3 文目に下がっている。最初の 2 文で読み続けるかを決める読者には、「メモリ不足で止まった」だけが届き、規模が届かない。Bluesky の 1 文目は 96MB と 68GB が同じ文にあり、こちらの方が先を読む理由になる。
+    - quote: "- grep に、一致した部分だけを出す -o が付いている"
+      why: 条件の並びが「何があったか」の列挙で終わり、自分のエージェントでも起きるのかを判断する材料(なぜこの組み合わせで膨らむか)がない。ここで「自分には関係ない特殊な事故」と判断して離れる読者がいる。
+    - quote: 会話記録に届く grep を、ツールの実行前に走るフックで止めています。
+      why: "Bluesky の結びは書き手がしていることの報告だけで、読者が得るものが本文にない。リンクカードの説明文まで目が行かなければ、ここで終わる(退けてよい候補: カードの説明文に「設定」と「手順」があるので、行き先そのものは示されている)。"
+  claim_restated: 数 MB の行を含む大きな会話記録に、-o と大きな回数の指定が付いた grep をエージェントが実行するとメモリを食い尽くして OS が止まるので、会話記録への grep は実行前のフックで止め、探すときは索引を使う。
+  claim_can_be_restated: true
+  can_do_after: 自分のエージェントが会話記録に grep をかけていないかを疑い、-o と長い行の組み合わせに注意できる。フックで止めるという対処があることは分かるが、設定の中身と、何の回数が危ないのかは、投稿だけでは分からない。
+  figure_only_subject: 図はない(リンクカードの題と説明文だけ)。カードだけを見ると、主題は「エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める設定と手順」と読める。
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 行き先はリンクカードで、説明文の「grep を止めるフックの設定と、会話記録を SQLite の索引から探す手順です。」から、開くと何が手に入るかは分かる。本文の最後の一文「止めています」は書き手の対処の報告で、読者に何をさせたいかは言っていない。LinkedIn の「会話記録は増え続けるので」は、再発するという理由としてつながるが、本文の前半には増える話がなく、ここで初めて出る。「索引」は本文になく、カードだけにある。
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: 主張は言える。Claude Code が自分の会話記録(96MB、数 MB の行を含む)に、-o と大きな回数の指定の付いた grep を実行し、grep のメモリが 68GB まで増えて Windows が止まった。書き手は、会話記録への grep をフックで止め、会話記録は SQLite の索引から探している。リンク先には、そのフックの設定と、索引から探す手順がある。
+  needed_share: 80
+  cuts:
+    - quote: 会話記録に届く grep を、ツールの実行前に走るフックで止めています。
+      kind: 重複
+      why: Bluesky の投稿。すぐ下のリンクカードの題が「会話記録への grep をフックで止める」、その説明が「grep を止めるフックの設定」で、同じことが続く 3 行に 3 回出る。この文を消しても、読み手はカードの題で同じことを読める。残すなら、カードに無いことだけを言う文にする(LinkedIn にある「会話記録は増え続けるので」という理由は、カードに無い)。
+    - quote: 会話記録は増え続けるので、会話記録に届く grep を、ツールの実行前に走る仕組み（フック）で止めています。
+      kind: 基準
+      why: 語と文「同じものを、別の語で呼ばない」。本文は「会話記録に届く grep」、すぐ下のリンクカードの題は「会話記録への grep」と呼ぶ。読み手は、「届く」に別の意味(間接に読みに行く grep など)があるのかと迷う。同じものなら、どちらかにそろえる。1 文の中に「会話記録」が 2 回あるのも、言い換えでは直らず、そろえると 1 回で済む。文そのものは消さない(理由の「増え続けるので」は、カードに無く、読み手に要る)。
+    - quote: grep のメモリは、68GB まで増えていました。
+      kind: 形だけの整理
+      why: 細切れの短文。出来事の文(止まった)と、その大きさの数(68GB)の間に、会話記録の定義の文が挟まり、話が 1 度戻る。Bluesky の投稿は、同じ内容を 1 文で言えている。数を消すのではなく、最初の文に入れると、この文は要らなくなる。
+    - quote: grep を止めるフックの設定と、会話記録を SQLite の索引から探す手順です。
+      kind: 重複
+      why: リンクカードの説明。前半の「grep を止めるフックの設定」は、カードの題と本文の繰り返しである。後半の「SQLite の索引から探す手順」だけが新しい。ただし、文の全体は、読み手が行くかどうかを決める材料(リンク「なぜそこへ行くのかを書く」)なので、消さない。前半を短くする余地がある、という軽い指摘である。
+  patterns:
+    - pattern: フックで止めることを、本文・カードの題・カードの説明の 3 か所で言う
+      examples:
+        - 会話記録に届く grep を、ツールの実行前に走るフックで止めています。
+        - "リンクカード: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める"
+        - grep を止めるフックの設定と、会話記録を SQLite の索引から探す手順です。
+      why: 2 つの投稿の両方で、終わりの 3 行が同じことを言う。1 分の読み手は、終わりの 3 行で新しいことを 1 つ(索引から探す)しか得ない。本文の最後の文は、カードに無いこと(止める理由、または索引のこと)に使える。
+    - pattern: 同じ語(会話記録、grep)を、文ごとに主語に立て直す
+      examples:
+        - 会話記録は、Claude Code がセッションごとに残すファイルです。grep のメモリは、68GB まで増えていました。
+        - 会話記録は増え続けるので、会話記録に届く grep を、ツールの実行前に走る仕組み（フック）で止めています。
+        - "- grep に、一致した部分だけを出す -o が付いている"
+      why: LinkedIn の投稿は、短い文ごとに「会話記録は」「grep のメモリは」「grep に」と主題を置き直すので、10 行ほどの中に「会話記録」が 5 回、「grep」が 6 回出る。語をそろえるのは正しいが、文をつなげば、置き直す回数が減る。Bluesky の投稿は、つないで書けている。
+  rewrite:
+    quote: コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、Windows がメモリ不足で止まりました。会話記録は、Claude Code がセッションごとに残すファイルです。grep のメモリは、68GB まで増えていました。
+    rewritten: コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。会話記録は、Claude Code がセッションごとに残すファイルです。
+  structure_note: 要るのは、出来事と数(1 段落目)、そろっていた 3 つの条件(読み手が自分の場合に当てはめる材料)、止めた方法と理由、リンク先に何があるか、で、ほぼ全部である。要らないのは、終わりの 3 行の中の繰り返しだけなので、80 % とした。並びは「何が起きたか → どういう条件か → どうしたか → どこに手順があるか」で、タイムラインの読み手の問いの順になっている。執筆の経緯、書き手の側の管理、留保の繰り返しは無い。箇条書きは、前に導く文があり、3 項目とも「〜がある／付いている／入っている」の形でそろっている。解説に近い告知の型で、書かないもの(手順、仕様の細部)は、本文に入っておらず、リンク先へ回してある。
+  verdict: 読める
+  verdict_note: "主張は拾い読みで言え、削れる箇所は少なく、どれも軽い。挙げた候補は 8 件で、4 件を採り、4 件を退けた。退けた候補と理由: (1)「会話記録は、Claude Code がセッションごとに残すファイルです。」は、語の定義で、書き手もリンク先も知らない読み手に要る(語と文「最初に出た所で定義する」)。消さない。(2) 3 つの条件の箇条書きは、Bluesky のように 1 文にもできるが、LinkedIn では、読み手が自分の場合と 1 つずつ比べる材料で、形もそろっている。形だけの整理には当たらない。(3)「大きな回数の指定」が何の回数かは、本文だけでは決まらないが、語が分かるかは読者役の持ち場なので、ここでは挙げない(読者役に渡す)。(4) LinkedIn と Bluesky で同じ内容を繰り返している点は、別々の媒体で別々の読み手に流れるので、重複に当たらない。直すなら、重い順に、Bluesky の終わりの繰り返し、「会話記録に届く grep」と「会話記録への grep」の呼び方、LinkedIn の 1 段落目の文の切り方、である。"
+adoption:
+  - finding: C04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「会話記録は 96MB でした」とし、数 MB の行の記述を外した
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: C05
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: "`-o` に触れる文を、投稿から消した"
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: C08
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: Bluesky からも、条件を並べる文を消した
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: F01
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 条件の一覧と、その導入の文を消し、正本にある事実を文で書いた
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「会話記録への grep」に替え、正本の題と同じ言い方にした
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: cold.unintelligible[0]
+    decision: 削る
+    rule: prose-standard
+    fix: 回数の指定に触れる文を消した。事故との関係を言えない細部で、対処も変わらない
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: cold.unintelligible[1]
+    decision: 削る
+    rule: prose-standard
+    fix: Bluesky も同じ
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 「会話記録への grep」に替えた
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: cold.unintelligible[3]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 条件の一覧を消した。なぜ増えるかの仕組みは、正本が切り分けていない
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: cold.unintelligible[4]
+    decision: 不採用
+    rule: prose-standard
+    fix: 索引は、リンク先の中身。短い投稿では、事故と止め方の 1 つに絞る(2026-12-26 に承認された主張)
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 68GB を、最初の文に入れた
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: cold.bounce_points[1]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 条件の一覧を消した
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: cold.bounce_points[2]
+    decision: 不採用
+    rule: prose-standard
+    fix: 投稿は 1 つにし、リンクカードを同じ投稿に付けた。カードが、行き先を伝える
+  - finding: edit.cuts[0]
+    decision: 不採用
+    rule: prose-standard
+    fix: 本文の最後の文は、主張そのもの。カードは、タイムラインで本文より小さく出る
+  - finding: edit.cuts[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 「会話記録への grep」にそろえた
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 68GB を、最初の文に入れた
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: prose-standard
+    fix: カードの説明を「フックの設定と、会話記録を SQLite の索引から探す手順です。」にした
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: カードの説明から、題と同じ部分を外した
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: prose-standard
+    fix: LinkedIn を、事故、止め方、理由の 3 つの段落にした
+    fixed_in_sha256: c26f5513b6a85e3bd6f223eb80eaacb4bfbada48b06c4cfe6816499bcac8609a
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 最後の直しの後の版は、別の担当に読ませていない
+    - 投稿は「会話記録への grep をフックで止めています」と言い切る。止めない形があることは、リンク先の記事に書いてある
+  reviewed_at: 2026-12-26
+  note: "主張を 1 つに絞った版(2026-12-26 にオーナーが承認)の査読。1 回目: 事実の査読は主張 11 件(直す 4)、読者役は主張を言い直せた、編集の読みは「読める」。2 回目(直した版): 編集の読みは「読める」で指摘 5 件。条件を並べる文を消し、事故、止め方、理由の順にした。2 回目の指摘と採否は docs/records/reviews/social--grep-oom-search-tool-vetting/round2.md にある。Qiita と note は出さない(同日のオーナーの決定。理由は lint/policies/channels.json)"

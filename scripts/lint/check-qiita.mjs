@@ -57,7 +57,7 @@ function hostExcluded(host, excluded) {
   });
 }
 
-const SOURCE_PATH_RE = /(?:^|[\s(`'"])((?:scripts|lint|social|test|platforms|docs|books|articles|\.github)\/[\w./-]+\.(?:mjs|cjs|json|js|ts|ya?ml|py|md|sh))\b/;
+const SOURCE_PATH_RE = /(?:^|[\s(`'"])((?:scripts|lint|social|test|platforms|docs|books|articles|slides|\.github)\/[\w./-]+\.(?:mjs|cjs|json|js|ts|ya?ml|py|md|sh))\b/;
 const COMMENT_LINE_RE = /^\s*(\/\/|#|\/\*|\*\/?|<!--|-->)/;
 const HASH_COMMENT_LANGS = new Set(['yaml', 'yml', 'sh', 'bash', 'shell', 'zsh', 'python', 'py', 'ruby', 'rb', 'toml', 'dockerfile', 'make', 'makefile', 'powershell', 'ps1']);
 const SLASH_COMMENT_LANGS = new Set(['js', 'javascript', 'mjs', 'cjs', 'ts', 'typescript', 'jsx', 'tsx', 'java', 'go', 'rust', 'rs', 'c', 'cpp', 'csharp', 'cs', 'swift', 'kotlin']);
@@ -336,8 +336,14 @@ export function checkQiitaArticle(file, text, policy = readJson(POLICY), express
   // Q12 code excerpts must match their cited source file
   const ce = policy.code_excerpts;
   if (ce) {
+    const bodyLines = body.split('\n');
     for (const b of codeBlocks) {
-      const head = b.code.split('\n').slice(0, 3).join('\n');
+      // 出典は、コードの先頭 3 行のコメントか、コードの直前の HTML コメント(<!-- 出典: パス -->)に書く。
+      // 直前のコメントは読み手に見えず、写したコードにも残らない(GS code-samples、G2 sample-code)
+      let before = b.line - 2;
+      while (before >= 0 && !bodyLines[before].trim()) before -= 1;
+      const outside = before >= 0 && /^\s*<!--.*-->\s*$/.test(bodyLines[before]) ? bodyLines[before] : '';
+      const head = outside || b.code.split('\n').slice(0, 3).join('\n');
       const m = SOURCE_PATH_RE.exec(head);
       if (!m) {
         // 正本の実装が別リポジトリにあるときは、恒久リンクを出典として認める。

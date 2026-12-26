@@ -159,5 +159,34 @@
     "https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/": [
       "../agent-orchestration-guide/"
     ]
+  },
+  "v2": {
+    "//": "review-record/2 の規則(R9〜R13)。2026-12-26 に、公開した記事が「やったことを並べただけで、何を伝えたいのか分からない」と指摘された。書く前に主張を決めていなかった、読者役が主張を言い直す問いを持たなかった、文章を読む役が無かった、読み手の指摘に採否を求めていなかった、査読の直しが足す向きにしか働かなかった、の 5 つが原因だった",
+    "required_from": "2026-12-27",
+    "//required_from": "summary.reviewed_at がこの日以降の記録は、review-record/2 で書く。それより前の記録は、そのまま通す",
+    "brief": {
+      "claim_max_chars": 80,
+      "supports_max": 3
+    },
+    "editorial_read": {
+      "min_candidates": 3,
+      "allowed_inputs_exact": [
+        "prose_standard",
+        "subject_body_only"
+      ],
+      "blocking_verdicts": [
+        "書き直す"
+      ]
+    },
+    "reader_findings": {
+      "reject_reason_min_chars": 10,
+      "owner_decision_needs_date": true
+    },
+    "length": {
+      "growth_tolerance": 0,
+      "could_not_cut_min_chars": 20,
+      "cycle_days": 14,
+      "//cycle_days": "長さの基準は、記録が指す写しより前のこの日数の中で、いちばん古い査読の写し。査読の回を重ねて写しを作り直しても、基準は動かない"
+    }
   }
 }

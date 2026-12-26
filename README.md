@@ -152,6 +152,7 @@ npm run check:zenn          # 正本の構造（genre・記述規範）
 npm run check:qiita         # Qiita バリアントの構造
 npm run check:note          # note バリアントの構造
 npm run check:variants      # 媒体間の非対称（重複率・正本への導線）
+npm run check:channels      # 媒体の漏れ（公開した記事が 5 媒体に出るか）
 npm run social:validate     # SNS原稿（YAML）のスキーマ・意味・編集規則・セキュリティチェック
 npm run social:test         # SNSテスト（Ajv、grapheme、mockアダプター）の実行
 npm run social:render       # SNSプレビューMarkdownファイルの書き出し
