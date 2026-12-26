@@ -6,6 +6,7 @@
 //
 //   R1 公開のスイッチが立った原稿に記録がある(この仕組みより前に公開した原稿は policy の grandfathered。本文が変わったら記録が要る)
 //   R2 記録が新しい。subject.sha256(か採否表の fixed_in_sha256)が現在の原稿の正規化ハッシュと一致し、canonical[].sha256 も一致する
+//   R9〜R13(review-record/2): 書く前の主張(brief)、読者役による主張の言い直し、編集の読み、読み手の指摘の全件の採否、査読の直しで長くなっていないこと
 //   R3 引用が実在する。claims[].quote / findings[].quote / cold_read の quote が原稿に、source_quote が正本(リポジトリ内)に逐語である
 //   R4 未支持(unsupported / contradicts)の主張と「止める」の指摘に、採否表の行があり、決定が「保留」でない。「直す」「削る」は fixed_in_sha256 が現在の原稿と一致する
 //   R5 読者役の実質。subject_identified が subject.terms のいずれかを含み、subject_is_named_in_first_lines が true。候補(分からなかった語・離脱点)が 1 件以上
@@ -16,6 +17,7 @@
 // 規則の値は lint/policies/review.json、記録の書式は lint/review/review-record.schema.json、手順は docs/self-review.md。
 // 根拠: kusaka-brand/research/04-self-review-research.md(校閲の分業、PBR、LLM 審判の自己選好バイアス、claim→source span)。
 
+import { coldTextOf } from '../review/pack.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -196,6 +198,106 @@ export function sameCommitTouches(recordFile, manuscript) {
   }
 }
 
+/**
+ * 長さの基準にする版(R13)。その原稿の査読の写し(docs/records/reviews/<id>/<sha7>.txt)のうち、
+ * 記録が指す写しより前の cycleDays 日以内に作られた、いちばん古いもの。
+ * 査読の回を重ねて写しを作り直しても、基準は最初に査読が読んだ版のままになる。写しが無ければ null
+ */
+export function baselineSnapshot(subject, cycleDays, { list = listFiles, read = readText, readJ = readJson } = {}) {
+  if (!subject.reviewed_snapshot) return null;
+  const dir = path.posix.dirname(subject.reviewed_snapshot);
+  const metas = list([`${dir}/*.json`]).map((j) => { try { return { j, ...readJ(j) }; } catch { return null; } }).filter((m) => m && m.packed_at);
+  const mine = metas.find((m) => m.j === subject.reviewed_snapshot.replace(/\.txt$/, '.json'));
+  if (!mine) return null;
+  const end = new Date(mine.packed_at).getTime();
+  const start = end - cycleDays * 24 * 3600 * 1000;
+  const inCycle = metas.filter((m) => { const t = new Date(m.packed_at).getTime(); return t >= start && t <= end; }).sort((a, b) => new Date(a.packed_at) - new Date(b.packed_at));
+  const first = inCycle[0];
+  const txt = first.j.replace(/\.json$/, '.txt');
+  return exists(txt) ? { path: txt, text: read(txt) } : null;
+}
+
+/** 本文の字数(frontmatter、コードのブロック、HTML のコメントを除き、空白を数えない)。R13 が、査読が読んだ版と今の版を比べる */
+export function bodyChars(text) {
+  return [...String(text || '').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, '')].length;
+}
+
+/**
+ * review-record/2 の検査(R9〜R13)。純粋な関数。
+ *   r: 記録、v2: policy.v2、text: 今の原稿、reviewedText: 査読が読んだ版(無ければ null)、quoteOk(q): 引用が原稿か読んだ版に逐語であるか
+ * 戻り値: [{ code, message }](全部エラー)
+ */
+export function checkV2(r, { v2, currentCold = null, baselineCold = null, quoteOk = () => true }) {
+  const out = [];
+  const add = (code, message) => out.push({ code, message });
+  const adoption = r.adoption || [];
+  const chars = (x) => [...String(x || '').trim()].length;
+
+  // R9 書く前の主張
+  const b = r.brief;
+  if (!b) add('R9', '書く前に決めたこと(brief: 読み手、読んだ後にできること、主張の 1 文、支える点)がありません。主張を決めずに書いた原稿は、やったことの並びになります');
+  else {
+    if (chars(b.claim) > v2.brief.claim_max_chars || /\n/.test(b.claim.trim()) || (b.claim.match(/。/g) || []).length > 1) add('R9', `brief.claim は 1 文で、${v2.brief.claim_max_chars} 字までにします(いま ${chars(b.claim)} 字)。1 文にできない主張は、まだ決まっていません`);
+    if (b.supports.length > v2.brief.supports_max) add('R9', `brief.supports は ${v2.brief.supports_max} つまでにします(いま ${b.supports.length})。支える点が多い原稿は、主張が 2 つ以上あります`);
+    if (!/^\d{4}-\d{2}-\d{2}/.test(b.approved_at || '')) add('R9', 'brief.approved_at(オーナーが主張を承認した日)がありません。主張の承認は、本文を書く前に得ます');
+  }
+
+  // R10 読者役が主張を言い直せる
+  const c = r.cold_read || {};
+  if (c.claim_can_be_restated !== true || !chars(c.claim_restated)) add('R10', '読者役が、読み終えても主張を 1 文で言い直せていません(cold_read.claim_restated)。何の話かが分かることと、何を言っているかが分かることは別です');
+
+  // R11 編集の読み
+  const e = r.editorial_read;
+  if (!e) add('R11', '編集の読み(editorial_read)がありません。本文と読みやすさの基準だけを読む別のセッションに、削れる箇所と繰り返す型を挙げさせます(scripts/review/prompts/editorial-read.md)');
+  else {
+    const ws = r.reviewer.writer_session_id;
+    const es = r.reviewer.editorial_session_id;
+    if (!es || es === ws) add('R11', '編集の読みのセッション ID(reviewer.editorial_session_id)が無いか、執筆者と同じです');
+    const inputs = [...(r.reviewer.allowed_inputs.editorial || [])].sort();
+    if (JSON.stringify(inputs) !== JSON.stringify([...v2.editorial_read.allowed_inputs_exact].sort())) add('R11', `編集の読みに渡してよいのは、原稿の本文と読みやすさの基準だけです(allowed_inputs.editorial = ${JSON.stringify(v2.editorial_read.allowed_inputs_exact)})`);
+    const n = e.cuts.length + e.patterns.length;
+    if (n < v2.editorial_read.min_candidates) add('R11', `編集の読みの候補(削れる箇所・繰り返す型)が ${n} 件です(最低 ${v2.editorial_read.min_candidates} 件)。候補が無い読みは、読んでいない読みと区別できません`);
+    if (v2.editorial_read.blocking_verdicts.includes(e.verdict)) add('R11', `編集の読みの判定が「${e.verdict}」です。直しではなく、主張(brief)から書き直します`);
+    e.cuts.forEach((x, i) => { if (!quoteOk(x.quote)) add('R3', `edit.cuts[${i}] の引用「${x.quote}」が原稿に逐語でありません`); });
+    e.patterns.forEach((x, i) => x.examples.forEach((q) => { if (!quoteOk(q)) add('R3', `edit.patterns[${i}] の例「${q}」が原稿に逐語でありません`); }));
+    if (e.rewrite && !quoteOk(e.rewrite.quote)) add('R3', `edit.rewrite の引用「${e.rewrite.quote}」が原稿に逐語でありません`);
+  }
+
+  // R12 読み手の指摘は、全件に採否がある
+  const refs = [
+    ...(c.unintelligible || []).map((_, i) => `cold.unintelligible[${i}]`),
+    ...(c.bounce_points || []).map((_, i) => `cold.bounce_points[${i}]`),
+    ...((e && e.cuts) || []).map((_, i) => `edit.cuts[${i}]`),
+    ...((e && e.patterns) || []).map((_, i) => `edit.patterns[${i}]`),
+  ];
+  const missing = refs.filter((ref) => !adoption.some((a) => refCovers(a.finding, ref)));
+  if (missing.length) add('R12', `読み手の指摘のうち、採否表に行が無いものが ${missing.length} 件あります(${missing.slice(0, 8).join('、')}${missing.length > 8 ? ' …' : ''})。読者役と編集の読みの指摘は、重さにかかわらず、全件に採否を書きます`);
+  for (const a of adoption) {
+    if (!/^(cold|edit)\./.test(a.finding) || a.decision !== '不採用') continue;
+    if (chars(a.fix) < v2.reader_findings.reject_reason_min_chars) add('R12', `${a.finding} を不採用にした理由(fix)を、${v2.reader_findings.reject_reason_min_chars} 字以上で書きます`);
+    if (v2.reader_findings.owner_decision_needs_date && /オーナーの(決定|依頼|指示)/.test(a.rule || '') && !/\d{4}-\d{2}-\d{2}/.test(a.rule)) add('R12', `${a.finding} の不採用の根拠が「オーナーの決定」ですが、日付がありません。依頼の筋を理由に読み手の指摘を落とすのは、その指摘についてのオーナーの決定を、日付つきで引けるときだけです`);
+  }
+
+  // R13 査読の直しで、長くなっていない。比べるのは、読者に見える本文どうし(基準の版と、今の版)
+  if (baselineCold !== null && currentCold !== null) {
+    const before = bodyChars(baselineCold);
+    const after = bodyChars(currentCold);
+    if (after > before * (1 + v2.length.growth_tolerance)) {
+      const g = r.summary.growth;
+      const head = `査読の直しで、本文が長くなっています(最初に査読が読んだ版 ${before} 字 → 今 ${after} 字)。指摘への直しは、足す向きにだけ働きます。足した分だけ削ります`;
+      if (!g) add('R13', `${head}。削れないなら、summary.growth に、足した事実の指摘(added_for)と、代わりに削れなかった理由(could_not_cut)を書きます`);
+      else {
+        const ids = g.added_for || [];
+        const bad = ids.filter((id) => !adoption.some((a) => refCovers(a.finding, id) && ['直す', '正本へ追記'].includes(a.decision)));
+        if (!ids.length) add('R13', `${head}。summary.growth.added_for に、足す原因になった指摘の番号を書きます`);
+        else if (bad.length) add('R13', `summary.growth.added_for の ${bad.join('、')} が、採否表で「直す」になっている指摘ではありません。長くしてよいのは、指摘で足した事実の分だけです`);
+        if (chars(g.could_not_cut) < v2.length.could_not_cut_min_chars) add('R13', `summary.growth.could_not_cut に、代わりに削れなかった理由を ${v2.length.could_not_cut_min_chars} 字以上で書きます(どの節を見て、何が削れなかったか)`);
+      }
+    }
+  }
+  return out;
+}
+
 export function checkReview({ policy = readJson(POLICY), schema = readJson(SCHEMA), channel = null, postId = null } = {}) {
   const report = new Report('review');
   const ajv = new Ajv({ allErrors: true, strict: false });
@@ -247,7 +349,9 @@ export function checkReview({ policy = readJson(POLICY), schema = readJson(SCHEM
     // 読んだ版が残っていない記録では、採否表で「直す」「削る」にした指摘の引用だけは、消えていても通す(直した結果として消える)
     const reviewedText = reviewedTextOf(r.subject, t.file);
     const rereviewedTexts = rereviewedTextsOf(r.subject, t.file);
-    const inEither = (q) => quoteExists(text, q) || (reviewedText !== null && quoteExists(reviewedText, q))
+    // 読者役と編集の読みが読むのは、pack.mjs が作る本文(SNS は「リンクカード: 題」の行が付く)。その写しにある引用も、実在として扱う
+    const snapshotText = r.subject.reviewed_snapshot && exists(r.subject.reviewed_snapshot) ? readText(r.subject.reviewed_snapshot) : null;
+    const inEither = (q) => quoteExists(text, q) || (reviewedText !== null && quoteExists(reviewedText, q)) || (snapshotText !== null && quoteExists(snapshotText, q))
       || rereviewedTexts.some((rt) => quoteExists(rt, q));
     const snapshots = snapshotIndex();
     const inSource = (src, q) => {
@@ -313,6 +417,19 @@ export function checkReview({ policy = readJson(POLICY), schema = readJson(SCHEM
     const sc = sameCommitTouches(rec, t.file);
     if (sc === null) report.note(`${rec}: 未コミットのため、記録と原稿が別のコミットかは確かめていません`);
     else if (sc.touches) report.add(policy.independence.require_separate_commits === 'error' ? 'error' : 'warning', rec, 'R6', `記録を最後に変えたコミット ${sc.sha.slice(0, 7)} が原稿本体も変えています。記録と原稿は別のコミットにしてください(執筆者が記録を書き換えたことと区別できないため)`);
+
+    // R9〜R13(review-record/2)。required_from より後に査読した記録は、2 で書く
+    const v2 = policy.v2;
+    if (v2) {
+      const isV2 = r.schema === 'review-record/2';
+      if (!isV2 && String(r.summary.reviewed_at || '') >= v2.required_from) report.error(rec, 'R9', `${v2.required_from} 以降に査読した記録は、review-record/2 で書きます(書く前の主張、主張の言い直し、編集の読み、読み手の指摘の全件の採否、長さ。docs/self-review.md 4 節)`);
+      if (isV2) {
+        const base = baselineSnapshot(r.subject, v2.length.cycle_days);
+        // 写しは coldText の形(読者に見える本文)。今の原稿も同じ形にしてから比べる。写しが無く reviewed_commit の版しか無いときは、その版を同じ形にする
+        const baselineCold = base ? base.text : (r.subject.reviewed_commit && reviewedText !== null ? coldTextOf(reviewedText, t.file) : null);
+        for (const p of checkV2(r, { v2, currentCold: coldTextOf(text, t.file), baselineCold, quoteOk: inEither })) report.error(rec, p.code, p.message);
+      }
+    }
 
     // R7 判定
     if (policy.verdicts.fail.includes(r.summary.verdict)) report.error(rec, 'R7', `判定が ${r.summary.verdict} です。公開のスイッチを下ろすか、直して判定を更新してください`);

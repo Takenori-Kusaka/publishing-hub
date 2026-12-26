@@ -24,7 +24,7 @@
 | `social` | SNS 原稿のスキーマ・意味検査・編集規則 | `scripts/social/validate.mjs` + `editorial.mjs` | `social/schema/`, `lint/policies/social.json` |
 | `channels` | 公開した記事が、Qiita・note・LinkedIn・Bluesky にも漏れなく出るか（CH1〜CH4） | `scripts/lint/check-channels.mjs` | `lint/policies/channels.json` |
 | `slides` | スライドの原稿（SL1〜SL17。作業環境のパス、表現、題の長さ、根拠の行、発表者ノート、色と斜体、メタ情報、表紙の開示、参照だけ・ノートだけ・未説明の記号、密度、型の偏り。[slides.md](slides.md) 12 章） | `.claude/skills/slide-deck/scripts/check.mjs`（kusaka-ai-skills のスキル `slide-deck` の写し） | `slides/<題材>/deck.json`, `lint/policies/expressions.json`, `brand/dist/tokens.flat.json` |
-| `review` | 公開前のセルフレビューの記録（R1〜R8。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
+| `review` | 公開前のセルフレビューの記録（R1〜R13。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
 | `skills` | スキルの写し（`.claude/skills/<名前>/`）が、写した版の記録（ファイルごとの SHA-256）と一致する。正本 kusaka-ai-skills を取りに行かずに比べる | `scripts/skills-check.mjs` | `.claude/skills/manifest.json` |
 
@@ -138,7 +138,7 @@ Z6 と Z7 は導入時に実際の事故を見つけました。付録 B の用�
 | Q9 | Zenn 固有の記法（`:::message`、`@[card]`）と `/images/` 相対画像（コードブロック内の例示は除く） | エラー |
 | Q10 | 未同期（`id` なし）の記事は `private: true` か `ignorePublish: true`。今は外している（2026-09-22 のオーナーの決定で、記事は公開で作る。`lint/policies/qiita.json` の `publish_gate.unsynced_must_be_private` が `false`。`true` に戻すと効く） | エラー（今は無効） |
 | Q11 | 生成AIの利用の開示。冒頭の `:::note` の告知。末尾の宣言は置かず、宣言の見出しの節が残っていればエラー | エラー |
-| Q12 | コードの抜粋は、先頭 3 行のコメントに書いた出典のファイルと逐語で一致する（行末コメントとコメント行も比べ、除くのは省略記号 `// ...` の行だけ）。出典に `@gate` の印がある安全のための分岐は、それより後の処理を載せるなら省かない。続けて並べた 2 行のあいだで出典の行（空行とコメント以外）を飛ばすなら `// ...` を置く（警告）。出典のパスは言語のコメント記号で書く（YAML は `#`。警告）。出典のないコードは警告 | エラー / 警告 |
+| Q12 | コードの抜粋は、コードの直前の HTML コメント（`<!-- 出典: パス -->`）か、先頭 3 行のコメントに書いた出典のファイルと逐語で一致する（行末コメントとコメント行も比べ、除くのは省略記号 `// ...` の行だけ）。出典に `@gate` の印がある安全のための分岐は、それより後の処理を載せるなら省かない。続けて並べた 2 行のあいだで出典の行（空行とコメント以外）を飛ばすなら `// ...` を置く（警告）。出典のパスは言語のコメント記号で書く（YAML は `#`。警告）。出典のないコードは警告 | エラー / 警告 |
 | Q14 | 原稿を LF の改行でコミットする（git の index を見る。CRLF だと差分が全行の書き換えに見え、人の査読を妨げる）。`.gitattributes` が原稿を LF に正規化するので、通常は自動で満たされる | エラー |
 | Q15 | 見出しを 1 段ずつ下げる（h1 の次に h3 を置かない）。タグに媒体名 Qiita を置かない（Q7） | 警告 |
 | Q13 | 作業環境のパスを書かない（Z9 と同じ） | エラー |

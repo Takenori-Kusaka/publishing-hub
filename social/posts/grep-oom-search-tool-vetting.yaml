@@ -1,0 +1,49 @@
+schema_version: 1
+id: grep-oom-search-tool-vetting
+status: ready
+source:
+  type: article
+  path: articles/grep-oom-search-tool-vetting.md
+  canonical_url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
+  title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
+  revision: f9cc790c909a752b1101c669758bfbe579a1e82c
+  subject_terms:
+    - Claude Code
+    - grep
+audience:
+  primary: Claude Code などのコーディングエージェントを毎日使う開発者
+  problem: エージェントが大きな会話記録に grep を実行し、PC のメモリを使い切る
+  takeaway: 会話記録に届く grep は、書き方に頼らず、フックで止める
+campaign:
+  publish_after: "2026-12-27T11:00:00+09:00"
+  expires_at: "2027-03-31T23:59:59+09:00"
+  utm_campaign: grep_search_202612
+linkedin:
+  enabled: true
+  actor: member
+  text: |-
+    コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、Windows がメモリ不足で止まりました。grep のメモリは、68GB まで増えていました。
+
+    会話記録への grep は、ツールの実行前に走る仕組み（フック）で止めています。
+
+    会話記録は、Claude Code がセッションごとに残すファイルです。このときは 96MB あり、増え続けるので、コマンドの書き方には頼りませんでした。
+  article:
+    url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
+    title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
+    description: フックの設定と、会話記録を SQLite の索引から探す手順です。
+  hashtags:
+    - ClaudeCode
+    - AIエージェント
+bluesky:
+  enabled: true
+  langs:
+    - ja
+  posts:
+    - text: |-
+        Claude Code が、自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。
+
+        会話記録への grep を、ツールの実行前に走るフックで止めています。
+      external:
+        url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
+        title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
+        description: フックの設定と、会話記録を SQLite の索引から探す手順です。
