@@ -349,7 +349,9 @@ export function checkReview({ policy = readJson(POLICY), schema = readJson(SCHEM
     // 読んだ版が残っていない記録では、採否表で「直す」「削る」にした指摘の引用だけは、消えていても通す(直した結果として消える)
     const reviewedText = reviewedTextOf(r.subject, t.file);
     const rereviewedTexts = rereviewedTextsOf(r.subject, t.file);
-    const inEither = (q) => quoteExists(text, q) || (reviewedText !== null && quoteExists(reviewedText, q))
+    // 読者役と編集の読みが読むのは、pack.mjs が作る本文(SNS は「リンクカード: 題」の行が付く)。その写しにある引用も、実在として扱う
+    const snapshotText = r.subject.reviewed_snapshot && exists(r.subject.reviewed_snapshot) ? readText(r.subject.reviewed_snapshot) : null;
+    const inEither = (q) => quoteExists(text, q) || (reviewedText !== null && quoteExists(reviewedText, q)) || (snapshotText !== null && quoteExists(snapshotText, q))
       || rereviewedTexts.some((rt) => quoteExists(rt, q));
     const snapshots = snapshotIndex();
     const inSource = (src, q) => {
