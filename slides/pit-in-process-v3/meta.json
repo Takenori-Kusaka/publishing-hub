@@ -92,7 +92,7 @@
     }
   ],
   "source": {
-    "sha256": "d862392a8b2bde8e4750024247bdfdcbdbffa1e55732014f568ebebdab806623",
+    "sha256": "f0f9209912913d86d6482ca325e167dc8721cd6b450d27f1640a84d3456946d6",
     "files": [
       "deck.json",
       "deck/m00.mjs",
@@ -121,7 +121,8 @@
     "path": "src/content/docs",
     "commit": "67e1dfd4",
     "version": "作業中の版(未発行)",
-    "confirmedAt": "2026-12-19"
+    "confirmedAt": "2026-12-19",
+    "url": "https://takenori-kusaka.github.io/process-compass/"
   },
   "license": {
     "canon": "CC BY 4.0",

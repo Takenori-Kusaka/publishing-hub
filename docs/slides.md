@@ -12,7 +12,7 @@
 - 読者役の点検と、意匠の読み手の点検: `references/review.md`
 - 正本との照合の指示: `references/factcheck.md`
 - 見た目の点検の指示: `references/layout-qa.md`
-- 検査(SL1〜SL16): `references/checks.md`
+- 検査(SL1〜SL17): `references/checks.md`
 - 題材ごとの共通ファイル(brief・問い・構成案・平易な言葉・上乗せの提案)の型: `references/topic-files.md`
 - 題材ごとの規則と構成案: `slides/<題材>/AUTHORING.md`、`slides/<題材>/outline.md`
 - 見た目の正本: kusaka-brand の `brand/08-slides.md`(版面・型・部品・密度)と `brand/09-calm.md`(静けさ)。この 2 本は kusaka-brand で読みます。このリポジトリの `brand/` にあるのは、トークンの複製(`brand/dist/` など)だけです
@@ -165,14 +165,16 @@ powershell -ExecutionPolicy Bypass -File .claude/skills/slide-deck/scripts/expor
 
 `qa.ps1` が検出するもの、PowerPoint を使う道具を同時に 1 つだけ動かすこと、パスの渡し方は、スキルへ移しました(`.claude/skills/slide-deck/references/setup.md` 6 節、`references/checks.md` の「版面の検査」、`references/layout-qa.md`)。書き手が自分の Part を画像で確かめるときも、取りまとめ役が順番を決め、同時に 2 人に動かさせません。
 
-## 12. 検査(SL1〜SL16)
+## 12. 検査(SL1〜SL17)
 
-`npm run check` の `slides` 段階(`.claude/skills/slide-deck/scripts/check.mjs --root=. --density-legacy=pit-in-process`)が、`slides/` の全ての題材を検査します。`slides/` は `lint/channels.json` の対象の外で、校正(textlint)と用語の検査はかかりません。原稿の検査はこの段階が持ちます。
+`npm run check` の `slides` 段階(`.claude/skills/slide-deck/scripts/check.mjs --root=. --density-legacy=pit-in-process --review-legacy=pit-in-process,pit-in-process-v3`)が、`slides/` の全ての題材を検査します。`slides/` は `lint/channels.json` の対象の外で、校正(textlint)と用語の検査はかかりません。原稿の検査はこの段階が持ちます。
 
-規則の一覧(SL1〜SL16)と強度は、スキルへ移しました(`.claude/skills/slide-deck/references/checks.md`)。このリポジトリでは、次のとおりです。
+規則の一覧(SL1〜SL17)と強度は、スキルへ移しました(`.claude/skills/slide-deck/references/checks.md`)。このリポジトリでは、次のとおりです。
 
 - 作業環境のパスと表現の型(SL1・SL2)は、このリポジトリの `lint/policies/expressions.json` と `lint/policies/disclosure.json` を読みます(道具は、利用する側にあれば、同梱の型より先にそれを読みます)
 - SL15 ができる前に公開した `pit-in-process` は、超過を警告にとどめています。題材の名前は、道具のコードではなく、引数 `--density-legacy=pit-in-process` で渡します(`package.json` の `slides:check` と、`scripts/lint/check-all.mjs` の `slides` 段階)
+- SL17(点検の記録)ができる前に作った `pit-in-process` と `pit-in-process-v3` は、記録の欠けを警告にとどめています(引数 `--review-legacy`)。新しい題材には使いません。新しい題材は、読者役の点検と照合の指摘の全件に採否を書き(`slides/<題材>/reviews/ledger.json`。`node .claude/skills/slide-deck/scripts/reviews.mjs --root=. <題材>`)、直した後の版を別の担当が読んでから `ready` にします
+- スライドは、元の記事より先に公開しません。`status` を `published` にするには、`meta.json` の `canon.url`(元の文書の公開先)が要り、元の記事が `published: false` のままなら検査が止めます(SL7)
 - 道具のテストは `test/slides/`(`npm run slides:test`)にあり、写しの道具を読み込みます
 - 警告が 0 でも伝わるとは限らないので、読者役の点検と、全枚を縮小して並べる点検(`references/review.md`)を省きません
 

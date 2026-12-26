@@ -40,9 +40,12 @@ test('ready needs the canon and the attribution; published needs a Docswell URL 
   const fresh = mergeMeta(null, CALC);
   assert.strictEqual(sev({ ...fresh, status: 'ready' }).filter((s) => s === 'error').length, 4);
   assert.deepStrictEqual(sev({ ...fresh, ...FULL, status: 'ready' }), []);
-  assert.deepStrictEqual(sev({ ...fresh, ...FULL, status: 'published' }), ['error']);
-  assert.deepStrictEqual(sev({ ...fresh, ...FULL, status: 'published', docswell: { url: 'https://example.com/x' } }), ['error']);
-  const pub = { ...fresh, ...FULL, status: 'published', docswell: { url: 'https://www.docswell.com/s/takenori_kusaka/ABC123-2026-11-26-000000' } };
+  // published also needs the public location of the source document (canon.url): a deck is not published before its source.
+  const PUB = { ...FULL, canon: { ...FULL.canon, url: 'https://example.com/source' } };
+  assert.deepStrictEqual(sev({ ...fresh, ...PUB, status: 'published' }), ['error']);
+  assert.deepStrictEqual(sev({ ...fresh, ...PUB, status: 'published', docswell: { url: 'https://example.com/x' } }), ['error']);
+  assert.deepStrictEqual(sev({ ...fresh, ...FULL, status: 'published', docswell: { url: 'https://www.docswell.com/s/takenori_kusaka/ABC123-2026-11-26-000000' } }), ['error']);
+  const pub = { ...fresh, ...PUB, status: 'published', docswell: { url: 'https://www.docswell.com/s/takenori_kusaka/ABC123-2026-11-26-000000' } };
   assert.deepStrictEqual(sev(pub), []);
   assert.deepStrictEqual(sev({ ...pub, export: { sourceSha256: 'old' } }), ['warning']);
 });

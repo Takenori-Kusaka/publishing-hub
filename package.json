@@ -48,7 +48,7 @@
     "skills:check": "node scripts/skills-check.mjs",
     "check:diagrams": "node scripts/lint/check-diagrams.mjs",
     "slides:build": "node .claude/skills/slide-deck/scripts/build.mjs --root=.",
-    "slides:check": "node .claude/skills/slide-deck/scripts/check.mjs --root=. --density-legacy=pit-in-process",
+    "slides:check": "node .claude/skills/slide-deck/scripts/check.mjs --root=. --density-legacy=pit-in-process --review-legacy=pit-in-process,pit-in-process-v3",
     "slides:text": "node .claude/skills/slide-deck/scripts/text.mjs --root=.",
     "slides:meta": "node .claude/skills/slide-deck/scripts/meta.mjs --root=.",
     "slides:pick": "node .claude/skills/slide-deck/scripts/pick.mjs --root=.",
