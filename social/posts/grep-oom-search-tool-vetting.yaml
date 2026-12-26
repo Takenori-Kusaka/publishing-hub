@@ -13,7 +13,7 @@ source:
 audience:
   primary: Claude Code などのコーディングエージェントを毎日使う開発者
   problem: エージェントが大きな会話記録に grep を実行し、PC のメモリを使い切る
-  takeaway: grep は捨てずに索引と使い分け、会話記録に届く grep だけをフックで止める
+  takeaway: 会話記録に届く grep は、書き方に頼らず、フックで止める
 campaign:
   publish_after: "2026-12-27T11:00:00+09:00"
   expires_at: "2027-03-31T23:59:59+09:00"
@@ -22,21 +22,19 @@ linkedin:
   enabled: true
   actor: member
   text: |-
-    コーディングエージェントの Claude Code が、96MB の会話記録に、長い一致を取り出す指定（-o と、大きな回数の指定）の grep を実行しました。grep のメモリは 68GB まで増え、Windows がメモリ不足で止まりました。会話記録は Claude Code がセッションごとに残すファイルで、数 MB の行があります。
+    コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、Windows がメモリ不足で止まりました。会話記録は、Claude Code がセッションごとに残すファイルです。grep のメモリは、68GB まで増えていました。
 
-    会話記録は増え続けるので、コマンドの書き方には頼らず、そこに届く検索を、ツールの実行前に走る仕組み（フック）で止めました。止めるときは、代わりのコマンドを書いた文をエージェントに返します。
+    そろっていた条件は、次のとおりです。
 
-    リポジトリの中の検索は残し、次のように分けました。
+    - 96MB の会話記録に、数 MB の行がある
+    - grep に、一致した部分だけを出す -o が付いている
+    - grep に、大きな回数の指定が入っている
 
-    - 語が分かっている: エージェントの Grep ツール。リポジトリの中だけ
-    - 言い回しが曖昧: 文書を検索する CLI の qmd で、索引を引く
-    - 会話記録: 自作の SQLite の全文検索の索引だけ
-
-    語が分かっているときは、索引のキーワード検索より grep のほうが広く拾うので、grep は残しています。
+    会話記録は増え続けるので、会話記録に届く grep を、ツールの実行前に走る仕組み（フック）で止めています。
   article:
     url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
     title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
-    description: grep と索引の使い分けの表、qmd と会話記録の索引の入れ方、grep を止めるフックの設定です。
+    description: grep を止めるフックの設定と、会話記録を SQLite の索引から探す手順です。
   hashtags:
     - ClaudeCode
     - AIエージェント
@@ -46,12 +44,10 @@ bluesky:
     - ja
   posts:
     - text: |-
-        Claude Code が、自分で残した 96MB の会話記録に、長い一致を取り出す指定（-o と大きな回数の指定）の grep を実行しました。grep のメモリが 68GB まで増えて、Windows が止まりました。会話記録には数 MB の行があります。
+        Claude Code が、自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて Windows が止まりました。数 MB の行、一致した部分だけを出す -o、大きな回数の指定が重なっていました。
 
-        会話記録に届く grep を、ツールの実行前に走るフックで止めました。
-    - text: |-
-        語が分かっているときは grep のほうが広く拾うので、grep は残しています。言い回しが曖昧なときは索引を引く検索、会話記録は SQLite の索引だけ、と分けました。
+        会話記録に届く grep を、ツールの実行前に走るフックで止めています。
       external:
         url: https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting
         title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
-        description: grep と索引の使い分けの表、qmd と会話記録の索引の入れ方、grep を止めるフックの設定です。
+        description: grep を止めるフックの設定と、会話記録を SQLite の索引から探す手順です。

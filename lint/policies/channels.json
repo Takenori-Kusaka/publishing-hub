@@ -9,6 +9,7 @@
     "articles/srb-appendix-glossary.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "本の付録(用語集)。単独の読み物ではないので、本の章から案内する" },
     "articles/d2-tala-diagrams-standard.md": { "channels": ["note", "linkedin", "bluesky"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" },
     "articles/family-link-chrome-pwa-installability.md": { "channels": ["qiita", "note"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" },
+    "articles/grep-oom-search-tool-vetting.md": { "channels": ["qiita", "note"], "reason": "2026-12-26 のオーナーの決定。Qiita は、正本と同じ手順になり、別の成果物にならない(下書きは正本と 46% が同じ文だった)。note は、判断の物語を支える事実が正本に無い" },
     "articles/what-is-enterprise-harness.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" }
   },
   "pending": {}
