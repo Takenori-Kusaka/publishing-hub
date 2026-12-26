@@ -104,7 +104,7 @@ test('every topic in the repository passes the manuscript check without errors',
   const topics = listTopics();
   assert.ok(topics.includes('pit-in-process'));
   for (const topic of topics) {
-    const { report, slides } = await checkTopic(topic, new Report('slides'), { densityLegacy: ['pit-in-process'] });
+    const { report, slides } = await checkTopic(topic, new Report('slides'), { densityLegacy: ['pit-in-process'], reviewLegacy: ['pit-in-process', 'pit-in-process-v3'] });
     assert.deepStrictEqual(report.errors.map((e) => `${e.file}:${e.line} [${e.code}] ${e.message}`), [], topic);
     assert.ok(slides > 0, `${topic} has slides`);
   }
@@ -113,7 +113,7 @@ test('every topic in the repository passes the manuscript check without errors',
 test('the manuscript check is a stage of npm run check and writes a JSON report', () => {
   const stage = STAGES.find((s) => s.id === 'slides');
   assert.ok(stage);
-  assert.deepStrictEqual(stage.cmd, ['.claude/skills/slide-deck/scripts/check.mjs', '--root=.', '--density-legacy=pit-in-process']);
+  assert.deepStrictEqual(stage.cmd, ['.claude/skills/slide-deck/scripts/check.mjs', '--root=.', '--density-legacy=pit-in-process', '--review-legacy=pit-in-process,pit-in-process-v3']);
   assert.strictEqual(stage.report, true);
 });
 

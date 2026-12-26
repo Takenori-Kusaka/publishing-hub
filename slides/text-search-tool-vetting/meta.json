@@ -2,7 +2,7 @@
   "//": "スライド(付録)のメタ情報。出力物(pptx・PDF・PNG)の代わりにコミットする。topic / title / slides / parts / source / tokensSha256 / export は meta.mjs が書く。手で書くのは status・canon・license・docswell だけ(references/setup.md)",
   "topic": "text-search-tool-vetting",
   "title": "AI エージェントの検索は grep のままでよいか",
-  "status": "ready",
+  "status": "draft",
   "slides": 29,
   "parts": [
     {
