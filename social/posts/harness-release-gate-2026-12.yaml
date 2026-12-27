@@ -6,7 +6,7 @@ source:
   path: articles/harness-release-gate-guide.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide
   title: "自作スキル 6 つが全部合格しても、「効いた」と書かなかった理由 ― 配る前の検査の作り方"
-  revision: "b471aee69eaff8e2250bf8d7699af53eb4f4dd61"
+  revision: "7d6282bf61d9692d0eab3d1af4d1e4df5ded5d4e"
   subject_terms:
     - AI コーディングエージェント
     - スキル
