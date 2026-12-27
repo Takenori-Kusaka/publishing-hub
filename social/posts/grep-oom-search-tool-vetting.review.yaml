@@ -13,7 +13,7 @@ subject:
     - 会話記録
 canonical:
   - path: articles/grep-oom-search-tool-vetting.md
-    sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
 reviewer:
   kind: agent
   fact_session_id: fact-meas3-34523401

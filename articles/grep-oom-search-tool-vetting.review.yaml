@@ -278,72 +278,72 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「1 回 grep して 11 問」に直した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 配るスクリプトの案内文を、記事のルールに合わせた
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「GPU があるときだけ」を足した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: フックの節に、実行した指定の形を書いた
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: Claude Code のセッションで止まるのを確かめる手順を足し、自分で通した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「GPU があるときだけ」を足した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: Grep で当たらない場合を、同じ行に足した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: cold.bounce_points[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 効く範囲を 1 文で書いた
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: edit.cuts[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「GPU があるときだけ」を足した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: edit.cuts[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 長い一致を取り出す指定だったことを書いた
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: edit.cuts[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: セッションで止まることを確かめ、断りを消した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: edit.cuts[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 文を消し、事故の 1 文に替えた
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: edit.cuts[4]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 初期設定と同じ値だと確かめ、2 行と説明を消した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: edit.patterns[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 条件を、写すブロックの中と前に移した
-    fixed_in_sha256: 0a7b620829d17fd116c8e493b7d2cf509ad8a41075a258c8b721e91416fa83be
+    fixed_in_sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
   - finding: F03
     decision: 不採用
     rule: AGENTS-2.3-2

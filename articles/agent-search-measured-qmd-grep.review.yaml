@@ -300,62 +300,62 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: GPU なしと GPU ありの条件を、時間に添えた
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「GPU があるときだけ」と、vulkan は Windows で動いた指定であることを書いた
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「1 問しか違わず」に直した
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 語の選び方が grep に不利、と範囲を絞った
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: F05
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 24 件から作り、4 件を除いたことを書いた
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: bash の書き方だと書いた
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 外れた後と GPU が無いときの次の手に、語を変えた grep を足した
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: コードも含む数だと書き、文書では約半分だと続けた
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: edit.cuts[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 確かな差とは言えないが、外れた後の手なので試す、とつないだ
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: edit.cuts[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 入れ方へのリンクを、写すコードの前へ移した
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: edit.cuts[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: コードも含む数だと書いた
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: edit.patterns[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 自分の結果は「5 位以内に入る」にそろえた
-    fixed_in_sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
   - finding: F04
     decision: 不採用
     rule: AGENTS-2.3-2

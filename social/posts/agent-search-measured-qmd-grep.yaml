@@ -6,7 +6,7 @@ source:
   path: articles/agent-search-measured-qmd-grep.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-search-measured-qmd-grep
   title: AI エージェントの最初の検索語は、8 割が指示に無かった ― grep と qmd を自分の履歴と文書で測る
-  revision: 4a843a8b9e89bcd241806dc3a2df39d118c7fd10
+  revision: b96874a4af2e3b2a113fcb0e8de7c5c19861b292
   subject_terms:
     - grep
     - qmd
