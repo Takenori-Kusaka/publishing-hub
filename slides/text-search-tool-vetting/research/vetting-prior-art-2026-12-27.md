@@ -1,6 +1,6 @@
 # 道具の審査の記事: 先行する記事と、実行した記録（2026-12-27）
 
-別の記事に分ける予定だった「エージェントに使わせる道具を、入れる前に審査する手順」について、書く前に先行する記事を調べ、載せる予定のコマンドを実行した。同じ内容の記事がすでにあったので、本文は書いていない。
+別の記事に分ける予定だった「エージェントに使わせる道具を、入れる前に審査する手順」について、書く前に先行する記事を調べ、載せる予定のコマンドを実行した。同じ内容の記事がすでにあったので、手順の記事は書かなかった。オーナーの判断（2026-12-27）で、1 本目の要点を紹介し、qmd に当てはめて学んだことを書く記事（`articles/mcp-install-checks-qmd.md`）にした。
 
 ## 先行する記事
 
@@ -58,3 +58,31 @@ postinstall がファイルを 1 つ書くだけの、自作のパッケージ�
 ### 配布物の中の通信先
 
 `dist` の JavaScript から、通信先になりうる URL を探した。見つかったのは、モデルを取り込む huggingface.co と、設定で遠隔の並べ直しを選んだときに使う api.typesafe.ai である。telemetry、analytics、sentry、posthog の語は無かった。語で探しただけで、コードの全部は読んでいない。
+
+### 1 本目の記事の確認を、qmd 2.9.0 に当てはめた結果
+
+| 確認 | コマンド | 結果 |
+| --- | --- | --- |
+| 名前 | qmd の README の、入れ方のコマンドを読んだ | `@tobilu/qmd` で、入れた名前と同じ |
+| 持ち主と作成日 | `gh api repos/tobi/qmd` | 作成は 2025-12-08、fork ではない、持ち主は個人のアカウント `tobi` |
+| npm からの参照 | `npm view @tobilu/qmd repository.url` | `git+https://github.com/tobi/qmd.git` |
+| 来歴の証明 | registry の attestations を取り、SLSA の内容を読んだ | `refs/tags/v2.9.0`、`.github/workflows/publish.yml`、コミット `aa247d0ee2e5dc3b83e1270714c0f06ca94e2514`。リポジトリの `v2.9.0` のタグと同じコミット |
+| 本体の script | `npm view @tobilu/qmd@2.9.0 scripts.preinstall scripts.install scripts.postinstall scripts.prepare` | `prepare` だけ。registry から名前で入れるときは走らない |
+| 配布物と源の比較 | `npm pack` と、上のコミットの checkout を `diff -rq` | 配布物だけにあるのは `dist`。ほかに、内容の違うファイルは無い |
+
+`npm install-scripts ls` の出力の全文は、次のとおりである。
+
+```text
+7 packages have install scripts not yet covered by allowScripts:
+  better-sqlite3@13.2.0 (install: node-gyp rebuild)
+  node-llama-cpp@3.22.3 (postinstall: node ./dist/cli/cli.js postinstall)
+  tree-sitter-go@0.25.0 (install: node-gyp rebuild)
+  tree-sitter-javascript@0.23.1 (install: node-gyp rebuild)
+  tree-sitter-python@0.25.0 (install: node-gyp rebuild)
+  tree-sitter-rust@0.24.0 (install: node-gyp rebuild)
+  tree-sitter-typescript@0.23.2 (install: node-gyp rebuild)
+```
+
+### 止めた install script を、1 つだけ実行する
+
+自作のパッケージ 2 つ（`dep-a` と `dep-b`。どちらも postinstall がファイルを 1 つ書く）を `--ignore-scripts` で入れ、`npm rebuild dep-a` を実行した。`dep-a` の postinstall だけが実行された。グローバルに入れた道具の依存でも、`npm rebuild -g dep-a` で同じ結果になった。qmd の依存では試していない（止めたままで動いたため）。

@@ -1,0 +1,12 @@
+type: "解説"
+reader: "タイムラインで見かけた、エージェントに MCP サーバや CLI を npm で入れている開発者"
+after_reading: "次に npm で道具を入れるとき、--ignore-scripts を付けて、依存の install script を調べられる"
+claim: "道具の本体に install script が無くても依存にはあり、npm 11 は警告を出しても止めない。"
+supports:
+  - "調べた CLI では、依存の 7 つが install script を持っていた"
+  - "全部止めて入れても動いた"
+history_reason: ""
+minutes: 1
+# オーナーの承認(2026-12-27): SNS に「本体に install script が無くても、依存の 7 つにあった」を短く書き、Zenn へ案内する
+approved_at: "2026-12-27"
+approved_by: "オーナー"

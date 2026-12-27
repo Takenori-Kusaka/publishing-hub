@@ -1,0 +1,323 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/mcp-install-checks-qmd.yaml
+  sha256: f966888023a227ecf95e29cc647e1a7e8d89b587aa55f42e0117d62824962961
+  reviewed_commit: 07d46813e390f7fa392aca3092562bdb6d9a6452
+  reviewed_snapshot: docs/records/reviews/social--mcp-install-checks-qmd/f966888.txt
+  medium: social
+  terms:
+    - npm
+    - install script
+    - qmd
+    - CLI
+canonical:
+  - path: articles/mcp-install-checks-qmd.md
+    sha256: 5f68069e32d82a3504d128862febd14835c7ea3c00696f1d80fb3a64bab6d7d8
+reviewer:
+  kind: agent
+  fact_session_id: fact-mcps-b85bdeab
+  cold_session_id: cold-mcps-93823129
+  writer_session_id: writer-claude-f5313926-20261227-mcp
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: タイムラインで偶然見かけた、MCP サーバや CLI を npm で入れている開発者
+  editorial_session_id: edit-mcps-5a3b2ab8
+  persona_editorial: 同じ人物。使える時間は 1 分
+brief:
+  reader: タイムラインで見かけた、エージェントに MCP サーバや CLI を npm で入れている開発者
+  after_reading: 次に npm で道具を入れるとき、--ignore-scripts を付けて、依存の install script を調べられる
+  claim: 道具の本体に install script が無くても依存にはあり、npm 11 は警告を出しても止めない。
+  supports:
+    - 調べた CLI では、依存の 7 つが install script を持っていた
+    - 全部止めて入れても動いた
+  history_reason: ""
+  approved_at: 2026-12-27
+  approved_by: オーナー
+premortem: |
+  (1) 依存の install script の件数を「入れる前に調べると」の結果として書き、実際は止めて入れた後に調べたことが落ちる。
+  (2) 「検索が動きました」が、文書 1〜2 つの小さな索引で確かめた結果だという条件を落とし、止めても問題ない道具だと読まれる。
+  (3) Anhaia 氏の記事を書いた動機や、筆者が試した結果との境目を、正本に無い形で書く。
+fact_review:
+  claims:
+    - id: C01
+      quote: エージェントに使わせる CLI を npm で入れる前に調べると、本体に install script はありませんでした。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: qmd は、本体の情報だけを `npm view` で見ると、入れるときに走る script がありません。
+      severity: 任意
+      reason: 本体については、入れる前に npm view で分かるので正本と合う。依存については C02 を見る
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 一緒に入る依存では、7 つのパッケージが持っていました。
+      status: contradicts
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 空のプロジェクトに `--ignore-scripts` を付けて入れ、`npm install-scripts ls` で依存まで調べると、7 つのパッケージが持っていました。
+      severity: 止める
+      reason: "件数は合うが、前の文の「入れる前に調べると」がこの文にも掛かる。正本で依存の 7 つが分かったのは、install script を止めて入れた後。入れる前の確認だけで依存まで分かると読める。案(言い換え): 冒頭の「入れる前に調べると」を「install script を止めて入れ、調べると」に変える"
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: install script は、パッケージを入れるときに自動で走るコマンドです。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 表に出る install script は、パッケージを入れるときに自動で走るコマンドです。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: npm 11 は、確認していない install script があると警告を出しますが、実行は止めません。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: npm 11.20.0 は、確認していない install script があると警告を出し、そのうえで実行します。
+      severity: 任意
+      reason: 試した版は 11.20.0。正本の冒頭も「npm 11 は、警告を出しても実行を止めません」と書くので、版の丸めは正本の範囲内
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 止めるには、--ignore-scripts を付けて入れます。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: npm 11 では、自分で `--ignore-scripts` を付けて止めます。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 調べた CLI は、7 つを全部止めても検索が動きました。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 確かめたのは、文書 1〜2 つの小さな索引です。
+      severity: 直す
+      reason: "動いたこと自体は正本にある(キーワードでの検索と、意味の近さでの検索)。確かめた規模の条件が落ちている。正本は続けて「動くかどうかは、道具によって違います」とも断る。案(言い換え): 「調べた CLI は、7 つを全部止めても、小さな索引での検索は動きました」"
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: きっかけは、Gabriel Anhaia 氏の英語の記事です。
+      status: unsupported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: この記事では、その要点を日本語で紹介し、文書検索の CLI、qmd 2.9.0 に当てはめて学んだことを書きます。
+      severity: 止める
+      reason: "氏名と、英語の記事であることは正本と合う。「きっかけ」という動機は正本に無い。案(消す): 「きっかけは、」を消し、次の文とつないで「Gabriel Anhaia 氏の英語の記事は、MCP サーバを入れる前の 8 つの確認をまとめています。」とする"
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: MCP サーバを入れる前の 8 つの確認をまとめています。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: は、エージェントに使わせる道具を npm で入れる前の確認を、8 つにまとめています。
+      severity: 任意
+      reason: 元の記事の題は MCP Server で、正本の題も「MCP サーバを入れる前の 8 つの確認」。言い換えの範囲内
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: その要点と、文書検索の CLI「qmd」に当てはめた結果を、日本語で書きました。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: この記事では、その要点を日本語で紹介し、文書検索の CLI、qmd 2.9.0 に当てはめて学んだことを書きます。
+      severity: 任意
+      reason: 元の著者の要点と、筆者の結果が分けて書かれている
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: エージェントに使わせる CLI を npm で入れる前に調べると、本体に install script（入れるときに自動で走るコマンド）は無く、依存の 7 つにありました。
+      status: contradicts
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 空のプロジェクトに `--ignore-scripts` を付けて入れ、`npm install-scripts ls` で依存まで調べると、7 つのパッケージが持っていました。
+      severity: 止める
+      reason: "C02 と同じ。1 文の中で「入れる前に調べると」が依存の 7 つに直接掛かるので、LinkedIn よりはっきり食い違う。案(言い換え): 「入れる前に調べると」を「install script を止めて入れ、調べると」に変える。用語の説明の括弧は、最初に出る位置へ移す"
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: npm 11 は警告を出しますが、実行は止めません。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: npm 11 は、警告を出しても実行を止めません。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: Gabriel Anhaia 氏の英語の記事の要点と、npm の道具 1 つに当てはめた結果です。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 次の表は、元の記事の 3 つの区切り（1〜3、4〜6、7〜8）に沿って要点を言い換え、筆者が qmd で試した結果を並べたものです。
+      severity: 任意
+      reason: LinkedIn と Bluesky のカードの説明は同じ文。どちらも正本と合う
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: Gabriel Anhaia 氏の「MCP サーバを入れる前の 8 つの確認」の要点と、試した結果を書きました。
+      severity: 任意
+      reason: "「」の中は、元の記事の題ではなく、筆者の記事の題の前半と同じ語。元の題は英語で、日本語の題の記事があると読まれうる。カードの説明に「英語の記事」とあるので任意にとどめる。案(言い換え): 「」を外し、「Gabriel Anhaia 氏の英語の記事がまとめた 8 つの確認の要点と」とする"
+      rule: V11
+  not_checked:
+    - 元の英語の記事(dev.to)の本文と、投稿・正本の要約との一致。正本との照合だけをした
+    - npm 11.20.0 の警告、7 つの件数、qmd の検索の動作の再実行
+    - 「きっかけ」が筆者の実際の経緯と合うか(正本に無いことだけを確かめた)
+    - 投稿の文字数、リンク先の表示、公開予定の時刻
+cold_read:
+  first_lines_given: 2
+  subject_identified: エージェント用の CLI を npm で入れる前の、install script の確認(npm を使う開発者向け。CLI の製品名は冒頭 2 行では言えない)
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: npm 11 は、確認していない install script があると警告を出しますが、実行は止めません。
+      why: 「確認していない」が、誰が何をすれば「確認した」ことになるのか書かれていない。利用者が目で見ることか、npm に許可を登録することかが読み取れない
+    - quote: 調べた CLI は、7 つを全部止めても検索が動きました。
+      why: この時点では CLI の名前も、文書検索の道具であることも出ていないので、「検索」が何の検索か分からない。次の段落の「文書検索の CLI「qmd」」まで読んで初めて分かる
+    - quote: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
+      why: 「自分の道具」が、書き手が作った道具か、使っている道具か決められない。本文は「CLI」、カードは「MCP サーバ」で、qmd が MCP サーバでもあるのかも書かれていない
+    - quote: エージェントに使わせる CLI を npm で入れる前に調べると、本体に install script（入れるときに自動で走るコマンド）は無く、依存の 7 つにありました。npm 11 は警告を出しますが、実行は止めません。
+      why: Bluesky の投稿だけでは、CLI の名前が最後まで出ず、何を調べた結果か分からない。何に対する警告かも省かれている
+  bounce_points:
+    - quote: エージェントに使わせる CLI を npm で入れる前に調べると、本体に install script はありませんでした。一緒に入る依存では、7 つのパッケージが持っていました。install script は、パッケージを入れるときに自動で走るコマンドです。
+      why: install script があると何が困るのかが、投稿のどこにも書かれていない。7 つが問題のある数なのか、普通なのかも判断できない
+    - quote: きっかけは、Gabriel Anhaia 氏の英語の記事です。MCP サーバを入れる前の 8 つの確認をまとめています。
+      why: 話が install script から記事の紹介に移る。8 つのうち投稿で分かるのは install script の件だけで、残りの例が 1 つも無く、リンク先で何が増えるか判断できない
+    - quote: Gabriel Anhaia 氏の「MCP サーバを入れる前の 8 つの確認」の要点と、試した結果を書きました。
+      why: Bluesky には止め方(--ignore-scripts)が無く、「実行は止めません」の後、読者がどうすればよいか分からないまま記事の紹介に移る
+  claim_restated: npm で入れる CLI は、本体に install script が無くても依存が持っていることがあり、npm 11 は警告するだけで実行するので、止めたいなら --ignore-scripts を付けて入れる必要がある
+  claim_can_be_restated: true
+  can_do_after: "LinkedIn: npm で入れるときに --ignore-scripts を付けて install script を止められる。依存の install script の有無を調べる方法は書かれていないので、同じ確認はまだできない。Bluesky: 依存にも install script がありうると知るだけで、止め方は分からない"
+  figure_only_subject: 図なし
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 最後の一文はどちらも「書きました」で、リンクカードの記事を読ませたいと分かる。ただし 8 つの確認の中身は install script 以外に示されていない
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: npm で CLI を入れるとき、本体に install script が無くても依存が持っていることがある。npm 11 は警告を出すだけで止めないので、止めるなら --ignore-scripts を付ける。詳しくは、MCP サーバを入れる前の 8 つの確認を試した記事にある。
+  needed_share: 75
+  cuts:
+    - quote: きっかけは、Gabriel Anhaia 氏の英語の記事です。
+      kind: 執筆の経緯
+      why: 書き始めたきっかけは、記事を開くかどうかの判断に要らない。元の記事の著者名は出典として要るので、次の文に入れれば足りる。独立した 1 文としては消せる。
+    - quote: install script は、パッケージを入れるときに自動で走るコマンドです。
+      kind: 基準
+      why: 「語と文」の「語は、最初に出た所で定義する」に当たる。語は 1 文目と 2 文目で使われ、定義は 3 文目に来る。Bluesky のように最初に出た所で括弧に入れれば、この文は要らない。
+    - quote: その要点と、文書検索の CLI「qmd」に当てはめた結果を、日本語で書きました。
+      kind: 基準
+      why: 「語と文」の「同じものを、別の語で呼ばない」に当たる。冒頭の「エージェントに使わせる CLI」と 2 段落目の「調べた CLI」が qmd だと、最後の段落まで分からない。名前は冒頭で出す。「日本語で」は、日本語の投稿とカードから分かるので消せる。
+    - quote: Gabriel Anhaia 氏の英語の記事の要点と、npm の道具 1 つに当てはめた結果です。
+      kind: 重複
+      why: カードの説明文が、LinkedIn の 3 段落目とも Bluesky の 2 段落目とも同じ内容である。カードは本文のすぐ下に出るので、続けて 2 度読むことになる。カードの説明は記事の側の文なので、削るなら投稿の本文の側を短くする。
+  patterns:
+    - pattern: 同じ道具を、場所ごとに違う語で呼ぶ
+      examples:
+        - エージェントに使わせる CLI
+        - 調べた CLI
+        - 文書検索の CLI「qmd」
+        - 自分の道具
+        - npm の道具 1 つ
+      why: 短い投稿の中で呼び名が 5 つある。読み手は、調べた対象が 1 つなのか複数なのかを、照らし合わせて考えることになる。
+    - pattern: 本文の話(npm の CLI)と、記事の題(MCP サーバ)のつながりを書かない
+      examples:
+        - エージェントに使わせる CLI を npm で入れる前に調べると
+        - MCP サーバを入れる前の 8 つの確認
+      why: 前半は CLI の install script、後半は MCP サーバの確認の話で、install script が 8 つの確認の 1 つなのかが本文から読めない。別の話が 2 つ並んで見える。
+  rewrite:
+    quote: きっかけは、Gabriel Anhaia 氏の英語の記事です。MCP サーバを入れる前の 8 つの確認をまとめています。
+    rewritten: Gabriel Anhaia 氏の英語の記事「MCP サーバを入れる前の 8 つの確認」の要点と、qmd に当てはめた結果を書きました。
+  structure_note: LinkedIn は、1 段落目(見つかったこと)と 2 段落目(止め方)が要り、この順は読み手の問いの順になっている。3 段落目は、出典と記事の中身を言う 1 文で足りる。Bluesky は、結果と記事の案内の 2 段落で、ほぼ全部が要る。書き直しは、qmd の名前を 1 段落目で「文書検索の CLI「qmd」」として出すことを前提にしている。
+  verdict: 直せば読める
+  verdict_note: 主張は 1 分で取れる。直しは、道具の名前を冒頭で出す、語の定義を最初に出た所へ移す、LinkedIn の 3 段落目を 1 文にする、の 3 点で足りる。候補に挙げて退けたものは次のとおり。「調べた CLI は、7 つを全部止めても検索が動きました。」は、止めると壊れるのではという読み手の問いに答えるので残す。Bluesky に --ignore-scripts が無い点は、字数の限られた告知で、記事を開く理由にもなるので指摘にしない。LinkedIn と Bluesky の内容の重なりは、媒体ごとに別の読み手が読むので重複に数えない。
+adoption:
+  - finding: C02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「止めて入れ、調べました」にした
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: C06
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「小さな索引での検索」にした
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: C07
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 「きっかけは」を消した
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: C10
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「入れるときに調べると」にした
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: F01
+    decision: 直す
+    rule: V11
+    fix: 「」を外し、英語の記事がまとめた 8 つの確認だと書いた
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 「許可していない」にした
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 冒頭で「文書検索の CLI「qmd」」と名前を出した
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: cold.unintelligible[2]
+    decision: 不採用
+    rule: prose-standard
+    fix: カードは記事の題で、書き換えずに引く決まりである。説明文に qmd の名前を入れた
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: Bluesky でも qmd の名前を出した
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: install script の意味を、最初に出た所で説明した。危険を言い立てる文は足さない
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: prose-standard
+    fix: install script の確認が 8 つの 1 つだと書いた
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: cold.bounce_points[2]
+    decision: 直す
+    rule: prose-standard
+    fix: --ignore-scripts を足した
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: prose-standard
+    fix: 独立した文を消した
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: edit.cuts[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 最初に出た所の括弧に入れた
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 名前を冒頭で出した
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: edit.cuts[3]
+    decision: 不採用
+    rule: prose-standard
+    fix: 元の著者の名前と、何の記事かは、カードが出ない場面でも本文で伝える
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 呼び名を qmd にそろえた
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: prose-standard
+    fix: install script の確認と、8 つの確認のつながりを書いた
+    fixed_in_sha256: 7bf80b9d365b38d0805c4061f81142ba238851a7ec364f3553343364e836d48c
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 直した後の版は、別の担当に読ませていない(1 回目の指摘への直しで、機械の検査は通っている)
+  reviewed_at: 2026-12-27
+  note: 公開の承認は 2026-12-27。指摘の全件に採否を書いた
+  growth:
+    added_for:
+      - cold.unintelligible[1]
+      - cold.bounce_points[1]
+      - cold.bounce_points[2]
+    could_not_cut: 道具の名前、止め方、8 つの確認とのつながりは、読者役が欠けていると答えた所で、削ると伝わらない
