@@ -26,7 +26,7 @@ linkedin:
 
     npm 11 は、許可していない install script があると警告を出しますが、実行は止めません。止めるには --ignore-scripts を付けます。qmd は、7 つを全部止めても、小さな索引での検索が動きました。
 
-    install script を確かめることは、Gabriel Anhaia 氏の英語の記事「MCP サーバを入れる前の 8 つの確認」の 1 つです。8 つの要点と、qmd に当てはめた結果を書きました。
+    install script を確かめることは、Gabriel Anhaia 氏の英語の記事がまとめた、MCP サーバを入れる前の 8 つの確認の 1 つです。8 つの要点と、qmd に当てはめた結果を書きました。
   article:
     url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
     title: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
