@@ -5,6 +5,10 @@
     "articles/grep-oom-search-tool-vetting.md": "手順",
     "articles/mcp-install-checks-qmd.md": "解説",
     "articles/agent-search-measured-qmd-grep.md": "解説",
+    "articles/harness-release-gate-guide.md": "解説",
+    "platforms/qiita/public/harness-release-gate-guide.md": "手順",
+    "platforms/note/public/harness-release-gate-guide.md": "解説",
+    "social/posts/harness-release-gate-2026-12.yaml": "告知",
     "social/posts/grep-oom-search-tool-vetting.yaml": "告知",
     "social/posts/agent-search-measured-qmd-grep.yaml": "告知",
     "social/posts/mcp-install-checks-qmd.yaml": "告知"

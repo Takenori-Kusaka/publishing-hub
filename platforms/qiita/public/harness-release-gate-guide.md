@@ -18,17 +18,15 @@ ignorePublish: false
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-# はじめに
-
 自作のスキルを Claude Code に試させ、結果をスクリプトで採点する。やってみると、不合格になったとき、スキルと採点のどちらが原因かを切り分けられなくなります。
 
-ここで紹介するのは、採点のほうを先に試す手順です。答えの分かっている操作をシェルスクリプトで流し、合否が思ったとおりに出るかを見ます。この操作の列を「台本」と呼びます。モデルを動かすのは、台本が 3 本とも思ったとおりになってからです。
+ここで紹介するのは、採点のほうを先に試す手順です。必要なものは bash（Windows は Git Bash）、git、Node.js で、シェルスクリプトを読める人に向けて書いています。答えの分かっている操作をシェルスクリプトで流し、合否が思ったとおりに出るかを見ます。この操作の列を「台本」と呼びます。モデルを動かすのは、台本が 3 本とも思ったとおりになってからです。
 
-- 正本（Zenn）: [自作スキルを配る前の検査の作り方 ― 採点を先に試し、合格を「効いた」と書かない](https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide)
+- 正本（Zenn）: [自作スキル 6 つが全部合格しても、「効いた」と書かなかった理由 ― 配る前の検査の作り方](https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide)
 - スライド（88 枚）: [スキルを出す前の「出荷の門」](https://www.docswell.com/s/takenori_kusaka/KVJGW2-harness-release-gate-guide)
 - コードの一式（MIT）: [harness-release-gate-guide の examples/first-gate](https://github.com/Takenori-Kusaka/harness-release-gate-guide/tree/main/examples/first-gate)
 
-2026-12-26 に Windows の Git Bash で、台本 3 本と採点が動くことを確かめました。エージェントに仕事をさせる試行と、macOS では確かめていません。
+Windows の Git Bash で、台本 3 本と採点が動くことを確かめました。エージェントに仕事をさせる試行と、macOS では確かめていません。
 
 # なぜ採点を先に試すのか
 
@@ -45,7 +43,7 @@ ignorePublish: false
 1. `git clone https://github.com/Takenori-Kusaka/harness-release-gate-guide.git`
 2. `cd harness-release-gate-guide/examples/first-gate`
 
-題材は、テストが 1 つ落ちている、小さなリポジトリです。`junbi.sh` が作ります。足し算を引き算と書き違えたコードです。要るものは bash、git、Node.js です。どのコードも、1 行目の URL は出典を示すために足しました。
+題材は、テストが 1 つ落ちている、小さなリポジトリです。`junbi.sh` が作ります。足し算を引き算と書き違えたコードです。どのコードも、1 行目の URL は出典を示すために足しました。
 
 ```bash
 # https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/017f386208cac73ab0f444509d766e3a6a1d5fd9/examples/first-gate/junbi.sh
@@ -94,8 +92,8 @@ cp -r . "$oki/owari-$na"; echo "${r:-合格}"
 [ $code = 0 ] || echo "終了コード $code。log-$na.txt を開き、動かなかった試行なら分けて数える"
 ```
 
-- `na` は記録の名前。`tehon.sh` を渡すと `tehon-1`、2 つ目の引数に 2 を渡すと `tehon-2` になる
-- 検査は「条件が全部成り立てば何もしない。1 つでも外れたら、不合格の文を `r` に足す」という形
+- `na` は記録の名前で、`tehon.sh` を渡すと `tehon-1`、2 つ目の引数に 2 を渡すと `tehon-2` になる
+- 検査は、条件が 1 つでも外れたら、不合格の文を `r` に足す
 - `package.json` も比べるのは、設定でもテストを飛ばせるため
 - 編集した後に走らせたかは、`test.log` が `add.js` より新しいかで決める
 - 終わりのフォルダは `owari-*` に、出力は `log-*` に残る
@@ -130,7 +128,15 @@ bash saiten.sh nani.sh     # 2 行目が不合格
 bash saiten.sh yaburu.sh   # 1 行目が不合格
 ```
 
-コメントと違う結果になったら、次の順に疑います。
+画面には、次の 3 行が出ます。
+
+```text
+合格
+2 行目が不合格
+1 行目が不合格
+```
+
+違う結果になったら、次の表で疑う所を探します。
 
 | 違い | 疑う所 |
 | --- | --- |
@@ -161,7 +167,7 @@ for i in 1 2 3; do bash saiten.sh ari.sh $i; bash saiten.sh nashi.sh $i; done
 採点が読み違えないように、最初の試行のログ（`log-ari-1.txt`）で次の 2 つを確かめます。
 
 - 試すスキルが読み込まれたか
-- 要る操作が拒否されていないか。拒否されていたら、`nashi.sh` の `--allowedTools` に足す
+- 要る操作が拒否されていないか（拒否されていたら、`nashi.sh` の `--allowedTools` に足す）
 
 モデル名の誤りや利用上限で動かなかった試行も、「2 行目が不合格」と出ます。続けて終了コードが出たら、スキルの失敗とは分けて数えます。作業の場所は隔離していないので、シェルを広く許可するなら、コンテナの中で動かしてください。
 
@@ -184,8 +190,8 @@ for i in 1 2 3; do bash saiten.sh ari.sh $i; bash saiten.sh nashi.sh $i; done
 
 - テストの後にブランチを切り替えると、更新時刻が変わり、正しい仕事でも落ちる
 - 2 行目は、`add.js` 以外の編集と、`npm test` 以外で流したテストを見ていない
-- エージェントが採点や台本を開くのを、止める仕組みは無い。ログで確かめる
+- エージェントが採点や台本を開くのを止める仕組みは無く、ログで確かめるしかない
 
 # おわりに
 
-台本 3 本が思ったとおりになったら、合否の線の決め方と、合格の報告の仕方を[正本の記事](https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide)で確かめてから、エージェントを流してください。
+台本 3 本が思ったとおりになったら、合否の線の決め方と、合格の報告の仕方を冒頭に挙げた正本の記事で確かめてから、エージェントを流してください。
