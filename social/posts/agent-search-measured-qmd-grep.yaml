@@ -6,7 +6,7 @@ source:
   path: articles/agent-search-measured-qmd-grep.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-search-measured-qmd-grep
   title: AI エージェントの最初の検索語は、8 割が指示に無かった ― grep と qmd を自分の履歴と文書で測る
-  revision: 6c96ed560a55ef1bcff9d69abe2b63af6e413ab2
+  revision: 4a843a8b9e89bcd241806dc3a2df39d118c7fd10
   subject_terms:
     - grep
     - qmd
@@ -24,7 +24,7 @@ linkedin:
   text: |-
     Claude Code の約 2 か月の履歴を数えると、検索（コードも含む）につながった指示の約 8 割で、エージェントが最初に使った検索語は、指示の中にありませんでした。
 
-    そこで、語を推測させて 1 回 grep する方法と、意味の近さでも探せる文書検索の CLI「qmd」に、質問の文をそのまま渡す方法を、20 問で比べました。正解の文書が 5 位以内に入ったのは、grep が 11 問、qmd が GPU なしの約 12 秒で 16 問、GPU で約 47 秒かければ 18 問です。語が当たっていれば、grep で足りました。
+    そこで語を推測させて 1 回 grep する方法と、文書を意味の近さでも探せる CLI「qmd」に質問の文をそのまま渡す方法を、20 問で比べました。正解の文書が 5 位以内に入ったのは、grep が 11 問、qmd が GPU なしの約 12 秒で 16 問、GPU で約 47 秒かければ 18 問です。語が当たっていれば、grep で足りました。
 
     だから、文書を探すときは、ファイル名やエラー文のような狙い撃ちの語があれば grep、なければ最初から qmd を使います。20 問だけの結果なので、測り方も載せました。
   article:

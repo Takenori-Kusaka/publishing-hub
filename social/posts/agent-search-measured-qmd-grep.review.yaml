@@ -1,0 +1,235 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/agent-search-measured-qmd-grep.yaml
+  sha256: 8b1b77ee2adb73d682628fa8b7528bc187dd02c1db80da1d6109fae66ae72a89
+  reviewed_commit: 88afef4cec93b417d9842b266748b15c1c6d8ec1
+  reviewed_snapshot: docs/records/reviews/social--agent-search-measured-qmd-grep/8b1b77e.txt
+  medium: social
+  terms:
+    - grep
+    - qmd
+    - 検索語
+canonical:
+  - path: articles/agent-search-measured-qmd-grep.md
+    sha256: 55f7364a62e96c0911ce4917c214e74b110a3ff33469e80652e652ab879b3211
+reviewer:
+  kind: agent
+  fact_session_id: fact-meas3-024001e5
+  cold_session_id: cold-meas3-4ab633c1
+  writer_session_id: writer-claude-f5313926-20261227-measured
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: Claude Code を毎日使い、設計メモや議事録を Markdown で溜めている実務 4 年の開発者。qmd は名前も知らない
+  editorial_session_id: edit-meas4-572bf172
+  persona_editorial: 同じ人物。使える時間は 30 秒
+brief:
+  reader: タイムラインで見かけた、エージェントに文書を探させている開発者
+  after_reading: 文書を探すとき、grep と qmd のどちらを先に使わせるかを試せる
+  claim: 文書を探すときは、狙い撃ちの語があれば grep、なければ最初から qmd を使う。
+  supports:
+    - 約 8 割の指示で、最初の検索語が指示に無かった
+    - 20 問で、grep は 11 問、qmd は 16〜18 問
+  history_reason: ""
+  approved_at: 2026-12-27
+  approved_by: オーナー
+premortem: |
+  (1) Bluesky の「約 8 割の指示」を、検索をしなかった指示も含む全部の割合と読ませる。
+  (2) 47 秒を、GPU なしでも出る時間と読ませる。
+  (3) 20 問の結果を、一般の優劣と読ませる。
+fact_review:
+  claims:
+    - id: C01
+      quote: 検索につながった指示の約 8 割で、エージェントが最初に使った検索語は、指示の中にありませんでした。
+      status: supported
+      source: articles/agent-search-measured-qmd-grep.md
+      source_quote: 検索につながった指示の約 8 割で、エージェントが最初に使った検索語は指示の中にありませんでした
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 正解の文書が 5 位以内に入ったのは、grep が 11 問、qmd が約 12 秒で 16 問、約 47 秒かければ 18 問です。
+      status: unsupported
+      source: articles/agent-search-measured-qmd-grep.md
+      source_quote: "| 47.0 秒 | 184〜394 秒 |"
+      severity: 直す
+      reason: "47 秒は GPU ありの値で、GPU なしでは 3 分以上かかる。条件が落ちている。直し方の案(言い換え): 「qmd が GPU なしの約 12 秒で 16 問、GPU で約 47 秒かければ 18 問です。」"
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: 語が当たっていれば、grep で足りました。
+      status: supported
+      source: articles/agent-search-measured-qmd-grep.md
+      source_quote: 語が当たっていれば、grep で足ります。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: Claude Code の履歴を数えると、約 8 割の指示で、最初の検索語は指示の中にありませんでした。
+      status: contradicts
+      source: articles/agent-search-measured-qmd-grep.md
+      source_quote: 検索につながった指示の約 8 割で
+      severity: 直す
+      reason: "割合の母数が落ちた。正本は「検索につながった指示」の 272 件で、指示の全体は 1,088 件ある。直し方の案(言い換え): 「Claude Code の履歴を数えると、検索につながった指示の約 8 割で、最初の検索語は指示の中にありませんでした。」"
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 正解が 5 位以内に入ったのは 11 問と 16〜18 問。
+      status: supported
+      source: articles/agent-search-measured-qmd-grep.md
+      source_quote: "## 語が無いとき、推測の grep は 11 問、qmd は 16〜18 問"
+      severity: 任意
+      reason: 1 回の grep であることは、同じ文にある。
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 狙い撃ちの語があれば grep、なければ最初から qmd を使います。
+      status: supported
+      source: articles/agent-search-measured-qmd-grep.md
+      source_quote: 狙い撃ちの語があれば grep、なければ最初から qmd を使います
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: GPU の有無での時間の差、CLAUDE.md に書く使い分け、測り方と限りをまとめました。
+      status: supported
+      source: articles/agent-search-measured-qmd-grep.md
+      source_quote: "## 再ランキングをしないなら、GPU なしのほうが速い"
+      severity: 任意
+      reason: 3 つとも正本に節がある。
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 20 問だけの結果なので、測り方も載せました。
+      severity: 任意
+      reason: 退けた候補。正本に「測り方」と「この結果で言えないこと」がある。
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: AI エージェントの最初の検索語は、8 割が指示に無かった
+      severity: 任意
+      reason: 退けた候補。正本の題と同じ。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: 指示に検索語が無く、エージェントが語を推測して grep する
+      severity: 任意
+      reason: 退けた候補。投稿されない欄で、正本とも合う。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - 正本の数そのものは、記事の側の fact.yaml で扱った
+    - 投稿の字数の制限と、リンクカードの表示
+    - 投稿の時刻に、記事が公開されているか
+cold_read:
+  first_lines_given: 3
+  subject_identified: Claude Code の文書探しで、grep と文書検索の CLI の qmd を 20 問で比べた記事の紹介
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: Claude Code の履歴を数えると、約 8 割の指示で、最初の検索語は指示の中にありませんでした。
+      why: "Bluesky の冒頭。誰の検索語かが書かれていない。自分が打つ検索語とも読め、エージェントが語を推測している話だと分かるのは次の段落になる。直し方の案: 「エージェントが最初に使った検索語は」と主語を入れる。"
+  bounce_points:
+    - quote: 約 47 秒かければ 18 問です
+      why: "GPU を使ったときの時間だという条件が無い。GPU の無い読者は、自分の PC でも 1 分弱で済むと受け取る。直し方の案: 「GPU で約 47 秒かければ 18 問です」にする。"
+    - quote: 検索につながった指示の約 8 割で、エージェントが最初に使った検索語は、指示の中にありませんでした。
+      why: "この 8 割がコードの検索も含む数かどうかが、投稿からは分からない。すぐ文書探しの比較が続くので、文書探しの 8 割と受け取る。直し方の案: コードの検索も含む数なら、「コードの検索も含めて」と入れる。"
+  figure_only_subject: 図は無い
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 使い分けを言い、件数の少なさを断って、記事のカードへ続く。
+  claim_restated: エージェントは指示に無い語を推測して検索しているので、文書探しでは、狙い撃ちの語があれば grep、無ければ最初から qmd を使うほうがよい。
+  claim_can_be_restated: true
+  can_do_after: 語の有無で grep と意味の検索を分ける考え方を、記事を開かずに持ち帰れる。
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: エージェントの最初の検索語の約 8 割は指示に無い。推測の grep は 20 問中 11 問、qmd は 16〜18 問。語があれば grep、なければ qmd。どちらの媒体でも主張が言えた。
+  needed_share: 90
+  cuts:
+    - quote: 文書検索の CLI「qmd」に質問の文をそのまま渡す方法
+      kind: 補う
+      why: "qmd を知らない読み手には、質問の文を渡すとなぜ当たるのかが分からず、別の grep に見える。違いは、意味の近さでも探すことにある。直し方の案(補う): 「意味の近さでも探す文書検索の CLI「qmd」に、質問の文をそのまま渡す方法」とする。"
+    - quote: 検索につながった指示の約 8 割で、エージェントが最初に使った検索語は、指示の中にありませんでした。
+      kind: 補う
+      why: "この数はコードの検索も含むが、投稿は文書の検索の話へ続くので、文書での割合と読める。直し方の案(補う): 「検索（コードも含む）につながった指示の約 8 割で」とする。"
+    - quote: Claude Code の履歴を数えると、約 8 割の指示で、最初の検索語は指示の中にありませんでした。
+      kind: 補う
+      why: "Bluesky では、誰の検索語かが書かれていない。人が打った語とも読め、驚く点が伝わらない。直し方の案(言い換え): 「検索につながった指示の約 8 割で、エージェントの最初の検索語は、指示の中にありませんでした。」とする。"
+  patterns: []
+  rewrite:
+    quote: Claude Code の履歴を数えると、約 8 割の指示で、最初の検索語は指示の中にありませんでした。
+    rewritten: Claude Code の履歴を数えると、検索（コードも含む）につながった指示の約 8 割で、エージェントの最初の検索語は、指示の中にありませんでした。
+  structure_note: 使える時間は 30 秒。minutes_given は、書式の下限の 1 にした。数えた結果、比べた結果、だからどうする、の順でよい。
+  verdict: 読める
+  verdict_note: 30 秒で主張と数が持ち帰れる。指摘はどれも語を足すか言い換えるだけで済む。守るものは、約 8 割、11 問と 16〜18 問、「語が当たっていれば、grep で足りました。」。候補にして退けたものは 2 つ。「20 問だけの結果なので、測り方も載せました。」は、結果を割り引くのに要る。LinkedIn の 12 秒と 47 秒は、使うかどうかの判断に要る。
+adoption:
+  - finding: C02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: GPU の条件を足した
+    fixed_in_sha256: a2083d7e8b85762253cee6460441dad6ab0b343a0be52439f4accbf01ee78a08
+  - finding: C04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 母数（検索につながった指示）を足した
+    fixed_in_sha256: a2083d7e8b85762253cee6460441dad6ab0b343a0be52439f4accbf01ee78a08
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 誰の検索語かを書いた
+    fixed_in_sha256: a2083d7e8b85762253cee6460441dad6ab0b343a0be52439f4accbf01ee78a08
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: GPU の条件を足した
+    fixed_in_sha256: a2083d7e8b85762253cee6460441dad6ab0b343a0be52439f4accbf01ee78a08
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: コードも含む数だと書いた
+    fixed_in_sha256: a2083d7e8b85762253cee6460441dad6ab0b343a0be52439f4accbf01ee78a08
+  - finding: edit.cuts[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「意味の近さでも探せる」を足した
+    fixed_in_sha256: a2083d7e8b85762253cee6460441dad6ab0b343a0be52439f4accbf01ee78a08
+  - finding: edit.cuts[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: コードも含む数だと書いた
+    fixed_in_sha256: a2083d7e8b85762253cee6460441dad6ab0b343a0be52439f4accbf01ee78a08
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「エージェントの最初の検索語」にした
+    fixed_in_sha256: a2083d7e8b85762253cee6460441dad6ab0b343a0be52439f4accbf01ee78a08
+  - finding: F01
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
+  - finding: F02
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 履歴の集計と、会話記録の時間・メモリは、生の結果が私的なので、別の担当は計算し直していない
+    - 20 問と 1 台の PC での結果で、1〜2 問の差は動く
+  reviewed_at: 2026-12-27
+  note: 直した所は、別の担当が照合した（docs/records/reviews/zenn--agent-search-measured-qmd-grep/fix-check-2026-12-27.md）
+  growth:
+    added_for:
+      - cold.unintelligible[0]
+      - cold.bounce_points[0]
+      - cold.bounce_points[1]
+      - edit.cuts[0]
+      - edit.cuts[1]
+      - edit.cuts[2]
+    could_not_cut: 足したのは、査読が欠けていると答えた条件（GPU の有無、数の母数、確かめる手順）で、写して使う読み手の結果が変わる。重なる断りと、初期設定と同じ設定の行は消した
