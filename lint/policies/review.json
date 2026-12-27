@@ -158,6 +158,12 @@
     ],
     "https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/": [
       "../agent-orchestration-guide/"
+    ],
+    "https://github.com/Takenori-Kusaka/ai-slide-layout-basics-guide/blob/main/": [
+      "../ai-slide-layout-basics-guide/"
+    ],
+    "https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/": [
+      "../ai-slide-layout-basics-casestudy/"
     ]
   },
   "v2": {
