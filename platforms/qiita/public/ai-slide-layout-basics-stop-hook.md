@@ -106,7 +106,7 @@ overlap 2/2、contrast 0/2
 
 # hook を登録する
 
-1. 自分だけで試すうちは `.claude/settings.local.json` に、次の設定を書きます。すでにファイルがあるなら、`hooks` の中に `Stop` を足します。`Stop` もあるなら、その `[ ]` の中に 1 件足します。
+1. 自分だけで試すうちは `.claude/settings.local.json` に、次の設定を書きます。手で作ったときは、このファイルと `left-for-a-person.md` を `.gitignore` に足します。すでにファイルがあるなら、`hooks` の中に `Stop` を足します。`Stop` もあるなら、その `[ ]` の中に 1 件足します。
 
 <!-- 出典: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/settings.example.json -->
 ```json
