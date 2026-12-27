@@ -400,132 +400,132 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「決まりを外れたかどうかは計算で決めた実験です」に直した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: C05
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 記録に無い見込みを消し、「渡すだけで、AI は決まりを守れるのか」という問いにした
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「2 回聞いて 2 回とも選ばれたのは」を戻した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: F02
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 質問の引用ごと消した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[0..1]
     decision: 削る
     rule: prose-standard
     fix: 決まりの置き場所と質問の並べ替えの話を消し、「まず頼み方を書き直す」という結論だけにした
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: prose-standard
     fix: 合否の基準を、数で書いた頼み方の値に合わせたときの数だと書いた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: prose-standard
     fix: 同じ実験を 9 本ずつ 2 回したことと、0.8・8.0 ポイントを書いた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: prose-standard
     fix: 行送りの例を消し、PowerPoint の画面でそのまま使える「行間は、倍数で 1.25」にした
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: prose-standard
     fix: どちらが 8 組で、どちらが 4 組かを書いた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[6]
     decision: 削る
     rule: prose-standard
     fix: 値を決める道具の話を消し、自動のチェックだけにした
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[7]
     decision: 直す
     rule: prose-standard
     fix: 冒頭に、行の間、文字の大きさ、余白、色など 11 の決まりと書いた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[8]
     decision: 削る
     rule: prose-standard
     fix: 順番を変えたという予告を消した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.unintelligible[9]
     decision: 削る
     rule: prose-standard
     fix: 「空いた時間」の文を消した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.bounce_points[0]
     decision: 削る
     rule: prose-standard
     fix: 仕組みを作る人の判断の順番の話を消した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: 比べ直しの段落を短くした
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: prose-standard
     fix: プログラムを使わない人は、まずこの 2 つを自分の目で見る、と書いた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: cold.bounce_points[3]
     decision: 直す
     rule: prose-standard
     fix: 行間、文字の大きさ、余白の、そのまま使える書き換えの例を 3 つ載せた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.cuts[0..1]
     decision: 削る
     rule: prose-standard
     fix: 題の「3 つのこと」と、順番の予告を消した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.cuts[2]
     decision: 直す
     rule: prose-standard
     fix: 打ち消しをやめ、1% がどの基準での数かから書いた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.cuts[3]
     decision: 削る
     rule: prose-standard
     fix: 書かなかった結論の話を消した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.cuts[4]
     decision: 直す
     rule: prose-standard
     fix: 0.8 ポイントと 8.0 ポイントを書いた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.cuts[5..6]
     decision: 削る
     rule: prose-standard
     fix: 置き場所の選び方と、質問の並べ替えを消した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.cuts[7]
     decision: 直す
     rule: prose-standard
     fix: 「頼み方」と「自動のチェック」にそろえた
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.cuts[8..11]
     decision: 削る
     rule: prose-standard
     fix: 予告の文、言い終えた話の繰り返し、提案だという断り、時間の文を消した
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.cuts[12]
     decision: 直す
     rule: prose-standard
     fix: 締めを、書き換えの例と、最後に自分の目で見ることにした
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
   - finding: edit.patterns[0..2]
     decision: 直す
     rule: prose-standard
     fix: 打ち消しと、書き手の報告と、中身を言わない予告を減らした
-    fixed_in_sha256: 78b2d55c913e7996879a928c7a1c53467c267ab198894b1b5a95cf17c0b8bf05
+    fixed_in_sha256: 4548fa75500bb4c3b8f382189ce2f21e5cca19fdf8308e075321e511f5a22e83
 summary:
   verdict: go-with-fixes
   top_risks:
