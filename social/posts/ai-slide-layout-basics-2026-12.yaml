@@ -6,7 +6,7 @@ source:
   path: articles/ai-slide-layout-basics-guide.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-slide-layout-basics-guide
   title: AI に作らせるスライドの見た目を、「測れる文」で頼む理由
-  revision: "7c5ce432eb571736685b93bf26d9ae953d2b42e9"
+  revision: "f96df9ee6145b854af3f0a6558c0dd79a933f698"
   subject_terms:
     - Claude Code
     - スライド
