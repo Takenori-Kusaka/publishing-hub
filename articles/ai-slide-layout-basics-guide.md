@@ -3,7 +3,7 @@ title: "AI に作らせるスライドの見た目を、「測れる文」で頼
 emoji: "📐"
 type: "tech"
 topics: ["claudecode", "powerpoint", "python", "design", "ai"]
-published: false
+published: true
 ---
 
 :::message

@@ -1,6 +1,6 @@
 ---
 title: "AI には数で頼み、良し悪しは人が見る ―― スライドを何度も作らせて測った"
-status: draft
+status: ready
 source: articles/ai-slide-layout-basics-guide.md
 canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-slide-layout-basics-guide
 tags: ["生成AI", "資料作成", "デザイン", "意思決定", "仕事術"]
