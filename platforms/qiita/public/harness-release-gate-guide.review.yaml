@@ -372,62 +372,62 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: テストを流す操作で許可してあるのは、と範囲を戻した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: C18
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 裏付けの無い行を表から消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 最後まで拒否されたままになっていないか、に直した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 6 試行の全部の合否とモデル名を書いた
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: F03
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 強い言い方の文を消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: F04
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 因果の裏付けが無い文を消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 採点する 2 つを番号の一覧にし、番号の意味を書いた
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: cold.unintelligible[1]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 時間の話を消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 判定の書き方の違いを採点が読めなかった、と言い換えた
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 疑う所を、検査と台本の両方に直した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: nashi.sh の起動の命令を本文に載せた
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 先に 1 試行だけ流して確かめる順に直した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: cold.bounce_points[2]
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -436,22 +436,22 @@ adoption:
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 書き手の断りを消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[1]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 無い表を指す文を消し、番号の一覧にした
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[2]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 数の予告を消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[3]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 重なる文を消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[4]
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -460,57 +460,57 @@ adoption:
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 冒頭のスライドへのリンクを消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[6]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 結びの節を消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[7]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 必要なものを、冒頭の確かめた環境の段落へ移した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[8]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 項目の形をそろえた
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[9]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 表を箇条書きに替えた
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[10]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 見出しを分け、番号つきの手順にした
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[11]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 隔離していない注意をコマンドの前へ移した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.cuts[12]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 自分のスキルに替える、の見出しを立てて手順にした
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.patterns[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 数を先に置く言い方を消した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.patterns[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 採点の項目の呼び名をそろえた
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
   - finding: edit.patterns[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 注意をコマンドの前へ移した
-    fixed_in_sha256: 1188c788b9ccb69feae6ad9e81256ede1331846b1ccc325ab5c03616336fbf8b
+    fixed_in_sha256: 3c7cf0f48c62264c8fd964278f3b41955a98c4d22fc0ce9499fb8c78216f4d74
 summary:
   verdict: go-with-fixes
   top_risks:
