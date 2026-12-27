@@ -6,6 +6,7 @@
     "articles/mcp-install-checks-qmd.md": "解説",
     "articles/agent-search-measured-qmd-grep.md": "解説",
     "social/posts/grep-oom-search-tool-vetting.yaml": "告知",
+    "social/posts/agent-search-measured-qmd-grep.yaml": "告知",
     "social/posts/mcp-install-checks-qmd.yaml": "告知"
   },
   "type_values": ["手順", "解説", "リファレンス", "チュートリアル", "告知"],
