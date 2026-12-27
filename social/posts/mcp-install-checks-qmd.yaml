@@ -6,7 +6,7 @@ source:
   path: articles/mcp-install-checks-qmd.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
   title: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
-  revision: b530c646d850b952d5da831034263ebfaa311177
+  revision: 8eca3229477c9060f467a7a3432d0195e099c712
   subject_terms:
     - npm
     - MCP サーバ
