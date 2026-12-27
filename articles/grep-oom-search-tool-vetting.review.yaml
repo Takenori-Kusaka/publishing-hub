@@ -358,7 +358,7 @@ summary:
     - 履歴の集計と、会話記録の時間・メモリは、生の結果が私的なので、別の担当は計算し直していない
     - 20 問と 1 台の PC での結果で、1〜2 問の差は動く
   reviewed_at: 2026-12-27
-  note: 直した所は、別の担当が照合した（docs/records/reviews/zenn--agent-search-measured-qmd-grep/fix-check-2026-12-27.md）
+  note: 直した所は、別の担当が照合した（docs/records/reviews/zenn--agent-search-measured-qmd-grep/fix-check-2026-12-27.md）。その照合で出た 5 件の直しは、機械の検査だけで、別の担当には読ませていない
   growth:
     added_for:
       - cold.unintelligible[0]
