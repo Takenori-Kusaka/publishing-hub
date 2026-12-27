@@ -26,7 +26,7 @@ ignorePublish: false
 - スライド（88 枚）: [スキルを出す前の「出荷の門」](https://www.docswell.com/s/takenori_kusaka/KVJGW2-harness-release-gate-guide)
 - コードの一式（MIT）: [harness-release-gate-guide の examples/first-gate](https://github.com/Takenori-Kusaka/harness-release-gate-guide/tree/main/examples/first-gate)
 
-Windows の Git Bash で、台本 3 本と採点が動くことを確かめました。エージェントに仕事をさせる試行と、macOS では確かめていません。
+Windows の Git Bash で、台本 3 本と、エージェントの 6 試行が動くことを確かめました。macOS では確かめていません。
 
 # なぜ採点を先に試すのか
 
@@ -168,6 +168,8 @@ for i in 1 2 3; do bash saiten.sh ari.sh $i; bash saiten.sh nashi.sh $i; done
 
 - 試すスキルが読み込まれたか
 - 要る操作が拒否されていないか（拒否されていたら、`nashi.sh` の `--allowedTools` に足す）
+
+筆者が動かすと、スキルなしの 1 試行が「2 行目が不合格」になりました。記録を開くと、テストを PowerShell から流そうとして拒否され、流し直していませんでした。許可してあるのは、Bash からの `npm test` だけだからです。許可を足したら、全部の試行をやり直します。
 
 モデル名の誤りや利用上限で動かなかった試行も、「2 行目が不合格」と出ます。続けて終了コードが出たら、スキルの失敗とは分けて数えます。作業の場所は隔離していないので、シェルを広く許可するなら、コンテナの中で動かしてください。
 

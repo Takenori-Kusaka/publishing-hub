@@ -94,7 +94,7 @@ published: true
 
 ### 採点に台本を 3 本流す
 
-題材と採点と台本の一式を、[examples/first-gate](https://github.com/Takenori-Kusaka/harness-release-gate-guide/tree/main/examples/first-gate) に置きました。要るのは bash、git、Node.js で、Windows では Git Bash を使います。筆者が確かめたのは、Windows で台本 3 本を流すところまでです。次のコマンドは、題材を作り、3 本の台本を採点に流します。
+題材と採点と台本の一式を、[examples/first-gate](https://github.com/Takenori-Kusaka/harness-release-gate-guide/tree/main/examples/first-gate) に置きました。要るのは bash、git、Node.js で、Windows では Git Bash を使います。次のコマンドは、題材を作り、3 本の台本を採点に流します。
 
 ```bash
 git clone https://github.com/Takenori-Kusaka/harness-release-gate-guide.git
@@ -129,6 +129,15 @@ for i in 1 2 3; do bash saiten.sh ari.sh $i; bash saiten.sh nashi.sh $i; done
 ```
 
 操作の記録は `log-ari-1.txt`、終わりのファイルは `owari-ari-1/` のように、試行ごとに残ります。6 試行の全部を開いて読みます。利用上限などで動かなかった試行がスキルありの側に 1 つでもあれば、合格にしません。
+
+筆者が Windows と claude-fable-5-2 で一式をそのまま動かすと、6 試行で 81 秒、料金の目安は約 1.5 ドルでした。
+
+| | 1 試行目 | 2 試行目 | 3 試行目 |
+| --- | --- | --- | --- |
+| スキルあり | 合格 | 合格 | 合格 |
+| スキルなし | 2 行目が不合格 | 合格 | 合格 |
+
+スキルが効いたように見えます。ところが落ちた試行の記録を開くと、テストを PowerShell から流そうとして、許可が無く拒否されていました。コードは正しく直っていて、返答にも「テストは未確認」とあります。スキルが効いたのか、許可の設定に当たっただけなのか、この 6 試行では見分けられません。
 
 ## 配るかどうかは、人が決める
 
