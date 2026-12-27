@@ -569,7 +569,75 @@
           "reason": "足りなかった試験(CPU だけ、Python のファイル)を行い、動いたことを記録に足した。記事には、試した範囲(Windows 11、文書 1〜2 つ)を書いた"
         }
       ]
+    },
+    {
+      "kind": "reader",
+      "file": "reviews/reader-multi-agent-operator-3.md",
+      "reviewedSha256": "0035b280b57282abb281b582c1fd397aa0b0697a95dad46ab6ec63a06129dee5",
+      "findings": [
+        {
+          "id": "S11",
+          "summary": "フックは止めるだけなので、何を使うかと理由を、この形で CLAUDE.md などに書く。 / 「長い一致の指定」(grep のどの書き方か) / GPU の無い",
+          "decision": null,
+          "reason": ""
+        },
+        {
+          "id": "S12",
+          "summary": "狙い撃ちの語が無いとき、推測の grep は 20 問中 11 問、qmd は 16〜18 問で、正解の文書に届いた。 / 無い / 測り方を読みたいが、実測の",
+          "decision": null,
+          "reason": ""
+        },
+        {
+          "id": "S15",
+          "summary": "索引を作り、ふだんは GPU なしで並べ直しを省いて探し、答えが無いときだけ Vulkan で GPU を使う。 / 無い(どのシェルで打つかは「Git Bas",
+          "decision": null,
+          "reason": ""
+        },
+        {
+          "id": "S16",
+          "summary": "grep は残して索引を足し、会話記録への grep だけを止める。入れる順はフックから。 / 無い / 12 枚目が案内する実測の記事が、リンクの一覧に無い ",
+          "decision": null,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "kind": "factcheck",
+      "file": "reviews/factcheck-2026-12-27.md",
+      "reviewedSha256": "0035b280b57282abb281b582c1fd397aa0b0697a95dad46ab6ec63a06129dee5",
+      "findings": [
+        {
+          "id": "401",
+          "summary": "S3(p01-2)検索は、探すものと場所で 3 つに分け、シェルの grep は止める / 発表者ノート / 「推測した語の grep が 11 問」 / 記録",
+          "decision": null,
+          "reason": ""
+        },
+        {
+          "id": "402",
+          "summary": "S9(p03-1)会話記録は、検索のスクリプトで索引に入れて探す / 要点の注記と発表者ノート / 「筆者の 207MB では、検索が約 0.3 秒、メモリは ",
+          "decision": null,
+          "reason": ""
+        },
+        {
+          "id": "403",
+          "summary": "S11(p03-3)ルール(CLAUDE.md など)に、代わりの手順と理由を書く / コード / 「- 上の結果に答えが無い（約 47 秒）:」 / 記事:1",
+          "decision": null,
+          "reason": ""
+        },
+        {
+          "id": "404",
+          "summary": "S1(p01 表紙)、`meta.json` の `canon` / 正本の版 / `canon.commit` が b9febd1(2026-12-27 08",
+          "decision": null,
+          "reason": ""
+        },
+        {
+          "id": "A1",
+          "summary": "S11(p03-3)。配るスクリプト `research/scripts/hooks/block_grep.py` / 返す文(HINT)の qmd の 2 行",
+          "decision": null,
+          "reason": ""
+        }
+      ]
     }
   ],
-  "fixedInSha256": "163cc245a90d6c52e01286b0199997783e59027a4590e092891329d4444dee83"
+  "fixedInSha256": null
 }
