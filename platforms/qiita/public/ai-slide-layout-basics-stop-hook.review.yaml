@@ -183,14 +183,14 @@ fact_review:
       quote: "`python` という名前のコマンドが無い"
       status: supported
       source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/README.md
-      source_quote: 名前が違うと、hook はエラーを出すだけで、止まりません
+      source_quote: 名前が違うと、hook はエラーを出すだけで、直しに戻りません
       reason: 公式文書も、起動に失敗した hook を、止めないエラーとして扱うと書いている。
     - id: C25
       quote: 会話の途中で、`git merge` などが資料を入れ替えた
       status: supported
       source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/README.md
-      source_quote: 会話の途中で `git merge` などで入れ替わった資料も
-      reason: 保存の時刻が古い資料は調べず、時刻を新しくすると戻すことを、流して確かめた。
+      source_quote: 見ているのは保存の時刻です。`git merge` で入れ替わった資料も、前からある違反も戻されます。
+      reason: stop_check.py も、会話が始まった後に保存された資料だけを選ぶ。保存の時刻が古い資料は調べず、時刻を新しくすると戻すことを、流して確かめた。
     - id: C26
       quote: 画像とグラデーションの上の字は、計算していない
       status: supported

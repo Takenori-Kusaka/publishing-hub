@@ -122,9 +122,9 @@ fact_review:
       quote: 『伝わるデザインの基本 増補改訂3版』（高橋佑磨・片山なつ、技術評論社、2021 年）から、11 の決まりに当たる心得を筆者の側で要約した文です
       status: supported
       source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/README.md
-      source_quote: 高橋佑磨・片山なつ『伝わるデザインの基本 増補改訂3版』（技術評論社、2021 年）から、測った 11 の決まりに当たる所だけを要約したものです
+      source_quote: 高橋佑磨・片山なつ『伝わるデザインの基本 増補改訂3版』（技術評論社、2021 年）のうち、測った 11 の決まりに当たる所を、自分の言葉で短くしたものです
       severity: 任意
-      reason: 一致
+      reason: 書名・著者・版元・年と、11 の決まりに当たる所の要約である点が一致。公開しているのは、実験で渡した文をさらに縮めた版
       rule: AGENTS-2.3-2
     - id: C11
       quote: 何も書かないと 20.5%、人向けの心得では 8.8%、測れる文では 0.8%
@@ -290,9 +290,9 @@ fact_review:
       quote: 心得は 18pt 以上、測れる文は 14pt 以上と書いています
       status: supported
       source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/prompts/rules-advice.md
-      source_quote: 4. ふつうに読む文は 18〜32pt、強調はそれより大きく、重要でない文は 18pt 以下を目安にする。
+      source_quote: "- 本文は 18pt 以上にする"
       severity: 任意
-      reason: 本文の下限として一致。測れる文の側は「本文は 14pt 以上」
+      reason: 本文の下限として一致。測れる文の側は、rules-measured.md の「本文は 14pt 以上」。公開しているのは縮めた版だが、採点に関わる値は渡した文と同じと prompts/README.md にある
       rule: AGENTS-2.3-2
     - id: C32
       quote: Claude Haiku 5.5 に測れる文を渡すと、違反は 19.0% から 2.4% に減りました
