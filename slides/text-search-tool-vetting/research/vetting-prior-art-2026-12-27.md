@@ -83,6 +83,15 @@ postinstall がファイルを 1 つ書くだけの、自作のパッケージ�
   tree-sitter-typescript@0.23.2 (install: node-gyp rebuild)
 ```
 
+### 訂正: 一覧は 7 つ、入れるときに走るのは 6 つ
+
+`npm install --foreground-scripts @tobilu/qmd@2.9.0`（空のプロジェクト、npm 11.20.0）の記録では、走ったのは 6 つだった。`node-llama-cpp` の postinstall と、tree-sitter の 5 つの install（コマンドは `node-gyp-build`）。better-sqlite3 は `gypfile: false` で、走らず、警告にも出ない。`npm install-scripts ls` の「7 つ」と「`node-gyp rebuild`」は、入れるときに走るものと一致しない。better-sqlite3 と tree-sitter の 5 つには `prebuilds` フォルダがある。
+
+### 262 文書の索引と、npx での確認
+
+- `--ignore-scripts` で入れた qmd で、262 文書・1701 チャンクの索引（埋め込みとモデルは作成済み）に `search`、`vsearch`、`query`（Vulkan）を 1 回ずつ実行し、どれも結果を返した
+- 自作の道具（依存の postinstall がファイルを 1 つ書く）を `npx --package <tgz>` で起動すると、postinstall が走った。`--ignore-scripts` を付けると走らず、道具は起動した（npm 11.20.0）
+
 ### 止めた install script を、1 つだけ実行する
 
 自作のパッケージ 2 つ（`dep-a` と `dep-b`。どちらも postinstall がファイルを 1 つ書く）を `--ignore-scripts` で入れ、`npm rebuild dep-a` を実行した。`dep-a` の postinstall だけが実行された。グローバルに入れた道具の依存でも、`npm rebuild -g dep-a` で同じ結果になった。qmd の依存では試していない（止めたままで動いたため）。
