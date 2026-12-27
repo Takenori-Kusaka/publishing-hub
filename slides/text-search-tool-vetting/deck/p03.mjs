@@ -41,10 +41,10 @@ export default (L) => {
   {
     const s = L.content('ルール(CLAUDE.md など)に、代わりの手順と理由を書く', {
       lead: 'フックは止めるだけ。何を使うかと、なぜかは、ルールが伝える',
-      notes: 'エージェントへのルールです。フックは止めるだけなので、代わりの手順と理由を、ルールに書きます。Claude Code なら CLAUDE.md です。書くのは、使い分けと、フックが止めること、そして理由です。コードと、狙い撃ちの語がある文書は Grep ツールで、リポジトリの中だけ、出力は絞る。語が無い文書は、語を推測せず、質問の文のまま qmd。答えが無いときだけ、GPU で並べ直します。会話記録は、検索のスクリプトだけ。理由は、96MB の jsonl に長い一致の指定をかけて、メモリを使い切った、という事実です。qmd の行は、qmd を入れてから足します。',
+      notes: 'エージェントへのルールです。フックは止めるだけなので、代わりの手順と理由を、ルールに書きます。Claude Code なら CLAUDE.md です。書くのは、使い分けと、フックが止めること、そして理由です。コードと、狙い撃ちの語がある文書は Grep ツールで、リポジトリの中だけ、出力は絞る。語が無い文書は、語を推測せず、質問の文のまま qmd。答えが無いときだけ、GPU で並べ直します。それでも無いか、GPU が無いときは、語を変えて Grep ツールに戻ります。会話記録は、検索のスクリプトだけ。理由は、96MB の jsonl に長い一致の指定をかけて、メモリを使い切った、という事実です。qmd の行は、qmd を入れてから足します。',
       refs: { art: '「使い分けをルールに書く」' },
     });
-    L.code(s, '## 検索の使い分け\n- コードと、ファイル名などの語がある文書: Grep ツール（リポジトリの中だけ。\n  出力は絞る）\n- 語が無いか、Grep で当たらない文書: 質問の文のまま（約 12 秒）\n  QMD_FORCE_CPU=1 qmd query "<質問の文>" -c my-repo --no-rerank --files -n 5\n- 上で答えが無い（GPU があるときだけ）:\n  QMD_LLAMA_GPU=vulkan qmd query "<質問の文>" -c my-repo --files -n 5\n- 会話記録: scripts/chatsearch.sh "語" だけ。grep を使わない\n- シェルの grep コマンドは、フックが止める\n- 理由: 96MB の jsonl に長い一致の指定をかけて、メモリを使い切った', { x: X, y: 2.05, w: W, h: 3.2, fontSize: 13 });
+    L.code(s, '## 検索の使い分け\n- コードと、ファイル名などの語がある文書: Grep ツール（リポジトリの中だけ）\n- 語が無いか、Grep で当たらない文書: 質問の文のまま（約 12 秒）\n  QMD_FORCE_CPU=1 qmd query "<質問の文>" -c my-repo --no-rerank --files -n 5\n- 上で答えが無い（GPU があるときだけ）:\n  QMD_LLAMA_GPU=vulkan qmd query "<質問の文>" -c my-repo --files -n 5\n- それでも無いか、GPU が無い: 語を変えて Grep ツール\n- 会話記録: scripts/chatsearch.sh "語" だけ\n- シェルの grep コマンドは、フックが止める\n- 理由: 96MB の jsonl に長い一致の指定をかけて、メモリを使い切った', { x: X, y: 2.05, w: W, h: 3.2, fontSize: 13 });
     L.note(s, 'key', 'qmd の行は、qmd を入れてから足す', { x: X, y: 5.5, w: W, h: 0.7, size: 14 });
   }
 
@@ -117,7 +117,7 @@ export default (L) => {
       { label: '実測の記事', url: 'https://zenn.dev/takenori_kusaka/articles/agent-search-measured-qmd-grep' },
       { label: 'スクリプト', url: 'https://github.com/Takenori-Kusaka/publishing-hub/tree/main/slides/text-search-tool-vetting/research/scripts' },
     ],
-    license: L.fill('この資料のもとは、同じ筆者の{canon.name}です。フックは、Claude Code のセッションで grep が止まることを確かめました。会話記録の検索は、作り物の会話記録で実行しました。どちらも Windows 11 と Git Bash です。'),
+    license: L.fill('この資料のもとは、同じ筆者の{canon.name}です。フックは、Claude Code のセッションで、Bash で呼ぶ grep が止まることを確かめました。会話記録の検索は、作り物の会話記録で実行しました。どちらも Windows 11 と Git Bash です。'),
     notes: 'まとめです。grep を捨てる話ではありません。grep は残し、索引を足し、会話記録への grep を止めます。狙い撃ちの語があれば Grep ツール、なければ qmd、会話記録は SQLite の索引だけです。シェルの grep コマンドは、フックで止めます。フックは止めるだけなので、代わりの手順と理由は、ルールに書きます。入れる順は、フック、会話記録の索引、ルール、qmd です。設定とコマンドの全部は、記事にあります。',
   });
 };

@@ -637,6 +637,31 @@
           "reason": "配るスクリプトの案内文を、記事のルールに合わせた"
         }
       ]
+    },
+    {
+      "kind": "factcheck",
+      "file": "reviews/factcheck-2026-12-27-2.md",
+      "reviewedSha256": "6616a8bbc6b7cfa866dc0ae43470424ba28ac18d0698d2942038b5cc848adae5",
+      "findings": [
+        {
+          "id": "405",
+          "summary": "S11(p03-3)ルール(CLAUDE.md など)に、代わりの手順と理由を書く / コードと発表者ノート / 「- 上で答えが無い（GPU があるときだけ）",
+          "decision": "fix",
+          "reason": "S11 に次の手の行を足し、返す文と S16 の注記も、記事に合わせて直した"
+        },
+        {
+          "id": "406",
+          "summary": "S16(p03 最終ページ)grep は残し、索引を足し、会話記録への grep を止める / 下の注記 / 「フックは、Claude Code のセッションで",
+          "decision": "fix",
+          "reason": "S11 に次の手の行を足し、返す文と S16 の注記も、記事に合わせて直した"
+        },
+        {
+          "id": "A2",
+          "summary": "S11(p03-3)。配るスクリプト `research/scripts/hooks/block_grep.py` / 返す文(HINT) / (405 と同じ",
+          "decision": "fix",
+          "reason": "S11 に次の手の行を足し、返す文と S16 の注記も、記事に合わせて直した"
+        }
+      ]
     }
   ],
   "fixedInSha256": null
