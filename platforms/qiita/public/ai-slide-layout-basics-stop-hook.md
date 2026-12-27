@@ -18,7 +18,7 @@ ignorePublish: false
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-Claude Code が `.pptx` を作り終えようとしたときに、文字の重なり、枠からのはみ出し、背景に対して薄い字を調べ、あれば直しに戻す手順です。PowerPoint は要りません。2 回戻しても残った指摘は、ファイルに書いて人に渡します。
+Claude Code が `.pptx` を作り終えようとしたときに、文字の重なりと、枠からのはみ出しと、背景に対して薄い字を調べます。見つかれば、直しに戻す手順です。PowerPoint は要りません。2 回戻しても残った指摘は、ファイルに書いて人に渡します。
 
 前提は、Claude Code に Python などのコードで `.pptx` を作らせていることと、Python 3.11 以降が入っていることです。コマンドは、Windows 11 の Git Bash と Python 3.14 で、空のフォルダから通しました。
 
@@ -49,12 +49,14 @@ Claude Code が `.pptx` を作り終えようとしたときに、文字の重�
 
 1. コードのリポジトリを、隣のフォルダに取ってきます。
 
+<!-- 出典: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/try/steps.sh -->
 ```bash
 git clone --depth 1 https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy.git ../slide-check
 ```
 
 2. 4 つのファイルを `.claude/hooks/` に写します。
 
+<!-- 出典: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/try/steps.sh -->
 ```bash
 mkdir -p .claude/hooks
 cp ../slide-check/tools/check/{check_deck.py,allow.py,requirements.txt} ../slide-check/tools/hook/stop_check.py .claude/hooks/
@@ -62,6 +64,7 @@ cp ../slide-check/tools/check/{check_deck.py,allow.py,requirements.txt} ../slide
 
 3. ライブラリを入れます。hook が呼ぶ `python` と、同じ Python に入れてください。
 
+<!-- 出典: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/try/steps.sh -->
 ```bash
 python -m pip install -r .claude/hooks/requirements.txt
 ```
@@ -72,6 +75,7 @@ python -m pip install -r .claude/hooks/requirements.txt
 
 1. 次のコードを `make_bad.py` に保存し、`python make_bad.py` を実行します。
 
+<!-- 出典: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/try/make_bad.py -->
 ```python
 # 2 つの文字の枠を、0.2 インチだけずらして重ねる
 from pptx import Presentation
@@ -89,6 +93,7 @@ p.save("bad.pptx")
 
 2. 2 つの決まりだけを調べます。
 
+<!-- 出典: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/try/steps.sh -->
 ```bash
 python .claude/hooks/check_deck.py bad.pptx --rules overlap,contrast; echo "終了コード: $?"
 ```
@@ -125,6 +130,7 @@ overlap 2/2、contrast 0/2
 
 2. Claude Code を通さずに、hook へ同じ形の入力を 3 回渡します。
 
+<!-- 出典: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/try/steps.sh -->
 ```bash
 for i in 1 2 3; do echo '{"session_id":"try-1"}' | python .claude/hooks/stop_check.py; echo "終了コード: $?"; done
 ```
@@ -164,13 +170,14 @@ Claude Code 2.1.358 の会話の中でも、1 回ずつ動かしました。直�
 
 色の帯に期間の箱を重ねた日程の図のように、わざと重ねた図も止まります。調べる資料と同じフォルダに `allow.json` を置き、1 件ずつ書くと通ります。
 
+<!-- 出典: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/try/allow.example.json -->
 ```json
 [
   { "deck": "report.pptx", "rule": "overlap", "slide": 4, "shape": "期間の箱", "reason": "繁忙期の帯に重ねて見せる", "until": "2027-03-31" }
 ]
 ```
 
-ファイル名、決まり、枚、図形の名前が全部一致したものだけを、`until` の日まで通します。図形の名前は、hook の指摘の行に出ます。
+通すのは、ファイル名・決まり・枚・図形の名前が全部一致したものだけで、`until` の日までです。図形の名前は、hook の指摘の行に出ます。
 
 # 詰まりやすい所
 

@@ -6,7 +6,7 @@ source:
   path: articles/ai-slide-layout-basics-guide.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-slide-layout-basics-guide
   title: AI に作らせるスライドの見た目を、「測れる文」で頼む理由
-  revision: "3e5243af23eaa9c5d91d267ab01a2942f906c203"
+  revision: "7c5ce432eb571736685b93bf26d9ae953d2b42e9"
   subject_terms:
     - Claude Code
     - スライド
@@ -26,7 +26,7 @@ linkedin:
 
     PowerPoint の行間の倍数は、文字の大きさではなく、その約 1.2 倍の高さに掛かるためです。数を書いても、どこを測るかが無いと、別の値として読まれます。
 
-    そこで、フォント、行の間、余白、色など 11 の決まりを、数と、単位と、測る場所のある文に書き直し、AI に渡しました。
+    そこで、フォントや余白など 11 の決まりを、数と単位と測る場所のある文に書き直し、AI に渡しました。
 
     決まりを外れた箇所の割合は、何も書かないときの 20.5% から 0.8% に減りました。Claude Opus 5.6 で、架空の文書 3 つから 18 本ずつ作らせた結果です。減った分のほとんどは、行送りと、箇条書きの項目の間でした。
 
