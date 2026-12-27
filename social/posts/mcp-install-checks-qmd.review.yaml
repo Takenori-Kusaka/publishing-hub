@@ -1,0 +1,244 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/mcp-install-checks-qmd.yaml
+  sha256: f4d3e23d582ff3ef2e5eb611e88f8c0866b1bccba74bf0ad40068bd937434805
+  reviewed_commit: 7f7b2ae032aaecb396dec42946aa7136dd89252d
+  reviewed_snapshot: docs/records/reviews/social--mcp-install-checks-qmd/f4d3e23.txt
+  medium: social
+  terms:
+    - npm
+    - install script
+    - qmd
+    - CLI
+canonical:
+  - path: articles/mcp-install-checks-qmd.md
+    sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+reviewer:
+  kind: agent
+  fact_session_id: fact-mcp2-223c90a8
+  cold_session_id: cold-mcp2-80308622
+  writer_session_id: writer-claude-f5313926-20261227-mcp
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: タイムラインで偶然見かけた、MCP サーバや CLI を npm で入れている開発者
+  editorial_session_id: edit-mcp2-54022629
+  persona_editorial: 同じ人物。使える時間は 1 分
+brief:
+  reader: タイムラインで見かけた、エージェントに MCP サーバや CLI を npm で入れている開発者
+  after_reading: 次に npm で道具を入れるとき、--ignore-scripts を付けて、依存の install script を調べられる
+  claim: 道具の本体だけを見ても何が走るかは分からないので、依存まで調べ、まず install script を止めて入れる。
+  supports:
+    - 調べた CLI では、依存の 6 つで install script が走った
+    - 全部止めて入れても動いた
+  history_reason: ""
+  approved_at: 2026-12-27
+  approved_by: オーナー
+premortem: |
+  (1) install script を止めて入れたのに 6 つで走ったと書き、つじつまが合わないと指摘される。
+  (2) 1 台の Windows と作成済みの索引での結果を、どの環境でも動くと読ませる。
+  (3) 8 つの確認を、筆者が考えたものと読ませる。
+fact_review:
+  claims:
+    - id: C01
+      quote: npm の install script（パッケージを入れるときに自動で走るコマンド）を止めて入れ、調べました。
+      status: contradicts
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 止めずに入れて記録を取ると、走ったのは、better-sqlite3 を除く 6 つでした。
+      severity: 直す
+      reason: "同じ段落の終わりに「依存の 6 つで走りました」とある。止めて入れたのに走った、と読め、つじつまが合わない。6 つが走ったのは、止めずに入れた別の回。直し方の案(言い換え): 「文書検索の CLI「qmd」を npm で入れるとき、install script（パッケージを入れるときに自動で走るコマンド）がどこで走るかを調べました。」止めて入れた話は、次の段落にある。"
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 本体には install script が無く、一緒に入る依存の 6 つで走りました。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 本体には無い。依存の 6 つで走った
+      severity: 任意
+      reason: 数は正本と合う。前の文とのつながりは C01。
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: npm 11 は、許可していない install script があると警告を出しますが、実行は止めません。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: "| 許可していない依存の install script | 警告を出して、実行する | 既定で実行しない |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: qmd は、6 つを全部止めても、262 文書の索引で検索が動きました。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 6 つとも止めて入れても、262 文書の索引で検索が動きました。
+      severity: 任意
+      reason: Windows 11 の 1 台で、作成済みの索引を使った条件は落ちている。1 例として書いているので、任意とする。
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: install script を確かめることは、Gabriel Anhaia 氏の英語の記事がまとめた、MCP サーバを入れる前の 8 つの確認の 1 つです。
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: "### 5. Read the lifecycle scripts before they run"
+      severity: 任意
+      reason: 依存まで調べることは筆者が足したもので、この文は混ぜていない。
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: install script（入れるときに自動で走るコマンド）は、本体に無く、依存の 6 つで走りました。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: 本体には無い。依存の 6 つで走った
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: npm 11 は警告を出しても、実行を止めません。止めるには --ignore-scripts を付けます。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: "| 止め方 | `--ignore-scripts` を付ける | 既定で止まる |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: MCP サーバを入れる前の 8 つの確認を、qmd で試した記事です。
+      status: supported
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: "## 元の記事の 8 つの確認と、qmd での結果"
+      severity: 任意
+      reason: 8 行とも結果がある。確認が他者のものであることは、本文には無く、リンクの説明にある。
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: Gabriel Anhaia 氏の英語の記事の要点と、qmd に当てはめた結果です。
+      severity: 任意
+      reason: 退けた候補。他者の記事の要点と筆者の結果を書き分けている。
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: 8 つの要点と、qmd に当てはめた結果を書きました。
+      severity: 任意
+      reason: 退けた候補。正本の後半の表と合う。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: 止めるには --ignore-scripts を付けます。
+      severity: 任意
+      reason: 退けた候補。npm 11 の話として書いてあり、npm 12 の動作とは混ざらない。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - 正本の主張そのものの正しさは、記事の側の fact.yaml で扱った
+    - リンク先の公開後の表示と、投稿の時刻、字数の制限
+    - source.revision が指すコミットと、現在の記事との差
+cold_read:
+  first_lines_given: 3
+  subject_identified: 文書検索の CLI「qmd」を例にした、npm の install script の調べ方と止め方の記事の紹介
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: を止めて入れ、調べました。本体には install script が無く、一緒に入る依存の 6 つで走りました。
+      why: "LinkedIn の冒頭。止めて入れたのに 6 つで走った、と読めて矛盾する。止めない場合にも入れて比べたことが書かれていない。直し方の案: 「npm で入れると、install script は本体に無く、依存の 6 つで走りました。6 つとも止めて入れ直しても、検索は動きました。」の順にする。"
+    - quote: npm 11 は警告を出しても、実行を止めません。
+      why: "Bluesky では、何についての警告かが書かれていない。npm の警告は種類が多く、どれのことか分からない。直し方の案: 「npm 11 は、許可していない install script に警告を出しますが、実行は止めません。」にする。"
+  bounce_points:
+    - quote: 止めるには --ignore-scripts を付けます。MCP サーバを入れる前の 8 つの確認を、qmd で試した記事です。
+      why: "Bluesky には、止めても検索が動いたという結果が無い。止めたら壊れるのではという不安が残り、試す気にも開く気にもなりにくい。直し方の案: 8 つの確認の文を短くし、「qmd は、6 つを全部止めても検索が動きました」を入れる。"
+  figure_only_subject: 図は無い
+  next_step_clear: true
+  ending_natural: true
+  ending_note: どちらも記事の中身を告げて、リンクカードへ自然に続く。
+  claim_restated: npm で道具を入れると依存の install script が走り、npm 11 は警告しても止めないので、--ignore-scripts を付けて止めるとよい。
+  claim_can_be_restated: true
+  can_do_after: npm 11 の警告が実行を止めないことを知り、次に入れるときに --ignore-scripts を付けられる。
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: npm の install script は依存で走り、npm 11 の警告では止まらない。--ignore-scripts で止める。LinkedIn では、止めても qmd の検索が動いたことまで分かった。
+  needed_share: 85
+  cuts:
+    - quote: install script を確かめることは、Gabriel Anhaia 氏の英語の記事がまとめた、MCP サーバを入れる前の 8 つの確認の 1 つです。
+      kind: 基準
+      why: "「1 つの文は、1 つの考えにする」に当たる。修飾が重なり、8 つの確認が誰のもので、この記事が何をしたかが 1 度で入らない。直し方の案: 「Gabriel Anhaia 氏の英語の記事は、MCP サーバを入れる前の確認を 8 つ挙げています。その要点と、qmd で試した結果を書きました。」"
+    - quote: 8 つの要点と、qmd に当てはめた結果を書きました。
+      kind: 重複
+      why: "すぐ下のリンクカードの説明と、ほとんど同じ文である。直し方の案: 本文に残すなら、カードの説明を、止めても検索が動いたことなど、別の中身に替える。"
+    - quote: Gabriel Anhaia 氏の英語の記事の要点と、qmd に当てはめた結果です。
+      kind: 基準
+      why: "読み手がいちばん知りたい答えではなく、記事の成り立ちを言っている。カードの題の「止めて入れる」を受けた結果が無い。直し方の案: 「依存の 6 つの install script を止めても、qmd の検索は動きました。元にした 8 つの確認の要点も紹介します。」"
+  patterns:
+    - pattern: 試した結果より、記事の成り立ちに字数を使う
+      examples:
+        - MCP サーバを入れる前の 8 つの確認を、qmd で試した記事です。
+        - 8 つの要点と、qmd に当てはめた結果を書きました。
+        - Gabriel Anhaia 氏の英語の記事の要点と、qmd に当てはめた結果です。
+      why: 出典を示すのは要るが、1 回で足りる。開く理由になるのは、止めても動いたという結果のほうである。
+  rewrite:
+    quote: npm 11 は警告を出しても、実行を止めません。止めるには --ignore-scripts を付けます。MCP サーバを入れる前の 8 つの確認を、qmd で試した記事です。
+    rewritten: npm 11 は、許可していない install script に警告を出しますが、実行は止めません。--ignore-scripts で 6 つとも止めても、qmd の検索は動きました。MCP サーバを入れる前の 8 つの確認も紹介します。
+  structure_note: LinkedIn は、走ったこと、止め方、止めた結果、記事の中身の順でよい。冒頭の 1 文だけ、止めた話と走った話の順が逆になっている。Bluesky は、止めた結果が抜けている。
+  verdict: 直せば読める
+  verdict_note: 短く、install script の説明も最初にあり、主題はすぐ分かる。直す所は、LinkedIn の冒頭の矛盾に見える並びと、Bluesky に無い「止めても動いた」の結果である。筆者が試した結果は、削る対象に挙げていない。
+adoption:
+  - finding: C01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: npm で入れると走った、と止めて入れ直した、の順に分けた
+    fixed_in_sha256: 71e3bf5831545f0ee9a77672985d953dd90f016f0ca9b235aca77f1da0726ca2
+  - finding: F01
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が候補から退けたもの、または任意の指摘: 退けた候補。他者の記事の要点と筆者の結果を書き分けている。"
+  - finding: F02
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が候補から退けたもの、または任意の指摘: 退けた候補。正本の後半の表と合う。"
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が候補から退けたもの、または任意の指摘: 退けた候補。npm 11 の話として書いてあり、npm 12 の動作とは混ざらない。"
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 同上
+    fixed_in_sha256: 71e3bf5831545f0ee9a77672985d953dd90f016f0ca9b235aca77f1da0726ca2
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 本文の直前の文で install script を説明し、警告と実行の関係を 1 文にした
+    fixed_in_sha256: 71e3bf5831545f0ee9a77672985d953dd90f016f0ca9b235aca77f1da0726ca2
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 全部止めても検索が動いたことを入れた
+    fixed_in_sha256: 71e3bf5831545f0ee9a77672985d953dd90f016f0ca9b235aca77f1da0726ca2
+  - finding: edit.cuts[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 出典の文を短くした
+    fixed_in_sha256: 71e3bf5831545f0ee9a77672985d953dd90f016f0ca9b235aca77f1da0726ca2
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 文を消した
+    fixed_in_sha256: 71e3bf5831545f0ee9a77672985d953dd90f016f0ca9b235aca77f1da0726ca2
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: カードの説明を、記事の中身に替えた
+    fixed_in_sha256: 71e3bf5831545f0ee9a77672985d953dd90f016f0ca9b235aca77f1da0726ca2
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 出典は LinkedIn の 1 文だけにし、結果に字数を使った
+    fixed_in_sha256: 71e3bf5831545f0ee9a77672985d953dd90f016f0ca9b235aca77f1da0726ca2
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 1 回目の指摘への直しの後の版は、別の担当に読ませていない
+  reviewed_at: 2026-12-27
+  note: 題と冒頭はオーナーが 2026-12-27 に承認。その後の照合で、冒頭の「依存の 7 つ」を「6 つ」に直した
+  growth:
+    added_for:
+      - cold.bounce_points[0]
+    could_not_cut: 足した分は、書き手が確かめた内訳と、読者役が欠けていると答えた使い方である。重なる行と列、定義の文、経緯の文は消した

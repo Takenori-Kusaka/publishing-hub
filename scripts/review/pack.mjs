@@ -9,15 +9,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import YAML from 'yaml';
 import { readText, readYaml, splitFrontmatter } from '../lint/lib.mjs';
 import { hashOf } from '../lint/check-review.mjs';
 import { previousVersion } from '../lint/git-baseline.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
+/** 読者に見える本文(題名と本文。SNS は投稿文)。file を読む */
 export function coldText(file) {
+  return coldTextOf(readText(file), file);
+}
+
+/** 原稿の中身(raw)から、読者に見える本文を作る。長さの検査(R13)は、査読が読んだ版と今の版を、どちらもこの形にしてから比べる */
+export function coldTextOf(raw, file) {
   if (/\.ya?ml$/i.test(file)) {
-    const y = readYaml(file);
+    const y = YAML.parse(raw) || {};
     const parts = [];
     if (y.linkedin?.enabled) {
       parts.push('【LinkedIn の投稿(タイムラインに流れる本文)】', y.linkedin.text || '', '', `リンクカード: ${y.linkedin.article?.title || ''}`, y.linkedin.article?.description || '');
@@ -31,10 +38,10 @@ export function coldText(file) {
     }
     return parts.join('\n');
   }
-  const { frontmatter, body } = splitFrontmatter(readText(file));
+  const { frontmatter, body } = splitFrontmatter(raw);
   const title = frontmatter?.title || path.basename(file);
-  // 脚注の定義と Zenn の告知の枠は読者役に渡さない(読者に見える本文だけ)
-  const text = body.replace(/^\[\^[^\]]+\]:.*$/gm, '').replace(/^:::message\n[\s\S]*?\n:::$/m, '').trim();
+  // 脚注の定義、Zenn の告知の枠、HTML のコメントは読者役に渡さない(読者に見える本文だけ)
+  const text = body.replace(/^\[\^[^\]]+\]:.*$/gm, '').replace(/^:::message\n[\s\S]*?\n:::$/m, '').replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*\n\n?/gm, '').trim();
   return `# ${title}\n\n${text}\n`;
 }
 

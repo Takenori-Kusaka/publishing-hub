@@ -1,0 +1,49 @@
+schema_version: 1
+id: mcp-install-checks-qmd
+status: ready
+source:
+  type: article
+  path: articles/mcp-install-checks-qmd.md
+  canonical_url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
+  title: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
+  revision: 8eca3229477c9060f467a7a3432d0195e099c712
+  subject_terms:
+    - npm
+    - MCP サーバ
+audience:
+  primary: エージェントに、MCP サーバや CLI を npm で入れている開発者
+  problem: 道具の本体だけを見て、依存の install script を見落とす
+  takeaway: 依存まで調べ、まず install script を止めて入れる
+campaign:
+  publish_after: "2026-12-27T09:30:00+09:00"
+  expires_at: "2027-03-31T23:59:59+09:00"
+  utm_campaign: mcp_install_checks_202612
+linkedin:
+  enabled: true
+  actor: member
+  text: |-
+    文書検索の CLI「qmd」を npm で入れると、install script（パッケージを入れるときに自動で走るコマンド）は、本体には無く、一緒に入る依存の 6 つで走りました。
+
+    npm 11 は、許可していない install script があると警告を出しますが、実行は止めません。--ignore-scripts を付けて 6 つとも止め、入れ直しても、262 文書の索引で検索が動きました。
+
+    だから、依存まで調べ、まず止めて入れ、動かないときだけ中身を読んで許します。調べ方は、Gabriel Anhaia 氏の英語の記事に学びました。
+  article:
+    url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
+    title: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
+    description: npm 11 と 12 の違い、許すかどうかの目安、入れる前の 8 つの確認をまとめました。
+  hashtags:
+    - npm
+    - MCP
+bluesky:
+  enabled: true
+  langs:
+    - ja
+  posts:
+    - text: |-
+        文書検索の CLI「qmd」を npm で入れると、install script（入れるときに自動で走るコマンド）は、本体に無く、依存の 6 つで走りました。
+
+        npm 11 は警告を出しますが、実行は止めません。--ignore-scripts で全部止めても、検索は動きました。まず止めて入れ、動かないときだけ許します。
+      external:
+        url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
+        title: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
+        description: npm 11 と 12 の違い、許すかどうかの目安、入れる前の 8 つの確認をまとめました。

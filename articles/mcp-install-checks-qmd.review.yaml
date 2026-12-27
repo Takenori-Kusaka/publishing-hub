@@ -1,0 +1,438 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: articles/mcp-install-checks-qmd.md
+  sha256: 41db974151bd934feb24d8077f991f487d0b1d5488a946a323f15db096ea9582
+  reviewed_commit: 7f7b2ae032aaecb396dec42946aa7136dd89252d
+  reviewed_snapshot: docs/records/reviews/zenn--mcp-install-checks-qmd/41db974.txt
+  medium: zenn
+  terms:
+    - MCP サーバ
+    - npm
+    - install script
+    - qmd
+    - 確認
+canonical: []
+reviewer:
+  kind: agent
+  fact_session_id: fact-mcp2-bff52c0d
+  cold_session_id: cold-mcp2-85340221
+  writer_session_id: writer-claude-f5313926-20261227-mcp
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: MCP サーバや CLI を npm で気軽に入れている、実務 4 年の開発者。qmd は知らない
+  editorial_session_id: edit-mcp2-00570995
+  persona_editorial: 同じ人物。使える時間は 4 分
+brief:
+  reader: Claude Code などのエージェントに、MCP サーバや CLI を npm で入れている開発者。入れる前に何を確かめればよいかの決まりを持っていない
+  after_reading: 元の記事の 8 つの確認を開いて、自分の道具に当てはめられる。依存の install script まで調べ、まず止めて入れるかどうかを決められる
+  claim: 道具の本体だけを見ても何が走るかは分からないので、依存まで調べ、まず install script を止めて入れる。
+  supports:
+    - qmd では、本体に無く、依存の 6 つで install script が走った
+    - npm 11 は警告を出しても実行する。止めても検索は動いた
+    - 許すかどうかの目安と、元の記事の 8 つの確認
+  history_reason: ""
+  approved_at: 2026-12-27
+  approved_by: オーナー
+premortem: |
+  (1) npm 12 の許し方を、グローバルインストールと npx にも使えるように読ませ、読み手が試すと誤りで止まる。
+  (2) package.json の scripts だけを読めばよいと書き、binding.gyp から既定で走る node-gyp rebuild を見落とさせる。
+  (3) 作成済みの索引で検索しただけなのに、install script を止めた qmd で 262 文書の索引作りまで動いたと読ませる。
+fact_review:
+  claims:
+    - id: C01
+      quote: 自動で走る script は、本体には無く、依存の 6 つにありました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: の記録では、走ったのは 6 つだった。
+      severity: 任意
+      reason: 訂正の節と合う。本体に prepare はあるが、registry から名前で入れるときは走らない。registry の情報でも確かめた。
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 6 つとも止めて入れても、262 文書の索引で検索が動きました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "`--ignore-scripts` で入れた qmd で、262 文書・1701 チャンクの索引（埋め込みとモデルは作成済み）に `search`、`vsearch`、`query`（Vulkan）を 1 回ずつ実行し、どれも結果を返した"
+      severity: 任意
+      reason: 検索が動いたことは合う。索引が作成済みだった条件は F01 に書いた。
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: 実際のコマンドは、そのパッケージの `package.json` の `scripts` で読みます。
+      status: contradicts
+      source: https://docs.npmjs.com/cli/v11/commands/npm-rebuild
+      source_quote: then npm will use a default install hook
+      severity: 直す
+      reason: "binding.gyp があり、install も preinstall も書いていないパッケージでは、npm が node-gyp rebuild を既定で実行する(gypfile: false のときを除く)。このコマンドは package.json の scripts には出ないので、scripts だけを読むと見落とす。「動かないときに」の節の「中身は、…読めます」も同じ。直し方の案(言い換え): 「実際のコマンドは、そのパッケージの `package.json` の `scripts` で読みます。`scripts` に無くても、`binding.gyp` があれば `node-gyp rebuild` が走ることがあります。」"
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: "| 1 つだけ許す方法 | `npm rebuild <パッケージの名前>` | `npm install-scripts approve` で許可してから、`npm rebuild` |"
+      status: contradicts
+      source: https://docs.npmjs.com/cli/v12/commands/npm-install-scripts
+      source_quote: Running it with `--global` (`-g`) fails with an `EGLOBAL` error
+      severity: 直す
+      reason: "npm 12 の列は、package.json のあるプロジェクトでだけ成り立つ。グローバルインストールと npx では approve を使えず、公式文書は --allow-scripts=<名前> を案内している。元の記事の確認 6 も同じ。この記事の読み手は、npx で MCP サーバを動かす人と CLI を入れる人なので、当てはまらない場合が多い。直し方の案(言い換え): npm 12 の欄を「プロジェクトでは `npm install-scripts approve` の後に `npm rebuild`。グローバルと npx では `--allow-scripts=<パッケージの名前>`」にする。"
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 動いた理由は、依存の中身から推測できます。
+      status: unsupported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: better-sqlite3 と tree-sitter の 5 つには `prebuilds` フォルダがある。
+      severity: 直す
+      reason: "続く説明は better-sqlite3 と tree-sitter だけで、止めた 6 つの 1 つで、意味の近さでの検索に使う node-llama-cpp が抜けている。better-sqlite3 は、もともと script が走らない。registry の情報では、node-llama-cpp 3.22.3 は OS ごとのパッケージ(@node-llama-cpp/win-x64 など)を optionalDependencies に持つ。これは install script なしで入る。直し方の案(言い換え): 「better-sqlite3 と tree-sitter の 5 つは、ビルド済みのファイルを同梱し、node-llama-cpp は、OS ごとの別パッケージで受け取ります。」"
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 認証情報やホームフォルダを読む、本家と違う場所へ通信する、読めない形にしてある
+      status: unsupported
+      source: https://jacar.es/en/fix-npm-install-scripts-not-yet-covered-by-allowscripts
+      source_quote: "`~/.cache/puppeteer` was never created"
+      severity: 直す
+      reason: "目安は筆者の判断だが、「ホームフォルダを読む」は広すぎる。正規の道具も、ホームの下のキャッシュを使う(出典の例は puppeteer のブラウザの保存先)。すぐ上の行の「実行ファイルを外から取ってくる」で許すものが、この行では「入れない」になる。直し方の案(消す): 「やホームフォルダ」を消し、「認証情報を読む」にする。"
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: 本体のものも依存のものも、入れる人の権限で走ります。
+      status: unsupported
+      source: null
+      source_quote: null
+      severity: 任意
+      reason: "一般には正しいが、渡された材料と、確かめた npm の公式文書の範囲には、書かれていない。元の記事の権限の話は、エージェントがサーバを動かすときのもの。直し方の案(消す): この文は消しても、節の要点は伝わる。"
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 7 つのパッケージが挙がりました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "7 packages have install scripts not yet covered by allowScripts:"
+      severity: 任意
+      reason: 訂正の節と矛盾しない。一覧の数として書いている。
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 止めずに入れて記録を取ると、走ったのは、better-sqlite3 を除く 6 つでした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "better-sqlite3 は `gypfile: false` で、走らず、警告にも出ない。"
+      severity: 任意
+      reason: "better-sqlite3 13.2.0 の package.json に gypfile: false があることを確かめた。"
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: 一覧の `node-gyp rebuild` ではなく、`node-gyp-build` でした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: tree-sitter の 5 つの install（コマンドは `node-gyp-build`）
+      severity: 任意
+      reason: registry で 5 つとも確かめた。
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: npm 11.20.0 は、確認していない install script があると警告を出し、そのうえで実行します。
+      status: supported
+      source: https://jacar.es/en/fix-npm-install-scripts-not-yet-covered-by-allowscripts
+      source_quote: npm 11 warns and still runs the script.
+      severity: 任意
+      reason: 筆者の記録とも合う。
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: 自作のパッケージで試すと、グローバルインストールでも同じでした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: グローバルインストールでも、警告が出たうえで実行された。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: "| 許可していない依存の install script | 警告を出して、実行する | 既定で実行しない |"
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: npm 12 [skips dependency install scripts by default]
+      severity: 任意
+      reason: npm 12 の公式文書と jacar.es の記事とも合う。筆者が試していないことも書いてある。
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: npm 11.20.0 で、install script を持つ自作のパッケージを npx で起動すると、script が走りました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: を `npx --package <tgz>` で起動すると、postinstall が走った。
+      severity: 任意
+      reason: 記録で script を持つのは、起動した道具の依存。「依存に install script を持つ」とすると正確になる。
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: '{ "command": "npx", "args": ["-y", "--ignore-scripts", "<パッケージの名前>@<版>"] }'
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: args = ["--ignore-scripts", "-y", "your-mcp-server@1.4.2"]
+      severity: 任意
+      reason: フラグはパッケージの名前より前にあり、npx の決まりに合う。二つのフラグの順は問わない。
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: npm 12.2.3 と Linux（arm64）で 7 つのパッケージを試し、2 つが install script なしでは読み込めなかったと報告しています。
+      status: supported
+      source: https://jacar.es/en/fix-npm-install-scripts-not-yet-covered-by-allowscripts
+      source_quote: Of seven packages tested on npm 12.2.3, two fail to load
+      severity: 任意
+      reason: 条件も合う。
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: "`node-gyp-build` は、それが使えないときだけ、その場で組み立てます。"
+      status: supported
+      source: https://registry.npmjs.org/node-gyp-build
+      source_quote: proc.exec('node-gyp-build-test'
+      severity: 任意
+      reason: 配布物の bin.js を読んだ。ビルド済みのファイルの確認に失敗したときに組み立てる。--build-from-source を付けた場合は例外。
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: 名前を挙げたパッケージの install script だけが走る
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: "`dep-a` の postinstall だけが実行された。"
+      severity: 任意
+      reason: npm 11 で自作のパッケージ、と条件も書いてある。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: 証明のコミットは `v2.9.0` のタグと同じ。署名も確かめられた
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: リポジトリの `v2.9.0` のタグと同じコミット
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: 個人のアカウント `tobi` が、2025 年 12 月に作成
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: 作成は 2025-12-08、fork ではない、持ち主は個人のアカウント `tobi`
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: 配布物だけにあるのは、組み立てた JavaScript のフォルダ
+      status: supported
+      source: slides/text-search-tool-vetting/research/vetting-prior-art-2026-12-27.md
+      source_quote: 配布物だけにあるのは `dist`。ほかに、内容の違うファイルは無い
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: 元の記事も、この限りを断っています。
+      status: supported
+      source: https://dev.to/gabrielanhaia/before-you-npx-an-mcp-server-8-checks-that-would-have-caught-the-fake-rea-repo-300o
+      source_quote: Whether that code is safe is still your call.
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 262 文書の索引と、取得済みのモデルを使いました。
+      severity: 直す
+      reason: "記録では、索引の埋め込みも作成済みだった。install script を止めた qmd で 262 文書の索引を作ったとも読める。止めた状態で索引を作って確かめたのは、小さな文書だけ。直し方の案(言い換え): 「作成済みの 262 文書の索引と、取得済みのモデルを使いました。」"
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: "`binding.gyp` に見慣れないコマンドが無い"
+      severity: 任意
+      reason: tree-sitter-go の binding.gyp にも `<!(node -p ...)` というコマンドがある。何が見慣れたものかの例が無いので、読み手は迷う。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: 止め方
+      severity: 任意
+      reason: 退けた候補。npm 11 の公式文書の install-scripts の頁には「既定で止める」とあるが、筆者の記録、jacar.es の実測、同じ版の strict-allow-scripts の説明(running with a notice)は、警告を出して実行するとしている。原稿の表が正しい。
+      rule: AGENTS-2.3-2
+    - id: F04
+      quote: だから、依存まで調べ、まず止めて入れ、動かないときだけ中身を読んで許します。
+      severity: 任意
+      reason: 退けた候補。qmd の 1 例から決めた方針だが、道具によって違うことを本文が断っている。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - qmd のインストールと検索、npm 11 の警告と実行、npx の起動、npm rebuild は再実行せず、記録と照合した
+    - npm 12 の動作は実行せず、公式文書と 2 本の記事で照合した
+    - MCP サーバの設定例を、Claude Code などに入れて起動すること(Windows を含む)は試していない
+    - REA の issue と VirusTotal は開かず、元の記事の記述で照合した
+    - リポジトリの作成日、来歴の証明、配布物の差は、今回は再取得せず、記録で照合した
+    - node-llama-cpp が win-x64 のパッケージのファイルを実際に読み込んで動いたかは、確かめていない
+cold_read:
+  first_lines_given: 5
+  subject_identified: npm で MCP サーバや CLI を入れるときの、依存の install script の調べ方と止め方(文書検索の CLI、qmd を例に試した結果)
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 止めずに入れて記録を取ると、走ったのは、better-sqlite3 を除く 6 つでした。
+      why: "一覧に出た better-sqlite3 だけがなぜ走らないのか、理由も「理由は分からない」という断りも無い。冒頭の 6 つと一覧の 7 つの違いはここで初めて解けるので、7 を見た時点で数え違いかと思って冒頭へ戻った。直し方の案: 一覧の直前で「候補は 7 つ、実際に走ったのは 6 つ」と先に言い、走らなかった理由は、分かれば 1 文、分からなければ分からないと書く。"
+    - quote: better-sqlite3 と tree-sitter の 5 つは、ビルド済みのファイルを同梱しています。
+      why: "走った 6 つのうち、node-llama-cpp が止めても動いた理由が書かれていない。better-sqlite3 はもともと走らなかったものなので、いちばん知りたい残りの 1 つが抜けて見える。直し方の案: node-llama-cpp について、分かっていることか、分からないことを 1 文足す。"
+    - quote: "`node-gyp-build` か `node-gyp rebuild` で、`binding.gyp` に見慣れないコマンドが無い"
+      why: "binding.gyp が何のファイルか説明が無い。ふだん見ない読者には全部が見慣れないので、許すかどうかを決められない。直し方の案: 「C/C++ の組み立て方を書くファイル」と添え、怪しいものの例(外から取ってくるコマンドなど)を 1 つ示す。"
+  bounce_points:
+    - quote: npm install --ignore-scripts @tobilu/qmd@2.9.0
+      why: "これは空のプロジェクトで調べるための入れ方で、CLI をふだん使うために -g で入れるときの形が示されない。調べた後、本番はどう入れるのかで手が止まる。直し方の案: 調べた後に使う入れ方を、グローバルの場合について 1 行足す。"
+    - quote: 許すときは、そのパッケージだけを実行します。
+      why: "続く npm rebuild を、どこで打つのかが書かれていない。npx で起動する MCP サーバには手元の node_modules が無く、-g で入れた場合も同じ形でよいか分からない。前の節で npx の設定例を示しているので、動かなかった npx の利用者がここで行き止まりになる。直し方の案: プロジェクトに入れた場合の方法だと明記し、npx と -g の場合は、確かめた方法か、確かめていないことを書く。"
+  figure_only_subject: 図は無い
+  next_step_clear: true
+  ending_natural: false
+  ending_note: 最後の文は「組み立てた中身までは保証しません。」で、分からないことを述べて終わる。何をすればよいかは前の節までで分かっているが、最後まで読むと、dist を自分で読むべきなのか、ここで信じてよいのかが宙に浮く。だから止めて入れる、という主張に戻る 1 文があると閉じる。
+  claim_restated: npm で MCP サーバや CLI を入れるときは、本体だけでなく依存の install script まで調べ、まず --ignore-scripts で止めて入れ、動かないときだけ中身を読んで許すべきだ。
+  claim_can_be_restated: true
+  can_do_after: 空のプロジェクトに --ignore-scripts で入れて npm install-scripts ls で候補を一覧でき、npx の args にも同じ指定を足せる。npm 11 の警告を、止めた知らせと読まなくなる。動かなかったときに中身を読んで許す所は、目安は分かるが、npx の場合はできない。
+editorial_read:
+  minutes_given: 5
+  gist_after_skim: install script は依存にもある。npm 11 は警告を出しても実行するので、--ignore-scripts を付ける。qmd は止めても検索が動いた。主張は最初の段落と見出しだけで言えた。
+  needed_share: 85
+  cuts:
+    - quote: "| 止め方 | `--ignore-scripts` を付ける | 既定で止まる |"
+      kind: 重複
+      why: "npm 12 の「既定で止まる」は、上の行の「既定で実行しない」と同じことを言っている。直し方の案: この行を消し、npm 11 の上の行を「警告を出して、実行する。止めるには `--ignore-scripts`」にする。"
+    - quote: "| 誰が作り、入れるときに何が走るか | 4. 来歴の証明と、署名を確かめる | 証明のコミットは `v2.9.0` のタグと同じ。署名も確かめられた |"
+      kind: 重複
+      why: "削るのは左の「問い」の列だけで、qmd での結果は残す。同じ問いが 3 行続き、表の幅を取って右の結果が読みにくい。3 つの区切りは表の前の文にもある。直し方の案: 列を消し、表の前の文に「1〜3 は本物か、4〜6 は誰が作り何が走るか、7〜8 はどの版の中身か」と書く。"
+    - quote: 元の記事も、この限りを断っています。
+      kind: 基準
+      why: "「この限りを断っています」は言い回しが硬く、「断る」が拒む意味にも読める。直し方の案: 「元の記事も、同じ限界を挙げています。」に言い換えるか、直前の文にまとめる。"
+    - quote: 組み立てた中身までは保証しません。
+      kind: 重複
+      why: "節の最初の「中身が安全かどうかは分かりません」の言い直しで、記事の最後の文になっている。直し方の案: 「だから、出どころが確かめられても、まず止めて入れます。」のように、主張に戻る文に替える。"
+    - quote: 組み立ての環境（Python とコンパイラ）があるなら、許す
+      kind: 基準
+      why: "「1 つの文は、1 つの考えにする」に当たる。許してよいかという安全の判断に、組み立てられるかという動作の条件が混ざり、環境が無ければ危ないとも読める。直し方の案: 判断の欄は「許す」にし、環境が要ることは表の後に 1 文で書く。"
+  patterns:
+    - pattern: パッケージの数が、内訳なしに 7、6、5 と変わる
+      examples:
+        - 7 つのパッケージが挙がりました
+        - better-sqlite3 を除く 6 つ
+        - tree-sitter の 5 つのコマンドも
+        - 7 つのパッケージを試し
+      why: "数はどれも結果として要るが、読み手が自分で足し引きすることになる。最後の 7 つは別の記事の別のパッケージで、qmd の 7 つと紛れる。直し方の案: 一覧の直後で「7 つの内訳は、tree-sitter の 5 つ、node-llama-cpp、better-sqlite3」と 1 回示し、別の記事のほうは「qmd とは別の 7 つ」と書く。"
+    - pattern: 同じものを、install script と script とコマンドで呼ぶ
+      examples:
+        - 自動で走る script は、本体には無く
+        - 入れるときに走る script がありません
+        - install script は、パッケージを入れるときに自動で走るコマンドです
+      why: "基準の「同じものを、別の語で呼ばない」に当たる。冒頭の script が install script のことだと分かるのは次の節である。直し方の案: 冒頭の最初の文で install script と呼び、定義もそこへ移す。"
+  rewrite:
+    quote: この一覧は、入れるときに走るものと、少し違います。止めずに入れて記録を取ると、走ったのは、better-sqlite3 を除く 6 つでした。
+    rewritten: 一覧に出るのは候補で、実際に走るものとは少し違います。qmd で挙がった 7 つは、tree-sitter の 5 つ、node-llama-cpp、better-sqlite3 です。止めずに入れて記録を取ると、better-sqlite3 を除く 6 つが走りました。
+  structure_note: 依存にある、npm 11 は止めない、止めても動いた、動かないときの判断、という順は、読み手の問いの順に合っている。8 つの確認の表と来歴の証明の節は、題の主張からは脇に当たるが、冒頭で範囲を示し、後半に置いてあるので妨げにならない。調べる入れ方から、ふだん使う入れ方へのつなぎだけが足りない。
+  verdict: 直せば読める
+  verdict_note: 主張は最初の段落で言え、章の順もよい。直す所は、数の内訳、判断の表、表の重複、結びである。候補にして退けたものは 2 つある。「止めた場合と止めない場合の速さは、比べていません。」は、結果を自分に当てはめるための条件なので残す。「後半で、その要点と、qmd に当てはめた結果を紹介します。」は予告だが、後半の節を冒頭の範囲に入れる役目があるので残す。筆者が試した結果は、削る対象に挙げていない。
+adoption:
+  - finding: C03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: binding.gyp があれば scripts に無くても走ることがある、と足した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: C04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: npm 12 の欄を、プロジェクトとグローバルに分けた
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: C05
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: node-llama-cpp が OS ごとの別パッケージで受け取ることを書いた
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: C06
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「ホームフォルダ」を外した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: C07
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 文を消した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「作成済みの」を足した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 場所を調べる node -p のほかのコマンド、と具体的にした
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が候補から退けたもの、または任意の指摘: 退けた候補。npm 11 の公式文書の install-scripts の頁には「既定で止める」とあるが、筆者の記録、jacar.es の実測、同じ版の strict-allow-"
+  - finding: F04
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が候補から退けたもの、または任意の指摘: 退けた候補。qmd の 1 例から決めた方針だが、道具によって違うことを本文が断っている。"
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: "内訳の表を足し、走らない理由(gypfile: false)を書いた"
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: node-llama-cpp の説明を足した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: binding.gyp を説明し、見る物を具体的にした
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: グローバルの場合を、npm の版の表に足した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: プロジェクトとグローバルで確かめ、npx は確かめていないと書いた
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: edit.cuts[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 行を消し、上の行にまとめた
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: edit.cuts[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 問いの列を消し、区切りは表の前の文で示した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「同じ限界を挙げています」にした
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 結びを、まず止めて入れるという主張に戻した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: edit.cuts[4]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 環境の話を、表の外に出した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 内訳を表で 1 回示し、別の記事の 7 つは「別の」と書いた
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 冒頭で install script と呼び、そこで定義した
+    fixed_in_sha256: b58635af62bd9ee421fdf87cd01f9f640b994184bcd03df07666138e235d150f
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 1 回目の指摘への直しの後の版は、別の担当に読ませていない
+  reviewed_at: 2026-12-27
+  note: 題と冒頭はオーナーが 2026-12-27 に承認。その後の照合で、冒頭の「依存の 7 つ」を「6 つ」に直した
+  growth:
+    added_for:
+      - C03
+      - C05
+      - cold.unintelligible[0]
+      - cold.unintelligible[1]
+      - cold.bounce_points[0]
+      - cold.bounce_points[1]
+      - edit.patterns[0]
+    could_not_cut: 足した分は、書き手が確かめた内訳と、読者役が欠けていると答えた使い方である。重なる行と列、定義の文、経緯の文は消した

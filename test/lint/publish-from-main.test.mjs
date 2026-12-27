@@ -311,4 +311,7 @@ test('social-publish does not post until the canonical article is live', () => {
   const target = wf.jobs.prepare.steps.find((s) => s.id === 'target');
   assert.ok(/canonical_url/.test(target.run) && /curl/.test(target.run), '投稿が指す記事が開けるかを確かめる');
   assert.ok(/workflow_dispatch/.test(target.run) && /COUNT=0/.test(target.run), '開けなければ、手動では失敗、push と定期実行では投稿しない');
+  const tries = Number(/seq 1 (\d+)/.exec(target.run)[1]);
+  const seconds = Number(/sleep (\d+)/.exec(target.run)[1]);
+  assert.ok(wf.jobs.prepare['timeout-minutes'] >= (tries * seconds) / 60 + 10, 'ジョブの制限時間は、記事を待つ時間より 10 分以上長い');
 });

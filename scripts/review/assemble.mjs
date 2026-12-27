@@ -4,6 +4,7 @@
 //   node scripts/review/assemble.mjs <原稿のパス>
 //
 // 読むもの: .tmp/review/<id>/fact.yaml(premortem, fact_review, fact_session_id)、.tmp/review/<id>/cold.yaml(cold_read, cold_session_id)、
+//           .tmp/review/<id>/edit.yaml(editorial_read, editorial_session_id。あれば review-record/2 になる)、
 //           .tmp/review/<id>/meta.yaml(subject.terms, medium, canonical, writer_session_id, allowed_inputs, persona_cold, adoption, summary)
 // 書くもの: <原稿>.review.yaml。subject.sha256 と canonical[].sha256 は原稿と正本から計算する。
 
@@ -29,11 +30,14 @@ function main() {
   const fact = readYamlFile(path.join(dir, 'fact.yaml'));
   const cold = readYamlFile(path.join(dir, 'cold.yaml'));
   const meta = readYamlFile(path.join(dir, 'meta.yaml'));
+  // 編集の読み(edit.yaml)があれば review-record/2 で組み立てる。無ければ 1 のまま(査読の日が required_from より後なら、検査が止める)
+  const editPath = path.join(dir, 'edit.yaml');
+  const edit = fs.existsSync(editPath) ? readYamlFile(editPath) : null;
   // 査読が読んだ時点の原稿のハッシュは pack.mjs の brief.json にある(直した後の原稿は採否表の fixed_in_sha256 が指す)
   const briefPath = path.join(dir, 'brief.json');
   const brief = fs.existsSync(briefPath) ? JSON.parse(fs.readFileSync(briefPath, 'utf8')) : {};
   const record = {
-    schema: 'review-record/1',
+    schema: edit ? 'review-record/2' : 'review-record/1',
     subject: {
       path: file,
       sha256: meta.subject_sha256 || brief.manuscript_sha256 || hashOf(readText(file), file),
@@ -52,10 +56,13 @@ function main() {
       writer_session_id: meta.writer_session_id,
       allowed_inputs: meta.allowed_inputs,
       persona_cold: meta.persona_cold,
+      ...(edit ? { editorial_session_id: edit.editorial_session_id ?? edit.reviewer?.editorial_session_id, ...(meta.persona_editorial ? { persona_editorial: meta.persona_editorial } : {}) } : {}),
     },
+    ...(meta.brief ? { brief: meta.brief } : {}),
     premortem: fact.premortem,
     fact_review: fact.fact_review,
     cold_read: cold.cold_read,
+    ...(edit ? { editorial_read: edit.editorial_read } : {}),
     adoption: meta.adoption || [],
     summary: meta.summary,
   };

@@ -1,0 +1,190 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/grep-oom-search-tool-vetting.yaml
+  sha256: 32ae47ab71344ec010a175e672bc02a08559dcacb4cb8b6eb58857cd9c113c24
+  reviewed_commit: 0686894906cda628366113ca89d9158d9c8972b3
+  reviewed_snapshot: docs/records/reviews/social--grep-oom-search-tool-vetting/32ae47a.txt
+  medium: social
+  terms:
+    - Claude Code
+    - grep
+    - 会話記録
+canonical:
+  - path: articles/grep-oom-search-tool-vetting.md
+    sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
+reviewer:
+  kind: agent
+  fact_session_id: fact-meas3-34523401
+  cold_session_id: cold-meas3-c37374bb
+  writer_session_id: writer-claude-f5313926-20261227-measured
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: Claude Code を毎日使い、設計メモや議事録を Markdown で溜めている実務 4 年の開発者。qmd は名前も知らない
+  editorial_session_id: edit-meas4-eba30c64
+  persona_editorial: 同じ人物。使える時間は 30 秒
+brief:
+  reader: タイムラインで見かけた、AI コーディングエージェントを使う開発者
+  after_reading: 自分のエージェントが、同じ条件で会話記録に grep をかけうるかを確かめられる。止め方は記事で読める
+  claim: エージェントが会話記録にかけた grep がメモリを使い切ったので、会話記録に届く grep をフックで止めた。
+  supports:
+    - 事故の数(96MB、68GB)
+    - 止め方(ツールの実行前に走るフック)
+  history_reason: 書く経緯は、会話記録への grep でメモリを使い切った事故だけ。読み手が同じ条件で起こしえる。検索の使い分けと設定は、記事に任せる
+  approved_at: 2026-12-26
+  approved_by: オーナー
+premortem: |
+  (1) 正本の改訂で使い分けが変わり、投稿の主張が古くなる。
+  (2) すべての grep を止めると読ませる。
+  (3) フックを Claude Code のセッションの中で確かめたと読ませる。
+fact_review:
+  claims:
+    - id: C01
+      quote: Windows がメモリ不足で止まりました。grep のメモリは、68GB まで増えていました。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: grep.exe のメモリが 68GB まで増え、Windows がメモリ不足で止まりました
+      severity: 任意
+      reason: 改訂の後も正本にある。
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 会話記録への grep は、ツールの実行前に走る仕組み（フック）で止めています。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: 会話記録への経路を、フックで止めます
+      severity: 任意
+      reason: 止まらない形があることは落ちているが、筆者の設定を述べた文なので、任意とする。
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: このときは 96MB あり、増え続けるので、コマンドの書き方には頼りませんでした。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: 会話記録は増え続けるので、コマンドの書き方には頼りません
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 会話記録は、Claude Code がセッションごとに残すファイルです。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: 会話記録は、エージェントがセッションごとに残す jsonl のファイルで
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: エージェントが 96MB の会話記録に grep コマンドを実行したとき
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: フックの設定と、会話記録を SQLite の索引から探す手順です。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: "## 会話記録の索引を作る"
+      severity: 任意
+      reason: 改訂の後も、2 つの節がある。
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
+      severity: 任意
+      reason: 退けた候補。正本の題は変わっていない。
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: 会話記録に届く grep は、書き方に頼らず、フックで止める
+      severity: 任意
+      reason: 退けた候補。改訂したのは文書の使い分けと qmd の実測で、投稿は触れていない。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し
+      severity: 任意
+      reason: 退けた候補。正本の「エージェントが」と同じ出来事を指す。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - 投稿済みの表示と、投稿の台帳
+    - 事故のときのメモリの値の一次の記録
+    - source.revision が指すコミットと、現在の記事との差の全部
+cold_read:
+  first_lines_given: 3
+  subject_identified: Claude Code が会話記録に grep を実行して Windows が止まった事故と、それをフックで止める記事の紹介
+  subject_is_named_in_first_lines: true
+  unintelligible: []
+  bounce_points:
+    - quote: このときは 96MB あり、増え続けるので、コマンドの書き方には頼りませんでした。
+      why: "96MB のファイルへの grep で 68GB まで増えるのは、ふつうの使い方の感覚と合わない。どんな指定だったかが無いので、自分にも起きる話か、特別な書き方の話かを決められない。直し方の案: 次に投稿するときは、そのときの grep の指定を短く入れる。投稿済みなので、いま直すほどではない。"
+  figure_only_subject: 図は無い
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 止め方を言い、カードで代わりの探し方まで示すので、開く理由がある。
+  claim_restated: エージェントが会話記録に grep をかけると PC が止まることがあるので、書き方に頼らず、フックで実行前に止めるべきだ。
+  claim_can_be_restated: true
+  can_do_after: 会話記録への grep が危ういことを知り、フックで止めるという手を思い出せる。
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: Claude Code が 96MB の会話記録に grep を実行し、メモリが 68GB まで増えて Windows が止まった。だから会話記録への grep をフックで止めている。どちらの媒体でも主張が言えた。
+  needed_share: 90
+  cuts:
+    - quote: コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し、Windows がメモリ不足で止まりました。
+      kind: 補う
+      why: "記事のルールには「長い一致の指定をかけて」とあるが、投稿には無い。会話記録への grep はどれも危ないと読め、読み手が自分の危険を大きく見積もる。Bluesky の 1 文目も同じ。直し方の案(補う): 「長い一致を指定した grep」とする。"
+    - quote: 会話記録への grep は、ツールの実行前に走る仕組み（フック）で止めています。
+      kind: 補う
+      why: "記事のフックは、`git log | grep` のようなパイプも含めて、シェルの grep を止める。投稿では会話記録への grep だけが止まると読め、入れた後の影響が違う。直し方の案(言い換え): 「シェルの grep は、ツールの実行前に走る仕組み（フック）で止め、会話記録は索引から探しています。」とする。代わりの手段も同時に伝わる。"
+    - quote: このときは 96MB あり、増え続けるので、コマンドの書き方には頼りませんでした。
+      kind: 基準
+      why: "「1 つの文は、1 つの考えにする」に当たる。書き方が原因の 1 つだったことを言っていないので、「コマンドの書き方」が何の話か分からない。直し方の案(言い換え): 1 件目の条件を足し、「会話記録は増え続けるので、書き方を直すだけにはしませんでした。」とする。"
+  patterns: []
+  rewrite:
+    quote: Claude Code が、自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。
+    rewritten: Claude Code が、自分で残した 96MB の会話記録に、長い一致を指定した grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。
+  structure_note: 使える時間は 30 秒。minutes_given は、書式の下限の 1 にした。起きたこと、したこと、その理由の順でよい。
+  verdict: 直せば読める
+  verdict_note: 起きたことと対策は 30 秒で伝わる。事故の条件と、フックが止める範囲の 2 つが、記事と食い違って受け取られる。投稿済みなので、投稿し直すか、続きの投稿で補うかは、取りまとめ役が決める。守るものは、96MB、68GB、Windows が止まったこと。候補にして退けたものは 2 つ。「会話記録は、Claude Code がセッションごとに残すファイルです。」は、語の説明なので残す。リンクカードの説明は、記事の中身を過不足なく言っているので残す。
+adoption:
+  - finding: F01
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
+  - finding: F02
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
+  - finding: cold.bounce_points[0]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 投稿済みの文面なので変えない。正本の側で、長い一致の指定が原因だったことを書いた"
+  - finding: edit.cuts[0]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 投稿済みの文面なので変えない。正本の側で、長い一致の指定が原因だったことを書いた"
+  - finding: edit.cuts[1]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 投稿済みの文面なので変えない。正本の側で、長い一致の指定が原因だったことを書いた"
+  - finding: edit.cuts[2]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: "査読が挙げた任意の指摘、または退けた候補: 投稿済みの文面なので変えない。正本の側で、長い一致の指定が原因だったことを書いた"
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 履歴の集計と、会話記録の時間・メモリは、生の結果が私的なので、別の担当は計算し直していない
+    - 20 問と 1 台の PC での結果で、1〜2 問の差は動く
+  reviewed_at: 2026-12-27
+  note: 直した所は、別の担当が照合した（docs/records/reviews/zenn--agent-search-measured-qmd-grep/fix-check-2026-12-27.md）。その照合で出た 5 件の直しは、機械の検査だけで、別の担当には読ませていない

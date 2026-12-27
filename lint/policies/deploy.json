@@ -1,0 +1,14 @@
+{
+  "//": "Zenn が配る場所への取り込みの値(scripts/lint/check-deploy.mjs の DP1〜DP4)。変えるときは、理由を AGENTS.md 1 章に書く",
+  "windowHours": 24,
+  "zennPaths": ["articles/", "books/"],
+  "zennMergesPerWindow": 1,
+  "newPosts": {
+    "//": "Zenn の投稿数の上限への対策。判定の期間は Zenn の公式の説明による。max は公開されていないので、止まった 2 回(2026-11-14 と 2026-12-27。どちらも、前の記事の公開から 24 時間以内の 2 本目)から置いた値",
+    "source": "https://zenn.dev/faq/rate-limit",
+    "checkedAt": "2026-12-27",
+    "user": "takenori_kusaka",
+    "articles": { "windowHours": 24, "max": 1 },
+    "books": { "windowHours": 168, "max": 1 }
+  }
+}

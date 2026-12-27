@@ -24,9 +24,11 @@
 | `social` | SNS 原稿のスキーマ・意味検査・編集規則 | `scripts/social/validate.mjs` + `editorial.mjs` | `social/schema/`, `lint/policies/social.json` |
 | `channels` | 公開した記事が、Qiita・note・LinkedIn・Bluesky にも漏れなく出るか（CH1〜CH4） | `scripts/lint/check-channels.mjs` | `lint/policies/channels.json` |
 | `slides` | スライドの原稿（SL1〜SL17。作業環境のパス、表現、題の長さ、根拠の行、発表者ノート、色と斜体、メタ情報、表紙の開示、参照だけ・ノートだけ・未説明の記号、密度、型の偏り。[slides.md](slides.md) 12 章） | `.claude/skills/slide-deck/scripts/check.mjs`（kusaka-ai-skills のスキル `slide-deck` の写し） | `slides/<題材>/deck.json`, `lint/policies/expressions.json`, `brand/dist/tokens.flat.json` |
-| `review` | 公開前のセルフレビューの記録（R1〜R8。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
+| `prose` | 文章の検査（PR1・PR2）。査読の記録が `review-record/2` の原稿に、スキル `article-write` の `check_prose.mjs` を当てる。箇条書きの形、表、見出し、リンクの重複、段落の長さ、表で先に使った語と、文書の型ごとの枠（手順: 番号つきの手順・冒頭の前提・出るはずの結果）を見る。決まりと出典は `.claude/skills/article-write/references/prose-standard.md`、対象と型は `lint/policies/prose.json` | `scripts/lint/check-prose.mjs` |
+| `review` | 公開前のセルフレビューの記録（R1〜R13。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
 | `skills` | スキルの写し（`.claude/skills/<名前>/`）が、写した版の記録（ファイルごとの SHA-256）と一致する。正本 kusaka-ai-skills を取りに行かずに比べる | `scripts/skills-check.mjs` | `.claude/skills/manifest.json` |
+| `deploy` | Zenn が配る場所への取り込みの頻度と、下書きの取り込みと、新しい投稿の間隔（DP1〜DP4。`articles/`・`books/` を変える取り込みは 24 時間に 1 回まで、下書きの記事は取り込まない、新しい記事は前の公開から 24 時間あける） | `scripts/lint/check-deploy.mjs` | `lint/policies/deploy.json`、`origin/main` の履歴 |
 
 媒体と対象ファイルの対応は [lint/channels.json](../lint/channels.json) にあります。スライドの原稿（`slides/`）は媒体の台帳に入れていません。校正と用語の検査はかからず、`slides` の段階が原稿を検査します。
 
@@ -138,7 +140,7 @@ Z6 と Z7 は導入時に実際の事故を見つけました。付録 B の用�
 | Q9 | Zenn 固有の記法（`:::message`、`@[card]`）と `/images/` 相対画像（コードブロック内の例示は除く） | エラー |
 | Q10 | 未同期（`id` なし）の記事は `private: true` か `ignorePublish: true`。今は外している（2026-09-22 のオーナーの決定で、記事は公開で作る。`lint/policies/qiita.json` の `publish_gate.unsynced_must_be_private` が `false`。`true` に戻すと効く） | エラー（今は無効） |
 | Q11 | 生成AIの利用の開示。冒頭の `:::note` の告知。末尾の宣言は置かず、宣言の見出しの節が残っていればエラー | エラー |
-| Q12 | コードの抜粋は、先頭 3 行のコメントに書いた出典のファイルと逐語で一致する（行末コメントとコメント行も比べ、除くのは省略記号 `// ...` の行だけ）。出典に `@gate` の印がある安全のための分岐は、それより後の処理を載せるなら省かない。続けて並べた 2 行のあいだで出典の行（空行とコメント以外）を飛ばすなら `// ...` を置く（警告）。出典のパスは言語のコメント記号で書く（YAML は `#`。警告）。出典のないコードは警告 | エラー / 警告 |
+| Q12 | コードの抜粋は、コードの直前の HTML コメント（`<!-- 出典: パス -->`）か、先頭 3 行のコメントに書いた出典のファイルと逐語で一致する（行末コメントとコメント行も比べ、除くのは省略記号 `// ...` の行だけ）。出典に `@gate` の印がある安全のための分岐は、それより後の処理を載せるなら省かない。続けて並べた 2 行のあいだで出典の行（空行とコメント以外）を飛ばすなら `// ...` を置く（警告）。出典のパスは言語のコメント記号で書く（YAML は `#`。警告）。出典のないコードは警告 | エラー / 警告 |
 | Q14 | 原稿を LF の改行でコミットする（git の index を見る。CRLF だと差分が全行の書き換えに見え、人の査読を妨げる）。`.gitattributes` が原稿を LF に正規化するので、通常は自動で満たされる | エラー |
 | Q15 | 見出しを 1 段ずつ下げる（h1 の次に h3 を置かない）。タグに媒体名 Qiita を置かない（Q7） | 警告 |
 | Q13 | 作業環境のパスを書かない（Z9 と同じ） | エラー |
@@ -269,7 +271,7 @@ node scripts/lint/check-terms.mjs --fix              # T1 を置換（Markdown �
 ### コマンド
 
 ```bash
-npm run check          # 16 段階すべて。レポートは .tmp/lint/report.md（--only terms,zenn で段階を絞れる）
+npm run check          # 17 段階すべて。レポートは .tmp/lint/report.md（--only terms,zenn で段階を絞れる）
 npm test               # SNS・linter・derive・スライドの道具のユニットテスト
 npm run lint           # 校正だけ（lint:zenn / lint:qiita / lint:note / lint:social / lint:docs）
 npm run check:terms    # 用語統一
@@ -295,6 +297,25 @@ npm run slides:check   # スライドの原稿（題材を渡すと 1 つだけ�
 | `social-publish` | 毎日 09:00 JST の予定の定期実行（遅れることも、その回が動かないこともある）/ main での手動 | 定期実行では予定日を過ぎた未投稿の原稿を 1 本選ぶ → `social:validate`（対象の原稿だけ）と status・revision の gate → 台帳を `social-ledger` から復元 → 投稿（Environment `social-production`）→ 台帳へ追記 |
 
 Zenn の同期は GitHub 連携が直接行うため、validate の失敗は Zenn へのデプロイを止めません。Qiita と note は gate です。
+
+### Zenn が配る場所への取り込みの頻度と、投稿の間隔（DP1〜DP4）
+
+Zenn は、`main` への push のたびにデプロイします。止める手段はこのリポジトリの側に無く、止められるのは、取り込む前だけです。数えるのは、Zenn が配る場所（`articles/`、`books/`）を変える取り込みだけです。派生物（`platforms/`、`social/`）、スライド、検査や道具だけを変える取り込みは、数えません。その取り込みでもデプロイは走りますが、Zenn の側で変わるファイルがありません（デプロイ履歴に「更新されたファイルはありません」と出ます）。`npm run check` の `deploy` 段階（単独では `npm run deploy:check`）が、取り込む前の変更を `origin/main` の履歴と比べます。
+
+| 規則 | 内容 | 強度 |
+| --- | --- | --- |
+| DP1 | Zenn が配る場所（`articles/`、`books/`）を変える取り込みが、直近 24 時間にすでに 1 件あるのに、この変更も同じ場所を変える | 警告 |
+| DP2 | 下書き（`published: false`）の記事を、`main` へ取り込もうとしている | エラー |
+| DP3 | 新しい記事（本）を公開しようとしていて、前の公開から 24 時間（本は 1 週間）たっていない、止まっている記事がある、または 1 回に 2 本以上を公開しようとしている | 警告 |
+| DP4 | `main` で公開にした記事が、Zenn でまだ開けない（`npm run deploy:check` のときに調べる） | 警告 |
+
+- 数は `lint/policies/deploy.json` にあります
+- DP1 と DP3 は知らせるだけで、取り込みを止めません（2026-12-27 のオーナーの判断）。上限で止まった記事は、次の `main` への取り込みで出ます。取り込みの回数が増える原因は手戻りなので、回数ではなく、公開の前の質で減らします
+- **DP3 が、Zenn の投稿数の上限への対策です。** 判定の期間（記事は 24 時間、本は 1 週間）は[公式の説明](https://zenn.dev/faq/rate-limit)によります。上限の値は公開されていないので、止まった 2 回（2026-11-14、2026-12-27）から 1 本と置いています。前の公開の時刻は、Zenn から取ります。取れないときは、`main` へ取り込んだ時刻で代えます
+- DP1 は、投稿数の上限とは別の目的の、持ち主が決めた運用の値です。公開済みの記事の直しは、投稿数には数えられません
+- 起きたこと（2026-12-26）: 1 本の記事のために、3 時間で 5 本の PR を `main` へ取り込み、うち 3 本が同じ下書きを書き換えました。公開の取り込みで、Zenn が「自動投稿の可能性」を検出し、人の操作による確認を求めました
+- CI の `validate` は `main` への取り込みを止める門ではないので、この検査の結果は、取り込む人と、取り込みを頼む AI が読みます（AGENTS.md 1 章）
+- `main` への push の後の実行では、取り込む前の変更が無いので、何も指摘しません
 
 ### 人の確認（H1）
 

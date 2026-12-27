@@ -225,6 +225,15 @@ test('Q12: code excerpts must match the cited file, and a missing source file is
   assert.ok(!checkQiitaArticle('platforms/qiita/public/x.md', cited).errors.some((e) => e.code === 'Q12'));
 });
 
+test('Q12: the source may sit in an HTML comment right before the code block', () => {
+  const src = readText('scripts/social/graphemes.mjs');
+  const fm = '---\ntitle: "t"\ntags:\n  - a\nprivate: true\n---\n';
+  const outside = `${fm}\n<!-- 出典: scripts/social/graphemes.mjs -->\n\n\`\`\`js\n${src}\n\`\`\`\n`;
+  assert.ok(!checkQiitaArticle('platforms/qiita/public/x.md', outside).items.some((e) => e.code === 'Q12'));
+  const wrong = `${fm}\n<!-- 出典: scripts/social/graphemes.mjs -->\n\`\`\`js\nconst invented = 1;\n\`\`\`\n`;
+  assert.ok(checkQiitaArticle('platforms/qiita/public/x.md', wrong).errors.some((e) => e.code === 'Q12'));
+});
+
 test('Q12: a rewritten end-of-line comment is not verbatim, and skipping an @gate branch is reported', () => {
   const src = readText('scripts/publish-note.mjs');
   const line = src.split(/\r?\n/).find((l) => l.includes('const headless ='));
