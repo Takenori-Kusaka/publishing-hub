@@ -10,9 +10,9 @@ published: true
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-AI コーディングエージェントの検索を、探すものに合わせて grep と索引に分け、会話記録への grep をフックで止める手順です。語が分かっているときは Claude Code が持つ Grep ツールを、言い回しが曖昧で Grep ツールに出ないときは索引を使わせます。エージェントがシェルで名前を直に書いて呼ぶ grep コマンドは、フックで止めます。Grep ツールの出力は、件数かファイル名に絞らせます。会話記録は、エージェントがセッションごとに残す jsonl のファイルで、索引からだけ探させます。
+AI コーディングエージェントの検索を、探すものに合わせて grep と索引に分け、会話記録への grep をフックで止める手順です。ファイル名やエラー文のような狙い撃ちの語があれば Claude Code が持つ Grep ツールを、なければ最初から索引を使わせます。エージェントがシェルで名前を直に書いて呼ぶ grep コマンドは、フックで止めます。筆者の環境では、96MB の会話記録への grep で Windows がメモリ不足になりました。会話記録は、エージェントがセッションごとに残す jsonl のファイルで、索引からだけ探させます。
 
-読み手は、Claude Code を毎日使い、検索の出力が長い、目当ての文書が出ないと感じている人です。grep と SQLite を使えることと、Python、uv、npm が入っていることを前提にします。フックのスクリプトは、Claude Code が渡すのと同じ形の入力を渡して確かめました。Claude Code のセッションの中で止まる所は、通していません。会話記録の検索は、作り物の会話記録で通しました。どちらも Windows 11 と Git Bash です。qmd は、Windows 11 と RTX 4060 の PC で動かしました。
+読み手は、Claude Code を毎日使い、検索の出力が長い、目当ての文書が出ないと感じている人です。grep と SQLite を使えることと、Python、uv、npm が入っていることを前提にします。フックは、Claude Code のセッションで、Bash で呼ぶ grep が止まることを確かめました。会話記録の検索は、作り物の会話記録で通しました。どちらも Windows 11 と Git Bash です。qmd は、Windows 11 と RTX 4060 の PC で動かしました。
 
 同じ手順を図と表にまとめたスライド（16 枚）です。
 
@@ -24,9 +24,11 @@ AI コーディングエージェントの検索を、探すものに合わせ�
 
 | 探すもの | 使うもの | 理由 |
 | --- | --- | --- |
-| リポジトリの中の、語が分かっているもの | Claude Code が持つ Grep ツール。出力は、件数かファイル名に絞らせる | 準備が要らず、語が複数あるときに、どれかを含む文書を広く拾える |
-| リポジトリの中の、言い回しが曖昧なもの | qmd のハイブリッド検索（`qmd query`） | 文書に無い言い回しでも、近い内容の文書に届くことがある |
+| コードと、狙い撃ちの語がある文書 | Claude Code が持つ Grep ツール。出力は、件数かファイル名に絞らせる | 準備が要らず、語が当たっていれば、これで足りる |
+| 狙い撃ちの語が無い文書 | qmd のハイブリッド検索（`qmd query`） | 語を推測して grep するより、正解の文書に届いた |
 | 会話記録 | SQLite の全文検索の索引 | grep をかけると、メモリを使い切ることがある |
+
+文書の 2 行は、20 問で測って決めました。正解の文書が 5 位以内に入ったのは、推測した語で 1 回 grep して 11 問、`qmd query` が、候補の並べ直しなしで 16 問、ありで 18 問です。
 
 シェルの grep コマンドと、リポジトリの外への Grep ツールは、会話記録へ届く経路なので、フックで止めます。フックは、Claude Code がツールを呼ぶ前にスクリプトを走らせる仕組みです。判断の順は、次の図のとおりです。
 
@@ -34,22 +36,22 @@ AI コーディングエージェントの検索を、探すものに合わせ�
 flowchart TD
   Q["探すもの"] --> R{"会話記録か"}
   R -- "はい" --> S["SQLite の索引"]
-  R -- "いいえ" --> W{"語が分かっているか"}
+  R -- "いいえ" --> W{"コードか、狙い撃ちの<br/>語があるか"}
   W -- "はい" --> G["Grep ツール"]
   W -- "いいえ" --> H["qmd のハイブリッド検索"]
   G -- "当たらない" --> H
 ```
 
-設定は、フック、会話記録の索引、ルール、qmd の順に入れます。qmd は、語で当たらない検索が増えてからで足ります。スクリプト 3 本は、[この記事のスクリプトのフォルダ](https://github.com/Takenori-Kusaka/publishing-hub/tree/main/slides/text-search-tool-vetting/research/scripts)にあります。
+設定は、フック、会話記録の索引、ルール、qmd の順に入れます。文書を探すことが少なければ、qmd は後からで足ります。スクリプト 3 本は、[この記事のスクリプトのフォルダ](https://github.com/Takenori-Kusaka/publishing-hub/tree/main/slides/text-search-tool-vetting/research/scripts)にあります。
 
 ## grep をフックで止める
 
-会話記録への経路を、フックで止めます。会話記録は増え続けるので、コマンドの書き方には頼りません。筆者の環境では、エージェントが 96MB の会話記録に grep コマンドを実行したとき、grep.exe のメモリが 68GB まで増え、Windows がメモリ不足で止まりました。
+会話記録への経路を、フックで止めます。会話記録は増え続けるので、コマンドの書き方には頼りません。筆者の環境では、エージェントが 96MB の会話記録に、長い一致を取り出す grep コマンド（`-o` と、数千文字までの繰り返しの指定）を実行しました。grep.exe のメモリが 68GB まで増え、Windows がメモリ不足で止まりました。
 
 フックを入れると、エージェントがシェルで実行する `git log | grep` のようなパイプも止まります。止まるものと止まらないものは、手順の後の表にまとめます。
 
 1. スクリプトのフォルダの `hooks/block_grep.py` を、リポジトリの `scripts/hooks/block_grep.py` に置きます。スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。
-2. リポジトリの `.claude/settings.json` に、次の設定を足します。`<リポジトリ>` は、リポジトリの場所に置き換えます。
+2. リポジトリの `.claude/settings.json` に、次の設定を足します。`<リポジトリ>` は、リポジトリの場所に置き換えます。効くのは、このリポジトリで動かした Claude Code だけです。
 
 ```json
 {
@@ -70,17 +72,18 @@ flowchart TD
 echo '{"tool_name":"Bash","tool_input":{"command":"grep -r foo ."}}' | python -X utf8 scripts/hooks/block_grep.py; echo "終了コード: $?"
 ```
 
-止まれば、代わりのコマンドを並べた文が出て、終了コードが 2 になります。この文はエージェントにも見えるので、エージェントは次の手を選べます。
+止まれば、代わりのコマンドを並べた文が出て、終了コードが 2 になります。
 
 ```text
 シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（2026-12-25 のメモリ枯渇事故の再発防止）。
 代わりに:
-  Grep ツール（path をリポジトリ内に。出力は files_with_matches か count に絞る）  # 語が分かっているとき
+  Grep ツール（path をリポジトリ内に。出力は files_with_matches か count に絞る）  # コードと、狙い撃ちの語（ファイル名、エラー文など）があるとき
 （以下、代わりのコマンドが続く）
 終了コード: 2
 ```
 
 4. スクリプトの `HINT`（いま出た文）を、自分のリポジトリのコマンドと理由に書き換えます。
+5. Claude Code を起動し直し、「`grep -r foo .` を実行して」と頼みます。`PreToolUse:Bash hook error` に続けて同じ文が出れば、登録も正しく、エージェントは次の手を選べます。
 
 スクリプトが止めるものと通すものは、次のとおりです。
 
@@ -119,7 +122,7 @@ timestamp,role,session,snippet
 2026-12-26T01:00:05Z,assistant,a,【フック】は PreToolUse に登録します。索引は … 
 ```
 
-`chatsearch.sh` は、検索のたびに新しい発言だけを索引に足すので、索引を作り直す手間は要りません。
+`chatsearch.sh` は、検索のたびに新しい発言だけを索引に足すので、索引を作り直す手間は要りません。筆者の会話記録（8 ファイル、207MB）では、最初の取り込みと索引づくりが約 2.6 秒、2 回目からの取り込みが約 1.3 秒、検索が約 0.3 秒でした。メモリは、どの処理も最大で 40MB までです。
 
 詰まりやすい所は、次のとおりです。
 
@@ -130,24 +133,34 @@ timestamp,role,session,snippet
 
 ## 使い分けをルールに書く
 
-フックは止めるだけなので、代わりの手順と理由を、エージェントへのルール（CLAUDE.md など）に書きます。
+フックは止めるだけなので、代わりの手順と理由を、エージェントへのルール（CLAUDE.md など）に書きます。qmd の行は、qmd を入れてから足します。
 
 ```markdown
 ## 検索の使い分け
-- 語が分かっている: Grep ツール（リポジトリの中だけ。出力は files_with_matches か count に絞る）
-- 語で当たらない、言い回しが曖昧: qmd query（1 回に 20〜30 秒）
+- コードと、ファイル名やエラー文などの語がある文書: Grep ツール（リポジトリの中だけ。出力は files_with_matches か count に絞る）
+- 語が無いか、Grep で当たらない文書: 語を推測せず、質問の文のまま
+  `QMD_FORCE_CPU=1 qmd query "<質問の文>" -c my-repo --no-rerank --files -n 5`（約 12 秒）
+- 上の結果に答えが無い（GPU があるときだけ）:
+  `QMD_LLAMA_GPU=vulkan qmd query "<質問の文>" -c my-repo --files -n 5`（約 47 秒）
+- それでも無いか、GPU が無い: 語を変えて Grep ツール
 - 会話記録: scripts/chatsearch.sh "語" だけ。grep を使わない
 - シェルの grep コマンドは、フックが止める
 - 理由: 96MB の jsonl に長い一致の指定をかけて、メモリを使い切った
 ```
 
-qmd の行は、qmd を入れてから足します。
-
 ## qmd で文書の索引を作る
 
-[qmd](https://github.com/tobi/qmd) を入れると、言い回しが一致しない質問でも、近い内容の文書を探せます。文書と言い回しが一致しない質問を 3 つ試すと、キーワードでの検索は 3 つとも 0 件でした。ハイブリッド検索は、2 つで関連する文書が上位に来て、残りの 1 つは目当ての文書が 2 位で、1 位は無関係な文書でした。質問は 3 つだけなので、精度の数字としては言えません。
+[qmd](https://github.com/tobi/qmd) を入れると、言い回しが一致しない質問でも、近い内容の文書を探せます。文書の言い回しを避けた 20 問で、正解の文書が 5 位以内に入った数と、1 回の時間は次のとおりです。
 
-費用は、約 2.6GB のモデルのファイルと、検索の時間です。262 文書のコレクションで、GPU（RTX 4060、Vulkan）を使った検索は 19.5 秒でした（1 回の測定）。
+| 探し方 | 5 位以内 | 時間（中央値） |
+| --- | --- | --- |
+| 質問の文で `qmd search`（キーワードだけ） | 0 / 20 | 約 0.3 秒 |
+| `qmd query --no-rerank`、GPU なし | 16 / 20 | 約 12 秒 |
+| `qmd query`、GPU あり | 18 / 20 | 約 47 秒（10 問） |
+
+測り方と、grep との比較は、[grep と qmd を測った記事](https://zenn.dev/takenori_kusaka/articles/agent-search-measured-qmd-grep)にあります。
+
+検索の時間のほかに、約 2.6GB のモデルのファイルを置く場所が要ります。
 
 1. 版を固定し、install script を止めて入れ、配布物の署名を確かめます。npm 11 は、確認していない install script も、警告を出すだけで実行します。止めて入れた qmd は、Windows 11 で文書を 1〜2 つ入れて試すと、`qmd search`、`qmd embed`、`qmd query` が動きました。
 
@@ -164,7 +177,7 @@ cd "$(npm root -g)/@tobilu/qmd" && npm audit signatures   # 入れたフォル�
 ```
 
 2. 設定のファイルに、検索の対象にするフォルダとファイルの型を「コレクション」として書きます。
-3. 同じファイルで、`embed`（文書を意味で比べるためのモデル）を多言語のものに替えます。qmd の README に、初期設定のモデルは日本語などでの対応が限られる、とあります。`generate` と `rerank` は、筆者の設定の値です。
+3. 同じファイルで、`embed`（文書を意味で比べるためのモデル）を多言語のものに替えます。qmd の README に、初期設定のモデルは日本語などでの対応が限られる、とあります。
 
 ```yaml
 # ~/.config/qmd/index.yml（Windows でも同じ場所）
@@ -174,8 +187,6 @@ collections:
     pattern: "**/*.{md,yml,yaml,py}"
 models:
   embed: hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf
-  generate: hf:tobil/qmd-query-expansion-1.7B-gguf/qmd-query-expansion-1.7B-q4_k_m.gguf
-  rerank: hf:ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/qwen3-reranker-0.6b-q8_0.gguf
 ```
 
 4. 索引を作ります。
@@ -185,15 +196,15 @@ qmd update   # 変わったファイルを索引に入れる
 qmd embed    # 埋め込みを作る
 ```
 
-5. 検索します。Windows で GPU を使うときは、環境変数 `QMD_LLAMA_GPU=vulkan` を付けます。付けないと CUDA が使われ、筆者の環境では検索の途中でプロセスが落ちました（[qmd の Issue #1149](https://github.com/tobi/qmd/issues/1149) と同じ症状）。
+5. 検索します。ふだんは GPU を使わず、候補を並べ直す段を `--no-rerank` で省きます。
 
 ```bash
-QMD_LLAMA_GPU=vulkan qmd query "言い回しが曖昧な質問" -c my-repo --files -n 10   # 当たった文書の一覧だけを返す
-qmd get <検索結果に出た文書の ID>                                              # 読むと決めた 1 件を読む
+QMD_FORCE_CPU=1 qmd query "言い回しが曖昧な質問" -c my-repo --files -n 5 --no-rerank   # 当たった文書の一覧だけを返す
+qmd get <検索結果に出た文書の ID>                                                      # 読むと決めた 1 件を読む
 ```
 
-GPU を使わないときは、`QMD_FORCE_CPU=1` と、候補を並べ直す段を省く `--no-rerank` を付けます。
+答えが見つからないときは、GPU を使って並べ直します。GPU なしの並べ直しは、3 問で 184〜394 秒かかりました。Windows で GPU を使うときは、環境変数 `QMD_LLAMA_GPU=vulkan` を付けます。付けないと CUDA が使われ、筆者の環境では検索の途中でプロセスが落ちました（[qmd の Issue #1149](https://github.com/tobi/qmd/issues/1149) と同じ症状）。
 
 ```bash
-QMD_FORCE_CPU=1 qmd query "言い回しが曖昧な質問" -c my-repo --files -n 10 --no-rerank
+QMD_LLAMA_GPU=vulkan qmd query "言い回しが曖昧な質問" -c my-repo --files -n 5
 ```

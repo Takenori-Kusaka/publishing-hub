@@ -42,13 +42,14 @@
     },
     "article-write": {
       "plugin": "writing",
-      "commit": "c0a2c1403cd0fc9a2eb8ca1a795d5f106e9c6161",
+      "commit": "6102180ea7bf69bf80624ea429b9dd5ce3aacabb",
       "uncommittedChanges": false,
       "files": {
-        "SKILL.md": "6d8092597b1a62cb0695cd5098cec652193f64071e4f48cdd4ad45197f25dcb6",
+        "SKILL.md": "a61b9e9e4b220e96987a8f3c737b4cf51e36966e4243652cd0360170b3ba01be",
         "references/acceptance.md": "285af929a4c7ff32b00d123285c160e471af8198d818709d9fb5bb29cb14756d",
-        "references/brief-template.md": "80278c163bcf26294bd9e175a13a2e844b0be1b8d24d3fdc0d7d75b3e3b835ba",
+        "references/brief-template.md": "9230352136c8e61cd973f941068a70b4a792c9d10f3348df7fdbee79c0a79dab",
         "references/fact-check-request.md": "b968ce3eccf063ec7aa5fe11545dd56f489efc103eb9ff8b1dfb0a6523f286c6",
+        "references/measure-plan.md": "ee7120ecb9bad127d44bb618937c71db1787285792c0c828afb571e8cdd2964b",
         "references/prose-standard.md": "57ca8479dd3d0403fd71dbd224f6b614de806ac09a3a750788d2aaa29d6d66ef",
         "references/skeletons.md": "3ec60590773c8c9ef0ba66766c8fb7f616fe658d83658fce404693e7d0677804",
         "scripts/check_brief.py": "f2e2534a6bd2e1364f6744cbc53eab00323a1c6d4fc87b7a9b3e6ef62df9843c",
@@ -78,7 +79,7 @@
   },
   "source": {
     "name": "kusaka-ai-skills",
-    "commit": "c0a2c1403cd0fc9a2eb8ca1a795d5f106e9c6161",
+    "commit": "6102180ea7bf69bf80624ea429b9dd5ce3aacabb",
     "uncommittedChanges": false
   }
 }

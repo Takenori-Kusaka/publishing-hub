@@ -569,7 +569,100 @@
           "reason": "足りなかった試験(CPU だけ、Python のファイル)を行い、動いたことを記録に足した。記事には、試した範囲(Windows 11、文書 1〜2 つ)を書いた"
         }
       ]
+    },
+    {
+      "kind": "reader",
+      "file": "reviews/reader-multi-agent-operator-3.md",
+      "reviewedSha256": "0035b280b57282abb281b582c1fd397aa0b0697a95dad46ab6ec63a06129dee5",
+      "findings": [
+        {
+          "id": "S11",
+          "summary": "フックは止めるだけなので、何を使うかと理由を、この形で CLAUDE.md などに書く。 / 「長い一致の指定」(grep のどの書き方か) / GPU の無い",
+          "decision": "fix",
+          "reason": "「GPU があるときだけ」と、Grep で当たらない場合を足した。長い一致の指定が何かは、2 枚目のノートと記事に書いた"
+        },
+        {
+          "id": "S12",
+          "summary": "狙い撃ちの語が無いとき、推測の grep は 20 問中 11 問、qmd は 16〜18 問で、正解の文書に届いた。 / 無い / 測り方を読みたいが、実測の",
+          "decision": "fix",
+          "reason": "実測の記事へのリンクを、最後の枚に足し、根拠の行から案内した"
+        },
+        {
+          "id": "S15",
+          "summary": "索引を作り、ふだんは GPU なしで並べ直しを省いて探し、答えが無いときだけ Vulkan で GPU を使う。 / 無い(どのシェルで打つかは「Git Bas",
+          "decision": "fix",
+          "reason": "リードに「GPU があるときだけ」を書き、GPU が無いときの手をノートに足した"
+        },
+        {
+          "id": "S16",
+          "summary": "grep は残して索引を足し、会話記録への grep だけを止める。入れる順はフックから。 / 無い / 12 枚目が案内する実測の記事が、リンクの一覧に無い ",
+          "decision": "fix",
+          "reason": "実測の記事へのリンクを足した。リンクは 3 本までなので、qmd へのリンクを外した（記事にある）"
+        }
+      ]
+    },
+    {
+      "kind": "factcheck",
+      "file": "reviews/factcheck-2026-12-27.md",
+      "reviewedSha256": "0035b280b57282abb281b582c1fd397aa0b0697a95dad46ab6ec63a06129dee5",
+      "findings": [
+        {
+          "id": "401",
+          "summary": "S3(p01-2)検索は、探すものと場所で 3 つに分け、シェルの grep は止める / 発表者ノート / 「推測した語の grep が 11 問」 / 記録",
+          "decision": "fix",
+          "reason": "ノートを「推測した語で 1 回 grep して 11 問」に直した"
+        },
+        {
+          "id": "402",
+          "summary": "S9(p03-1)会話記録は、検索のスクリプトで索引に入れて探す / 要点の注記と発表者ノート / 「筆者の 207MB では、検索が約 0.3 秒、メモリは ",
+          "decision": "fix",
+          "reason": "毎回の取り込みの時間を足した"
+        },
+        {
+          "id": "403",
+          "summary": "S11(p03-3)ルール(CLAUDE.md など)に、代わりの手順と理由を書く / コード / 「- 上の結果に答えが無い（約 47 秒）:」 / 記事:1",
+          "decision": "fix",
+          "reason": "「GPU があるときだけ」を足した"
+        },
+        {
+          "id": "404",
+          "summary": "S1(p01 表紙)、`meta.json` の `canon` / 正本の版 / `canon.commit` が b9febd1(2026-12-27 08",
+          "decision": "fix",
+          "reason": "canon の版を、直した記事のコミットに替えた"
+        },
+        {
+          "id": "A1",
+          "summary": "S11(p03-3)。配るスクリプト `research/scripts/hooks/block_grep.py` / 返す文(HINT)の qmd の 2 行",
+          "decision": "fix",
+          "reason": "配るスクリプトの案内文を、記事のルールに合わせた"
+        }
+      ]
+    },
+    {
+      "kind": "factcheck",
+      "file": "reviews/factcheck-2026-12-27-2.md",
+      "reviewedSha256": "6616a8bbc6b7cfa866dc0ae43470424ba28ac18d0698d2942038b5cc848adae5",
+      "findings": [
+        {
+          "id": "405",
+          "summary": "S11(p03-3)ルール(CLAUDE.md など)に、代わりの手順と理由を書く / コードと発表者ノート / 「- 上で答えが無い（GPU があるときだけ）",
+          "decision": "fix",
+          "reason": "S11 に次の手の行を足し、返す文と S16 の注記も、記事に合わせて直した"
+        },
+        {
+          "id": "406",
+          "summary": "S16(p03 最終ページ)grep は残し、索引を足し、会話記録への grep を止める / 下の注記 / 「フックは、Claude Code のセッションで",
+          "decision": "fix",
+          "reason": "S11 に次の手の行を足し、返す文と S16 の注記も、記事に合わせて直した"
+        },
+        {
+          "id": "A2",
+          "summary": "S11(p03-3)。配るスクリプト `research/scripts/hooks/block_grep.py` / 返す文(HINT) / (405 と同じ",
+          "decision": "fix",
+          "reason": "S11 に次の手の行を足し、返す文と S16 の注記も、記事に合わせて直した"
+        }
+      ]
     }
   ],
-  "fixedInSha256": "163cc245a90d6c52e01286b0199997783e59027a4590e092891329d4444dee83"
+  "fixedInSha256": "53d054ac45028d6bed422a3251fe173b1ed12c726dcc8454648e51612faf4d92"
 }
