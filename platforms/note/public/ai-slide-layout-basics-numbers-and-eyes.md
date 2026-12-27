@@ -57,3 +57,7 @@ AI にスライドを作らせると、行間が狭い、字が小さい、と�
 ほかの決まりも入れた 11 行の頼み方と、実験の数字は、Zenn の記事にまとめました。
 
 https://zenn.dev/takenori_kusaka/articles/ai-slide-layout-basics-guide
+
+どの数が標準で、どれが私の決めごとかは、ガイドのスライドで見分けられます。
+
+https://takenori-kusaka.github.io/ai-slide-layout-basics-guide/
