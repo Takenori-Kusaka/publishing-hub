@@ -75,7 +75,9 @@ jobs:
   prepare:
     name: Verify Post Readiness
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 記事が開けるのを待つ時間(最大 10 分)より長くする。同じ 10 分だったので、待ちの途中で取り消され、
+    # 「次の定期実行で出る」の処理に届かなかった(2026-12-27 の実行 52032815122)
+    timeout-minutes: 25
     outputs:
       post_id: ${{ steps.target.outputs.post_id }}
       platform: ${{ steps.target.outputs.platform }}

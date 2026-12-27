@@ -28,7 +28,7 @@
 | `review` | 公開前のセルフレビューの記録（R1〜R13。記録の有無・鮮度・引用の実在・未処理の指摘・読者役の実質・独立性。[self-review.md](self-review.md)） | `scripts/lint/check-review.mjs` | `lint/policies/review.json`, `lint/review/review-record.schema.json` |
 | `brand` | ブランド基盤の複製（`brand/`）が正本 kusaka-brand と一致する | `scripts/brand-sync.mjs --check` | `brand/manifest.json` |
 | `skills` | スキルの写し（`.claude/skills/<名前>/`）が、写した版の記録（ファイルごとの SHA-256）と一致する。正本 kusaka-ai-skills を取りに行かずに比べる | `scripts/skills-check.mjs` | `.claude/skills/manifest.json` |
-| `deploy` | Zenn が配る場所への取り込みの頻度と、下書きの取り込み（DP1・DP2。`articles/`・`books/` を変える取り込みは 24 時間に 1 回まで、下書きの記事は取り込まない） | `scripts/lint/check-deploy.mjs` | `lint/policies/deploy.json`、`origin/main` の履歴 |
+| `deploy` | Zenn が配る場所への取り込みの頻度と、下書きの取り込みと、新しい投稿の間隔（DP1〜DP4。`articles/`・`books/` を変える取り込みは 24 時間に 1 回まで、下書きの記事は取り込まない、新しい記事は前の公開から 24 時間あける） | `scripts/lint/check-deploy.mjs` | `lint/policies/deploy.json`、`origin/main` の履歴 |
 
 媒体と対象ファイルの対応は [lint/channels.json](../lint/channels.json) にあります。スライドの原稿（`slides/`）は媒体の台帳に入れていません。校正と用語の検査はかからず、`slides` の段階が原稿を検査します。
 
@@ -298,16 +298,21 @@ npm run slides:check   # スライドの原稿（題材を渡すと 1 つだけ�
 
 Zenn の同期は GitHub 連携が直接行うため、validate の失敗は Zenn へのデプロイを止めません。Qiita と note は gate です。
 
-### Zenn が配る場所への取り込みの頻度（DP1・DP2）
+### Zenn が配る場所への取り込みの頻度と、投稿の間隔（DP1〜DP4）
 
 Zenn は、`main` への push のたびにデプロイします。止める手段はこのリポジトリの側に無く、止められるのは、取り込む前だけです。数えるのは、Zenn が配る場所（`articles/`、`books/`）を変える取り込みだけです。派生物（`platforms/`、`social/`）、スライド、検査や道具だけを変える取り込みは、数えません。その取り込みでもデプロイは走りますが、Zenn の側で変わるファイルがありません（デプロイ履歴に「更新されたファイルはありません」と出ます）。`npm run check` の `deploy` 段階（単独では `npm run deploy:check`）が、取り込む前の変更を `origin/main` の履歴と比べます。
 
 | 規則 | 内容 | 強度 |
 | --- | --- | --- |
-| DP1 | Zenn が配る場所（`articles/`、`books/`）を変える取り込みが、直近 24 時間にすでに 1 件あるのに、この変更も同じ場所を変える | エラー |
+| DP1 | Zenn が配る場所（`articles/`、`books/`）を変える取り込みが、直近 24 時間にすでに 1 件あるのに、この変更も同じ場所を変える | 警告 |
 | DP2 | 下書き（`published: false`）の記事を、`main` へ取り込もうとしている | エラー |
+| DP3 | 新しい記事（本）を公開しようとしていて、前の公開から 24 時間（本は 1 週間）たっていない、止まっている記事がある、または 1 回に 2 本以上を公開しようとしている | 警告 |
+| DP4 | `main` で公開にした記事が、Zenn でまだ開けない（`npm run deploy:check` のときに調べる） | 警告 |
 
-- 数は `lint/policies/deploy.json` にあります。持ち主が決めた運用の値で、Zenn が公開している制限ではありません。Zenn は制限の数を公開していません（2026-12-26 に公式の説明を調べた範囲）
+- 数は `lint/policies/deploy.json` にあります
+- DP1 と DP3 は知らせるだけで、取り込みを止めません（2026-12-27 のオーナーの判断）。上限で止まった記事は、次の `main` への取り込みで出ます。取り込みの回数が増える原因は手戻りなので、回数ではなく、公開の前の質で減らします
+- **DP3 が、Zenn の投稿数の上限への対策です。** 判定の期間（記事は 24 時間、本は 1 週間）は[公式の説明](https://zenn.dev/faq/rate-limit)によります。上限の値は公開されていないので、止まった 2 回（2026-11-14、2026-12-27）から 1 本と置いています。前の公開の時刻は、Zenn から取ります。取れないときは、`main` へ取り込んだ時刻で代えます
+- DP1 は、投稿数の上限とは別の目的の、持ち主が決めた運用の値です。公開済みの記事の直しは、投稿数には数えられません
 - 起きたこと（2026-12-26）: 1 本の記事のために、3 時間で 5 本の PR を `main` へ取り込み、うち 3 本が同じ下書きを書き換えました。公開の取り込みで、Zenn が「自動投稿の可能性」を検出し、人の操作による確認を求めました
 - CI の `validate` は `main` への取り込みを止める門ではないので、この検査の結果は、取り込む人と、取り込みを頼む AI が読みます（AGENTS.md 1 章）
 - `main` への push の後の実行では、取り込む前の変更が無いので、何も指摘しません
