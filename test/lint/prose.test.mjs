@@ -23,9 +23,16 @@ test('prose: 手順の型の枠がそろった原稿は、指摘が無い', () =
 });
 
 test('prose: 手順の型で、前提・番号つきの手順・出るはずの結果が無ければ指摘する', () => {
-  const bad = '---\ntitle: "x"\n---\n\n説明です。\n\n## なぜ入れるのか\n\n理由を書きます。\n';
+  const bad = '---\ntitle: "x"\n---\n\n説明です。\n\n## 導入の背景\n\n背景を書きます。\n';
   const rules = checkManuscript('articles/x.md', bad, '手順').map((f) => f.rule);
   for (const r of ['S1', 'S2', 'S3', 'S4']) assert.ok(rules.includes(r), r);
+});
+
+test('prose: 手順の型でも、理由と根拠の見出しは通す(自分の実測を置く所)', () => {
+  for (const h of ['なぜ入れるのか', 'この手順を選んだ理由', '選んだ根拠']) {
+    const rules = checkManuscript('articles/x.md', `---\ntitle: "x"\n---\n\n説明です。\n\n## ${h}\n\n測った結果です。\n`, '手順').map((f) => f.rule);
+    assert.ok(!rules.includes('S4'), h);
+  }
 });
 
 test('prose: 文章になった箇条書きと、文と句の混ざった箇条書きを指摘する', () => {
