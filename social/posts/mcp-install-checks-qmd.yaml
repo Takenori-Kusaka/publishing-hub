@@ -1,0 +1,49 @@
+schema_version: 1
+id: mcp-install-checks-qmd
+status: ready
+source:
+  type: article
+  path: articles/mcp-install-checks-qmd.md
+  canonical_url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
+  title: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
+  revision: b530c646d850b952d5da831034263ebfaa311177
+  subject_terms:
+    - npm
+    - MCP サーバ
+audience:
+  primary: エージェントに、MCP サーバや CLI を npm で入れている開発者
+  problem: 道具の本体だけを見て、依存の install script を見落とす
+  takeaway: 依存まで調べ、まず install script を止めて入れる
+campaign:
+  publish_after: "2026-12-27T09:30:00+09:00"
+  expires_at: "2027-03-31T23:59:59+09:00"
+  utm_campaign: mcp_install_checks_202612
+linkedin:
+  enabled: true
+  actor: member
+  text: |-
+    エージェントに使わせる CLI を npm で入れる前に調べると、本体に install script はありませんでした。一緒に入る依存では、7 つのパッケージが持っていました。install script は、パッケージを入れるときに自動で走るコマンドです。
+
+    npm 11 は、確認していない install script があると警告を出しますが、実行は止めません。止めるには、--ignore-scripts を付けて入れます。調べた CLI は、7 つを全部止めても検索が動きました。
+
+    きっかけは、Gabriel Anhaia 氏の英語の記事です。MCP サーバを入れる前の 8 つの確認をまとめています。その要点と、文書検索の CLI「qmd」に当てはめた結果を、日本語で書きました。
+  article:
+    url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
+    title: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
+    description: Gabriel Anhaia 氏の英語の記事の要点と、npm の道具 1 つに当てはめた結果です。
+  hashtags:
+    - npm
+    - MCP
+bluesky:
+  enabled: true
+  langs:
+    - ja
+  posts:
+    - text: |-
+        エージェントに使わせる CLI を npm で入れる前に調べると、本体に install script（入れるときに自動で走るコマンド）は無く、依存の 7 つにありました。npm 11 は警告を出しますが、実行は止めません。
+
+        Gabriel Anhaia 氏の「MCP サーバを入れる前の 8 つの確認」の要点と、試した結果を書きました。
+      external:
+        url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
+        title: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
+        description: Gabriel Anhaia 氏の英語の記事の要点と、npm の道具 1 つに当てはめた結果です。

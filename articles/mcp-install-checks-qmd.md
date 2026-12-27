@@ -3,7 +3,7 @@ title: "MCP サーバを入れる前の 8 つの確認を、自分の道具で�
 emoji: "🧾"
 type: "tech"
 topics: ["npm", "security", "mcp", "claudecode", "ai"]
-published: false
+published: true
 ---
 
 :::message
