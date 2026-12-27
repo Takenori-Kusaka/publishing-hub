@@ -1,0 +1,518 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: platforms/qiita/public/ai-slide-layout-basics-stop-hook.md
+  sha256: c8af55e0774e0721d6d6fd8790242c0fda954dee11a672d696de42a602962391
+  reviewed_commit: cdc8487597bdbec9c82a2d93029374e1d2d3b08f
+  reviewed_snapshot: docs/records/reviews/qiita--ai-slide-layout-basics-stop-hook/c8af55e.txt
+  medium: qiita
+  terms:
+    - Stop hook
+    - Claude Code
+    - pptx
+canonical:
+  - path: articles/ai-slide-layout-basics-guide.md
+    sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+reviewer:
+  kind: agent
+  fact_session_id: fact-0ddbe45be98a
+  cold_session_id: cold-7f3k9q2m5x
+  writer_session_id: writer-claude-0b513c6b-20261227
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: Claude Code に Python で .pptx を作らせている開発者。文字が重なった資料を提出しかけたことがある。Stop hook は使ったことが無い
+  editorial_session_id: edit-k7r2m9xq4b
+  persona_editorial: 同じ人物。使える時間は 15 分
+brief:
+  reader: Claude Code に .pptx を作らせ、文字の重なりを見落としたことがある開発者。Python と設定ファイルは触れる
+  after_reading: 自分のリポジトリで、重なりと薄い字のある .pptx を、作り終える前に直しへ戻す
+  claim: Stop hook に計算のチェックを置けば、文字の重なりと薄い字は、作り終える前に直しへ戻せる
+  supports:
+    - 止めるのは読めなくなる 2 つに絞り、画像にせずに計算する
+    - 置く、試す、登録する、の順で確かめられる
+    - 戻す回数と例外を決めておけば、直せない違反で止まり続けない
+  approved_at: 2026-12-26
+  approved_by: オーナーの決定（2026-12-26、書籍の回は計画の承認を待たない）。本 01 は公開の前にオーナーが確かめる
+premortem: |
+  (1) 止まる条件の表が、実際のチェックより狭い。自動の縮小や、枠の辺をまたぐ字でも止まるので、読み手が「書いてない理由で止まった」と報告する。
+  (2) 例外の一覧が、書いたとおりに効かない。文字どうしの重なりは図形ごとに 2 件要るのに、1 件で通ると読める。書式を誤ると、止まらないまま終わる。
+  (3) git clone が、記事を出した時点で通らない。コードのリポジトリがまだ公開されておらず、この 1 行だけは本当の URL で流していない。
+fact_review:
+  claims:
+    - id: C01
+      quote: Stop hook は、Claude が応答を終えようとしたときに動くコマンドです。
+      status: supported
+      source: https://code.claude.com/docs/en/hooks
+      source_quote: "| `Stop` | When Claude finishes responding |"
+    - id: C02
+      quote: 終了コード 2 を返すと、Claude は終わらずに、標準エラー出力の文を読んで作業を続けます
+      status: supported
+      source: https://code.claude.com/docs/en/hooks
+      source_quote: Claude receives the stderr message as the explanation for why it should continue.
+    - id: C03
+      quote: 終了コード 1 では止まりません。
+      status: supported
+      source: https://code.claude.com/docs/en/hooks
+      source_quote: Exit code 1 without valid JSON output is a non-blocking error
+    - id: C04
+      quote: 続けて 8 回という上限がありますが、Claude がツールを使うたびに数え直すので
+      status: supported
+      source: https://code.claude.com/docs/en/hooks
+      source_quote: The count of consecutive continuations resets each time Claude calls a tool.
+    - id: C05
+      quote: 文字どうしが重なる、文字が枠かスライドの外に出る
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/design/rules.md
+      source_quote: ④自動の縮小が働いている。⑤見える枠の辺をまたぐ
+      severity: 直す
+      reason: "`overlap` が止める条件は 5 つあり、表には 3 つしか無い。手元で作った資料で確かめると、自動の縮小（fontScale 90%）だけでも、図形の辺を文字がまたぐだけでも、終了コード 1 になった。自動の縮小は読めなくなる違反ではないので、「破られると読めなくなる 2 つだけ」という説明とも合わない。逆に、塗りも線も無い枠からのはみ出しは止まらない。直し方：表のセルを「文字どうしが重なる、枠の辺をまたぐ、枠（塗りか線のあるもの）やスライドの外に出る、自動で縮められている」に言い換える。"
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 文字と背景の明るさの比が 4.5:1 に届かない（22pt 以上の字は 3:1）
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/prompts/rules-measured.md
+      source_quote: 文字と背景のコントラスト比を 4.5:1 以上にする。22pt 以上の字と、18pt 以上の太字は、3:1 以上でよい
+    - id: C07
+      quote: チェックは、スライドを画像にせず、ファイルの中身から文字の位置を計算します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/check/README.md
+      source_quote: "`.pptx` を描かずに、行の折り返しと文字の位置を見積もり"
+    - id: C08
+      quote: （資料 33 本、枚と決まりの組 1,888）
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/results/checks.md
+      source_quote: 渡し方の各条件から、題材ごとに 1 本ずつ、33 本。
+    - id: C09
+      quote: "| ファイルの中身から計算 | 0.1% | 0.8% |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/results/checks.md
+      source_quote: "| 中身だけ（字幅は概算） | 15/1888 | 2 | 13 |"
+      reason: 15/1888 = 0.79%。日本語フォントありは、次の行の 2/1888 = 0.11%。どちらも表の値と合う。
+    - id: C10
+      quote: "| LibreOffice で描いて測る | 1.4% | 11.4% |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/results/checks.md
+      source_quote: "| LibreOffice（日本語フォントなし） | 216/1888 | 86 | 130 |"
+      reason: 216/1888 = 11.4%、フォントありは 27/1888 = 1.4%。
+    - id: C11
+      quote: 日本語フォントが無い環境で当てになりませんでした
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/results/predictions.md
+      source_quote: 日本語フォントの無い環境では、判定が当てにならない
+    - id: C12
+      quote: Python 3.11 以降が入っていること
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/README.md
+      source_quote: 3.11〜3.14 で動かして確かめました
+    - id: C13
+      quote: コマンドは、Windows 11 の Git Bash と Python 3.14 で、空のフォルダから通しました。
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-guide/blob/main/research/decisions.md
+      source_quote: 通していないこと：公開後の URL からの `git clone`
+      severity: 直す
+      reason: 手順 1 の git clone だけは、本当の URL で流していない。2026-12-27 の時点で、記事の URL は 404 を返す。それ以外のコマンドは、この査読でも空のフォルダで通り、記事と同じ結果になった。直し方：文は変えずに、リポジトリを公開した後、`steps.sh` を本当の URL から 1 回流してから、この記事を出す。
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 重なりが見つかると、場所と、どれだけ重なったかが出て、終了コードが 1 になります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/check/README.md
+      source_quote: 終了コード：0 = 違反なし、1 = 違反あり、2 = 調べられない
+      reason: 空のフォルダで流し、記事の結果の欄と、行ごとに一致した。
+    - id: C15
+      quote: 1 回目と 2 回目は直しに戻し、3 回目は残りを書き出して終わります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/stop_check.py
+      source_quote: LIMIT 回戻しても残ったら、残りを
+      reason: 空のフォルダで流し、2・2・0 と、最後の systemMessage の文が一致した。
+    - id: C16
+      quote: 直してよいと頼んだ会話では、1 回戻すと、Claude が 2 つ目の枠を下へ動かして終わりました。
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/runs/checks/hook-fixable.json
+      source_quote: 終わろうとして指摘を受けたら、build.py を直して作り直してください。
+      severity: 直す
+      reason: 「直してよい」という許しではなく、「指摘を受けたら直して作り直す」という指示を、先に渡していた。この条件が落ちると、何も言わなくても 1 回で直ると読める。直し方：「指摘を受けたら直すように頼んだ会話では」に言い換える。戻した回数と、枠を下へ動かしたことは、記録と合う。
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: 2 回戻した後に一覧を書いて終わり、続けて別の用を頼んでも戻しませんでした。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/results/checks.md
+      source_quote: "| 直せない（変更を禁じた） | 別の依頼 | 0 | 終了コード 0 | はい |"
+    - id: C18
+      quote: Claude Code 2.1.358 の会話の中でも、1 回ずつ動かしました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/results/checks.md
+      source_quote: hook を付けた Claude Code で 1 回ずつ動かした記録。
+      reason: '版は runs/checks/hook-fixable.json の "version": "2.1.358"。'
+    - id: C19
+      quote: "`settled` は、通ったか、人に渡した資料の中身のハッシュです。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/stop_check.py
+      source_quote: "# clean, or already handed to a person, and unchanged since"
+    - id: C20
+      quote: 回数は、環境変数 `SLIDE_LIMIT` で変えられます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/stop_check.py
+      source_quote: SLIDE_LIMIT（既定 2）
+    - id: C21
+      quote: 通すのは、ファイル名・決まり・枚・図形の名前が全部一致したものだけで、`until` の日までです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/check/allow.py
+      source_quote: 理由が空か、期限を過ぎたものは通さない。
+      reason: 期限の当日は通り、過ぎると止まり、別のファイル名でも止まることを、流して確かめた。理由が空でも止まる点は、記事に無い（F04）。
+    - id: C22
+      quote: 色の帯に期間の箱を重ねた日程の図のように、わざと重ねた図も止まります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-guide/blob/main/.tmp/slides/guide/deck_text.md
+      source_quote: 見て問題は無いのに、チェックは枠をまたぐ重なりとして止めます。
+    - id: C23
+      quote: 「スライドを調べられませんでした」と出て、止まらない
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/hook/stop_check.py
+      source_quote: "the check itself failed: say so, do not hold"
+      reason: ライブラリの無い venv で流し、この文と終了コード 0 を確かめた。原因が 1 つでない点は F02。
+    - id: C24
+      quote: "`python` という名前のコマンドが無い"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/README.md
+      source_quote: 名前が違うと、hook はエラーを出すだけで、止まりません
+      reason: 公式文書も、起動に失敗した hook を、止めないエラーとして扱うと書いている。
+    - id: C25
+      quote: 会話の途中で、`git merge` などが資料を入れ替えた
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/README.md
+      source_quote: 会話の途中で `git merge` などで入れ替わった資料も
+      reason: 保存の時刻が古い資料は調べず、時刻を新しくすると戻すことを、流して確かめた。
+    - id: C26
+      quote: 画像とグラデーションの上の字は、計算していない
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/tools/check/README.md
+      source_quote: 画像・グラデーションの上の字のコントラストは計算せず、件数だけ出す。
+      reason: 画像とグラデーションの上に薄い字を置いた 2 枚で、違反なし・終了コード 0 を確かめた。
+  findings:
+    - id: F01
+      quote: 1 件ずつ書くと通ります。
+      severity: 直す
+      reason: 文字どうしの重なりは、2 つの図形の両方に指摘が出る。記事の bad.pptx で TextBox 1 だけを書くと、TextBox 2 の指摘で止まったままだった（終了コード 2）。2 件書くと 0 になった。ガイドにも「2 件書きます」とある。直し方：「hook の指摘の 1 行につき 1 件を書くと通ります」に言い換える。
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: "| hook の `python` にライブラリが無い | その Python に `requirements.txt` を入れる |"
+      severity: 直す
+      reason: 同じ「スライドを調べられませんでした」は、allow.json の書式の誤りでも出て、止まらずに終わる（終了コード 0。流して確かめた）。直前の節で allow.json を手で書かせるので、読み手が踏みやすい。直し方：原因を「hook の python にライブラリが無いか、allow.json の書き方が誤っている」に言い換え、直し方の欄を「文の後ろに出る理由を見て直す」にする。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: Claude Code を通さずに、hook へ同じ形の入力を 3 回渡します。
+      severity: 任意
+      reason: 渡しているのは session_id だけで、Claude Code が渡す入力（transcript_path、cwd など）とは形が違う。transcript_path が無いので、対象も「会話の後」ではなく「直近の 1 日」になる。「会話の番号だけを入れた入力」に言い換える。
+      rule: AGENTS-2.3-2
+    - id: F04
+      quote: 調べる資料と同じフォルダに `allow.json` を置き
+      severity: 任意
+      reason: reason が空だと通らないことが、記事に無い。「全部一致したものだけで」の文に「理由が空でないもの」を入れれば足りる。
+      rule: AGENTS-2.3-2
+    - id: F05
+      quote: "for i in 1 2 3; do echo '{\"session_id\":\"try-1\"}' | python .claude/hooks/stop_check.py; echo \"終了コード: $?\"; done"
+      severity: 任意
+      reason: 戻した回数は、一時フォルダに会話の番号ごとに残る。同じフォルダでもう一度流すと、3 回とも、何も出ずに終了コード 0 になる（流して確かめた）。やり直す人は、hook が壊れたと受け取りうる。「やり直すときは try-1 を別の名前にする」を足すなら、「途中の指摘の行は省きました」の文と入れ替える。
+      rule: AGENTS-2.3-2
+    - id: F06
+      quote: （22pt 以上の字は 3:1）
+      severity: 任意
+      reason: 18pt 以上の太字も 3:1 で通る（check_deck.py の big_bold）。止まる条件を実際より厳しく書いている。
+      rule: AGENTS-2.3-2
+    - id: F07
+      quote: Claude Code が `.pptx` を作り終えようとしたときに
+      severity: 任意
+      reason: どの .pptx を調べるかが、本文に無い。対象は、会話が始まった後に保存された、プロジェクトの中の .pptx で、名前は問わない。詰まりやすい所の「触っていない資料まで戻される」は、これが分からないと読み解けない。
+      rule: AGENTS-2.3-2
+  candidates_rejected:
+    - コードと出典の不一致：9 つのコードを、出典のファイルと機械で比べ、全部が逐語で一致したので退けた
+    - 8 回の上限は変えられるのではないか：CLAUDE_CODE_STOP_HOOK_BLOCK_CAP で上げられるが、記事は既定の上限として書いており、結論（歯止めに使えない）は変わらないので退けた
+    - 「Claude Code の会話」は対話の画面ではなく claude -p の実行だった：hook の動きの説明としては同じなので退けた
+    - 公式文書の例外（標準エラー出力に No such file か can't open があると、終了コード 2 でも止めない）：指摘の行に入る資料の文は 10 字までに切られ、当たる条件がごくまれなので退けた
+    - LibreOffice と比べた表で、日本語フォントなしの 0.8% が「字幅の概算」の値であること：表の見出しと食い違わないので退けた
+  not_checked:
+    - 本当の URL からの git clone（リポジトリが未公開。手元の複製の tools/ で代えた）
+    - Claude Code の本体に hook を登録して動かすこと（settings.json の書き方は公式文書と照らしただけで、会話での動きは runs/checks の記録を読んだ）
+    - Python 3.11〜3.13、macOS、Linux での動き（この査読は Windows 11 と Python 3.14.6 だけ）
+    - python というコマンドが無い PC での表示（公式文書と README の記述で判断した）
+    - results/checks.md の数字を、runs/ の生の記録から計算し直すこと
+    - Zenn の記事とスライドへのリンクが、公開の後に開くか
+cold_read:
+  first_lines_given: 5
+  first_lines_note: 1 行目の題だけで、Claude Code の Stop hook と .pptx の話だと分かる。3〜5 行目は生成AI利用の断りで、主題の手がかりは無い。Stop hook が何かは、30 行目まで説明が無い
+  subject_identified: Claude Code の Stop hook(.pptx の文字の重なりのチェック)
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: Claude Code を通さずに、hook へ同じ形の入力を 3 回渡します。
+      why: 渡す入力は session_id だけで、資料の名前がどこにも無い。それでも bad.pptx が調べられている。hook がどの .pptx を対象に選ぶのか(リポジトリの全部か、会話の間に変わったものか、git の差分か、サブフォルダや .gitignore の中も含むか)が、本文のどこにも書かれていない。自分の資料が対象に入るかを判断できない
+    - quote: 会話の途中で、`git merge` などが資料を入れ替えた
+      why: 対象の選び方が書かれていないので、なぜ git merge で触っていない資料が対象になるのかが分からない。もとからある古い資料が、導入した日に全部戻されるのかも読み取れない
+    - quote: 通すのは、ファイル名・決まり・枚・図形の名前が全部一致したものだけで、`until` の日までです。
+      why: 重なりの指摘の行には、TextBox 1 と TextBox 2 の 2 つの名前が出る。allow.json の shape は 1 つしか書けない形で、どちらを書くのか、両方を 2 件に分けて書くのかが分からない。違反も「2 件（1 行）」と数えられている
+    - quote: 横 264・縦 9.6pt 重なる → 0
+      why: 「→ 0」の意味の説明が無い。直した後の目標の値なのか、測った結果なのかを推測するしかない
+    - quote: 回数は、環境変数 `SLIDE_LIMIT` で変えられます。
+      why: どこに設定すれば hook に届くのか(シェルか、settings.json か)が書かれていない。回数を変えたい人は、ここで別の資料を探すことになる
+    - quote: 資料 33 本、枚と決まりの組 1,888
+      why: 「枚と決まりの組」が何を数えたものかを、読み返さないと取れない。手順を進める妨げにはならない
+  bounce_points:
+    - quote: Claude Code 2.1.358 の会話の中でも、1 回ずつ動かしました。
+      why: 筆者が動かした結果の報告だけで、読者が自分の Claude Code で確かめる手順が無い。設定を書いた後に開き直しが要るか、登録されたことをどこで見るか、何を頼めば戻る様子を見られるかが書かれていない。直前の手順で bad.pptx も消しているので、本番で動く状態になったかを確かめられないまま終わる
+    - quote: "if done.returncode == 0: seen.update(returned=0, settled=sha); left.pop(name, None)"
+      why: 1 行に複数の文を詰めたコードで、done・seen・left・back・broken・limit・sha のうち、説明があるのは settled だけ。自分で書き足すコードなのか、写したファイルの抜粋で読み飛ばしてよいのかも書かれていない。手順を終えた読者はここで読むのをやめうる
+    - quote: すでにファイルがあるなら、`hooks` の中に `Stop` を足します。
+      why: hooks がまだ無い場合と、すでに Stop がある場合の書き方が無い。hook を使ったことが無い人には、設定ファイルが既にあると手が止まりうる(例の JSON から推測はできるので、軽い)
+    - quote: やめるときは、`.claude/settings.json` の `Stop` の項目を消します。
+      why: ほかの Stop hook も登録している人が文のとおりに消すと、それも消える。写した 4 つのファイルと、隣に取ってきた slide-check を消してよいかも書かれていない(導入の妨げにはならないので、軽い)
+  claim_restated: Claude Code に作らせた .pptx は、読めなくなる崩れ(文字の重なり・はみ出しと、薄い字)だけをファイルの中身から計算して調べ、Stop hook で作り終える前に最大 2 回直させ、残りは人に渡すのがよい
+  claim_can_be_restated: true
+  can_do_after: チェックのファイルを自分のリポジトリに置き、重ねた資料で違反が出ることを確かめ、Stop hook を設定に書き、手で入力を渡して 2 回戻って 3 回目に終わることまでは、この記事だけでできる。自分の Claude Code の会話で動いたことの確認と、どの資料が対象になるかの判断は、この記事だけではできない
+  figure_only_subject: 図なし
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 見つからない崩れがあるので渡す前に人が開いて見る、という行き先は、直前の表から自然に出てくる。ただし最後の一文は hook のやめ方で、読者にさせたいこと(人が開いて見る)は、その 1 つ前の文にある
+editorial_read:
+  minutes_given: 15
+  gist_after_skim: Claude Code が .pptx を作り終えようとしたときに、Stop hook で文字の重なり・はみ出し・薄い字を調べ、見つかれば直しに戻す。4 つのファイルを写し、わざと重ねた資料で試し、settings.json に登録すれば入る。2 回戻しても残れば、ファイルに書いて人に渡す。主張は冒頭の段落だけで言える。拾い読みで引っかかるのは、最初の節が作業でなく設計の話で始まる所と、登録の後に回数の数え方の節が挟まる所。
+  needed_share: 75
+  cuts:
+    - quote: LibreOffice で画像にして調べる方法は、日本語フォントが無い環境で当てになりませんでした。PowerPoint で描いたときの判定と食い違った割合は、次のとおりです（資料 33 本、枚と決まりの組 1,888）。
+      kind: 型に入らない内容
+      why: 採らなかった調べ方との比較で、手順に書かない「解説」と「選択肢」に当たる。読み手は配られたチェックを写すだけで、LibreOffice を選ぶ場面が無い。残すなら「PowerPoint の判定との食い違いは 0.1%（日本語フォントが無いと 0.8%）」の 1 文で足りる。
+    - quote: "| LibreOffice で描いて測る | 1.4% | 11.4% |"
+      kind: 型に入らない内容
+      why: 上の比較の表。表ごと消しても、導入の手順も、結果の読み方も変わらない。最初の作業に着く前に、測定の条件を読ませている。
+    - quote: 終了コード 1 では止まりません。
+      kind: 読み手に要らない細部
+      why: hook のスクリプトを自分で書く人への注意である。この読み手は stop_check.py を写して使うので、終了コードを選ばない。
+    - quote: 直せない違反があると、hook は Claude を戻し続けます。Claude Code の側にも、続けて 8 回という上限がありますが、Claude がツールを使うたびに数え直すので、歯止めに使えません。
+      kind: 型に入らない内容
+      why: 回数をスクリプトで数えることにした設計の理由で、解説に当たる。写したスクリプトはすでに 2 回で打ち切るので、読み手がすることは無い。理由は、冒頭でリンクした解説の側に置ける。
+    - quote: "elif seen['returned'] < limit: seen['returned'] += 1;"
+      kind: 型に入らない内容
+      why: 手順の「チェックのファイルを置く」で写したファイルの抜粋で、読み手はこのコードを打たないし、直さない。1 行に複数の文を詰めた形で、seen、left、back、broken、sha の説明も無く、読んでも動きを確かめられない。コードの枠ごと消せる。
+    - quote: "`settled` は、通ったか、人に渡した資料の中身のハッシュです。"
+      kind: 読み手に要らない細部
+      why: スクリプトの中の変数の説明。読み手に要るのは、次の文の「中身が変わるまで、同じ資料をもう調べません」という動きだけである。
+    - quote: そこで、資料ごとに戻した回数を数え、2 回で打ち切ります。
+      kind: 重複
+      why: 2 回で打ち切ることは、冒頭の「2 回戻しても残った指摘は、ファイルに書いて人に渡します」と、登録の節の「1 回目と 2 回目は直しに戻し、3 回目は残りを書き出して終わります」で済んでいる。
+    - quote: Claude Code 2.1.358 の会話の中でも、1 回ずつ動かしました。
+      kind: 執筆の経緯
+      why: 書き手が確かめた記録である。版の番号は条件として要るが、確かめた条件は冒頭の前提に 1 回書けばよい。ここに要るのは、読み手が自分の会話で試す手順と、見えるはずの結果である。
+    - quote: 資料を変えないように頼んだ会話では、2 回戻した後に一覧を書いて終わり、続けて別の用を頼んでも戻しませんでした。
+      kind: 重複
+      why: 2 回戻して一覧を書く動きは、すぐ上の出力で見せたばかりである。新しいのは「続けて別の用を頼んでも戻しません」だけで、後の「中身が変わるまで、同じ資料をもう調べません」と同じ内容になる。
+    - quote: 正本（Zenn）
+      kind: 書き手の側の管理
+      why: どちらが正本かは、書き手が原稿を管理するための区別である。読み手には「見た目の決まりを、指示の文でどう書くか」という行く理由だけがあればよい。ラベルを「関連する解説」などに替える。
+    - quote: "- コード: [ai-slide-layout-basics-casestudy](https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy) の `tools/check/` と `tools/hook/`"
+      kind: 要らないリンク
+      why: 同じリポジトリを、最初の手順の git clone で取ってくる。写すファイルの場所も cp の行にある。始める前にページを離れさせるだけで、消しても作業は止まらない。
+    - quote: "# 止めるものを絞る設計"
+      kind: 基準
+      why: 「見出し」の「手順の見出しは動作で書く」に当たる。名詞の句で、設計の解説が始まると読める。中身で要るのは 2 つの決まりの表なので、「止まる条件を確かめる」のような動作にする。
+    - quote: "# 戻す回数を、スクリプトの側で数える"
+      kind: 基準
+      why: 「見出し」の「手順の見出しは動作で書く」に照らすと、動作の主が読み手でなく書き手になっている。読み手ができるのは SLIDE_LIMIT で回数を変えることだけなので、節を消し、その 1 文を登録の節に移す。
+    - quote: 途中の指摘の行は省きました。
+      kind: 基準
+      why: 「手順とコード」の「省いた所は、その言語のコメントで示す」に当たる。出力の枠の中では省いた所が見えず、手元の出力と見比べると行数が合わない。枠の中の省いた位置に「（指摘の行は省略）」と置けば、この文は消せる。
+    - quote: 次のコードを `make_bad.py` に保存し、`python make_bad.py` を実行します。
+      kind: 基準
+      why: 「手順とコード」の「1 つの手順は 1 つの動作にする」に当たる。保存と実行の 2 つの動作が 1 項目に入り、実行のコマンドがコードの枠より前にあるので、枠を写した後に上へ戻って読むことになる。
+    - quote: やめるときは、`.claude/settings.json` の `Stop` の項目を消します。
+      kind: 基準
+      why: 「段落」の「1 つの段落は 1 つの話題にする」に当たる。内容は要るが、見つからない崩れの話の末尾に付いていて、外し方を探す読み手が見つけられない。登録の節の終わりに移す。
+  patterns:
+    - pattern: 手順の間に、設計の理由を差し込む
+      examples:
+        - LibreOffice で画像にして調べる方法は、日本語フォントが無い環境で当てになりませんでした。
+        - Claude がツールを使うたびに数え直すので、歯止めに使えません。
+        - "`settled` は、通ったか、人に渡した資料の中身のハッシュです。"
+      why: なぜこう作ったかは、解説の読み手の用である。今日入れたい読み手は、作業に着く前と、登録を終えた後の 2 か所で足が止まる。
+    - pattern: 同じ動きを「戻す」と「止める」の 2 語で呼ぶ
+      examples:
+        - 見つかれば、直しに戻す手順です。
+        - 止めるのは、破られると読めなくなる 2 つだけにします。
+        - わざと重ねた図も止まります。
+        - 触っていない資料まで戻される
+      why: hook がするのは、終わろうとした Claude を終わらせずに作業へ戻すことである。「止まる」は、Stop hook を初めて使う読み手には、Claude の作業が止まることにも読める。「直しに戻す」にそろえると、詰まりやすい所の「止まらない」も「直しに戻らない」と読める。
+    - pattern: 読み手の動作と結果でなく、書き手が動かした記録として書く
+      examples:
+        - Claude Code 2.1.358 の会話の中でも、1 回ずつ動かしました。
+        - 直してよいと頼んだ会話では、1 回戻すと、Claude が 2 つ目の枠を下へ動かして終わりました。
+        - 途中の指摘の行は省きました。
+      why: 過去形の報告は、読み手が次に何をし、何が見えればよいかを伝えない。実際の会話で確かめる段が、手順でなく報告になっている。
+  rewrite:
+    quote: 直せない違反があると、hook は Claude を戻し続けます。Claude Code の側にも、続けて 8 回という上限がありますが、Claude がツールを使うたびに数え直すので、歯止めに使えません。そこで、資料ごとに戻した回数を数え、2 回で打ち切ります。
+    rewritten: 直しに戻すのは、資料ごとに 2 回までです。回数は、環境変数 `SLIDE_LIMIT` で変えられます。チェックを通った資料と、人に渡した資料は、中身が変わるまでもう調べません。（節の見出しとコードの枠は消し、この段落を「hook を登録する」の終わりに置く）
+  structure_note: 要る節は、2 つの決まりの表、「チェックのファイルを置く」「重なった資料で、チェックを試す」「hook を登録する」「見て問題の無い図を、例外で通す」「詰まりやすい所」。この並びは、入れる、試す、つなぐ、例外、困ったとき、という読み手の問いの順になっている。要らないのは、最初の節の後半（調べ方の比較と表）と、「戻す回数を、スクリプトの側で数える」の節のうち SLIDE_LIMIT と、同じ資料を調べ直さないこと以外。登録の節の最後の段落も、半分は記録と重複である。残りのほとんどはコマンド、設定、出力で、写すのに要るので、要る割合を 75% と見積もった。
+  verdict: 直せば読める
+  verdict_note: 主張は冒頭で言え、手順の順も合っている。調べ方の比較と、回数の数え方の節を削り、「止める」と「戻す」をそろえれば、15 分で入れられる手順になる。挙げて退けた候補は 4 つ。(1) 冒頭の生成 AI の断りは、書き手の側の事情だが、読み手への開示なので残す。(2)「コマンドは、Windows 11 の Git Bash と Python 3.14 で、空のフォルダから通しました」は、自分の環境に当てはめる条件で、1 回しか書いていないので残す。(3) Stop hook の説明の 2 文は、初めて使う読み手に要る短い文脈なので残す。(4)「渡す前に、人が 1 度は開いて見てください」は、チェックの限界に対する動作なので残す。
+adoption:
+  - finding: C05
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 直しに戻す条件に、枠の辺をまたぐ、自動で縮められている、を足した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: C13
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 文は変えない。リポジトリが公開前で git clone だけ本当の URL で流せないため、公開の工程（s11）で公開した直後に steps.sh を本当の URL から 1 回流し、通ってから記事を出す。通らなければ文を直す
+  - finding: C16
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 会話での記録の段落を消し、読み手が自分の会話で確かめる手順に替えた。手順は、Claude Code 2.1.358 で 1 回流して、1 回戻されて直ることを見た
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: hook の指摘の 1 行につき 1 件で、文字どうしの重なりは 2 件になると書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 原因に allow.json の書き方の誤りを足し、続きに出る文を読むと書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: F03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「会話の番号だけを 3 回渡します」に直した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: F04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: "`reason` が空だと通らないと書いた"
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: F05
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: やり直すときは try-1 を別の名前に替えると書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: F06
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 18pt 以上の太字も 3:1 と書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: F07
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 調べる対象（会話が始まった後に保存された、プロジェクトの中の .pptx）を書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 調べる対象を、直しに戻す条件の節に書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 対象の選び方を書き、表も「資料を保存し直した」に直した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 指摘の 1 行につき 1 件、重なりは 2 件と書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 「→ 0」は直しの目標だと書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 設定の `env` に書くと書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.unintelligible[5]
+    decision: 削る
+    rule: prose-standard
+    fix: 測り方の文と表を消した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: "`/hooks` で登録を見て、頼む文を 1 つ渡し、戻されて直るのを見る手順にした"
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.bounce_points[1]
+    decision: 削る
+    rule: prose-standard
+    fix: スクリプトの抜粋を消した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.bounce_points[2]
+    decision: 直す
+    rule: prose-standard
+    fix: "`Stop` もある場合の足し方を書いた"
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: cold.bounce_points[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 「足した 1 件を設定から消します」に直した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.cuts[0..1]
+    decision: 削る
+    rule: prose-standard
+    fix: LibreOffice との比べの文と表を消した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.cuts[2..6]
+    decision: 削る
+    rule: prose-standard
+    fix: 終了コード 1 の文と、回数の数え方の節を消し、2 回までと SLIDE_LIMIT だけを登録の節に移した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.cuts[7..8]
+    decision: 削る
+    rule: prose-standard
+    fix: 動かした記録を消し、版の番号は冒頭の前提に移した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.cuts[9..10]
+    decision: 直す
+    rule: prose-standard
+    fix: 「正本」のラベルとコードのリンクを消し、行く理由のある 1 文にした
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.cuts[11]
+    decision: 不採用
+    rule: prose-standard
+    fix: 見出しに設計の節を 1 つ置くのは、このリポジトリの Qiita の検査（Q2）の決まり。動作で書く形にして「直しに戻す条件の設計を確かめる」とした
+  - finding: edit.cuts[12]
+    decision: 削る
+    rule: prose-standard
+    fix: 節ごと消した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.cuts[13]
+    decision: 直す
+    rule: prose-standard
+    fix: 省いた行を、出力の枠の中に「（指摘の行は省略）」と書いた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.cuts[14]
+    decision: 直す
+    rule: prose-standard
+    fix: 保存と実行を分け、実行は次のコマンドの枠に入れた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.cuts[15]
+    decision: 直す
+    rule: prose-standard
+    fix: 外し方を、登録の節の終わりに移した
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+  - finding: edit.patterns[0..2]
+    decision: 直す
+    rule: prose-standard
+    fix: 設計の理由を消し、「直しに戻す」にそろえ、記録を読み手の手順に替えた
+    fixed_in_sha256: 7eb50c878da42a38108ca4bb166a3d57e933bd8a9985b03cb01b97781615886e
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - "`git clone` は、公開の前なので手元の複製で代えて通した。公開した後に steps.sh を 1 回流してから記事を出す"
+    - hook を確かめたのは Windows 11 だけ。Mac と Linux は確かめていないと、手順の中に書いた
+    - チェックは、画像の上の字や、表の伸びを見つけない。人が開いて見ると、最後に書いた
+  reviewed_at: 2026-12-27
+  note: "1 回目: 事実の査読は主張 26 件（止める 0、直す 5、任意 5）で、手順は空のフォルダで通した。読者役は分からない所 6・離脱 4、編集の読みは「直せば読める」で削れる所 16・型 3。直した後の版は、別の担当が、指摘が解けたかと新しい誤りが無いかを確かめた（ガイドのリポジトリの research/reviews/recheck-s10.md）。そこで出た 1 か所も直した。"

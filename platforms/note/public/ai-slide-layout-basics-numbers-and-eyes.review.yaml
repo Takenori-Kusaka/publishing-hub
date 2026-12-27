@@ -12,7 +12,7 @@ subject:
     - スライド
 canonical:
   - path: articles/ai-slide-layout-basics-guide.md
-    sha256: b166f7a903e2f1a0509831e2e085491ca033567c5ac37d718a5129155bc51991
+    sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
 reviewer:
   kind: agent
   fact_session_id: fact-note-20261227-r2

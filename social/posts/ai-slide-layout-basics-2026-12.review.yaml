@@ -1,0 +1,419 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/ai-slide-layout-basics-2026-12.yaml
+  sha256: 6a4e7b51bd83e037f77d193ca5bcec6ead5e4027a2e11a4a0ea4d95923522e53
+  reviewed_commit: a7c81da12cda6015b4141921a325b78d2c86ca93
+  reviewed_snapshot: docs/records/reviews/social--ai-slide-layout-basics-2026-12/6a4e7b5.txt
+  medium: social
+  terms:
+    - スライド
+    - Claude Code
+canonical:
+  - path: articles/ai-slide-layout-basics-guide.md
+    sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+reviewer:
+  kind: agent
+  fact_session_id: fact-social-20261227-r2
+  cold_session_id: cold-7k2m9x4q1d
+  writer_session_id: writer-claude-0b513c6b-20261227
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: Claude Code などの AI に資料を作らせている開発者と、そのチームのリーダー。タイムラインを流し見していて、前の投稿は知らない
+  editorial_session_id: edit-7k3q9m2xw4
+  persona_editorial: 同じ人物。使える時間は 1 分
+brief:
+  reader: 資料づくりを Claude Code に任せていて、同じ所を毎回直している開発者。デザインは習っていない
+  after_reading: 自分の指示の文書の見た目の決まりを、数と単位と測る場所のある文に書き直し、残りをどこで見るかを決める
+  claim: AI に作らせるスライドの見た目の決まりは、まず、数と単位と測る場所を書いた文で渡す
+  supports:
+    - 言い方と渡し方の実験で、測る場所まで書いた文がいちばん守られた
+    - 写せる 11 行がある
+    - チェックや関数の上乗せは見分けられず、違反の数では決まらないことが残る
+  approved_at: 2026-12-26
+  approved_by: オーナーの決定（2026-12-26、書籍の回は計画の承認を待たない）。本 01 は公開の前にオーナーが確かめる
+premortem: |
+  (1) 本数の条件が落ち、文書ごとに 18 本と読まれる。
+  (2) 1 枚の資料の実験（1.8 倍）と、6 枚の資料の実験（0.8%）が、1 つの実験に見える。
+  (3) 0.8% が、記事に載せた 11 行そのものの結果だと受け取られる。
+fact_review:
+  claims:
+    - id: C01
+      quote: 「行間は 1.5 にする」と頼むと、行送り（行の下の線から次の行の下の線まで）は文字の 1.8 倍になりました。測れた 19 本の全部です。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 「行間は 1.5 にする」と頼んだ資料では、19 本の全部で、行送りが文字の 1.8 倍になりました。
+      severity: 任意
+      reason: casestudy の results/summary.md 83〜84 行（Opus 10 本、Haiku 9 本、範囲はどちらも 1.80〜1.80）。
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: PowerPoint の行間の倍数は、文字の大きさではなく、その約 1.2 倍の高さに掛かるためです。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: PowerPoint の行間の倍数が、文字の大きさではなく、文字の約 1.2 倍の高さに掛かることです
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: 数を書いても、どこを測るかが無いと、別の値として読まれます。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 測る場所と、PowerPoint に入れる値の、どちらか片方を書けばそろいました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: フォントや余白など 11 の決まりを、数と単位と測る場所のある文に書き直し、AI に渡しました。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 測ったのは、フォント、行の間、余白、色など 11 の決まりです。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 決まりを外れた箇所の割合は、何も書かないときの 20.5% から 0.8% に減りました。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 決まりが破られた割合は、何も書かないときの 20.5% から 0.8% に減りました
+      severity: 任意
+      reason: casestudy の results/summary.md 59 行と一致。
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: Claude Opus 5.6 で、架空の文書 3 つから 18 本ずつ作らせた結果です。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 架空の文書 3 つから、6 枚の資料を、渡し方ごとに 18 本ずつ作らせました
+      severity: 任意
+      reason: 数は合うが、「渡し方ごとに」が落ちている。F01 を参照。
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: 減った分のほとんどは、行送りと、箇条書きの項目の間でした。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 何も書かないときとの差 19.7 ポイントのうち、18.1 ポイントは、行送りと、箇条書きの項目の間の 2 つから出ています。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 自動のチェックや、値を決めた関数を足しても、文だけとの差は見分けられなかった
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 文だけの 0.8% との差を見分けられませんでした
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 違反が 0 の資料にも、見れば分かる崩れがあった
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 違反が 0 の資料にも、見れば分かる崩れがありました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: 違反の少ない資料が、別の AI の見比べで多く選ばれるとは限らなかった
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 違反が少なければ選ばれる、とも限りませんでした。
+      severity: 任意
+      reason: 心得に 4 対 8（casestudy の results/checks.md 89 行）。何も書かない資料には 11 対 3 で勝っており、「限らなかった」はこの両方に合う。
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 最初に作るのは仕組みではなく、測れる文です。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: チェックや関数は、測れる文を書いた後で足りないときに足せば間に合います。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: チェックで止めるのは、破られると読めなくなるものに絞り、良し悪しは人が見て決めます。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 破られると読めなくなるので、文に加えてチェックでも止めます。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: 人の読みやすさは、この実験では測っていません。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 人の読みやすさ、長い資料、写真の多い資料、ほかの作り手のモデルは測っていません。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 写して使える 11 行の文を、記事に載せています。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: そのまま写せる 11 行を、2 つ目の節に載せています。
+      severity: 任意
+      reason: 0.8% は実験用の詳しい文の値で、この 11 行を測った値は 0.5%（正本 43 行）。どちらも減っており、結論は変わらない。
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: 何も書かない左は行送りが文字の 1.36 倍、測れる文を渡した右は 1.6 倍で、項目の切れ目が見える
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 何も書かない左は行送りが文字の 1.36 倍で項目の切れ目が見えにくく、測れる文を渡した右は 1.6 倍で段落の間が空いている
+      severity: 任意
+      reason: 画像 s009.png を開いて確かめた。1.36 倍、1.6 倍、左右の位置が合う。右は箇条書きではなく 2 つの段落なので、正本の alt の「段落の間が空いている」のほうが絵に近い。
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: 「行送りは文字の 1.5 倍、倍数なら 1.25」と、測る場所と設定の値を書くと、ねらいどおりでした。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: "| 行送りは文字の 1.5 倍、倍数なら 1.25 | 文字の 1.50 倍 | 20 |"
+      severity: 任意
+      reason: 20 本の全部が 1.50 倍（casestudy の results/summary.md 91〜92 行）。
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: フォントや余白など 11 の決まりを同じ書き方で渡すと、外れた箇所の割合は 20.5% から 0.8% に減りました（Claude Opus 5.6、18 本ずつ）。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 決まりが破られた割合は、何も書かないときの 20.5% から 0.8% に減りました
+      severity: 任意
+      reason: 「何も書かないとき」が落ちており、20.5% は「行間は 1.5」と頼んだときの値とも読める。字数に余りがあれば「何も書かないときの 20.5% から」と戻す。
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: 違反 0 の資料にも崩れはあったので、最後は人が見ます。
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: 渡す前に、人が画像を 1 度は見る必要があります。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: AI に作らせるスライドの見た目を、「測れる文」で頼む理由
+      status: supported
+      source: articles/ai-slide-layout-basics-guide.md
+      source_quote: AI に作らせるスライドの見た目を、「測れる文」で頼む理由
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 架空の文書 3 つから 18 本ずつ作らせた結果です。
+      severity: 直す
+      reason: 正本 17 行の「渡し方ごとに」が落ち、文書 1 つにつき 18 本（合わせて 54 本）とも読める。実際は、3 つの文書を合わせて、1 つの渡し方に 18 本（casestudy の design/experiment.md 32 行「3 題材 × 3 回 × 2 回」、results/summary.md 11・13 行）。言い換えで戻す：「架空の文書 3 つから、渡し方ごとに 18 本を作らせた結果です」。
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: 項目の切れ目が見える
+      severity: 任意
+      reason: 右の絵は 2 つの段落で、箇条書きではない（C15）。正本の alt に合わせるなら「段落の間が空いている」。
+      rule: V11
+  candidates_rejected:
+    - "「測れた 19 本」に、2 つのモデルを合わせた数だと書いていない: どちらのモデルも全部 1.80 倍で、結論が変わらないので退けた。"
+    - "1.8 倍の実験が 1 枚の資料だと書いていない: 行送りの読まれ方の話で、枚数に左右される主張ではないので退けた。"
+    - "LinkedIn の「そこで」: 言い方の結果を受けて 11 の決まりの書き方を示す論の順で、実験の時間の順を述べた文ではないので退けた。"
+    - "「多く選ばれるとは限らなかった」に組の数が無い: 言い切っておらず、数は正本にあるので退けた。"
+  not_checked:
+    - source.revision のコミットと正本の一致。git を使わない指示のため見ていない。正本のハッシュが brief.json の canonical_sha256 と同じことだけを確かめた。
+    - 字数、ハッシュタグ、公開の日時など、機械の検査が見る項目。
+    - 画像が各媒体で縮んだときの読みやすさ。
+    - PowerPoint の倍数が 1.2 倍の高さに掛かることの、手元での測り直し。
+    - Zenn の URL が開けるか（公開の前）。
+cold_read:
+  first_lines_given: 4
+  subject_identified: AI(Claude Code)に作らせる PowerPoint スライドの、行間の頼み方
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: そこで、フォントや余白など 11 の決まりを、数と単位と測る場所のある文に書き直し、AI に渡しました。
+      why: LinkedIn では「測る場所のある文」の実例が 1 つも出てこない。冒頭の「行間は 1.5 にする」をどう書き直せばよいかも書かれていない。Bluesky には「行送りは文字の 1.5 倍、倍数なら 1.25」があるが、LinkedIn だけを読む人には中心の語が抽象のまま残る
+    - quote: 「行送りは文字の 1.5 倍、倍数なら 1.25」と、測る場所と設定の値を書くと、ねらいどおりでした。
+      why: ねらいは 1.5 倍と読めるのに、直後の画像の説明では、測れる文を渡した右の資料が 1.6 倍になっている。1.6 倍がねらいどおりに入るのか、別の文を渡した資料なのかが書かれていない
+    - quote: 測れた 19 本の全部です。
+      why: 何本作ったうちの 19 本か、測れなかったものがなぜあるのかが書かれていない。後に出る「18 本ずつ」とも数が合わず、同じ実験か別の実験かが分からない
+    - quote: Claude Opus 5.6 で、架空の文書 3 つから 18 本ずつ作らせた結果です。
+      why: 「ずつ」が、文書 1 つにつき 18 本なのか、書かない場合と書いた場合のそれぞれで 18 本なのか、2 通りに読める
+    - quote: 自動のチェックや、値を決めた関数を足しても、文だけとの差は見分けられなかった
+      why: 「値を決めた関数」が何かの説明が無い。何の差(外れた箇所の割合か、見た目か)を比べたのかも書かれていない
+    - quote: PowerPoint の行間の倍数は、文字の大きさではなく、その約 1.2 倍の高さに掛かるためです。
+      why: 約 1.2 倍の高さが何の高さなのかが書かれていない。1.5 × 1.2 = 1.8 という計算も示されないので、流し見では自分で掛け算をして初めて 1.8 倍とつながる
+  bounce_points:
+    - quote: 行送り（行の下の線から次の行の下の線まで）は文字の 1.8 倍になりました。
+      why: 1 文目のかっこ書きで止まる。「行の下の線」が文字の下端か、行の枠の下端かを考えることになり、1.8 倍で何が困るのか(間のびする、収まらないなど)も書かれていないので、自分に関係があると分かる前に離れうる
+    - quote: 違反の少ない資料が、別の AI の見比べで多く選ばれるとは限らなかった
+      why: 直前の 2 項目に続けて効果を限る話が 3 つ並ぶ。この項目は、違反を減らす意味があるのかという疑問を生むが、答えは次の段落でも直接には書かれていない
+    - quote: チェックで止めるのは、破られると読めなくなるものに絞り、良し悪しは人が見て決めます。
+      why: 「破られると読めなくなるもの」の例が無く、11 の決まりのどれを指すかが分からない。チームで何をチェックに残すかを決められないまま、読み終えることになる
+  claim_restated: AI にスライドの見た目を頼むときは、数だけでなく単位と測る場所まで書いた文を先に渡せば決まりからの外れは大きく減り、自動のチェックは最小限にして、仕上がりの良し悪しは人が見て決めるのがよい
+  claim_can_be_restated: true
+  can_do_after: Bluesky を読んだ人は、行間の指示を「行送りは文字の 1.5 倍、倍数なら 1.25」と書き直せる。LinkedIn だけを読んだ人は、数だけの指示が別の値に読まれうると分かるが、書き直した文は記事を開くまで手に入らない
+  figure_only_subject: 同じ文書から作った 2 つの資料の、行送りの比較(何も書かない 1.36 倍と、測れる文を渡した 1.6 倍)
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 最後の一文は、どちらの投稿も、記事を開いて 11 行の文を写させたい文。11 の決まりを文にして渡したという本文から自然につながる。Bluesky の 1 投稿目だけを見た人には、記事があることも続きがあることも書かれていない
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: AI に「行間 1.5」と頼むと、行送りは 1.8 倍になる。倍数の掛かる先が文字の大きさではないからで、数と単位と測る場所まで書いた文を渡すと、決まりから外れる箇所は 20.5% から 0.8% に減る。主張は言える。ただし LinkedIn の冒頭だけでは、ずれる話までで、どう書けばよいかは持ち帰れない。Bluesky は 1 投稿目だけで書き方まで持ち帰れる。
+  needed_share: 75
+  cuts:
+    - quote: 測れた 19 本の全部です。
+      kind: 読み手に要らない細部
+      why: 読み手が受け取るのは「たまたまではない」ことだけで、19 という数は使わない。後に出る「18 本ずつ」と合わない数に見え、「測れた」は測れなかった分があるのかと迷わせる。消した場所に、Bluesky にある直し方の 1 文を置くと、冒頭だけで用が足りる。
+    - quote: ほかに分かったことが 3 つあります。
+      kind: 形だけの整理
+      why: 数を先に置いただけで、何についての 3 つかを言っていない。箇条書きの前の文は要るので、「決まりを守らせるだけでは足りない点」のように中身を言う文に替える。
+    - quote: 違反の少ない資料が、別の AI の見比べで多く選ばれるとは限らなかった
+      kind: 重複
+      why: 直前の項目と同じ「違反が少なくても、良い資料とは限らない」に行き着く。読み手の次の行動は変わらず、AI に見比べさせた実験の説明も無いので、消しても結論は残る。
+    - quote: 人の読みやすさは、この実験では測っていません。
+      kind: 基準
+      why: 「段落」の「1 つの段落は 1 つの話題にする」に当たる。何をするかの段落の最後に、実験の条件が入っている。留保は要るので消さず、Claude Opus 5.6 と 18 本ずつを書いた結果の段落へ移す。
+    - quote: 最初に作るのは仕組みではなく、測れる文です。
+      kind: 基準
+      why: 「冒頭」の「いちばん知りたいことへの答えを、最初の段落に書く」に当たる。投稿の結論が、終わりの近くで初めて出る。「仕組み」もここで初めて出る語で、前の「自動のチェックや、値を決めた関数」を指すと読み手が推し量ることになる。
+    - quote: 違反が 0 の資料にも、見れば分かる崩れがあった
+      kind: 基準
+      why: 「語と文」の「同じものを、別の語で呼ばない」に当たる。前の段落の「決まりを外れた箇所」が、説明なしに「違反」に替わる。内容は要るので、語をそろえて残す。
+    - quote: 写して使える 11 行の文を、記事に載せています。
+      kind: 重複
+      why: すぐ下のリンクカードの説明が「写して使える 11 行」で終わる。続けて 2 回読むことになり、本文の側を消しても、記事へ行く理由はカードに残る。
+    - quote: 何も書かない左は行送りが文字の 1.36 倍、測れる文を渡した右は 1.6 倍で
+      kind: 読み手に要らない細部
+      why: 本文は「1.5 と頼むと 1.8 倍、書き方を直すとねらいどおり」の話で、画像は「何も書かない」との比べである。本文に無い 1.36 と 1.6 が加わり、1.5 をねらったのに 1.6 なのかと迷わせる。画像の数を外して項目の切れ目の違いだけを言うか、本文と同じ比べの画像にする。
+    - quote: 写して使える 11 行を、記事に載せています。
+      kind: 重複
+      why: Bluesky の 2 投稿目でも、直後のカードの説明が同じことを言う。字数の限られた投稿なので、どちらか 1 つでよい。
+  patterns:
+    - pattern: 同じものの呼び名が、段落ごとに替わる
+      examples:
+        - 11 の決まりを、数と単位と測る場所のある文に書き直し
+        - 最初に作るのは仕組みではなく、測れる文です。
+        - 決まりを外れた箇所の割合は
+        - 違反が 0 の資料にも
+      why: 渡す文は「数と単位と測る場所のある文」「測れる文」「11 行の文」、外れは「外れた箇所」「違反」と呼ばれる。1 分の読み手は、同じものかを毎回確かめることになる。「測れる文」は最初に書き直しの話をする所で名付け、以後はそれだけを使う。
+    - pattern: 読み手が使わない数を、使う数と同じ重さで並べる
+      examples:
+        - 測れた 19 本の全部です。
+        - 架空の文書 3 つから 18 本ずつ作らせた結果です。
+        - 何も書かない左は行送りが文字の 1.36 倍、測れる文を渡した右は 1.6 倍で
+      why: 持ち帰る数は、1.5 が 1.8 になること、直した書き方の値、20.5% から 0.8% の 3 組である。ほかの数が混ざると、どれを覚えればよいかが分からない。条件の数は、結果の所に 1 回だけ書く。
+  rewrite:
+    quote: 最初に作るのは仕組みではなく、測れる文です。チェックで止めるのは、破られると読めなくなるものに絞り、良し悪しは人が見て決めます。人の読みやすさは、この実験では測っていません。
+    rewritten: まず、測れる文を渡します。自動のチェックで止めるのは、破られると読めなくなるものに絞り、良し悪しは人が見て決めます。
+  structure_note: LinkedIn は、ずれる例、理由、書き直し、結果、足りない点、すること、の順で、おおむね読み手の問いの順に並ぶ。要るのは、ずれる例、理由、20.5% から 0.8% の結果と条件、違反 0 でも崩れること、最後のすること。欠けているのは書き直した文の実例で、Bluesky にある「行送りは文字の 1.5 倍、倍数なら 1.25」が LinkedIn には無い。投稿だけで持ち帰れる長さの型なので、上の削りで空いた分に、この 1 文を最初か 2 番目の段落に置く。Bluesky は 1 投稿目が例、理由、直し方で閉じていて、順はこのままでよい。要る割合の 75% は、削る文と、カードと重なる文を除いた分の見積もりである。
+  verdict: 直せば読める
+  verdict_note: "主張は言え、順も大きくは崩れていない。先に直すのは、LinkedIn に書き直した文の実例が無いことと、Bluesky の画像の数が本文と違う比べであることの 2 つ。候補に挙げて退けたもの: (1)「（行の下の線から次の行の下の線まで）」は長いが、語を最初に出た所で定義する決まりに合い、消すと 1.8 倍の意味が取れない。(2)「減った分のほとんどは、行送りと、箇条書きの項目の間でした。」は細部に見えるが、11 のうちどこから手を付けるかが決まるので残す。(3)「Claude Opus 5.6 で、架空の文書 3 つから 18 本ずつ作らせた結果です。」は、自分の場合に当てはめるのに要る条件で、1 回しか出ない。(4) LinkedIn と Bluesky で同じ留保と同じカードが出るのは、読む人と場所が違うので重複としない。"
+adoption:
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「書かない場合と書いた場合で 18 本ずつ」に直した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 画像の説明を「段落の間が空いている」に直した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 2 つ目の段落に、書き直した文の実例を入れた
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 画像の説明から 1.36 と 1.6 の数を外した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.unintelligible[2]
+    decision: 削る
+    rule: prose-standard
+    fix: 19 本の文を消した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 書かない場合と書いた場合で 18 本ずつ、と書いた
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.unintelligible[4]
+    decision: 削る
+    rule: prose-standard
+    fix: 値を決めた関数の話を消した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.unintelligible[5]
+    decision: 直す
+    rule: prose-standard
+    fix: 1 行分の高さだと書き、1.5 × 1.2 = 1.8 の計算を示した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 1 文目を「行と行の間隔」にし、行送りの説明は 2 つ目の段落に移した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.bounce_points[1]
+    decision: 削る
+    rule: prose-standard
+    fix: 見比べの項目を消した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: cold.bounce_points[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 文字の重なりや薄い字、と例を書いた
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: prose-standard
+    fix: 19 本の文を消し、書き直した文の実例を置いた
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 「測れる文だけでは決まらないことも、残りました」に替えた
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[2]
+    decision: 削る
+    rule: prose-standard
+    fix: 見比べの項目を消した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 測っていないことを、結果の段落に移した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 「測れる文」を 3 つ目の段落で名付け、最後は「まず、測れる文を渡します」にした
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[5]
+    decision: 直す
+    rule: prose-standard
+    fix: 「外れた箇所」にそろえた
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[6]
+    decision: 削る
+    rule: prose-standard
+    fix: カードと重なる文を消した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[7]
+    decision: 直す
+    rule: prose-standard
+    fix: 画像の説明から数を外した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.cuts[8]
+    decision: 削る
+    rule: prose-standard
+    fix: カードと重なる文を消した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+  - finding: edit.patterns[0..1]
+    decision: 直す
+    rule: prose-standard
+    fix: 呼び名をそろえ、使わない数を消した
+    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 投稿の数字は Claude Opus 5.6 と架空の文書 3 つの結果。条件は 1 回だけ書いた
+    - 画像は「何も書かない」との比べで、本文の「行間は 1.5」の例とは別の比べ。説明から数を外して混ざらないようにした
+  reviewed_at: 2026-12-27
+  note: 1 つ前の版への事実の査読で止める 1・直す 2 が出て直した。この記録は、直した版への読み。事実の査読は主張 19 件（止める 0、直す 1、任意 1）、読者役は分からない所 6・離脱 3、編集の読みは「直せば読める」で削れる所 9・型 2。
