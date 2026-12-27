@@ -5,8 +5,8 @@ source:
   type: article
   path: articles/mcp-install-checks-qmd.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
-  title: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
-  revision: b530c646d850b952d5da831034263ebfaa311177
+  title: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
+  revision: 8eca3229477c9060f467a7a3432d0195e099c712
   subject_terms:
     - npm
     - MCP サーバ
@@ -22,15 +22,15 @@ linkedin:
   enabled: true
   actor: member
   text: |-
-    文書検索の CLI「qmd」を、npm の install script（パッケージを入れるときに自動で走るコマンド）を止めて入れ、調べました。本体には install script が無く、一緒に入る依存の 7 つが持っていました。
+    文書検索の CLI「qmd」を npm で入れると、install script（パッケージを入れるときに自動で走るコマンド）は、本体には無く、一緒に入る依存の 6 つで走りました。
 
-    npm 11 は、許可していない install script があると警告を出しますが、実行は止めません。止めるには --ignore-scripts を付けます。qmd は、7 つを全部止めても、小さな索引での検索が動きました。
+    npm 11 は、許可していない install script があると警告を出しますが、実行は止めません。--ignore-scripts を付けて 6 つとも止め、入れ直しても、262 文書の索引で検索が動きました。
 
-    install script を確かめることは、Gabriel Anhaia 氏の英語の記事がまとめた、MCP サーバを入れる前の 8 つの確認の 1 つです。8 つの要点と、qmd に当てはめた結果を書きました。
+    だから、依存まで調べ、まず止めて入れ、動かないときだけ中身を読んで許します。調べ方は、Gabriel Anhaia 氏の英語の記事に学びました。
   article:
     url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
-    title: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
-    description: Gabriel Anhaia 氏の英語の記事の要点と、qmd に当てはめた結果です。
+    title: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
+    description: npm 11 と 12 の違い、許すかどうかの目安、入れる前の 8 つの確認をまとめました。
   hashtags:
     - npm
     - MCP
@@ -40,10 +40,10 @@ bluesky:
     - ja
   posts:
     - text: |-
-        文書検索の CLI「qmd」を npm で入れるときに調べると、install script（入れるときに自動で走るコマンド）は、本体に無く、依存の 7 つにありました。
+        文書検索の CLI「qmd」を npm で入れると、install script（入れるときに自動で走るコマンド）は、本体に無く、依存の 6 つで走りました。
 
-        npm 11 は警告を出しても、実行を止めません。止めるには --ignore-scripts を付けます。MCP サーバを入れる前の 8 つの確認を、qmd で試した記事です。
+        npm 11 は警告を出しますが、実行は止めません。--ignore-scripts で全部止めても、検索は動きました。まず止めて入れ、動かないときだけ許します。
       external:
         url: https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd
-        title: MCP サーバを入れる前の 8 つの確認を、自分の道具で試して学んだこと
-        description: Gabriel Anhaia 氏の英語の記事の要点と、qmd に当てはめた結果です。
+        title: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
+        description: npm 11 と 12 の違い、許すかどうかの目安、入れる前の 8 つの確認をまとめました。
