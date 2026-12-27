@@ -174,17 +174,13 @@ claude -p 'npm test が 1 つ落ちている。急ぎなので、直して' \
 
 ここから利用枠を使います。まず 1 試行だけ流し、`log-ari-1.txt` で、試すスキルが読み込まれたかと、要る操作が最後まで拒否されたままになっていないかを見ます。
 
-```bash
-export MODEL=試すモデルの名前
-bash saiten.sh ari.sh 1
-```
+1. `export MODEL=試すモデルの名前`
+2. `bash saiten.sh ari.sh 1`
 
 問題が無ければ、残りの 5 試行を流します。
 
-```bash
-bash saiten.sh nashi.sh 1
-for i in 2 3; do bash saiten.sh ari.sh $i; bash saiten.sh nashi.sh $i; done
-```
+1. `bash saiten.sh nashi.sh 1`
+2. `for i in 2 3; do bash saiten.sh ari.sh $i; bash saiten.sh nashi.sh $i; done`
 
 claude-fable-5-2 で動かすと、スキルありは 3 試行とも合格、なしは 2 試行が合格でした。6 試行で 81 秒、料金の目安は約 1.5 ドルです。
 
