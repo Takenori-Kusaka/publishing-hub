@@ -538,37 +538,37 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 表に、行送りだけ・倍数だけの 2 行を足し、「どちらか片方を書けばそろいました」に直した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 画像（ガイド 2 枚目）の測れる文を、実際に渡した「1.5〜2.0 倍、倍数なら 1.25〜1.65」に替え、「短くしたもの」と断った
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「違反が少なければ選ばれる、とも限りませんでした」に直し、18 組では選ばれやすいとは言えないと足した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: F04
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「いま破られていなくても」を消し、わざと重ねた図も止まることと、18 本中 3 本がそうだったこと、例外の一覧で通すことを書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: F05
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 端の余白は書かなくても守られたので 11 行に入れていない、と書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: F06
     decision: 直す
     rule: AGENTS-2.3-2
     fix: はじめの版は 2.0%、直した版が 0.5% と書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: F07
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「残りました」を「ありました」に直した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: F08
     decision: 不採用
     rule: prose-standard
@@ -581,77 +581,77 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: スライドの 3 枚目から、ほかの枚の番号を消した画像に替えた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: prose-standard
     fix: 言い方を比べた別の実験で、2 つのモデルに 10 回ずつ頼み、測れた本数だと、表の前に書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: prose-standard
     fix: 表に、そろった 3 通りと並べたので、幅が広いことが見て取れる
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: prose-standard
     fix: 「大きさは、9 本ずつの 2 回で 0.8 ポイントと 8.0 ポイントに分かれ、決まりません」に直した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: prose-standard
     fix: 「余白や行間の値を固定した Python の関数」と書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.unintelligible[4]
     decision: 削る
     rule: prose-standard
     fix: 3 つの決まりで比べたという文を消した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: prose-standard
     fix: 図の右は、行送りを 1.5〜2.0 倍と幅で書いた詳しい文で作った資料だと、図の前に書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.unintelligible[6]
     decision: 直す
     rule: prose-standard
     fix: 端の余白を 11 行に入れていない理由（書かなくても守られた）を書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: prose-standard
     fix: 合格の線を例（行送りなら 1.5〜2.0 倍）つきで説明し、文を分けた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: 11 行を 2 つ目の節へ移して冒頭で予告し、心得との比べは後ろの短い節にした
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: prose-standard
     fix: 置き場所の勧めを先に、測っていないことを後に置き、1 つの段落にまとめた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: cold.bounce_points[3]
     decision: 直す
     rule: prose-standard
     fix: 段落の初めを「チェックや関数は、測れる文を書いた後で足りないときに足せば間に合います」にした
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[0..1]
     decision: 削る
     rule: prose-standard
     fix: 打ち消しの 2 文を消した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[2]
     decision: 直す
     rule: prose-standard
     fix: 「そのまま渡すと、破られた割合は 8.8% でした」と、平均の数で言い直した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[3]
     decision: 直す
     rule: prose-standard
     fix: 8.8% が何の値かを先に書き、断りを後にした
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[4]
     decision: 不採用
     rule: prose-standard
@@ -660,67 +660,67 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 図の右が何で作った資料かを言う文に替えた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[6]
     decision: 削る
     rule: prose-standard
     fix: 短くした経緯の文を消し、0.5% の文から始めた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[7]
     decision: 直す
     rule: prose-standard
     fix: 自分の値に替える所を、別の段落にして先に置いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[8]
     decision: 直す
     rule: prose-standard
     fix: 「置き場所は、スライドを作るスキルが向いています」から始めた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[9..10]
     decision: 削る
     rule: prose-standard
     fix: 3 つの決まりの文と、言い直しの文を消した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[11]
     decision: 直す
     rule: prose-standard
     fix: 重なりとはみ出し、コントラストを名前で書き、1 文にした
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[12]
     decision: 直す
     rule: prose-standard
     fix: 「返す」は、チェックの指摘を AI に渡して 1 回直させること、と図の前に書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[13]
     decision: 直す
     rule: prose-standard
     fix: 11 の決まりと 11 行の違いを、11 行の節に書いた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[14]
     decision: 直す
     rule: prose-standard
     fix: 合格の線を、最初に出る所で説明した
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[15]
     decision: 直す
     rule: prose-standard
     fix: 「破られた割合」にそろえた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[16..17]
     decision: 削る
     rule: prose-standard
     fix: 節ごとの断りを消し、測っていないものは冒頭の 1 文にまとめた
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.cuts[18..21]
     decision: 削る
     rule: prose-standard
     fix: 10 本ずつの確かめ方、採点の誤り、README への案内、調べた記録へのリンクを消し、行き先を 2 つにした
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
   - finding: edit.patterns[0..3]
     decision: 直す
     rule: prose-standard
     fix: 打ち消しを言いたいことに替え、結論を段落の初めに置き、断りを冒頭に集め、割合の組を減らした
-    fixed_in_sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    fixed_in_sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
 summary:
   verdict: go-with-fixes
   top_risks:

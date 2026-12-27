@@ -12,7 +12,7 @@ subject:
     - Claude Code
 canonical:
   - path: articles/ai-slide-layout-basics-guide.md
-    sha256: e189cd0cfb4c670bc6feb3b06032bb17915e723b67bc5d1a47237eaef7712f48
+    sha256: af5496795c2f6db20e80c34dd48f587b368b79ed68e6ad2e456a6b37052b12ea
 reviewer:
   kind: agent
   fact_session_id: fact-social-20261227-r2
@@ -309,107 +309,107 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「書かない場合と書いた場合で 18 本ずつ」に直した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 画像の説明を「段落の間が空いている」に直した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: prose-standard
     fix: 2 つ目の段落に、書き直した文の実例を入れた
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: prose-standard
     fix: 画像の説明から 1.36 と 1.6 の数を外した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.unintelligible[2]
     decision: 削る
     rule: prose-standard
     fix: 19 本の文を消した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: prose-standard
     fix: 書かない場合と書いた場合で 18 本ずつ、と書いた
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.unintelligible[4]
     decision: 削る
     rule: prose-standard
     fix: 値を決めた関数の話を消した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: prose-standard
     fix: 1 行分の高さだと書き、1.5 × 1.2 = 1.8 の計算を示した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: prose-standard
     fix: 1 文目を「行と行の間隔」にし、行送りの説明は 2 つ目の段落に移した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.bounce_points[1]
     decision: 削る
     rule: prose-standard
     fix: 見比べの項目を消した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: prose-standard
     fix: 文字の重なりや薄い字、と例を書いた
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[0]
     decision: 削る
     rule: prose-standard
     fix: 19 本の文を消し、書き直した文の実例を置いた
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[1]
     decision: 直す
     rule: prose-standard
     fix: 「測れる文だけでは決まらないことも、残りました」に替えた
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[2]
     decision: 削る
     rule: prose-standard
     fix: 見比べの項目を消した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[3]
     decision: 直す
     rule: prose-standard
     fix: 測っていないことを、結果の段落に移した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[4]
     decision: 直す
     rule: prose-standard
     fix: 「測れる文」を 3 つ目の段落で名付け、最後は「まず、測れる文を渡します」にした
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[5]
     decision: 直す
     rule: prose-standard
     fix: 「外れた箇所」にそろえた
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[6]
     decision: 削る
     rule: prose-standard
     fix: カードと重なる文を消した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[7]
     decision: 直す
     rule: prose-standard
     fix: 画像の説明から数を外した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.cuts[8]
     decision: 削る
     rule: prose-standard
     fix: カードと重なる文を消した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
   - finding: edit.patterns[0..1]
     decision: 直す
     rule: prose-standard
     fix: 呼び名をそろえ、使わない数を消した
-    fixed_in_sha256: 101231ca34acb2bf653dca9bf05100bb82e70b1f09228b12cd12b6a4fb54f95a
+    fixed_in_sha256: 32c415eae1a57099a3b9d7b54ceee310a419efe0e47dc7c2198c3d26670c18fd
 summary:
   verdict: go-with-fixes
   top_risks:
