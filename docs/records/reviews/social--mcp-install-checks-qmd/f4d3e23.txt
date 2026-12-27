@@ -1,0 +1,16 @@
+【LinkedIn の投稿(タイムラインに流れる本文)】
+文書検索の CLI「qmd」を、npm の install script（パッケージを入れるときに自動で走るコマンド）を止めて入れ、調べました。本体には install script が無く、一緒に入る依存の 6 つで走りました。
+
+npm 11 は、許可していない install script があると警告を出しますが、実行は止めません。止めるには --ignore-scripts を付けます。qmd は、6 つを全部止めても、262 文書の索引で検索が動きました。
+
+install script を確かめることは、Gabriel Anhaia 氏の英語の記事がまとめた、MCP サーバを入れる前の 8 つの確認の 1 つです。8 つの要点と、qmd に当てはめた結果を書きました。
+
+リンクカード: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
+Gabriel Anhaia 氏の英語の記事の要点と、qmd に当てはめた結果です。
+
+【Bluesky 1 投稿目(タイムラインに流れるのはこれだけ)】
+文書検索の CLI「qmd」を npm で入れると、install script（入れるときに自動で走るコマンド）は、本体に無く、依存の 6 つで走りました。
+
+npm 11 は警告を出しても、実行を止めません。止めるには --ignore-scripts を付けます。MCP サーバを入れる前の 8 つの確認を、qmd で試した記事です。
+リンクカード: npm で入れるエージェントの道具は、依存の install script まで調べ、止めて入れる
+Gabriel Anhaia 氏の英語の記事の要点と、qmd に当てはめた結果です。
