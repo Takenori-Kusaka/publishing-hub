@@ -142,6 +142,7 @@ timestamp,role,session,snippet
   `QMD_FORCE_CPU=1 qmd query "<質問の文>" -c my-repo --no-rerank --files -n 5`（約 12 秒）
 - 上の結果に答えが無い（GPU があるときだけ）:
   `QMD_LLAMA_GPU=vulkan qmd query "<質問の文>" -c my-repo --files -n 5`（約 47 秒）
+- それでも無いか、GPU が無い: 語を変えて Grep ツール
 - 会話記録: scripts/chatsearch.sh "語" だけ。grep を使わない
 - シェルの grep コマンドは、フックが止める
 - 理由: 96MB の jsonl に長い一致の指定をかけて、メモリを使い切った
