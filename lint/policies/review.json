@@ -164,6 +164,12 @@
     ],
     "https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/": [
       "../pit-crew/"
+    ],
+    "https://github.com/Takenori-Kusaka/ai-slide-layout-basics-guide/blob/main/": [
+      "../ai-slide-layout-basics-guide/"
+    ],
+    "https://github.com/Takenori-Kusaka/ai-slide-layout-basics-casestudy/blob/main/": [
+      "../ai-slide-layout-basics-casestudy/"
     ]
   },
   "v2": {

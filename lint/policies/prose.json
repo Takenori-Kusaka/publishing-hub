@@ -11,6 +11,10 @@
     "social/posts/harness-release-gate-2026-12.yaml": "告知",
     "social/posts/grep-oom-search-tool-vetting.yaml": "告知",
     "social/posts/agent-search-measured-qmd-grep.yaml": "告知",
+    "articles/ai-slide-layout-basics-guide.md": "解説",
+    "platforms/qiita/public/ai-slide-layout-basics-stop-hook.md": "手順",
+    "platforms/note/public/ai-slide-layout-basics-numbers-and-eyes.md": "解説",
+    "social/posts/ai-slide-layout-basics-2026-12.yaml": "告知",
     "social/posts/mcp-install-checks-qmd.yaml": "告知"
   },
   "type_values": ["手順", "解説", "リファレンス", "チュートリアル", "告知"],
