@@ -4,7 +4,7 @@ tags:
   - textlint
   - Node.js
 private: true
-updated_at: '2026-12-19T18:02:07+09:00'
+updated_at: '2026-12-28T15:35:49+09:00'
 id: 19b2a98a29c87f238cde
 organization_url_name: null
 slide: false
