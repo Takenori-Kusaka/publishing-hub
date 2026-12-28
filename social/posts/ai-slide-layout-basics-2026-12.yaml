@@ -1,0 +1,64 @@
+schema_version: 1
+id: ai-slide-layout-basics-2026-12
+status: ready
+source:
+  type: article
+  path: articles/ai-slide-layout-basics-guide.md
+  canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-slide-layout-basics-guide
+  title: AI に作らせるスライドの見た目を、「測れる文」で頼む理由
+  revision: f80a8fae6ffdc719e4c30fcc643e0d11388f0ce9
+  subject_terms:
+    - Claude Code
+    - スライド
+audience:
+  primary: 資料づくりを Claude Code などの AI に任せている開発者と、そのチームのリーダー
+  problem: AI の作るスライドで、行間や文字の大きさなど同じ所を毎回直している
+  takeaway: 見た目の決まりは、数だけでなく、単位と測る場所まで書いて頼む。良し悪しは最後に人が見る
+campaign:
+  publish_after: "2026-12-28T12:00:00+09:00"
+  expires_at: "2027-03-31T23:59:59+09:00"
+  utm_campaign: ai_slide_layout_2026_12
+linkedin:
+  enabled: true
+  actor: member
+  text: |-
+    Claude Code にスライドを作らせるとき、「行間は 1.5 にする」と頼むと、行と行の間隔は、文字の大きさの 1.8 倍に広がりました。
+
+    PowerPoint の行間の倍数は、文字の大きさではなく、その約 1.2 倍の、1 行分の高さに掛かるためです（1.5 × 1.2 = 1.8）。「行送り（行の下の線から次の行の下の線まで）は文字の 1.5 倍、倍数なら 1.25」と書くと、1.5 倍にそろいました。
+
+    AI に渡すのは、このように数と単位と測る場所のある「測れる文」です。フォントや余白など 11 の決まりを測れる文で渡すと、決まりを外れた箇所の割合は、何も書かないときの 20.5% から 0.8% に減りました。Claude Opus 5.6 に、書かない場合と書いた場合で 18 本ずつ作らせた結果です。減った分のほとんどは行の間で、人の読みやすさは測っていません。
+
+    測れる文だけでは決まらないことも、残りました。
+
+    - 自動のチェックを足しても、外れた箇所の割合の差は見分けられなかった
+    - 外れた箇所が 0 の資料にも、見れば分かる崩れがあった
+
+    まず、測れる文を渡します。自動のチェックで止めるのは、文字の重なりや薄い字のように、読めなくなるものに絞ります。良し悪しは、人が見て決めます。
+  article:
+    url: https://zenn.dev/takenori_kusaka/articles/ai-slide-layout-basics-guide
+    title: AI に作らせるスライドの見た目を、「測れる文」で頼む理由
+    description: 見た目の決まりを、数と単位と測る場所のある文で渡した実測の結果と、写して使える 11 行。
+    thumbnail: images/slides/ai-slide-layout-basics-casestudy/s009.png
+    alt: 同じ文書から作った 2 つの資料の切り抜き。見た目の決まりを何も書かない左は項目の切れ目が見えにくく、測れる文を渡した右は段落の間が空いている
+  hashtags:
+    - ClaudeCode
+    - 生成AI
+    - 資料作成
+bluesky:
+  enabled: true
+  langs:
+    - ja
+  posts:
+    - text: |-
+        Claude Code にスライドを作らせるとき、「行間は 1.5」と頼むと、行送り（行の下の線から次の行の下の線まで）は文字の 1.8 倍になりました。PowerPoint の倍数は、文字の約 1.2 倍の高さに掛かるからです。
+
+        「行送りは文字の 1.5 倍、倍数なら 1.25」と、測る場所と設定の値を書くと、1.5 倍にそろいました。
+      images:
+        - path: images/slides/ai-slide-layout-basics-casestudy/s009.png
+          alt: 同じ文書から作った 2 つの資料の切り抜き。見た目の決まりを何も書かない左は項目の切れ目が見えにくく、測れる文を渡した右は段落の間が空いている
+    - text: |-
+        フォントや余白など 11 の決まりを同じ書き方で渡すと、決まりを外れた箇所の割合は 20.5% から 0.8% に減りました（Claude Opus 5.6、18 本ずつ）。人の読みやすさは測っていません。外れた箇所が 0 の資料にも崩れはあったので、最後は人が見ます。
+      external:
+        url: https://zenn.dev/takenori_kusaka/articles/ai-slide-layout-basics-guide
+        title: AI に作らせるスライドの見た目を、「測れる文」で頼む理由
+        description: 見た目の決まりを、数と単位と測る場所のある文で渡した実測の結果と、写して使える 11 行。
