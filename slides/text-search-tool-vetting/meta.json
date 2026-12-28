@@ -49,12 +49,12 @@
     "url": "https://www.docswell.com/s/takenori_kusaka/ZL3WPP-text-search-tool-vetting",
     "id": "ZL3WPP",
     "publishedAt": "2026-12-27",
-    "replacedAt": "2026-12-27"
+    "replacedAt": "2026-12-28"
   },
   "export": {
-    "at": "2026-12-26",
-    "sourceSha256": "163cc245a90d6c52e01286b0199997783e59027a4590e092891329d4444dee83",
+    "at": "2026-12-28",
+    "sourceSha256": "53d054ac45028d6bed422a3251fe173b1ed12c726dcc8454648e51612faf4d92",
     "slides": 16,
-    "pdfSha256": "d15c603cfe542be493d234fc802c1d9a9a55270eb43a9d0c9718c373ded16dd7"
+    "pdfSha256": "a22d5cc8ab57a0793d3080502e8ad5d4f34b80d7dab7640c42b4947e28f60713"
   }
 }
