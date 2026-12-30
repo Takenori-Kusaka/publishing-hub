@@ -1,0 +1,32 @@
+{
+  "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
+  "source": "images/harness-release-gate/pass-not-effect-square.svg",
+  "sourceSha256": "b95591cfcf1d3892ca7e3d6086b270ef4bc4762e077ef9b3ba96d0d58e557aca",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
+  "renderer": {
+    "brand": "@kusaka/brand@0.2.0",
+    "rasterizer": "@resvg/resvg-js@2.6.2"
+  },
+  "fonts": [
+    "BIZUDPGothic-Regular.ttf",
+    "BIZUDPGothic-Bold.ttf",
+    "NotoSansJP-Regular.otf",
+    "NotoSansJP-Bold.otf",
+    "UDEVGothic-Regular.ttf",
+    "UDEVGothic-Bold.ttf"
+  ],
+  "raster": {
+    "scale": 2
+  },
+  "natural": {
+    "width": 1080,
+    "height": 1080
+  },
+  "smallestFontSize": 36,
+  "output": {
+    "width": 2160,
+    "height": 2160,
+    "sha256": "9d8e00bf07aa127d9aee1dca82cb88136967dde5b4a33a90f359b50eb3517eb1"
+  },
+  "warnings": []
+}

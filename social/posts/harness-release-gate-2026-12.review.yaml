@@ -1,0 +1,444 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/harness-release-gate-2026-12.yaml
+  sha256: cfafae7d2464a1fe0e3eafd5a020af4b8289112b3ff906202c364f71ee06d67d
+  reviewed_commit: 96ca65330bba63cce5545fee35269aef9c0ceedc
+  reviewed_snapshot: docs/records/reviews/social--harness-release-gate-2026-12/cfafae7.txt
+  medium: social
+  terms:
+    - スキル
+    - 検査
+canonical:
+  - path: articles/harness-release-gate-guide.md
+    sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+reviewer:
+  kind: agent
+  fact_session_id: fact-social--harness-release-gate-2026-12-20261227-opus56-r7k2
+  cold_session_id: cold-social-harness-release-gate-20261227-r1
+  writer_session_id: writer-claude-1f36b350-20261227-gate
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: タイムラインで見かけた、AI コーディングエージェントを使う技術者。リンクはまだ開いていない
+  editorial_session_id: editorial-social-hrg-20261227-k7m2
+  persona_editorial: 同じ人物。使える時間は 1 分
+brief:
+  reader: タイムラインで見かけた、AI コーディングエージェントを使う技術者。リンクはまだ開いていない
+  after_reading: 合格を「効いた」と受け取らず、記事を開くかを決められる
+  claim: スキルを配る前の検査は、採点を先に試し、合格を「効いた」と書かないところから始める。
+  supports:
+    - 採点も間違えるので、答えの分かっている台本 3 本で先に試す
+    - 落ちても通っても、記録を読んでから直す所を決める
+    - 合格で言えるのは「決めた線を満たした」まで。後から変えたら書いて、全部やり直す
+  history_reason: ""
+  approved_at: 2026-12-27
+  approved_by: オーナー
+premortem: |
+  (1) 「費用の見積もり」を記事に載せたと約束しているが、記事にあるのは時間の式だけ
+  (2) 「どの検査でも 6 割以上」は、合格の根拠にした 6 回だけの数
+  (3) 変更 9 件の中身や pit-crew の構成に、正本に無い説明を足している
+fact_review:
+  claims:
+    - id: C01
+      quote: 直しとやり直しを経て、どれも先に決めた合格の線を満たしました（2〜7 回目）。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: "| 開発 | 7 回目 | 31 / 42 | 11 | 0 |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 役割別の AI 向けスキルと規則に、それを出す前の検査の仕組みを加えたものです。
+      status: unsupported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 開発や監査などの役割ごとに AI コーディングエージェントへ渡すスキルです。
+      severity: 直す
+      reason: 「規則」と「検査の仕組みを加えたもの」は正本に無い。「役割別の AI 向けスキルです」まで縮められる
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: スキルの効果は、どの役割でも確定していません。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 「どの役割でも確定していない」と書いて公開しました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: どの検査でも、採点した項目の 6 割以上が 3 回とも満点でした（監査では全部）。
+      status: unsupported
+      source: articles/harness-release-gate-guide.md
+      source_quote: "| 役割 | 合格の根拠にした回 | スキルなしでも 3 試行とも満点の項目 |"
+      severity: 直す
+      reason: 正本の数は、合格の根拠にした 6 回だけのもの。落ちた回や途中の回の数は正本に無い。「合格した検査では、どの役割でも」のように範囲を戻す
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 5 場面とも不合格だった回で、直したのは採点だった
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 5 場面とも不合格の回で、直したのは採点だった
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 最初の役割は、7 回目の検査が終わるまで暦で 38 日、うち 22 日は止まっていた
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 1 回目の始まりから 7 回目の終わりまで暦で 38 日（この検査が止まっていた 22 日を含む）
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: 採点の直しや場面の作り直しなど、結果を見た後の変更 9 件を AI が先に決め、人の承認は後になりました。
+      status: unsupported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 変更 9 件を AI が先に決め、筆者の承認が後になりました。
+      severity: 直す
+      reason: 9 件と承認の順は合う。「採点の直しや場面の作り直しなど」という内訳は正本に無い。内訳を消せば合う
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: いまは、AI が案を出し、人が決めてから回す順番を勧めています。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 変更は、AI に案を出させ、人が決めてから回します。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: スキルを入れると延びることがある作業の時間
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 1 試行の中央値が、スキルありで 293 秒、なしで 76 秒でした
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: ここで勧めた進め方の効果は、どれも測っていません。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 勧めた順番の効果は、測っていない
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 採点の読み違いの直し方、合格と効果の違い、期間と費用の見積もり。
+      status: unsupported
+      source: articles/harness-release-gate-guide.md
+      source_quote: "## 時間は、記録を読んで直す分まで見積もる"
+      severity: 直す
+      reason: 正本にあるのは時間の見積もりだけ。料金は、付属の一式を動かした「約 1.5 ドル」の 1 か所だけで、見積もり方は無い。カードの説明文（LinkedIn と Bluesky の両方）の「費用」を消し、「時間の見積もり」にする
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: 記事に、最初の検査の作り方、採点の読み違いの一覧、時間の見積もり方をまとめています。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 試行にかかる時間は、「場面の数 × 3 試行 ×（スキルありの秒数 + なしの秒数）+ 台本の本数 × 1 本の秒数」で見積もれます。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: スキルあり・なしの 30 試行の全部が、判定を PR に書いていました。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: スキルあり・なしの 30 試行の全部が、判定を PR に書いていました
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 記事の見本は、Windows の Git Bash で動くことを確かめました（git と Node.js も要ります）。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/examples/first-gate/README.md
+      source_quote: 2026-12-26 に Windows の Git Bash で 3 回ずつ流し、この結果になることを確かめた。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: やり直しを経て全部合格しましたが、どの検査でも項目の 6 割以上は、スキルなしでも満点。
+      status: unsupported
+      source: articles/harness-release-gate-guide.md
+      source_quote: "| 役割 | 合格の根拠にした回 | スキルなしでも 3 試行とも満点の項目 |"
+      severity: 直す
+      reason: C04 と同じ。「どの役割でも、合格した検査の項目の 6 割以上は」のように範囲を戻す
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: 実例の 6 ロールはどれも合格し、効果はどのロールでも未確定
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 「どの役割でも確定していない」と書いて公開しました。
+      severity: 任意
+      reason: 画像の中の文字とも合う
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 実例の 6 ロールはどれも合格し
+      severity: 任意
+      reason: 本文は「役割」、画像と代替文は「ロール」。画像に合わせた代替文としては正しいので、直すなら画像ごとになる
+      rule: AGENTS-2.0-用語統一
+    - id: F02
+      quote: 自作のスキルや規則を、出す前に確かめる検査の作り方。
+      severity: 任意
+      reason: 正本が扱うのはスキルだけ。「や規則」を消せば合う
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: スキルなしより良い
+      severity: 任意
+      reason: 正本の表で、合格だけでは書けないのは「スキルが効いた」。意味は近いが、同じ語ではない
+      rule: V11
+  not_checked:
+    - source.revision が、今の正本を含むコミットか（git の操作をしない指示のため）
+    - リンク先のカードの表示と、投稿の字数
+    - pit-crew の原本の記録と、変更 9 件の内訳
+cold_read:
+  first_lines_given: 5
+  subject_identified: pit-crew（AI コーディングエージェント向けスキルを、チームに配る前に確かめる検査）
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: どれも先に決めた合格の線を満たしました（2〜7 回目）
+      why: 何の回数かがこの文に無い。後ろの「7 回目の検査が終わるまで」を読んで、役割ごとに合格までにかかった検査の回数だろうと推測した。合格の線の中身も書かれていない
+    - quote: 採点した項目の 6 割以上が 3 回とも満点でした（監査では全部）
+      why: 「3 回」が何の 3 回か説明が無い。直前の「2〜7 回目」と同じ「回」なので、検査の回数と混同した。同じ場面を 3 回試すという意味かは、本文からは確かめられない
+    - quote: 5 場面とも不合格だった回で、直したのは採点だった
+      why: 「場面」が初出で説明が無い。検査が、場面を用意して AI に仕事をさせる形だということが、LinkedIn の本文のどこにも書かれていない
+    - quote: してほしくないことを 1 行、してほしいことを 2 行、表に書くところからを提案します
+      why: 何の表か、列に何を書くかが分からない。「ところからを提案します」は助詞が重なり、読み返した
+    - quote: スキルあり・なしの 30 試行の全部が、判定を PR に書いていました。読み違えたのは採点です
+      why: Bluesky 1 投稿目。判定を PR に書くことが合格の条件だったと推測しないとつながらない。採点が何をどう読み違えたかも書かれていない
+    - quote: 正しい操作、何もしない操作、規則を 1 つ破った操作の台本 3 本を流し
+      why: Bluesky 2 投稿目。台本が何か（シェルのスクリプトか、文章か）、どこに流すのかが書かれていない。Git Bash の話が出て、スクリプトだろうと推測した
+    - quote: 実例の 6 ロールはどれも合格し、効果はどのロールでも未確定
+      why: 本文は「役割」、図の alt は「ロール」。同じものだと推測はできるが、どこにも書かれていない
+  bounce_points:
+    - quote: 最初の 1 つは、日の単位で見込む（最初の役割は、7 回目の検査が終わるまで暦で 38 日、うち 22 日は止まっていた）
+      why: 「日の単位」と「暦で 38 日」の開きが大きく、自分なら何日かかるのかが読み取れない。22 日止まっていた理由も無い
+    - quote: ここで勧めた進め方の効果は、どれも測っていません
+      why: 始め方を勧めた直後に、その効果は測っていないと続く。勧める根拠が何か（経験か、記録か）が同じ段落に無く、記事を開く理由が弱まる
+    - quote: 採点の直しや場面の作り直しなど、結果を見た後の変更 9 件を AI が先に決め、人の承認は後になりました
+      why: 軽い候補。持ち帰り 4 点の後に反省の段落が入り、始め方の段落までが遠くなる。ただし次の文に教訓があるので、読むのはやめなかった
+  claim_restated: 自作の AI 向けスキルが配布前の検査に合格しても、スキルなしでも多くの項目が満点なら、言えるのは「決めた線を満たした」までで「効いた」とは言えず、配るかどうかは作業時間の増加と守りたい決まりの重さを比べて人が決める。
+  claim_can_be_restated: true
+  can_do_after: 合格の報告で「線を満たした」と「効いた」を書き分ける。全場面が不合格なら、スキルより先に採点を疑う。スキルなしでも同じ仕事をさせて比べる。検査を実際に作ることは、この文面だけではできず、記事を開く必要がある
+  figure_only_subject: 検査の合格は、効果の証明ではない（合格で言えることと言えないこと）。何の検査かは、alt だけでは「ロール」としか分からず、AI 向けスキルの話だとは読み取れない
+  next_step_clear: true
+  ending_natural: true
+  ending_note: LinkedIn の最後の一文は、記事を開いて作り方・採点の読み違い・時間の見積もりを読ませたい文で、行き先は分かる。始め方の提案から記事へは自然につながるが、間に「どれも測っていません」が挟まる。Bluesky は 3 投稿目で記事へ行けるが、1 投稿目だけでは続きや記事があることは書かれていない
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: 自作の AI 向けスキル 6 つを検査したら全部合格したが、スキルなしでも大半の項目が満点だったので、効果があったとは言えない。だから合格と効果を分けて報告する。Bluesky の 1 投稿目からは、5 場面とも不合格でも、間違っていたのは採点だった、という別の教訓を持ち帰れた。
+  needed_share: 70
+  cuts:
+    - quote: その判断を「良くなった気がする」で済ませないために、出す前の検査を作りました。
+      kind: 基準
+      why: 「冒頭」の「読み手がいちばん知りたいことへの答えを、最初の段落に書く」に当たる。この段落は検査を作ったことで終わり、答え（6 つとも合格したが、効果は言えない）は 3 段落目まで出ない。この文を、その答えに置き換える。
+    - quote: （2〜7 回目）
+      kind: 読み手に要らない細部
+      why: 何の回数かがこの場所では分からず、直前の「直しとやり直しを経て」で足りる。かかる手間の見当は、後の「7 回目の検査が終わるまで暦で 38 日」が伝えている。
+    - quote: 配布を判断する立場から見て、持ち帰れることは 4 つあります。
+      kind: 形だけの整理
+      why: 数を先に置く言い方で、項目を見れば数は分かる。しかも、箇条書きの後にも教訓が 3 つ続くので、4 つという数は合っていない。「配る前の検査では、次のようにします。」程度の導入で足りる。
+    - quote: 最初の 1 つは、日の単位で見込む（最初の役割は、7 回目の検査が終わるまで暦で 38 日、うち 22 日は止まっていた）
+      kind: 形のそろわない箇条書きと表
+      why: "4 項目のうち 2 つにだけ、括弧で実例が付く。実測の 38 日と 22 日は残し、全項目を「すること: 実例」の形にそろえるか、実例を箇条書きの外の 1 文に出す。"
+    - quote: 守れなかったこともあります。
+      kind: 形だけの整理
+      why: 次の文が、守れなかった中身をそのまま言う。消しても失うものは無い。
+    - quote: 記事に、最初の検査の作り方、採点の読み違いの一覧、時間の見積もり方をまとめています。
+      kind: 重複
+      why: すぐ下のリンクカードの説明が、同じ 3 点（検査の作り方、採点の読み違い、期間の見積もり）を挙げている。どちらか一方でよい。
+    - quote: 記事の見本は、Windows の Git Bash で動くことを確かめました（git と Node.js も要ります）。
+      kind: 読み手に要らない細部
+      why: リンクを開いていない読み手は、まだ見本を動かさない。動作環境は、見本を写す場所で 1 回読めれば足りる。この投稿の要点（台本 3 本で採点を試す）が薄まる。
+    - quote: 効果はどれも未確定です。
+      kind: 重複
+      why: 同じ投稿の 1 文目「合格だけでは「効いた」とは書けません。」と、1 投稿目の画像が同じことを言っている。直前の「スキルなしでも満点」で理由まで伝わる。
+    - quote: 実例の 6 ロールはどれも合格し、効果はどのロールでも未確定
+      kind: 基準
+      why: 「語と文」の「同じものを、別の語で呼ばない」に当たる。投稿の本文は「役割」、画像の説明は「ロール」で、別のものに見える。「役割」にそろえる。
+  patterns:
+    - pattern: 「持ち帰れること」の箇条書きを閉じた後に、教訓を足し続ける
+      examples:
+        - いまは、AI が案を出し、人が決めてから回す順番を勧めています。
+        - 配るかどうかを、検査は決めてくれません。
+        - 始めるなら、直近の失敗を 1 つ選び
+      why: 4 つと言われた読み手は、箇条書きで読み終えたつもりになる。その後に、同じ重さの教訓が段落で 3 つ続き、どれが大事かが分からない。承認の順番は「結果を見た後の変更」の項目に合わせ、残りは「配るかの判断」と「始め方」の 2 つに絞る。
+    - pattern: 「合格は効果ではない」を、言い方を変えて繰り返す
+      examples:
+        - これでは、合格がスキルのおかげだとは言えません。
+        - 合格は「決めた線を満たした」と報告し、「効いた」とは書かない
+        - 合格だけでは「効いた」とは書けません。
+        - 合格だけでは言えないことは、スキルなしより良い
+      why: 媒体ごとに 1 回は要る。けれども、Bluesky では画像、3 投稿目の 1 文目、3 投稿目の「未確定」、カードの題で 4 回になる。1 つの媒体では、理由（スキルなしでも満点）と一緒に 1 回言えば足りる。
+    - pattern: 「回」を、検査のやり直しと、1 つの検査の中の試行の両方に使う
+      examples:
+        - どれも先に決めた合格の線を満たしました（2〜7 回目）
+        - 採点した項目の 6 割以上が 3 回とも満点でした
+      why: 続く 2 つの段落で「回」の指すものが変わる。「3 回とも」が、3 回目までの検査のことに読める。検査は「回目の検査」、試行は「3 試行とも」のように分ける。
+  rewrite:
+    quote: 守れなかったこともあります。採点の直しや場面の作り直しなど、結果を見た後の変更 9 件を AI が先に決め、人の承認は後になりました。いまは、AI が案を出し、人が決めてから回す順番を勧めています。
+    rewritten: 結果を見た後の変更は、AI が案を出し、人が決めてから回します。私の検査では、9 件を AI が先に決め、人の承認が後になりました。
+  structure_note: LinkedIn で要るのは、合格と効果の違いを示す 3 段落目、箇条書き、配るかの判断、始め方。2 段落目の pit-crew の説明は 1 文に縮められる。並びは、検査を作った、合格した、けれども効果は言えない、という作業の順に近く、読み手の問い（配ってよいか）への答えが遅い。答えを冒頭に上げれば、残りは問いの順になる。Bluesky の 1 投稿目は、結果、原因、直し方の順で、このままで単独で読める。2 投稿目は動作環境の文、3 投稿目は重なる文を落とせばよい。
+  verdict: 直せば読める
+  verdict_note: "主張は拾い読みで言えた。直しの優先は、冒頭に答えを出すこと、箇条書きの後の教訓の整理、「回」の使い分けの順。候補に挙げて退けたもの: (1)「ここで勧めた進め方の効果は、どれも測っていません。」は、スキルの効果ではなく勧める手順についての留保で、ほかに同じ文が無く、消すと実証ずみの手順に読める。(2)「（監査では全部）」は、自分で得た結果で、効果が言えない理由をいちばん強く示す。(3)「結果を見た後の変更 9 件を AI が先に決め」は失敗の記述だが、避ける方法が続くので教訓になる。(4) LinkedIn と Bluesky で 6 割以上の話が重なるのは、別の読み手に届くので重複としない。"
+adoption:
+  - finding: C02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 裏付けの無い説明を消し、役割ごとのスキルとだけ書いた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: C04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 合格した検査での数だと条件を付けた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: C07
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 内訳を消し、開発以外のスキルの変更だと書いた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: C11
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 費用を外し、時間の見積もりに直した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: C15
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 合格した検査での数だと条件を付けた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 代替の文を、役割、にそろえた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: F02
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 正本は規則も配る対象に含めて検査の作り方を書いているので、説明文の範囲は正本を超えない
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 画像の文字を写した代替の文なので、言い回しは画像に合わせる。意味は正本と同じである
+  - finding: cold.unintelligible[0]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 回の数を消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 3 回試して 3 回とも、と書いた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 試した場面が全部不合格だった検査、と言い換えた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 約束として書く、と言い換えた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 頼んだ内容と、採点が読めなかったものを書いた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.unintelligible[5]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 操作をシェルスクリプトに書いて採点に流す、と説明した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.unintelligible[6]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 役割、にそろえた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 38 日の話を別の段落に分け、見込む理由を書いた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.bounce_points[1]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 勧めの直後の打ち消しを消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: cold.bounce_points[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 勧めを先に書き、変更 9 件を理由として後ろに置いた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 答えを冒頭へ上げ、作った経緯を消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 回の数を消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 数の前置きを消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 括弧の実例を外し、項目の形をそろえた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[4]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 中身の無い一文を消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[5]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: リンクカードと重なる文を消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[6]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 動作環境の文を消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[7]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 重なる文を消した
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.cuts[8]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 役割、にそろえた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 箇条書きの後の段落を、項目の理由に絞った
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 言い直しを減らした
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+  - finding: edit.patterns[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 検査は「回目」、試行は「3 回試して」に分けた
+    fixed_in_sha256: 770a47895d0b56d39d6e272882b4774f614c20fe78e851f5f16506440c4e71e3
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 画像の文字は「ロール」で、代替の文と本文の「役割」と呼び名が違う
+    - Bluesky の 1 投稿目は、画像と本文の話題が違う。画像は合格と効果の違いを示し、本文は採点の読み違いを書く
+  reviewed_at: 2026-12-27
+  note: 2 回目の編集の読みと、直した事実の照合を受けた。その後の直しは、機械の検査だけで、別の担当には読ませていない

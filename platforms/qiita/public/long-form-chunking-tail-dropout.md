@@ -6,7 +6,7 @@ tags:
   - 音声認識
   - Tauri
 private: true
-updated_at: '2026-12-28T15:35:49+09:00'
+updated_at: '2026-12-30T10:06:19+09:00'
 id: caa499b2f874734b0f48
 organization_url_name: null
 slide: false

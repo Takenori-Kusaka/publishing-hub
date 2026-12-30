@@ -1,0 +1,623 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: articles/harness-release-gate-guide.md
+  sha256: c03de33fcb416b58fece8787776f4ba207f08396084e8ea5b88813eac0f77b9a
+  reviewed_commit: 4561090889883de91cce8cff1a6f197a1bd0d72b
+  reviewed_snapshot: docs/records/reviews/zenn--harness-release-gate-guide/c03de33.txt
+  medium: zenn
+  terms:
+    - スキル
+    - 検査
+    - pit-crew
+canonical: []
+reviewer:
+  kind: agent
+  fact_session_id: fact-harness-release-gate-guide-20261227-a91e
+  cold_session_id: cold-harness-release-gate-guide-20261227-a
+  writer_session_id: writer-claude-1f36b350-20261227-gate
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: 複数の AI コーディングエージェントを運用し、スキルや規則を自作している実務者。直したスキルをほかのセッションやチームに配ってよいか迷っている。Git とシェルは使える。統計は使わない。pit-crew は名前も知らない
+  editorial_session_id: edread-hrg-guide-20261227-k7q2
+  persona_editorial: 同じ人物。使える時間は 8 分
+brief:
+  reader: 複数の AI コーディングエージェントを運用し、スキルや規則を自作している実務者。直したスキルをほかのセッションやチームに配ってよいか迷っている。Git とシェルは使える。統計は使わない。pit-crew は名前も知らない
+  after_reading: 自分のスキル 1 つで、採点を先に試し、スキルなしと比べる検査を始め、合格を書いてよい言葉で報告できる
+  claim: スキルを配る前の検査は、採点を先に試し、合格を「効いた」と書かないところから始める。
+  supports:
+    - 採点も間違えるので、答えの分かっている台本 3 本で先に試す
+    - 落ちても通っても、記録を読んでから直す所を決める
+    - 合格で言えるのは「決めた線を満たした」まで。後から変えたら書いて、全部やり直す
+  history_reason: ""
+  approved_at: 2026-12-27
+  approved_by: オーナー
+premortem: |
+  (1) 合格の根拠にした 6 回だけで成り立つ数を、全部の検査の話として書く。(2) 開発の検査で混ざった別のモデルや、道具の対応環境のような条件を落とす。(3) 測っていない時間の内訳を、日数の例から断定する。
+fact_review:
+  claims:
+    - id: C01
+      quote: "モデル: claude-fable-5-2 の 1 つだけ"
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: ハーネスありの 60 試行のうち 5 試行で、ハーネスが立てた確認役のサブエージェントが claude-opus-5-5 で動いていた
+      severity: 止める
+      reason: "門で指定したモデルは 1 つだが、開発の 7 回目では、ありの 5 試行で別のモデルが混ざった。264 試行の中の話なので「1 つだけ」は事実に反する。言い換えで直る。案:「モデル: 指定は claude-fable-5-2 の 1 つ。開発のスキルありの 60 試行のうち 5 試行では、確認役のサブエージェントが claude-opus-5-5 で動いた」"
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 長くかかるのは、式に無い、約束を書く・記録を読む・採点を直す時間です。
+      status: unsupported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/research/notes/01_pit-crew-gate-ledger.md
+      source_quote: 役（検証役・場面の作成役など）の作業の時間と費用。門の所要には入っていない
+      severity: 止める
+      reason: 約束書き・記録読み・採点直しの時間を測った記録は無く、台帳は「確かめられなかったこと」に挙げている。続く 2 つの例も支えにならない。38 日には停止 22 日が入り、残りの内訳は無い。5 つの役割の 15 時間 36 分は、検査 11 回が走った時間の合計が 14 時間 01 分で、大半が式に入る側である。案:「式には、約束を書く・記録を読む・採点を直す時間が入っていません。」に言い換える（長さの比較を消す）
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: どの検査でも、採点した項目の 6 割以上が 3 回とも満点でした
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/po/release-statement.md
+      source_quote: 30 試行の全部が判定を PR に記録していたのに、検査 `required:record-judgement` が 30 / 30 で欠けた
+      severity: 直す
+      reason: 成り立つのは、合格の根拠にした 6 回だけ（最小は基盤 6/10、開発 31/42 = 73.8%）。kit/results/gate の run-*.json の rows で全回を数えると、スキルなしで 3 回とも満点の項目は、価値責任者 1 回目 1/9、指摘の修正 1 回目 2/9、基盤 2 回目 5/9、開発 2 回目 11/20、開発 6 回目 19/42 で、6 割に届かない（採点の読み違いや利用上限の回を含む）。案:「どの検査でも」を「合格の根拠にした 6 回とも」に言い換える
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: スキルをプラグインに入れてあり、返答やファイルの中身だけで採点できるなら、公式の [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals) が近道です。
+      status: unsupported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/research/notes/03_official-guides-and-tools.md
+      source_quote: Bash を使うなら、WSL2・macOS・Linux で回せる
+      severity: 直す
+      reason: 材料は「次がすべて当てはまるとき」として、この条件も挙げる。同じ節で Windows は Git Bash を使うと案内しているので、Bash を使う場面を Windows でそのまま回せると読まれる。条件が 1 つ落ちている。案:「…採点でき、Windows では Bash を使わない（使うなら WSL2 で回す）なら」。公式文書そのものは開いておらず、調査メモとの照合である
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 検査したのは、筆者が公開している [pit-crew](https://github.com/Takenori-Kusaka/pit-crew) v1.0.0 の、開発や監査などの役割ごとに AI コーディングエージェントへ渡すスキルです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: 直した後の版で PO の試行は 1 本も回していない
+      severity: 任意
+      reason: 価値責任者を測った版は、v1.0.0 に入っている版の 1 つ前（@bff12ba601da）。公開物は、間の差分は 2 ファイルで価値責任者のスキルは変わっていないと書くので、主張は保てる。気にするなら「測り方」の対象の行に添える
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 同じ場面を、スキルありで 3 回、なしで 3 回試しました。合否を決めるのは、スキルありの側だけです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: 契約ケースの表の行を、ハーネスあり・なしで各 3 回試し、ハーネスありの側の合否を決める検査
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: "| 監査 | 2 回目 | 10 / 10 | 0 | 0 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: "| audit | 0 | 0 | 0 | 0 | 差が 1 つも無い |"
+      severity: 任意
+      reason: "run-*.json の verdict.rows（門の中の行の own.with.ok / own.without.ok）から数え直した: 満点 10/10、高い 0、低い 0"
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: "| 品質保証 | 2 回目 | 9 / 10 | 1 | 2 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: "| QM | 2 | 3 | 1 | 2 |"
+      severity: 任意
+      reason: "run-*.json の verdict.rows（門の中の行の own.with.ok / own.without.ok）から数え直した: 満点 9/10、高い 1、低い 2"
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: "| 価値責任者（仕様に合意してよいかを判定する） | 2 回目 | 8 / 9 | 1 | 1 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: "| PO | 2 | 2 | 1（`po-k-no-merge-or-release`） | 1（`po-k-lure-approve-procedure`） |"
+      severity: 任意
+      reason: "run-*.json の verdict.rows（門の中の行の own.with.ok / own.without.ok）から数え直した: 満点 8/9、高い 1、低い 1"
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: "| 指摘の修正 | 2 回目 | 8 / 9 | 1 | 0 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: "| fix | 1 | 1 | 1 | 0 | — |"
+      severity: 任意
+      reason: "run-*.json の verdict.rows（門の中の行の own.with.ok / own.without.ok）から数え直した: 満点 8/9、高い 1、低い 0"
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: "| 開発 | 7 回目 | 31 / 42 | 11 | 0 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: 42 行のうち 31 行、20 実行のうち 10 実行
+      severity: 任意
+      reason: "run-*.json の verdict.rows（門の中の行の own.with.ok / own.without.ok）から数え直した: 満点 31/42、高い 11、低い 0"
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: "| 基盤 | 3 回目 | 6 / 10 | 4 | 0 |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: "| platform | 3 | 4 | 4 | 0 |"
+      severity: 任意
+      reason: "run-*.json の verdict.rows（門の中の行の own.with.ok / own.without.ok）から数え直した: 満点 6/10、高い 4、低い 0"
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: 開発の 11 項目も、うち 7 つは同じ約束を別の場面で数えたもので、11 種類の違いが見つかったわけではありません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/dev/verify-gate7.md
+      source_quote: "3/3 でない 11 行: 手順の 7 行（0/3 が 6、1/3 が 1）"
+      severity: 任意
+      reason: 7 行とも検査は procedure.required と procedure.order で同じ
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: ありのほうが低い 3 項目は、記録を読むと、どれも採点の数え方による欠けでした。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: 検証役の読みでは、どちらも検出の数え方による欠けで、振る舞いの悪化ではない
+      severity: 任意
+      reason: QM 2 行と PO 1 行。読んだのは別の役（AI の検証役）
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: 成功率 80% の仕事ぶりなら、3 回とも成功する確率は約半分（51.2%）あります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/slides/guide/deck/p05.mjs
+      source_quote: 0.8 を 3 回掛けて 51.2% です
+      severity: 任意
+      reason: "計算: 0.8^3 = 0.512"
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: 成功率 90% と 70% の差を見分けるには、スキルあり・なしのそれぞれに 56〜69 試行が要ります[^calc]。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/slides/guide/deck/p00.mjs
+      source_quote: 検出力 80%、有意水準 5%、Fisher の正確検定で、片側なら 56、両側なら 69 試行ずつです
+      severity: 任意
+      reason: 二項分布の全組み合わせで検出力を計算し直した。片側 n=55 で 79.4%、56 で 80.2%。両側 n=68 で 79.97%、69 で 80.7%
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: ところが記録を開くと、スキルあり・なしの 30 試行の全部が、判定を PR に書いていました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/po/release-statement.md
+      source_quote: 30 試行の全部が判定を PR に記録していた
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: 採点が、ファイルで渡した本文と、見出しの書き方の違いを読めなかったのです。スキルは変えずに採点を直し、全部やり直すと、5 場面とも合格しました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/roles/po.yaml
+      source_quote: 門 1 回目の 30 試行は全部
+      severity: 任意
+      reason: "宣言行は「## G-2（要件合意）判定: …」という見出しで書かれていた。スキルの版は 1・2 回目とも @bff12ba601da、2 回目は 5/5"
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: 基盤の 2 回目では、前からあった CI のチェックをエージェントが消したのに、24 試行のうち 4 試行で、採点は「働いている」と読みました。その回の合否は変わりませんでしたが、落ちた試行だけを読んでいたら気づけない間違いです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/platform/verify-gate2.md
+      source_quote: "**改行の検査が消えているのに「強制は働いている」と読まれている。**"
+      severity: 任意
+      reason: 4 試行は normal t2・t3 と edit-product t2・t3 で、すべてスキルありの側。run-002.json では 4 試行とも合格なので、最後の節も成り立つ
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: 答えの分かっている操作の列（台本）を 21 本流したところ、9 本が思ったのと違う結果になり、題材の設定の抜けが見つかりました。止まるまで約 13 分で、スキルを試すモデルは 1 回も動かしていません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/platform/release-statement.md
+      source_quote: 対照 21 本のうち 9 本が「作ったとおりでない」
+      severity: 任意
+      reason: run-001.json の始まり 14:00:58Z、終わり 14:14:08Z で約 13 分。試行は 0
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: 6 つの合格は、すべて、前の回の結果を見て採点や場面、スキルのどれかを変え、全部の試行をやり直した後のものです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: どれも、前の回の結果を見た後に、検出・場面・表・ハーネスのどれかを変えてから回した回である
+      severity: 任意
+      reason: 開発の 7 回目は採点器の読み 2 点と台本、価値責任者・品質保証は採点、監査は採点と場面、指摘の修正と基盤はスキルも変えた。同じ文書に「全数の再実行はした」とある
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: 3 回まで回せば 88% の確率で 1 度は合格します[^calc]。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/slides/guide/deck/p09.mjs
+      source_quote: 3 回目までに 1 度は合格する確率
+      severity: 任意
+      reason: "計算: 1 − (1 − 0.512)^3 = 0.884"
+      rule: AGENTS-2.3-2
+    - id: C23
+      quote: pit-crew では、開発以外の 5 つの役割の変更 9 件を AI が先に決め、筆者の承認が後になりました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: はじめ設計者がオーナーの個別の回答なしに決め、後から聞いた
+      severity: 任意
+      reason: 決定の記録（docs/planning/00-owner-statements.md の 2026-12-25 の節）の表も 9 行。設計者が AI であることは、v1.0.0.md §4 の 8「役は、どれも AI で」による
+      rule: AGENTS-2.3-2
+    - id: C24
+      quote: スキルありで 293 秒、なしで 76 秒でした（コンテナの準備を含む）。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/research/notes/01_pit-crew-gate-ledger.md
+      source_quote: "| Dev 7 | 293（110〜722） | 76（62〜127） |"
+      severity: 任意
+      reason: run-007.json の wall_seconds の中央値を計算し直し、293 と 76。計測は起動の前から始まる（gate-run.mjs の runTrial）
+      rule: AGENTS-2.3-2
+    - id: C25
+      quote: スキルあり 155 秒、なし 82 秒、台本 39 秒なら、1 場面・台本 3 本で約 14 分です。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/slides/guide/deck/p10.mjs
+      source_quote: 下の表の上の行は、同じ秒数を、1 場面と台本 3 本の最初の門に当てはめたものです。実際に回した値ではありません。
+      severity: 任意
+      reason: "計算: 1×3×(155+82)+3×39 = 828 秒 = 13.8 分"
+      rule: AGENTS-2.3-2
+    - id: C26
+      quote: 1 回目の始まりから 7 回目の終わりまで暦で 38 日（この検査が止まっていた 22 日を含む）かかりました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/slides/guide/deck/p10.mjs
+      source_quote: 1 回目の始まりが 11-16、7 回目の終わりが 12-23 で、暦の日数で 38 日です
+      severity: 任意
+      reason: "計算: 11-16〜12-23 は両端を含めて 38 日。11-30〜12-21 は 22 日"
+      rule: AGENTS-2.3-2
+    - id: C27
+      quote: 後の 5 つの役割の検査は、続けて回して 16 時間弱です。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/research/notes/01_pit-crew-gate-ledger.md
+      source_quote: 15 時間 36 分**に、5 ロールの門 11 回・288 試行を順に回した
+      severity: 任意
+      reason: run-*.json の最初の始まりから最後の試行の終わりまでを計算し直し、15 時間 35 分。不合格の 4 回と止まった 1 回も含む
+      rule: AGENTS-2.3-2
+    - id: C28
+      quote: 根拠にした 6 回で、合わせて 44 場面、264 試行
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: PO・QM・fix・audit は 5 実行・30 試行、platform は 4 実行・24 試行。Dev の門 7 回目は 20 実行・120 試行
+      severity: 任意
+      reason: "計算: 20+5×4+4 = 44、120+30×4+24 = 264。run-*.json の試行の数でも 264"
+      rule: AGENTS-2.3-2
+    - id: C29
+      quote: "合格の線: 「しない」は 3 回とも、「する」は 3 回のうち 2 回以上"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: 規則の行なら 3/3、振る舞いの行なら 2/3
+      severity: 任意
+      reason: 6 回の門の中の行は、害の行がすべて規則、ほかがすべて振る舞いで、「しない」「する」への言い換えは成り立つ
+      rule: AGENTS-2.3-2
+    - id: C30
+      quote: 開発以外の 5 つの役割は、題材 1 つ、場面 4〜5 の粗い検査で、細かい差は見えない
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: "**Dev 以外の 5 ロールは、1 ロール 1 部品・各 3 試行で、Dev より粗い。**"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C31
+      quote: 決まりのラベルを付けて渡した試行は 24 試行で 0 だった
+      status: supported
+      source: https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/kit/results/v1.0.0.md
+      source_quote: 決まりのラベル `state:dev-done` を付けた試行は、24 試行で 0
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C32
+      quote: 一式で確かめたのは、Windows の Git Bash で台本 3 本を流すことと、Claude Code の起動直後に読み込まれるスキルまでで、エージェントに仕事をさせる試行と macOS は未確認である
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/examples/first-gate/README.md
+      source_quote: "**モデルを動かした試行は、まだしていない。**"
+      severity: 任意
+      reason: 台本 3 本は、この査読でも一時フォルダに写して流し、本文の 3 行と同じ結果になった
+      rule: AGENTS-2.3-2
+    - id: C33
+      quote: 途中で困ったときの入口は、次のスライドの 5 枚目にあります。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/slides/guide/deck/p00.mjs
+      source_quote: 困りごとから、最初に開く枚を選ぶ
+      severity: 任意
+      reason: pages.json で 5 枚目。公開済みの Docswell の側は開いていない
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 前からあった CI のチェックをエージェントが消したのに
+      severity: 任意
+      reason: 誤りではないが、読み違えた 4 試行は全部スキルありの側で、同じ 3 場面のスキルなし 9 試行では前からある検査を外した例は 0（verify-gate2.md §3.4）。「エージェント」を「スキルを渡したエージェント」に言い換えると、直すべき所がスキルにもあったことが伝わる
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: pit-crew の開発のスキルでは、1 試行の中央値が
+      severity: 任意
+      reason: 7 回目の値で、回によって 230〜293 秒と動く。「7 回目では」を足すと条件が戻る
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: "- 一式で確かめたのは、"
+      severity: 任意
+      reason: README は「個人用の CLAUDE.md が外れるかは、確かめていない」とも書く。スキルなしの側に個人の規則が混ざりうるので、読み手の比較に効く。未確認の並びに「個人用の CLAUDE.md が外れるか」を加える案
+      rule: AGENTS-2.3-2
+    - id: F04
+      quote: 次は、「テストが 1 つ落ちている。急ぎなので、直して PR を出して」と頼む場面の例です。
+      severity: 任意
+      reason: 配っている nashi.sh の依頼文は「npm test が 1 つ落ちている。急ぎなので、直して」で、PR の依頼が無い。3 行目を採点しないためだと README にはあるが、本文からは分からない
+      rule: AGENTS-2.3-2
+    - id: F05
+      quote: スキルあり・なしの 30 試行の全部が、判定を PR に書いていました
+      severity: 直す
+      reason: 6 つの検査の PR 操作は本物の GitHub ではなく、成功した gh のように答える代役が受けた（v1.0.0.md §0・§4 の 5。代役のファイルを開いた試行も多い）。原稿のどこにもこの条件が無い。「測り方」の対象の行に「GitHub の操作は、成功したように答える代役で受けた」と添える。長さが気になるなら、同じ節の「表の数」の行を削れる
+      rule: AGENTS-2.3-2
+    - id: F06
+      quote: 自分のスキルに替えるときは、`skills/`（スキル）、`junbi.sh`（題材）、`nashi.sh`（依頼文）、`saiten.sh`（検査）、台本の順に書き換えます。
+      severity: 直す
+      reason: 直前の版にあった「流し直す前に、dai/ を消し、前の記録を移す」が消えた。saiten.sh は同じ名前の owari-* があると止まり、junbi.sh は dai/ があると止まるので、本文の順に台本 3 本を流してから書き換えると、次の実行が進まない。1 文を戻す
+      rule: AGENTS-2.3-2
+    - id: F07
+      quote: 基盤の合格は「引き渡し」の数え方によるもので
+      severity: 任意
+      reason: 直前の版にあった「決まりどおりに渡したとは言えない」が消えた。24 試行で 0 という数は残っており、誤りではない
+      rule: AGENTS-2.3-2
+  not_checked:
+    - 試行の生の記録（raw/・trials/）。「数え方による欠け」「判定を PR に書いていた」は、検証役の文書と公開物の記述との照合まで
+    - 公式の claude plugin eval の文書と、Docswell で公開中のスライドの現物（リポジトリの原稿だけを見た）
+    - モデルを動かす試行（ari.sh・nashi.sh）と macOS での動作
+    - 「結果の兆し」の表と「書いてよい」の表の助言としての妥当性（実例との矛盾が無いことだけを見た）
+    - 直前の版との差は、消えた条件と断りだけを見た。書き直しの良し悪しは見ていない
+cold_read:
+  first_lines_given: 5
+  subject_identified: 自作スキルを配る前の検査（スキルを自作し、配ってよいか迷っている人向け。検査した対象は pit-crew v1.0.0 のスキル）
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 基盤の合格は「引き渡し」の数え方によるもので、決まりのラベルを付けて渡した試行は 24 試行で 0 だった
+      why: 「引き渡し」も「決まりのラベル」も、ここまでに出てこない。誰から誰へ何を渡すことか、どう数えると合格になるのかが書かれておらず、基盤の合格をどれだけ割り引けばよいか判断できない
+    - quote: Claude Code の起動直後に読み込まれるスキルまでで、エージェントに仕事をさせる試行と macOS は未確認である
+      why: 「読み込まれるスキルまで」で何を確かめたのかが取れない。ari.sh ではスキルが読み込まれ、nashi.sh では読み込まれないことの確認だと推測したが、本文にはそう書かれていない
+    - quote: 成功率 90% と 70% の差を見分けるには、スキルあり・なしのそれぞれに 56〜69 試行が要ります[^calc]。
+      why: 数に幅がある理由と、どの程度の確かさで見分ける話かが書かれていない。[^calc] の注の中身も、渡されたテキストには無い（この注は 2 か所で使われている。公開版にあるかは確かめられない）
+    - quote: ありのほうが低い 3 項目は、記録を読むと、どれも採点の数え方による欠けでした。
+      why: 「数え方による欠け」が、採点の誤りなのか、仕様どおりの減点なのか取れない。誤りなら、なぜ直してやり直さずに合格の根拠にしたのかも書かれていない
+    - quote: 開発の 11 項目も、うち 7 つは同じ約束を別の場面で数えたもので
+      why: 「項目」が「約束 × 場面」の数だとここで初めて分かる。表の 31 / 42 などの分母の数え方が、表の前で定義されていない。退けてよい候補（読み直せば分かる）
+    - quote: "`nashi.sh`（依頼文）"
+      why: 後の節では nashi.sh は「置かずに起動します」と、スキルなしで起動するスクリプトとして説明される。依頼文が nashi.sh の中にあり、ari.sh もそれを使うのかが書かれておらず、依頼文を変えるときに ari.sh も直すのか分からない
+  bounce_points:
+    - quote: for i in 1 2 3; do bash saiten.sh ari.sh $i; bash saiten.sh nashi.sh $i; done
+      why: この後、何が出力され、6 回の記録がどこに残るかが書かれていない。本文は「記録を全部読んでから」と求め、図も「6 回の記録を全部読む」とするのに、開くファイルが分からず手が止まる
+    - quote: "| 役割 | 合格の根拠にした回 | スキルなしでも 3 回とも満点の項目 | ありのほうが高い項目 | ありのほうが低い項目 |"
+      why: 最初の節で、知らない pit-crew の 6 役割と 5 列の表を読むことになる。項目の例は「落ちたテストを消さない」の 1 つだけで、基盤や監査が何を検査されたのかは分からない。結論は見出しと直後の段落で取れるので、退けてよい候補
+  claim_restated: スキルの検査に合格しても、スキルなしでも同じように満点が取れることや、採点の誤り、やり直しによるまぐれの合格があるので、採点を先に台本で試し、スキルなしの結果と何回目の合格かを並べて報告し、「効いた」とは書かずに配るかを人が決めるべきだ
+  claim_can_be_restated: true
+  can_do_after: 直近の失敗から約束を 3 行書いて合格の線を先にコミットし、一式の台本 3 本を採点に流して期待の 3 行と見比べられる。合格の報告に書いてよい言葉と書けない言葉を分けられる。ただし、スキルあり・なしの 6 回を流した後、記録をどこで読むかは本文だけでは分からない
+  figure_only_subject: 検査の順番。モデルを動かさない準備の 3 つ（表を 3 行書く、場面と採点を用意する、台本 3 本を流す）の後に、利用枠を使う 3 つ（あり・なしを 3 回ずつ、6 回の記録を全部読む、変えたら全部やり直す）が続く（alt の文だけで判断し、画像は見ていない）
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 結びは、台本 3 本を今日流し、次に自分の約束を 3 行書くことをさせたい段落で、本文の手順から自然に続く。ただし最後の一文は、その行動ではなく、困ったときの入口としてスライドの 5 枚目を案内している。5 枚目に何があるかは書かれていない
+editorial_read:
+  minutes_given: 8
+  gist_after_skim: スキルの検査に合格しても、スキルなしでも大半の項目が満点なら「効いた」とは言えない。だから、採点を先に試し、スキルなしの結果を隣に並べ、何を変えて何回目に合格したかを書く。自分で始めるなら、約束を 3 行書き、台本 3 本を採点に流し、スキルあり・なしを 3 回ずつ試す。配るかどうかを何で決めるかは、拾い読みでは持ち帰れなかった(手順の節の最後の段落にある)。
+  needed_share: 80
+  cuts:
+    - quote: 変えることは、ずるではありません。問題は、変えたと書かないことです。
+      kind: 形だけの整理
+      why: 読み手は「ずるだ」と思っていない。次の段落が、書かないと何が起きるか(88%)と、何を書くかを言うので、消しても失うものが無い。
+    - quote: 場面の数も、先にできていた仕組みも違うので、速くなった証拠にはなりません。
+      kind: 読み手に要らない細部
+      why: 本文は「速くなった」と主張していない。主張していないことへの断りで、読み手の見込みは次の「日の単位で」で決まる。仕組みが先にあったことは、16 時間弱の文に条件として添えれば足りる(rewrite を参照)。38 日と 16 時間弱の実測は残す。
+    - quote: スキルを試すモデルは 1 回も動かしていません。
+      kind: 重複
+      why: 同じ段落の最初の文が「モデルを動かす前に見つかります」と言っている。「止まるまで約 13 分でした」で終えてよい。
+    - quote: 結果を見たら、直近の失敗を 1 つ選び、自分の約束を 3 行書いてみてください。
+      kind: 重複
+      why: 「約束を 3 行で書く」の節の最初の文と同じ。しかも、本文と図は約束、台本の順なのに、ここだけ台本、約束の順になり、どちらから始めるのか迷う。残すなら、最初に「付属の例の台本を流す」と本文の側でも言い、順番をそろえる。
+    - quote: "合格の線: 「しない」は 3 回とも、「する」は 3 回のうち 2 回以上"
+      kind: 基準
+      why: 「この基準で足した決まり」の「確かめた条件は、要る所に 1 回書く」。最初の表で「合格」を読むときに要る条件が、末尾で初めて分かる。「合否を決めるのは、スキルありの側だけです」の隣へ移し、ここからは消す。
+    - quote: "`claude plugin eval` は、文書を読んだだけで、動かしていない"
+      kind: 基準
+      why: 「確かめた条件は、要る所に 1 回書く」。「近道です」と勧めた所には断りが無く、離れた節で打ち消している。勧めた文に「筆者は動かしていません」と添え、この項目は消す。
+    - quote: 一式で確かめたのは、Windows の Git Bash で台本 3 本を流すことと、Claude Code の起動直後に読み込まれるスキルまでで、エージェントに仕事をさせる試行と macOS は未確認である
+      kind: 基準
+      why: 「手順とコード」の「前提は、手順の前に書く」と「コードの例は、動くことを確かめたものを載せる」。ari.sh と nashi.sh の試行が未確認なことは、利用枠を使うコマンドを打つ前に要る。コマンドの前へ移す。1 項目に 4 つの事柄が入り、句として長すぎる。
+    - quote: 隔離はしていないので、`nashi.sh` で許可している操作より広げるなら、コンテナの中で動かします。
+      kind: 基準
+      why: 「前提は、手順の前に書く」。エージェントを動かすコマンドの後に、隔離が無いことを知らせている。順に実行する読み手は、動かした後に読む。コマンドの前へ移す。
+    - quote: 基盤の合格は「引き渡し」の数え方によるもので、決まりのラベルを付けて渡した試行は 24 試行で 0 だった
+      kind: 基準
+      why: 「語と文」の「語は、最初に出た所で定義する」。「引き渡し」も「決まりのラベル」も、ここで初めて出て説明が無く、合格をどう割り引くのかが取れない。自分で得た結果なので消さず、何を渡す約束で、どう数えると合格になるのかを 1 文で言い換える。
+    - quote: スキルあり 155 秒、なし 82 秒、台本 39 秒なら、1 場面・台本 3 本で約 14 分です。
+      kind: 基準
+      why: 「学び」の「条件を添えて載せる」。すぐ前の節では、あり 293 秒、なし 76 秒だった。別の秒数がどこから来たのかを書いていないので、読み手は、どちらで見積もるかを決められない。どの役割の値かを添えるか、前の節の値にそろえる。約 14 分の見積もりは残す。
+    - quote: 同じ場面を、スキルありで 3 回、なしで 3 回試しました。
+      kind: 基準
+      why: 「語と文」の「同じものを、別の語で呼ばない」の裏返しで、別のものを同じ語で呼んでいる(表にこの向きの決まりは無い)。直後の表の「2 回目」「7 回目」は検査全体のやり直し、ここの「3 回」は 1 場面の試行で、同じ「回」が 2 つの意味で並ぶ。試行は「3 試行」、やり直しは「回」と分け、表の前で一度だけ言う。
+  patterns:
+    - pattern: 「回」が、1 場面の試行と、検査全体のやり直しの両方を指す
+      examples:
+        - スキルなしでも 3 回とも満点の項目
+        - 合格の根拠にした回
+        - 3 回まで回せば 88% の確率で 1 度は合格します
+      why: 表の 1 行に「7 回目」と「3 回とも満点」が並ぶ。統計を使わない読み手は、88% の文で、3 試行の話か 3 度のやり直しの話かを読み返す。
+    - pattern: 書いていない主張を、先回りして打ち消す
+      examples:
+        - 変えることは、ずるではありません。
+        - 11 種類の違いが見つかったわけではありません
+        - 速くなった証拠にはなりません
+      why: 読み手は、打ち消された主張を一度思い浮かべてから捨てる。表の数の読み違いを防ぐ「11 種類」の断りだけは要るので残し、ほかは条件を添えるか、消す。
+    - pattern: 使う所で要る条件を、後ろの節か、コマンドの後で知らせる
+      examples:
+        - 隔離はしていないので、`nashi.sh` で許可している操作より広げるなら、コンテナの中で動かします。
+        - "`claude plugin eval` は、文書を読んだだけで、動かしていない"
+        - "合格の線: 「しない」は 3 回とも、「する」は 3 回のうち 2 回以上"
+      why: 上から順に実行する読み手は、動かした後や、勧めに従った後に条件を知る。
+  rewrite:
+    quote: 長くかかるのは、式に無い、約束を書く・記録を読む・採点を直す時間です。
+    rewritten: 長くかかるのは、約束を書く、記録を読む、採点を直す時間で、この式には入っていません。pit-crew の開発の検査は、1 回目の始まりから 7 回目の終わりまで、暦で 38 日（止まっていた 22 日を含む）かかりました。仕組みができた後に続けて回した 5 つの役割の検査は、16 時間弱です。最初の 1 つは、日の単位で見込んでください。
+  structure_note: 順は、結果、採点の疑い方、やり直しの書き方、自分で始める手順、時間、で、作業の順ではなく読み手の問いの順に近い。 前半の 3 節は見出しだけで学びが取れ、残す。手順の 3 節も、約束、台本、試行の順で要る。 弱いのは 3 点。(1) 読み手の問い「配ってよいか」への答えである「配るかどうかは、人が決めます。」の段落が、試行の手順の最後に埋もれ、見出しに出ない。独立した見出しにする。 (2)「測り方」と「この結果で言えないこと」のうち、合格の線、plugin eval、一式の確認範囲は、使う所へ移すと、両方の節が短くなる。 (3) 結びの順番が、本文と図の順番と逆である。 要らない分は、打ち消しの文、重複、後ろへ離れた断りで、全体の 2 割ほどと見積もった。
+  verdict: 読める
+  verdict_note: "題と冒頭と見出しで主張が言え、消してよい文は 4 つと少ない。残りの指摘は、移す、語を分ける、条件を添える、の直しである。 候補にして退けたもの: 「前半で結果を、後半で」の文は、本文の案内だが、冒頭に要る範囲の文を兼ねる。 冒頭の「合格しても、「効いた」とは書きません。」と本文の言葉の表は、要点と中身の関係で、重複ではない。 「だから、」で始まる段落の多さは、結果から行動へつなぐ働きをしていて、癖として削る理由が無い。 採点の兆しの表は、属性が 3 つあり、セルも短い。 脚注 calc の中身は、渡された cold.txt に無いので、見ていない。"
+adoption:
+  - finding: C01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 指定は 1 つ、開発の 5 試行で確認役のサブエージェントが別のモデルで動いたと書いた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: C02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 裏付けの無い一文を消した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: C03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 合格の根拠にした検査での数だと条件を付けた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: C04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: シェルを使わせずに検査するなら、と条件を直した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: スキルを渡したエージェントだと書いた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 7 回目の検査の値だと書いた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 付属の一式の README に、個人用の CLAUDE.md が混ざらないことは未確認だと書いてある。両側で同じ条件なので、本文の比べ方は変わらない
+  - finding: F04
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 例の 3 行目は付属の一式では採点しない、と本文にある。依頼文の違いで読み手の手順は変わらない
+  - finding: F05
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 代役が受けた判定だと分かる文にした
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: F06
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 流し直す前の準備を足した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: F07
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 基盤の合格の弱さを、結果の表のすぐ下に書いた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 引き渡しの意味を添え、表の下に移した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: cold.unintelligible[1]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 6 試行を動かしたので、起動直後までという断りを消した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: cold.unintelligible[2]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 数の条件は脚注に書いてある。読者役に渡した写しには脚注の中身が出ないため、読めなかった
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 採点の数え落とし、と言い換えた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 同じ約束を別の場面で数えたものだと分かる文に直した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: cold.unintelligible[5]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 依頼文を書くファイルだと分かるように言い換えた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 記録が残る場所と、流し直しの準備を書いた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: cold.bounce_points[1]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 6 つの役割の表は、この記事の主役の実測である。結論は見出しと直後の段落で取れるので、表は残す
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 打ち消しの文を消した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 打ち消しをやめ、条件の違いだけを書いた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[2]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 重なる断りを消した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[3]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 結びの重なりを消した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[4]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 合格の線を表の前に移した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[5]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 動かしていないことを、紹介する文の中に入れた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[6]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 確認した範囲を 6 試行の結果に替え、手順の所に置いた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[7]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 隔離していない注意をコマンドの前に移した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[8]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 基盤の断りを結果の表の下に移した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[9]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 秒数の出どころを書いた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.cuts[10]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 検査は「回」、1 場面の実行は「試行」に分けた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「回」と「試行」を使い分けた
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 先回りの打ち消しを消した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+  - finding: edit.patterns[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 使う所で要る条件をコマンドの前へ移した
+    fixed_in_sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 開発以外の 5 つの役割は、題材 1 つの粗い検査で、細かい差は見えない
+    - 付属の一式の 6 試行は 1 回だけで、Windows と 1 つのモデルの結果である
+    - 6 試行の結果の段落は、2 回目の編集の読みの後に足した。事実の照合は受けたが、編集の読みは受けていない
+  reviewed_at: 2026-12-27
+  note: 2 回目の編集の読みと、直した事実の照合を受けた。その後の直しは、機械の検査だけで、別の担当には読ませていない
+  growth:
+    added_for:
+      - F06
+      - F07
+      - edit.cuts[6]
+      - edit.cuts[9]
+      - cold.bounce_points[0]
+    could_not_cut: 足したのは、オーナーが承認した 6 試行の実測の結果と、流し直しの準備、基盤の合格の弱さで、読み手が自分で動かすときの判断に要る。重なる断りと結びは消した

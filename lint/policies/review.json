@@ -159,6 +159,12 @@
     "https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/": [
       "../agent-orchestration-guide/"
     ],
+    "https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/": [
+      "../harness-release-gate-guide/"
+    ],
+    "https://github.com/Takenori-Kusaka/pit-crew/blob/v1.0.0/": [
+      "../pit-crew/"
+    ],
     "https://github.com/Takenori-Kusaka/ai-slide-layout-basics-guide/blob/main/": [
       "../ai-slide-layout-basics-guide/"
     ],

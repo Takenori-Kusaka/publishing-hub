@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- 出荷の門が答える問いと、答えない問いを 2 つの箱で並べる。1:1(LinkedIn・Bluesky の画像)。主ラベルは 34px 以上。data-tier="secondary" は補助ラベルで、同じ情報を投稿の本文に書いている -->
+  <rect width="1080" height="1080" fill="{{color.paper.100}}"/>
+  <text x="70" y="112" font-family="{{font.heading}}" font-size="28" fill="{{color.ink.600}}" data-tier="secondary">AI エージェントに渡すスキルを、出す前に確かめる</text>
+  <text x="68" y="200" font-family="{{font.heading}}" font-weight="700" font-size="62" fill="{{color.ai.800}}">合格は「効いた」ではない</text>
+  <rect x="70" y="280" width="940" height="240" rx="{{figure.radius.box}}" fill="{{color.ai.800}}"/>
+  <text x="110" y="356" font-family="{{font.heading}}" font-weight="700" font-size="38" fill="{{color.ai.200}}">合格で言えること</text>
+  <text x="110" y="446" font-family="{{font.heading}}" font-weight="700" font-size="60" fill="{{color.paper.100}}">決めた線を満たした</text>
+  <rect x="70" y="570" width="940" height="240" rx="{{figure.radius.box}}" fill="{{color.paper.200}}" stroke="{{color.ai.800}}" stroke-width="5"/>
+  <text x="110" y="646" font-family="{{font.heading}}" font-weight="700" font-size="38" fill="{{color.ink.700}}">合格だけでは言えないこと</text>
+  <text x="110" y="736" font-family="{{font.heading}}" font-weight="700" font-size="60" fill="{{color.ink.900}}">スキルなしより良い</text>
+  <text x="70" y="890" font-family="{{font.heading}}" font-weight="700" font-size="36" fill="{{color.ink.900}}">実例の 6 ロールは、どれも合格</text>
+  <text x="70" y="944" font-family="{{font.heading}}" font-weight="700" font-size="36" fill="{{color.ink.900}}">効果は、どのロールでも未確定</text>
+  <text x="1010" y="1040" font-family="{{font.code}}" font-size="20" fill="{{color.ink.500}}" text-anchor="end" data-tier="secondary">harness-release-gate-guide</text>
+</svg>

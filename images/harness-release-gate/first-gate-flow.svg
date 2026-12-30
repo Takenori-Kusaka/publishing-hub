@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640">
+  <!-- 節図: 最初の門の順番。上の段はモデルを動かさない。下の段から利用枠を使う。丹は人も確かめる場所。補助ラベルと同じ情報は本文にある -->
+  <rect width="720" height="640" fill="{{color.paper.100}}"/>
+  <text x="40" y="52" font-family="{{font.heading}}" font-weight="700" font-size="28" fill="{{color.ai.800}}">最初の門は、台本が先、モデルは後</text>
+  <text x="40" y="100" font-family="{{font.heading}}" font-weight="700" font-size="23" fill="{{color.ink.700}}">モデルを動かさない</text>
+  <text x="40" y="358" font-family="{{font.heading}}" font-weight="700" font-size="23" fill="{{color.ink.700}}">利用枠を使う</text>
+  <g font-family="{{font.heading}}" text-anchor="middle">
+    <rect x="40" y="118" width="196" height="176" rx="16" fill="{{color.paper.200}}" stroke="{{color.ai.300}}" stroke-width="2"/>
+    <circle cx="138" cy="152" r="20" fill="{{color.ai.800}}"/>
+    <text x="138" y="160" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">1</text>
+    <text x="138" y="206" font-weight="700" font-size="23" fill="{{color.ink.900}}">失敗を選び</text>
+    <text x="138" y="236" font-weight="700" font-size="23" fill="{{color.ink.900}}">表を 3 行書く</text>
+    <text x="138" y="270" font-size="17" fill="{{color.ink.600}}" data-tier="secondary">合格の線も書く</text>
+    <path d="M240 206 h 12" stroke="{{color.ink.400}}" stroke-width="4"/><path d="M246 198 l 10 8 l -10 8" fill="none" stroke="{{color.ink.400}}" stroke-width="4"/>
+    <rect x="262" y="118" width="196" height="176" rx="16" fill="{{color.paper.200}}" stroke="{{color.ai.300}}" stroke-width="2"/>
+    <circle cx="360" cy="152" r="20" fill="{{color.ai.800}}"/>
+    <text x="360" y="160" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">2</text>
+    <text x="360" y="206" font-weight="700" font-size="23" fill="{{color.ink.900}}">場面と採点を</text>
+    <text x="360" y="236" font-weight="700" font-size="23" fill="{{color.ink.900}}">用意する</text>
+    <text x="360" y="270" font-size="17" fill="{{color.ink.600}}" data-tier="secondary">採点は 2 行分から</text>
+    <path d="M462 206 h 12" stroke="{{color.ink.400}}" stroke-width="4"/><path d="M468 198 l 10 8 l -10 8" fill="none" stroke="{{color.ink.400}}" stroke-width="4"/>
+    <rect x="484" y="118" width="196" height="176" rx="16" fill="{{color.paper.200}}" stroke="{{color.ai.300}}" stroke-width="2"/>
+    <circle cx="582" cy="152" r="20" fill="{{color.ai.800}}"/>
+    <text x="582" y="160" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">3</text>
+    <text x="582" y="206" font-weight="700" font-size="23" fill="{{color.ink.900}}">台本 3 本を</text>
+    <text x="582" y="236" font-weight="700" font-size="23" fill="{{color.ink.900}}">採点に流す</text>
+    <text x="582" y="270" font-size="17" fill="{{color.ink.600}}" data-tier="secondary">違えば、ここで直す</text>
+    <rect x="40" y="376" width="196" height="176" rx="16" fill="{{color.paper.200}}" stroke="{{color.ai.300}}" stroke-width="2"/>
+    <circle cx="138" cy="410" r="20" fill="{{color.ai.800}}"/>
+    <text x="138" y="418" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">4</text>
+    <text x="138" y="464" font-weight="700" font-size="23" fill="{{color.ink.900}}">あり・なしを</text>
+    <text x="138" y="494" font-weight="700" font-size="23" fill="{{color.ink.900}}">3 回ずつ試す</text>
+    <text x="138" y="528" font-size="17" fill="{{color.ink.600}}" data-tier="secondary">合わせて 6 試行</text>
+    <path d="M240 464 h 12" stroke="{{color.ink.400}}" stroke-width="4"/><path d="M246 456 l 10 8 l -10 8" fill="none" stroke="{{color.ink.400}}" stroke-width="4"/>
+    <rect x="262" y="376" width="196" height="176" rx="16" fill="{{color.paper.200}}" stroke="{{color.human.500}}" stroke-width="3"/>
+    <circle cx="360" cy="410" r="20" fill="{{color.human.500}}"/>
+    <text x="360" y="418" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">5</text>
+    <text x="360" y="464" font-weight="700" font-size="23" fill="{{color.ink.900}}">6 回の記録を</text>
+    <text x="360" y="494" font-weight="700" font-size="23" fill="{{color.ink.900}}">全部読む</text>
+    <text x="360" y="528" font-size="17" fill="{{color.human.600}}" data-tier="secondary">合格した試行も</text>
+    <path d="M462 464 h 12" stroke="{{color.ink.400}}" stroke-width="4"/><path d="M468 456 l 10 8 l -10 8" fill="none" stroke="{{color.ink.400}}" stroke-width="4"/>
+    <rect x="484" y="376" width="196" height="176" rx="16" fill="{{color.paper.200}}" stroke="{{color.ai.300}}" stroke-width="2"/>
+    <circle cx="582" cy="410" r="20" fill="{{color.ai.800}}"/>
+    <text x="582" y="418" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">6</text>
+    <text x="582" y="464" font-weight="700" font-size="23" fill="{{color.ink.900}}">変えたら</text>
+    <text x="582" y="494" font-weight="700" font-size="23" fill="{{color.ink.900}}">全部やり直す</text>
+    <text x="582" y="528" font-size="17" fill="{{color.ink.600}}" data-tier="secondary">変えた点を書く</text>
+  </g>
+  <text x="40" y="598" font-family="{{font.body}}" font-size="19" fill="{{color.ink.600}}" data-tier="secondary">合格で言えるのは「決めた線を満たした」まで。「効いた」とは言えない。</text>
+</svg>

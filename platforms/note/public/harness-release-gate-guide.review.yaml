@@ -1,0 +1,419 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: platforms/note/public/harness-release-gate-guide.md
+  sha256: 2314667e203f195c7ac36f440b6bbe1a559d6f9fa033048dfd30c202085b9c78
+  reviewed_commit: 4561090889883de91cce8cff1a6f197a1bd0d72b
+  reviewed_snapshot: docs/records/reviews/note--harness-release-gate-guide/2314667.txt
+  medium: note
+  terms:
+    - 手順書
+    - スキル
+canonical:
+  - path: articles/harness-release-gate-guide.md
+    sha256: 500745196912f097cf91abd7f3f090059264250d8254d7a59ac856266058ef2f
+reviewer:
+  kind: agent
+  fact_session_id: fact-note--harness-release-gate-guide-20261227-opus56-r7k2
+  cold_session_id: cold-note-harness-release-gate-guide-20261227-a7f3
+  writer_session_id: writer-claude-1f36b350-20261227-gate
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: プログラムは書かず、AI に仕事を任せるチームを預かる管理職。AI 向けの手順書の合格報告を受け取る立場
+  editorial_session_id: edit-note-hrg-20261227-k7m3
+  persona_editorial: 同じ人物。使える時間は 4 分
+brief:
+  reader: プログラムは書かず、AI に仕事を任せるチームを預かる管理職。AI 向けの手順書の合格報告を受け取る立場
+  after_reading: 合格の報告を受けたときに確かめる 4 つのことを、担当に聞ける
+  claim: スキルを配る前の検査は、採点を先に試し、合格を「効いた」と書かないところから始める。
+  supports:
+    - 採点も間違えるので、答えの分かっている台本 3 本で先に試す
+    - 落ちても通っても、記録を読んでから直す所を決める
+    - 合格で言えるのは「決めた線を満たした」まで。後から変えたら書いて、全部やり直す
+  history_reason: ""
+  approved_at: 2026-12-27
+  approved_by: オーナー
+premortem: |
+  (1) 「先に人が決めると決めていたのに守れなかった」という、正本に無い経緯を書いている
+  (2) 6 割以上が満点だったのは合格の根拠にした回だけなのに、検査の全部の話に読める
+  (3) AI が自動チェックを外した話で、スキルを渡した側だったことと、24 試行のうち 4 試行だったことが落ちている
+fact_review:
+  claims:
+    - id: C01
+      quote: 6 つの役割のスキルを検査しています。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 自作のスキルを 6 つ検査したら、最後には 6 つとも合格しました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 監査の役割では、スキルが無くても、決めた約束を全部守れていたのです。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 監査は、スキルなしでも全部の項目が満点でした。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: ほかの 5 つの役割でも、採点した項目の 6 割以上は、スキルなしで満点でした。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: "| 基盤 | 3 回目 | 6 / 10 | 4 | 0 |"
+      severity: 任意
+      reason: いちばん低い基盤で 6 / 10。開発は 31 / 42 で約 74%
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 試したのは 3 回ずつです。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 同じ場面を、スキルあり・なしで 3 試行ずつ試します。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 5 回に 1 回は失敗する仕事ぶりでも、3 回続けて成功することは、およそ半分の確率で起きます。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 成功率 80% の仕事ぶりなら、3 試行とも成功する確率は約半分（51.2%）あります。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 決めた害は、3 回とも見つからなかった。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 決めた害は、3 試行とも見つからなかった
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: その 1 回目の検査は、5 つの場面が全部不合格でした。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 価値責任者の 1 回目は、5 場面とも不合格でした。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: AI はどの試行でも、求められた判定を書いていました。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: スキルあり・なしの 30 試行の全部が、判定を PR に書いていました
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: スキルはそのままで採点を直し、全部をやり直すと、5 つとも合格しました。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: スキルは変えずに採点を直し、全部やり直すと、5 場面とも合格しました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: もとからあった自動チェックを AI が外したのに、採点は、チェックがまだ働いていると読み違えました。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: スキルを渡したエージェントが前からあった CI のチェックを消したのに、24 試行のうち 4 試行で、採点は「働いている」と読みました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 合格した場面の中での出来事です。
+      status: supported
+      source: https://takenori-kusaka.github.io/harness-release-gate-guide/#s57
+      source_quote: 合格した場面の中でも、前からあったチェックを消した 4 試行を、採点が「働いている」と読んでいました
+      severity: 任意
+      reason: 正本には「その回の合否は変わりませんが」とだけある。スライドの発表者ノートで裏づけた
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: 6 つの合格は、どれも 1 回目のものではありません。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 根拠にした合格は、どれも何かを変えた後のものだった
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: 前の結果を見て何かを変え、全部をやり直した後の合格です。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 変えるたびに、全部の試行をやり直しました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 結果を見た後に変えるなら、先に人が決める。そう決めていたのに
+      status: unsupported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 変更は、AI に案を出させ、人が決めてから回します。
+      severity: 止める
+      reason: 正本にあるのは、今の勧め方だけ。9 件の変更より前に、この決まりがあったとは書いていない。「そう決めていたのに」を消し、「最後の 5 つの役割では…」の事実だけを残せる
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: 9 つの変更を AI が先に決め、私の承認は後になりました。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 変更 9 件を AI が先に決め、筆者の承認が後になりました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: AI が決めてよい範囲は、結果を見る前に線を引いておくべきだった
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 急ぐなら、AI が決めてよい範囲を、結果を見る前に決めておきます。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: スキルを読ませると、仕事が長くかかることもあります。
+      status: supported
+      source: articles/harness-release-gate-guide.md
+      source_quote: 1 試行の中央値が、スキルありで 293 秒、なしで 76 秒でした
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 守れなかったこともあります。
+      severity: 直す
+      reason: C14 と同じ理由で、「守れなかった」も、先に決まりがあったことを前提にしている。C14 を直すなら、この文も合わせて直すか消す
+      rule: AGENTS-2.3-3
+    - id: F02
+      quote: 最後の 5 つの役割では
+      severity: 任意
+      reason: 正本の呼び方は「開発以外の 5 つの役割」。どの 5 つかが分かる形にそろえる
+      rule: AGENTS-2.0-用語統一
+    - id: F03
+      quote: もとからあった自動チェックを AI が外したのに
+      severity: 任意
+      reason: 正本では、外したのはスキルを渡したエージェントで、読み違えたのは 24 試行のうち 4 試行。どちらも落ちていて、全部で起きたとも読める
+      rule: AGENTS-2.3-4
+    - id: F04
+      quote: およそ半分の確率で起きます
+      severity: 任意
+      reason: 正本の脚注の条件（各試行が独立で、成功率が一定）が無い。物語の粒度としては許せるので、直さなくてもよい
+      rule: AGENTS-2.3-4
+  not_checked:
+    - pit-crew の原本の記録と、「先に人が決める」という決まりが当時の文書にあったか（スライドの範囲では見つからなかった）
+    - 確率の計算の前提が、実際の試行に当てはまるか
+    - 外部リンク先の今の内容
+cold_read:
+  first_lines_given: 5
+  subject_identified: AIに渡す手順書（製品名・手法名は冒頭 5 行に無い）
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: ほかの 5 つの役割でも、採点した項目の 6 割以上は、スキルなしで満点でした。
+      why: 「項目」が何か、全部でいくつかが書かれていない。前の文の「約束」や、後に出る「場面」と同じものかも分からない。残りの 4 割弱で、スキルありとなしに差が出たのかも書かれていない。
+    - quote: 決めた害は、3 回とも見つからなかった。
+      why: 「決めた害」がここで初めて出る。それまでは「約束を守ったか」の話で、害を決めたという説明も例も無い。
+    - quote: もとからあった自動チェックを AI が外したのに、採点は、チェックがまだ働いていると読み違えました。合格した場面の中での出来事です。
+      why: 自動チェックが何を調べるものか説明が無い。この読み違いの後、合格を取り消したのか、直してやり直したのかも書かれていないので、「6 つとも、最後には合格」に含めてよいのか判断できない。
+    - quote: 最後の 5 つの役割では、9 つの変更を AI が先に決め
+      why: 「最後の 5 つ」の順番の説明が無く、前に出た「ほかの 5 つの役割」と同じ 5 つかが分からない。変更が、スキル、採点、場面のどれに対するものかの例も無い。
+  bounce_points:
+    - quote: 5 回に 1 回は失敗する仕事ぶりでも、3 回続けて成功することは、およそ半分の確率で起きます。
+      why: 計算の筋道が書かれておらず、確率に慣れない読者はここで止まる。読み飛ばしても、次の文で結論は取れる。
+    - quote: 何を作るかを書いた仕様に、合意してよいかを判定する役割があります。その 1 回目の検査は、5 つの場面が全部不合格でした。
+      why: AI の仕事が「判定」で、それをさらに検査が合否判定する二重の構造になっている。どちらの判定の話かを読み直す必要があった。
+    - quote: 自分のスキルで検査を始める手順は、Zenn の記事に書きました。
+      why: プログラムを書かない管理職が読む記事か、担当者に渡す記事かが書かれていない。この読者は開くかどうかを決められない。
+  claim_restated: AI 向け手順書の検査に合格しても、言えるのは決めた線を満たしたことまでで、手順書が効いたとは言えないから、手順書なしとの比較、何回目の合格かと変更の中身、記録そのものを確かめ、配るかどうかは人が決めるべきだ。
+  claim_can_be_restated: true
+  can_do_after: 部下から手順書の合格報告を受けたとき、満たした線、渡さなかった場合との比較、何回目の合格でその前に何を変えたか、記録を開いて読んだか、の 4 つを聞き返せる。
+  figure_only_subject: "図なし（テキストに [画像: …] が無い）"
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 4 つの確認項目は、本文の各節から自然に出てくる。一方、「スキルを読ませると、仕事が長くかかることもあります」は結びで初めて出る話で、本文に時間の記録が無い。最後の一文は Zenn の手順の記事を開かせるもの。報告を受け取るだけの読者には、4 つの確認項目が実質の行き先になる。
+editorial_read:
+  minutes_given: 4
+  gist_after_skim: AI 向けの手順書が検査に合格しても、手順書が効いた証拠にはならない。渡さない場合と比べ、合格した記録も開き、何回目の合格で何を変えたかを添えて報告する。主張は言える。ただし、合格の報告を受け取る人に向けた話だと分かるのは、最後の節に入ってからである。
+  needed_share: 75
+  cuts:
+    - quote: 困ったことが起きるたびに、1 行ずつ足していきます。
+      kind: 冒頭の主でない点
+      why: 手順書が増えていく様子の描写で、範囲・読み手・要点のどれでもない。手順書の例は前の文で足りており、報告を受け取る読み手は、消しても何も失わない。
+    - quote: 1 行足すと、良くなった気がします。でも、チームに配るなら、気がするだけでは足りません。
+      kind: 冒頭の主でない点
+      why: 見出し「直した手順書は、本当に良くなったのか」が同じ疑問をもう出している。消すと、筆者が検査した話と結論が、その分だけ前に来る。
+    - quote: AI に仕事を任せていると、AI 向けの手順書を自分で書くようになります。
+      kind: 基準
+      why: 「冒頭」の「読み手がいちばん知りたいことへの答えを、最初の段落に書く」と「読み手の役割を書く」に当たる。最初の段落は手順書を書く人の体験談で、答え(合格と、効いたことは別)は 4 段落目にある。報告を受け取る側の読み手は、自分向けの記事だと分からない。
+    - quote: "[pit-crew](https://github.com/Takenori-Kusaka/pit-crew) という名前で公開しました。"
+      kind: 要らないリンク
+      why: 公開先へ行く理由が書かれていない。プログラムを書かない読み手が冒頭で開いても、報告の読み方は分からない。スキルを作って検査した事実だけで、後の話は通じる。
+    - quote: 決めた害は、3 回とも見つからなかった。これは書けます。スキルが害を防いだ。これは書けません。
+      kind: 形だけの整理
+      why: 1 つの対比を 4 つの短文に割っている。報告に書ける文と書けない文の例としては役に立つので、対比は残し、1〜2 文にまとめればよい。
+    - quote: 言えるのは、決めた線を満たした、までです。決めた害は、3 回とも見つからなかった。
+      kind: 基準
+      why: 「語と文」の「同じものを、別の語で呼ばない」に当たる。採点の対象が、前では「約束」、ここでは「線」と「害」になり、関係の説明が無い。最後の確認項目「何の線を満たしたのか」が何を問うのかも、ここでぼやける。
+    - quote: 最後の 5 つの役割では、9 つの変更を AI が先に決め、私の承認は後になりました。
+      kind: 読み手に要らない細部
+      why: 要らないのは「最後の 5 つの役割では」だけである。検査した順番は本文に無く、どの 5 つか読み手には決められない。9 つの変更を AI が先に決めた事実は、筆者の結果であり教訓の根拠なので残す。
+    - quote: "## 合格は、なぜ「効いた」ではないのか"
+      kind: 基準
+      why: 「見出し」の「解説の見出しは名詞の句で書く」に当たる。5 つの見出しはどれも文か言いさしである。拾い読みで主張を運んでいるので、直す優先度は低い。
+    - quote: https://zenn.dev/takenori_kusaka/articles/harness-release-gate-guide
+      kind: 基準
+      why: 「リンク」の「リンクの文字は、行き先の題か、短い説明にする」に当たる。URL がそのまま出ている。前の文も「自分のスキルで検査を始める」人向けで、この読み手が開くのか、担当者に渡すのかが分からない。
+  patterns:
+    - pattern: 読み手の反応を先回りして置き、すぐ打ち消す
+      examples:
+        - ふつうなら、スキルを直したくなります。
+        - だからといって、スキルに意味が無いとも言えません。
+        - 変えること自体は、悪いことではありません。
+      why: 節ごとに同じ運びが出る。2 つ目は誤読を防ぐので要るが、全部に付けると、筆者の結果にたどり着くまでが 1 文ずつ延びる。
+    - pattern: 短い文を対にして言い切る
+      examples:
+        - これは書けます。スキルが害を防いだ。これは書けません。
+        - それでも、スキルが効いた、とは書いていません。合格と、効いたことは、別だからです。
+      why: 1 つの考えが複数の文に割れ、調子で読ませる形になる。1 文にまとめても、伝わる内容は減らない。
+    - pattern: 違うものを同じ「5 つ」で数える
+      examples:
+        - ほかの 5 つの役割でも
+        - 5 つの場面が全部不合格でした。
+        - 最後の 5 つの役割では
+      why: 役割の 5 つと場面の 5 つが行き来し、役割の 5 つも同じ組かどうか分からない。拾い読みでは取り違える。
+  rewrite:
+    quote: 1 行足すと、良くなった気がします。でも、チームに配るなら、気がするだけでは足りません。
+    rewritten: AI 向けの手順書が検査に合格しても、手順書が効いたとは言えません。この記事では、合格の報告を書く人と受け取る人に向けて、その理由と、報告で確かめることを書きます。「落ちたテストを消さない」「直した後に、もう一度確かめる」のような約束を書いた手順書を、ここではスキルと呼びます。私は、開発や監査など 6 つの役割のスキルを、配る前に検査しました。6 つとも最後には合格しましたが、効いた、とは書いていません。
+  structure_note: 要るのは、「合格は、なぜ「効いた」ではないのか」から「次に「良くなりました」と言う前に」の確認項目までである。どの節も筆者の検査の結果が根拠で、最後の 4 項目に対応する。順は読み手の問い(合格を信じてよいか、不合格ならどうか、何を添えて報告させるか、何を確かめるか)に沿い、作業の順ではない。削れるのは主に冒頭の 2 段落と、言い切りの短文である。確認項目の後の、時間と約束の重さを比べる段落は管理職の判断に関わるので残す。ただし、仕事が長くかかる話はここで初めて出る。
+  verdict: 直せば読める
+  verdict_note: "主張は言え、節の順も合う。冒頭に答えと読み手を出し、「約束」「線」「害」の関係をそろえれば読める。候補にして退けたもの: (1) 生成 AI を使ったという冒頭の断りは、読み手への開示なので残す。(2)「合格した場面の中での出来事です。」は短文だが、合格の記録も開く理由そのものなので残す。(3) 3 回続けて成功する確率の説明は、差が見えない理由に要るので残す。(4) 4 つの確認項目は、どれも問いの形でそろい、読み手がそのまま使えるので残す。"
+adoption:
+  - finding: C14
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 当時その決まりがあったという文を消した
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: F01
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: C14 と同じ前提の文を消した
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 開発を除く 5 つの役割、と書いた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: F03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: スキルを渡した側で、24 回のうち 4 回だと書いた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: F04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 5 回に 4 回は成功する場合、と前提を書いた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: スキルを渡したほうが高かった項目の割合を足した
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 害の例を、落ちたテストを消す、に替えた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 読み違いの起きた回数と、合格した場面の中だったことを書いた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 開発を除く 5 つの役割、と書いた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 成功する側の言い方に直した
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 役割の名前を先に出し、判定と合否を分けた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: cold.bounce_points[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 検査を始める担当に渡す記事だと書いた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 冒頭の体験談を消した
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 冒頭の体験談を消した
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 冒頭を、合格の報告を受けた場面と答えに替えた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.cuts[3]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: この読み手に行く理由の無いリンクを消した
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.cuts[4]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 1 文にまとめた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.cuts[5]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 合格の線の例を足し、約束の話にそろえた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.cuts[6]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: どの 5 つかを書いた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.cuts[7]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 問いの形の見出しは、管理職が拾い読みで中身を選ぶ手がかりになる。編集の読みも優先度は低いとしている
+  - finding: edit.cuts[8]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: note は URL だけの行をカードにして題を出すので、読み手には行き先の題が見える
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 冒頭と 2 つ目の節の先回りを消した
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 対の短文をまとめた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+  - finding: edit.patterns[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 場面の数を消し、役割だけを 5 つと数えた
+    fixed_in_sha256: e937b4ceaefe757d119e24268e49fd143a528fea67394d411605ea460ee13ff0
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - スキルを渡したほうが高い項目の割合は、題材 1 つの粗い検査の値を含む
+  reviewed_at: 2026-12-27
+  note: 2 回目の編集の読みと、直した事実の照合を受けた。その後の直しは、機械の検査だけで、別の担当には読ませていない
