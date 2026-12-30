@@ -1,0 +1,387 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/ai-slide-visual-hierarchy-2026-12.yaml
+  sha256: 9c73fe882f4a9e483216fad3ed66b5c82f11c7160149551e8e013ab40a0664f8
+  reviewed_commit: 1350212a8dd7a6018760c7f1bd1d784364803406
+  reviewed_snapshot: docs/records/reviews/social--ai-slide-visual-hierarchy-2026-12/9c73fe8.txt
+  medium: social
+  terms:
+    - Claude Code
+    - スライド
+canonical:
+  - path: articles/ai-slide-visual-hierarchy-guide.md
+    sha256: ce11d071da45a7a2e31e2afda72d2311f3869c292ccdd90764f4f015c1ac358f
+reviewer:
+  kind: agent
+  fact_session_id: fact-s5h3v0pd
+  cold_session_id: cold-f515e6c4
+  writer_session_id: writer-claude-62767514-20261231
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: タイムラインを流し見している開発者と、そのチームのリーダー。資料づくりを Claude Code などの AI に任せている。使う時間は 1 分
+  editorial_session_id: edit-4e3ab9f0
+  persona_editorial: 同じ人物。使える時間は 1 分
+brief:
+  reader: タイムラインを流し見している開発者と、そのチームのリーダー。資料づくりを Claude Code などの AI に任せている。使う時間は 1 分
+  after_reading: AI に頼む前に、目立たせる 1 か所を決めて頼み、できたスライドを題を隠して見る。詳しくは記事を開く
+  claim: AI にスライドを頼むときは、目立たせる場所を先に決めて頼み、できた物は人が題を隠して見る。
+  supports:
+    - 約 600 字の文で、題と合う割合は 35% から 78% に増えた
+    - いちばん厳しく数え直すと、差があるとは言えない
+    - 時間と費用は増えない
+  approved_at: 2026-12-31
+  approved_by: 著者の承認ではない。書籍の回は計画の承認を待たない決定（2026-12-26）により、別の担当の点検を通して確定した
+premortem: |
+  (1) 1 つの投稿だけが切り出され、35% から 78% が、但し書きなしで広まる。
+  (2) AI の判定が、人の評価として読まれる。
+  (3) 割り引く理由を短くしたときに、数え直しの条件が落ちる。
+fact_review:
+  claims:
+    - id: C01
+      quote: いちばん目立つのは赤い「181件」、ということが起きます。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 左で目立つのは、全体の数の 181 件です。
+      severity: 任意
+      reason: 画像 s002.png とも合う
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 目立たせ方を何も書かずに頼むと、いちばん目立つ所が題と合っていたスライドは 35% でした。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 題と合うスライドは 35% から 78% に増えました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: 題の言い方ごとに書き分けた文（全部で約 600 字）を足すと、78% に増えました。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: どこを目立たせるかを決めた約 600 字の文を、依頼文の後ろに足すと、題と合うスライドは 35% から 78% に増えました。
+      severity: 任意
+      reason: prompts/where.md は、空白を除いて 571 字、含めて 627 字
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 作る時間と費用は増えていません。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: AI が作る時間と費用は増えませんでした。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: Claude Opus 5.6 に、書かない形で 36 本、足した形で 18 本作らせた結果です。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 架空の文書 3 つから、6 枚の資料を、依頼文だけで 36 本、文を足して 18 本作らせました（2026 年 12 月、Claude Opus 5.6
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 合っているかは別の AI が決めていて、人の目では測っていません。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 題と合うかを決めたのは別の AI（Claude Sonnet 5.6）です。人の目では測っていません。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: 採点の指示が、足した文と似ていたからです。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 題の言うことを示す所を選ぶ AI への指示が、貼る文と似ていたからです。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: いちばん厳しく数え直すと 33% と 42% で、差があるとは言えませんでした。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: いちばん厳しい数え方では 33% と 42% で、差
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 大きさや色の細かい決まりは、足しても良くなるとは言えなかったので、後に回す
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 足す決まりを考えるより、場所を決めるほうが先です。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: できたスライドは、題を手で隠し、最初に見えた所で同じことが言えるかを人が見る
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: そこだけを読んで、題と同じことが言えるかを答えます。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 左は赤く大きい 181件が目立ち、右は題の結論の 144件だけが濃い赤で塗られている
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 文を足した右は、表の中の 144件だけが濃い赤で塗られ、そこに目が行く
+      severity: 任意
+      reason: 画像を開いて確かめた。linkedin と bluesky の alt は同じ文
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: 左の題の結論は 144 件なのに、目立つのは赤い「181件」です。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 題の結論の 144 件は、表の中の黒い字でした。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: 合うかを決めたのは別の AI で、人の目では測っていません。採点の指示が頼む文と似ている弱点もあり、いちばん厳しく数え直すと 33% と 42% で、差があるとは言えません。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: ただし、数え方を厳しくすると差は縮み、いちばん厳しい数え方では、差があるとは言えません。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: どこを目立たせるかを決めた約 600 字の文と、その効き目を測った結果。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: どこを目立たせるかを決めた約 600 字の文を、依頼文の後ろに足すと
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+  candidates_rejected:
+    - 「差があるとは言えませんでした」が「差は無い」と読まれないか:正本と同じ強さなので退けた
+    - 架空の文書 3 つから作った 6 枚の資料であることが無い:本数・モデル・AI の判定は書いてあり、リンク先の冒頭にあるので退けた
+    - 「濃い赤」は画像では橙に近い赤:正本の alt と同じ語で、見分けに困らないので退けた
+    - source.revision が古い:記事を直し終えた後に合わせると承知しているので、指摘しない
+  findings:
+    - id: F01
+      quote: どこを目立たせるかを約 600 字で決めて頼むと、目立つ所が題と合うスライドは 35% から 78% に増えました。
+      severity: 直す
+      reason: 数字のある 1 つ目の投稿に、AI の判定であることも、割り引く理由があることも無い。但し書きは 2 つ目の投稿だけにあり、1 つ目だけが表示・共有されると、条件の落ちた数になる。言い換え案:「〜約 600 字で決めて頼むと、目立つ所が題と合うスライドは、別の AI の判定で 35% から 78% に増えました。割り引いて読む理由は、次の投稿に書きます。」足した分は、2 つ目の「合うかを決めたのは別の AI で、」を削って釣り合わせる
+      rule: AGENTS-2.3-4
+    - id: F02
+      quote: 題は「181 件のうち 144 件が中央倉庫だった」と言っているのに
+      severity: 任意
+      reason: 実物の題は「二重に出荷した181件のうち、約8割の144件が中央倉庫だった」。かぎかっこだと逐語の引用に見える。かっこを外し、「題は、181 件のうち 144 件が中央倉庫だった、と言っているのに」にする
+      rule: V11
+    - id: F03
+      quote: 採点の指示が、足した文と似ていたからです。
+      severity: 任意
+      reason: 割り引く理由は 2 つあり、題の数字を大きく書いただけの箱も合ったと数えていたことが落ちている。33% と 42% は、両方を避けた値。字数に余裕があれば「〜似ていたことと、題の数字を大きくしただけの箱も合ったと数えていたことが理由です」に言い換える
+      rule: AGENTS-2.3-4
+    - id: F04
+      quote: それでも、次の順で頼むことにしました。
+      severity: 任意
+      reason: 並べた 3 つ目は、頼むことではなく、できた後に人が見ること。「次の順で進めることにしました」にする
+      rule: AGENTS-2.3-4
+  not_checked:
+    - コミット 1350212 より後の、原稿と正本の記事の変更
+    - LinkedIn と Bluesky の画面での見え方、リンクのカードの表示
+    - 割合の、生の記録からの計算し直し
+    - campaign の日時とタグの妥当性
+cold_read:
+  first_lines_given: 5
+  subject_identified: Claude Code に作らせたスライドの、いちばん目立つ所と題のずれ(資料を AI に作らせる人向け)
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 題の言い方ごとに書き分けた文（全部で約 600 字）を足すと
+      why: 「題の言い方」が何の種類を指すのか、例も説明もない。前の「1 か所だけ選び、いちばん目立たせる」は 1 つの決まりなのに、何を何通りに書き分けたのかが分からず、自分で同じ文を書けない
+    - quote: いちばん厳しく数え直すと 33% と 42% で
+      why: 何をどう厳しくしたのかが書かれていない。78% が 42% まで下がる理由が、この投稿だけでは分からない
+    - quote: 採点の指示が、足した文と似ていたからです。
+      why: 似ていると、なぜ数字を割り引くのかが書かれていない。足した文に従っただけで点が上がる、という意味だと推測はできたが、一度止まった
+    - quote: 大きさや色の細かい決まりは、足しても良くなるとは言えなかったので、後に回す
+      why: ここで初めて出る話。前の段落の結果は「書かない形」と「足した形」の 2 つだけで、大きさや色の決まりをいつ試したのか、数字はどうだったのかがない
+    - quote: 左の題の結論は 144 件なのに、目立つのは赤い「181件」です。
+      why: 「左」は後ろに付く画像の左のスライドのことだが、本文に「画像の」とないので、文だけを読むと何の左か分からない。何の 144 件かも、画像を見るまで分からない
+    - quote: 最後は人が題を隠して見ます。
+      why: 隠して何を確かめるのかが書かれていない。LinkedIn の本文には「最初に見えた所で同じことが言えるか」とあるが、Bluesky だけを読む人には届かない
+    - quote: 181 件のうち 144 件が中央倉庫だった
+      why: 退けた。何の件数かは書かれていないが、スライドの題の例だと分かり、181 と 144 のどちらが結論かも読み取れるので、話の理解は止まらない
+  bounce_points:
+    - quote: いちばん厳しく数え直すと 33% と 42% で、差があるとは言えませんでした。
+      why: 直前まで 35% から 78% と読んできたので、効き目があるのかないのか分からなくなり、読むのをやめたくなった。続く「それでも」の後にも、LinkedIn の本文には、それでも採る理由が書かれていない(費用が増えないから試す価値がある、という理由は Bluesky の 2 投稿目にだけある)
+    - quote: Claude Opus 5.6 に、書かない形で 36 本、足した形で 18 本作らせた結果です。
+      why: 退けた。「書かない形」「足した形」は前の段落に戻って対応を確かめる必要があり、流し見では少し重い。ただし 1 文で終わり、前の段落を見れば分かる
+  claim_restated: AI にスライドを頼むときは、題で言っていることを示す 1 か所をいちばん目立たせるよう先に文で指示するのがよいが、効き目の数字は採点の仕方しだいで差が消えるので、最後は人が題を隠して確かめるべきだ
+  claim_can_be_restated: true
+  can_do_after: AI に頼む文に「題で言っていることを示す所を 1 か所だけ選び、いちばん目立たせる」と書き足せる。できたスライドの題を手で隠し、最初に見えた所で題と同じことが言えるかを確かめられる。約 600 字の文そのものは投稿にないので、同じ文を使うにはリンク先を開く必要がある
+  figure_only_subject: 題がほぼ同じ 2 枚のスライドの比較。左は 181件、右は題の結論の 144件が目立つので、目立つ所が題の結論と合うかどうかの話だと分かる
+  next_step_clear: true
+  ending_natural: true
+  ending_note: LinkedIn は 3 つの箇条書きで終わり、最後の一文は、題を手で隠して見ることを人にさせたいと分かる。次の行き先はリンクカードで、約 600 字の文と測った結果があると書いてある。Bluesky の 2 投稿目は「最後は人が題を隠して見ます。」で終わり、読者への勧めなのか書き手の手順なのかがはっきりしない。リンクカードの題は 35% から 78% になったと言い切るが、すぐ下に割り引いて読む理由もあると書いてある
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: Claude Code に作らせたスライドは、題と違う所がいちばん目立つことがある。どこを目立たせるかを約 600 字で決めて頼むと、合う割合が 35% から 78% に増えた、という主張は持ち帰れる。ただし、各段落の最初の文だけでは、厳しく数え直すと差が言えなかったことも、自分が次に何をすればよいかも残らない。LinkedIn では「割り引いて読む」としか分からず、Bluesky の 1 投稿目には留保が 1 つも無い。
+  needed_share: 80
+  cuts:
+    - quote: この数字は、割り引いて読む必要があります。
+      kind: 重複
+      why: 割り引く理由と数え直した値が、すぐ後の 2 文に書いてある。この文は予告だけなので、消しても失うものが無い。段落の最初の文が予告に使われ、拾い読みの読み手に「差があるとは言えない」が届かない。基準の「段落」の「先の予告を入れない」にも当たる。
+    - quote: 題の言い方ごとに書き分けた文（全部で約 600 字）
+      kind: 読み手に要らない細部
+      why: 書き分け方は、投稿だけでは再現できず、記事を開いて初めて役に立つ。流し見の読み手に要るのは、決まりの中身と約 600 字という分量だけである。「題の言い方ごとに書き分けた」を消すと、決まりと効き目が近づく。
+    - quote: 大きさや色の細かい決まりは、足しても良くなるとは言えなかったので、後に回す
+      kind: 形のそろわない箇条書きと表
+      why: 3 項目のうち、この項目にだけ理由が入っている。することは「後に回す」だけで、1 つ目の項目の「場所を先に決める」と裏表である。理由は自分で測った結果なので消さず、箇条書きの前の文へ移す。項目は 1 つ目とまとめられる。
+    - quote: それでも、次の順で頼むことにしました。
+      kind: 基準
+      why: 基準の「箇条書きと表」の「順番に意味があれば番号つき」に当たる。「次の順で」と言いながら、番号の無い箇条書きが続く。3 つ目は頼み方ではなく、できた後の人の確認なので、「頼む」の順にも入らない。また「それでも」の理由が無く、差が言えないのに続ける訳が読み手に分からない。
+    - quote: 最後は人が題を隠して見ます。
+      kind: 基準
+      why: 基準の「語と文」の「読み手が知らないことを、知っている前提で書かない」に当たる。Bluesky の 2 投稿だけを読む人には、題を隠して何を確かめるのかが分からない。このままなら消しても失うものは無い。残すなら、最初に見えた所で題と同じことが言えるかを見る、まで書く。
+    - quote: 左の題の結論は 144 件なのに、目立つのは赤い「181件」です。
+      kind: 基準
+      why: 基準の「語と文」の「読み手が知らないことを、知っている前提で書かない」に当たる。画像は本文の後に出るので、読んでいる時点では「左の」が何の左か分からない。「画像の左では」とすれば止まらない。文そのものは例として要る。
+  patterns:
+    - pattern: 留保を小分けにして、離れた所に置く
+      examples:
+        - 人の目では測っていません。
+        - この数字は、割り引いて読む必要があります。
+        - 数字を割り引いて読む理由も。
+      why: LinkedIn の 1 本の中で、数字の弱さが、条件の段落、次の段落、リンクカードの 3 か所に分かれる。読み手は弱さを 3 回知らされるが、いちばん大事な「差があるとは言えない」は 1 か所の文末にしか無い。採点者、似た指示、数え直した値を 1 段落にまとめれば 1 回で済む。
+    - pattern: 同じものを別の語で呼び、違うものを同じ語で呼ぶ
+      examples:
+        - という決まりを、
+        - 足した文と似ていたからです
+        - 大きさや色の細かい決まりは
+      why: LinkedIn では、効いた約 600 字を「決まり」「文」「足した文」と呼び、効くと言えなかった大きさや色のほうも「決まり」と呼ぶ。流し見では、どちらが効いたのかを取り違える。効いたほうを「場所を決める文」のように 1 つの名前に決めるとよい。
+    - pattern: 1 つの文に、結果と理由と判断を詰める
+      examples:
+        - 大きさや色の細かい決まりは、足しても良くなるとは言えなかったので、後に回す
+        - 採点の指示が頼む文と似ている弱点もあり、いちばん厳しく数え直すと 33% と 42% で、差があるとは言えません。
+        - 作る時間と費用は増えないので、試す価値はあると考えています。
+      why: 基準の「1 つの文は、1 つの考えにする」に当たる。文の前半が理由、後半が結論なので、流し見では結論まで届きにくい。結論を先の短い文にし、理由を次の文に分ける。
+  rewrite:
+    quote: この数字は、割り引いて読む必要があります。採点の指示が、足した文と似ていたからです。いちばん厳しく数え直すと 33% と 42% で、差があるとは言えませんでした。
+    rewritten: ただし、いちばん厳しく数え直すと 33% と 42% で、差があるとは言えませんでした。採点したのは人ではなく別の AI で、採点の指示も、足した文と似ていました。（前の段落の「合っているかは別の AI が決めていて、人の目では測っていません。」は、ここにまとめて消す）
+  structure_note: 要るのは、ずれの例、35% から 78% という結果、約 600 字の決まりの中身、厳しく数え直した 33% と 42%、次にどう頼むか、である。削れるのは、予告の文、書き分け方の細部、箇条書きの中の理由、説明の足りない最後の 1 文で、合わせて 2 割ほどになる。並びは、困りごと、結果、条件、弱さ、どうするか、で、作業の順ではなく読み手の問いの順に近い。ただし、LinkedIn では「どうする」が最後にあり、基準の「どうだったから、どうするを冒頭に出す」から離れている。1 段落目か 2 段落目に「先に目立たせる場所を決めて頼む」を 1 文で置くとよい。Bluesky の 1 投稿目は、それだけが流れるのに 78% だけを伝えるので、「厳しく数え直すと差は言えない」を短く添えるほうがよい。2 投稿目は、弱さ、費用、勧め、人の確認の 4 つの話が 1 段落に入っている。退けた候補は 3 つある。「Claude Opus 5.6 に、書かない形で 36 本、足した形で 18 本作らせた結果です。」は、結果を自分の場合に当てはめる条件なので残す。「作る時間と費用は増えていません。」は、試すかを決める材料なので残す。リンクカードの題の 35% と 78% は本文と重なるが、カードだけを見る人の入口なので残す。
+  verdict: 直せば読める
+  verdict_note: 主張は 1 分で言え、組み替えは要らない。留保を 1 段落にまとめて結論から書く、箇条書きの形と番号をそろえる、Bluesky の最後の 1 文を消すか補う、の 3 つで読める。拾い読みの人に 78% だけが残る点は、削るだけでは直らないので、弱さの一言を前に出す。
+adoption:
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 1 つ目の投稿に、別の AI の判定であることと、割り引く理由が次にあることを書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 題のかぎかっこをやめ、「題の結論は」と書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 投稿では、割り引く理由をいちばん大きい 1 つに絞った。2 つ目の理由（題の数字だけの箱）は、リンク先の記事に書いてある
+  - finding: F04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「次の順で進めることにしました」にした
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: cold.unintelligible[0]
+    decision: 削る
+    rule: prose-standard
+    fix: 「題の言い方ごとに書き分けた」を消した
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 採点したのが別の AI で、足した側に有利だったと、数の前後に理由を書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 「足した側に有利でした」と、割り引く理由を書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 試したことと結果を、箇条書きの前の文に分けた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 「画像の左は」と書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: cold.unintelligible[5]
+    decision: 直す
+    rule: prose-standard
+    fix: 何を見るかまで書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: cold.unintelligible[6]
+    decision: 不採用
+    rule: prose-standard
+    fix: 読者役が自分で退けた候補。題の例だと分かり、理解は止まらないと書いている
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 手間は増えないので、と採る理由を書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 「足さずに 36 本、足して 18 本」に替えた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: prose-standard
+    fix: 予告の文を消し、「差があるとは言えませんでした」を段落の最初に出した
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 理由を前の文へ移し、項目から外した
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 番号つきにし、採る理由を書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.cuts[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 何を確かめるかまで書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.cuts[5]
+    decision: 直す
+    rule: prose-standard
+    fix: 「画像の左は」と書いた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 採点者、似た指示、数え直した値を 1 段落にまとめた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 効いたほうを「約 600 字の文」、効くと言えなかったほうを「大きさや色を細かく決める文」と呼び分けた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+  - finding: edit.patterns[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 結果と理由と判断を、別の文に分けた
+    fixed_in_sha256: 82d68638a93e3053cd064585b76290d08c7c97a5f5da5e6cc5765dc5e1a8d9c8
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 1 つ目の投稿だけが流れると、割り引いた値は見えない。別の AI の判定であることと、次の投稿があることは 1 つ目に書いた
+    - 題と合うかを決めたのは別の AI で、人の目では測っていない
+  reviewed_at: 2026-12-31
+  note: 事実の査読は主張 14 件（止める 0、直す 1）、読者役は分からない所 7・離脱 2、編集の読みは「直せば読める」で削れる所 6・型 3。直した後の版は、さらに別の担当が、指摘が解けたかと新しい誤りが無いかを確かめた（ガイドのリポジトリの research/reviews/recheck-s10-articles.md）。人の読み手には見せていない。

@@ -1,0 +1,491 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: platforms/qiita/public/ai-slide-visual-hierarchy-repair.md
+  sha256: a46c09a0ecec740947b490dbba25c212eba7dd4a3c05644e7805c9332889e713
+  reviewed_commit: 1350212a8dd7a6018760c7f1bd1d784364803406
+  reviewed_snapshot: docs/records/reviews/qiita--ai-slide-visual-hierarchy-repair/a46c09a.txt
+  medium: qiita
+  terms:
+    - Claude Code
+    - .pptx
+canonical:
+  - path: articles/ai-slide-visual-hierarchy-guide.md
+    sha256: ce11d071da45a7a2e31e2afda72d2311f3869c292ccdd90764f4f015c1ac358f
+reviewer:
+  kind: agent
+  fact_session_id: fact-q7m2x9ka
+  cold_session_id: cold-r7k2vq9m
+  writer_session_id: writer-claude-62767514-20261231
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: Claude Code に、Python で .pptx を作らせている開発者。題と違う数字が目立つスライドを手で直している。Python は触れる。デザインは習っていない
+  editorial_session_id: edit-k7q2m9xd
+  persona_editorial: 同じ人物。使える時間は 15 分
+brief:
+  reader: Claude Code に .pptx を作らせ、題と違う数字が目立つスライドを手で直している開発者。Python は触れる
+  after_reading: 手元の .pptx から目立つ所の一覧を作り、Claude Code に渡して、題と合うように直させられる
+  claim: もう作った資料は、「見直して」と頼むより、目立つ所の一覧を渡して題に合わせて直させる。
+  supports:
+    - 4 通りの直させ方を比べた結果
+    - 一覧を作り、渡し、作り直して比べる手順
+    - 一覧では分からない外れを、人が題を隠して見る手順
+  approved_at: 2026-12-31
+  approved_by: 著者の承認ではない。書籍の回は計画の承認を待たない決定（2026-12-26）により、別の担当（反論役）の点検を通し、重大な指摘を直して確定した
+premortem: |
+  (1) チェックが何を比べているかの説明がコードと違い、一覧の「差」を読み違える。
+  (2) 参考の結果(検定なし、AI の判定、18 本)が、効き目の確定した値として読まれる。
+  (3) 試しの資料で通った手順が、表の既定の塗りや PowerShell など、少し違う条件で止まる。
+fact_review:
+  claims:
+    - id: C01
+      quote: 字の大きさ、字の色、塗りを、そのスライドのふつうの字と比べて、いちばん差の大きい所を挙げます。
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/check_focus.py
+      source_quote: f = delta(p.fill, slide.ground)
+      severity: 直す
+      reason: 塗りは、ふつうの字ではなく、スライドの地の色(背景)と比べている。ふつうの字と比べるのは、字の大きさと字の色だけ。同じ記事の「かっこの中の「差」は、ふつうの字や背景との色の違い」とも食い違う。言い換え案:「字の大きさと字の色はふつうの字と、塗りは背景と比べて、いちばん差の大きい所を挙げます。」
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 太字だけの所は挙がりません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/README.md
+      source_quote: 太字だけの所は、一覧に出ない
+      severity: 任意
+      reason: "再現した。表の「144 件」だけを太字にすると「いちばん目立つ所: 無い」"
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: 「見直して」とだけ頼んでも、ほとんど変わらなかったからです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/repair.md
+      source_quote: "| opus | 見直して | 18 | 87 | 0.27 | 0.19〜0.35 | 36% |"
+      severity: 任意
+      reason: 直す前は 35%。同じ資料どうしの差は 0.01(−0.04〜0.07)
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 依頼文だけで作らせた同じ 18 本を、4 通りの頼み方で直させました（Claude Opus 5.6、6 枚の資料）。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/design/experiment.md
+      source_quote: "| 直し | 見直して／題に合わせて／＋画像／＋チェックの一覧。「依頼文だけ」の Opus の、1 回目と 2 回目の番号 1〜3 が出発点 | 72 |"
+      severity: 任意
+      reason: 72 本 = 18 本 × 4 通り
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 差があるかの判定を先に決めた実験ではないので、参考の値です。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/design/experiment.md
+      source_quote: 直し・公式のスキル・自作の道具・Haiku は「参考」。検定しない
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: "| 題に合わせて、と頼む | 47% |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/repair.md
+      source_quote: "| opus | 題に合わせて | 18 | 87 | 0.36 | 0.28〜0.45 | 47% |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: "| 題に合わせて、と頼み、スライドの画像も渡す | 48% |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/repair.md
+      source_quote: "| opus | 題に合わせて＋画像 | 18 | 87 | 0.37 | 0.27〜0.47 | 48% |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: "| 題に合わせて、と頼み、目立つ所の一覧も渡す | 59% |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/repair.md
+      source_quote: "| opus | 題に合わせて＋チェックの一覧 | 18 | 87 | 0.52 | 0.45〜0.61 | 59% |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: "`check_focus.py` は、Python だけで動きます。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/README.md
+      source_quote: Python 3.11 以上だけで動きます（追加のパッケージは要りません）。
+      severity: 任意
+      reason: import は標準ライブラリだけ。3.11 では動かしていない
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: "# 題は「144 件」の話なのに、「181 件」がいちばん目立つ資料を作る（数は架空）"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/try/make_demo.py
+      source_quote: "# 題は「144 件」の話なのに、「181 件」がいちばん目立つ資料を作る（数は架空）"
+      severity: 任意
+      reason: コードの全文を機械で比べ、1 字も違わない
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: いまのスライドで、枚ごとにいちばん目立つ印がどこに付いているかを調べた結果が check.txt にあります。読んでから直してください。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/try/ask.md
+      source_quote: いまのスライドで、枚ごとにいちばん目立つ印がどこに付いているかを調べた結果が check.txt にあります。読んでから直してください。
+      severity: 任意
+      reason: 依頼文の全文が ask.md と同じ。指示の 3 文は、測ったときの prompts/repair.json の check とも同じ
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: "- 「倉庫 / 二重に出荷した件数」 塗り 4F81BD（差 60）"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/check_focus.py
+      source_quote: lines += ["  - 「%s」 %s" % (cut(p["文"]), p["印"]) for p in r["場所"]]
+      severity: 任意
+      reason: 空のフォルダで記事のコードを流し、出力の全部が記事と同じ(改行の記号だけが違う)
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: 1 枚目は表紙とみなして、調べません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/README.md
+      source_quote: "**1 枚目は表紙とみなし、何も言わずに飛ばす。**"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: "`claude -p` で、手元の設定を読ませずに、別々のフォルダで 3 回試し、3 回ともこの結果になりました。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/try/README.md
+      source_quote: 直した後の一覧は、3 回とも次のとおり同じだった。
+      severity: 任意
+      reason: モデルは呼んでいない。「144 件」に替え、見出しと 1 行おきの塗りを外した資料では、記事の出力と 1 字も違わない
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: 1 回は 43〜48 秒、費用は定価の計算で 0.34〜0.45 ドルです。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/try/README.md
+      source_quote: "| 2 | 同じ | 1 つ（「144 件」） | 48.1 | 0.45 |"
+      severity: 任意
+      reason: ほかの 2 回は 43.8 秒と 42.6 秒、どちらも 0.34 ドル
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: この確かめを人が行ったときに、外れをどのくらい見つけられるかは、測っていません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-guide/blob/main/docs/slides.json
+      source_quote: 人が行ったときに、どのくらい見つけられるかは測っていません。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: 題の数字を大きくしただけなので、題を読んだ人に新しいことは伝わりません。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 題を読んだ人には、新しいことが伝わりません。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: 18 本で測ったときの文にも、元の文書の名前が入っていました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/prompts/repair.md
+      source_quote: このフォルダの deck.pptx は、source.md の内容を、手元の PC で読む説明用にまとめた 6 枚のスライドです。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: コードの無い `.pptx` だけを渡した形は、測っていません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/README.md
+      source_quote: 測ったのは、作ったコードと元の文書がある形だけです。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: "| 指摘ばかりで一覧が出ない | 同じフォルダに `focus.json` がある | `--focus none` を付ける |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/README.md
+      source_quote: 場所を指す。ファイルが無ければ、いちばん目立つ所の一覧
+      severity: 任意
+      reason: 再現した。focus.json を置くと指摘 4 件だけになり、--focus none で一覧に戻る
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: "| 画像や SmartArt の中の目立つ所が挙がらない | ファイルの中身から読めないので、件数だけを出す | 人が開いて見る |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/README.md
+      source_quote: 画像、SmartArt、グラデーションと模様の塗り、中身がファイルに無い表のスタイルは、調べずに件数だけを出す。
+      severity: 任意
+      reason: 再現した。「2 枚目の画像 1 件」「2 枚目のSmartArt 1 件」と出る(SmartArt は最小の XML を差し込んだ見本)
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: "| 直した後も「割れている」と出る | 表の見出しや、1 行おきの塗りが残っている | 挙がった所の塗りを外すように、もう 1 度頼む |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/tools/check/check_focus.py
+      source_quote: _BAND % (n, c, 40000, n) for n in ("band1H", "band1V")
+      severity: 任意
+      reason: 再現した。見出しの塗りだけを外すと、1 行おきの塗り D0D8E8(差 16)が挙がり、割れたまま。両方を外すと 1 つになる
+      rule: AGENTS-2.3-2
+  candidates_rejected:
+    - 表の 2 行目以降は、差があるとは言えないのに数を並べている:直前に「参考の値です」とあり、優劣を言い切っていないので退けた。一覧を足した差は、同じ資料どうしで 0.16(0.08〜0.24)
+    - 「割合」を枚の割合と説明しているが、集計は 3 回の答えの当たりの平均:正本の記事も同じ説明で、直す前の値は変わらないので退けた
+    - PowerShell の行で curl の失敗と文字化けを 1 行にまとめている:5.1 で両方を再現し、curl は Invoke-WebRequest を指し、> は UTF-16 で書き出したので退けた
+    - 43 秒は 42.6 秒の丸めなので退けた
+  findings:
+    - id: F01
+      quote: 「181 件の 80%」のように、割合や目標の値を横に足します。
+      severity: 任意
+      reason: 144 ÷ 181 は 79.6%。「181 件の約 80%」にすると正確
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: 大きいほど目立ちます。
+      severity: 任意
+      reason: 人の目で確かめた関係ではなく、チェックの決まり。字の色の差と塗りの差は計算も違い、大小を互いに比べられない。言い換え案:「大きいほど、強い印とみなします」
+      rule: AGENTS-2.3-4
+    - id: F03
+      quote: いちばん目立つ所が「144 件」の 1 つになれば、目立つ所は題と合いました。
+      severity: 任意
+      reason: 「なれば」と「合いました」の時制が合わない。次の章の「一覧が 1 つになっても、題と合っているとは限りません」とも、続けて読むとぶつかって見える。言い換え案:「〜の 1 つになれば、一覧の上では題と合っています」
+      rule: AGENTS-2.3-4
+    - id: F04
+      quote: 次の文を貼ります。
+      severity: 任意
+      reason: 59% を測った文とは、書き出しと、終わりの 2 文(途中で質問はできない、直す所が無ければそのままでよい)が違う。指示の中心は同じ。気にするなら、「18 本で測ったときの文にも、元の文書の名前が入っていました」を「18 本で測ったときの文は、書き出しが少し違い、元の文書の名前も入っていました」に替える
+      rule: AGENTS-2.3-4
+  not_checked:
+    - コミット 1350212 より後の、原稿と正本の記事の変更
+    - Claude Code に直させる段(モデルの呼び出し)。3 回の試しの生の記録はリポジトリに無く、tools/check/try/README.md の表とだけ照合した
+    - raw.githubusercontent.com からの取得(未公開。手元の写しで代えた)と、pip install の実行(python-pptx 1.0.2 が入った環境を使った)
+    - macOS と Linux での python3 と venv の行、Python 3.11 での動作
+    - PowerPoint で開いた見た目
+    - results/repair.md の割合の、生の記録からの計算し直し
+cold_read:
+  first_lines_given: 15
+  subject_identified: Claude Code が作った .pptx の、目立つ所と題のずれを、一覧を渡して直させる手順
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: "いちばん目立つ所: 割れている"
+      why: 「割れている」の意味を説明した文が無い。直前の「競っています」と、直した後の出力の「1 つ」から、候補が 2 つ以上あることだと推測した。どのくらい差が近いと「割れている」になるのかは書かれていない。詰まりやすい所の表でも、説明なしに同じ語が出る。
+    - quote: いまのスライドで、枚ごとにいちばん目立つ印がどこに付いているかを調べた結果が check.txt にあります。
+      why: 「印」がここで初めて出る。ほかの箇所は「目立つ所」と呼んでいるので、同じものか、別の記号のことか迷った。貼るだけの文なので、手は止まらない。
+    - quote: "| 指摘ばかりで一覧が出ない | 同じフォルダに `focus.json` がある | `--focus none` を付ける |"
+      why: 「指摘」がどんな出力か、本文に例も説明も無い。focus.json があると出力が変わることも、この行で初めて分かる。オプションをコマンドのどこに付けるかの例も無い。
+    - quote: ファイルの中身から読めないので、件数だけを出す
+      why: 何の件数が、出力のどこに、どんな形で出るのかが分からない。載っている 2 つの出力例には、件数の行が無い。
+    - quote: "`claude -p` で、手元の設定を読ませずに、別々のフォルダで 3 回試し、3 回ともこの結果になりました。"
+      why: 手順では Claude Code を開いて文を貼るのに、試したのは claude -p で、「手元の設定を読ませずに」をどう行ったかが書かれていない。自分の設定のままで同じ結果になるかは判断できない。
+    - quote: 直しの効き目を測ったのは、作ったコードと元の文書がある資料だけです。
+      why: 退けた。冒頭で読んだ時点では「作ったコード」が何のコードか分からなかったが、「自分の資料で使う」の章まで読むと、.pptx を作った Python のコードだと分かる。
+    - quote: 字の色 B93815（差 70）
+      why: 退けた。差の単位や上限は書かれていないが、「大きいほど目立ちます」と説明があり、手順を進めるには足りる。
+  bounce_points:
+    - quote: 題の数字を大きくしただけなので、題を読んだ人に新しいことは伝わりません。
+      why: 前の章で「目立つ所は題と合いました」と成功の扱いだったのに、ここで足りないと言われる。割合や目標の値を足すと書いてあるが、Claude Code に頼むときの文が無く、手で足すのか頼むのかが分からず、手が止まる。
+    - quote: コードの無い `.pptx` だけを渡した形は、測っていません。
+      why: 測っていないことは分かるが、コードが無い場合に、貼る文の「（コードの名前）が作りました」をどう書き替えるかが無い。コードを残していない読者は、ここで止まる。
+    - quote: 依頼文だけで作らせた同じ 18 本を、4 通りの頼み方で直させました（Claude Opus 5.6、6 枚の資料）。
+      why: 退けた。18 本がすべて同じ題材か、6 枚が 1 本あたりの枚数かを読み返したが、続く表の数字だけで一覧を渡す理由は分かるので、読むのはやめなかった。
+  claim_restated: Claude Code が作った .pptx の目立つ所のずれは、「見直して」とだけ頼んでもほとんど直らないので、ファイルから作った目立つ所の一覧を渡し、題に合わせるよう頼んで直させ、最後は人が題を隠して確かめるのがよい。
+  claim_can_be_restated: true
+  can_do_after: check_focus.py で .pptx の目立つ所の一覧を check.txt に書き出し、頼む文と一緒に Claude Code に渡して直させ、もう 1 度調べて、題を隠して自分の目で確かめられる。コードの無い .pptx で頼む文をどう書くかは、分からないまま残る。
+  figure_only_subject: 図は無い（画像の alt がテキストに無い）
+  next_step_clear: true
+  ending_natural: false
+  ending_note: 次の行き先は「自分の資料で使う」の章で分かる。原稿の終わりは「詰まりやすい所」の表で、結びの段落は無い。最後の一文は、python が見つからないときに python3 と打つか、venv の環境で行わせる対処で、記事全体の次の行動は示していない。
+editorial_read:
+  minutes_given: 15
+  gist_after_skim: できた .pptx から、目立つ所の一覧を check_focus.py で作り、それを Claude Code に渡して、題と合うように直させる。「見直して」とだけ頼んでも、ほとんど変わらない。最後は題を隠して人が見る。主張は言える。ただし、一覧を渡すと 35% が 59% になったことは、冒頭にも見出しにも無く、拾い読みでは持ち帰れなかった。
+  needed_share: 80
+  cuts:
+    - quote: 一覧を渡す設計にした理由
+      kind: 基準
+      why: 「学び」の、どうだったから、どうするを冒頭と見出しに出す、に当たる。「設計にした理由」は書き手から見た言い方で、見出しだけを読む人に結果が伝わらない。中身の実測は手順を選んだ根拠なので残し、見出しを、「見直して」では変わらず、一覧を渡すと 59% になったことに替える。冒頭の段落にも同じ結果を 1 文で出す。
+    - quote: 自分の資料で使う形は、後ろの章にあります。
+      kind: 参照だけ
+      why: 行き先を言うだけの文である。「自分の資料で使う」という見出しがあるので、消しても読み手は目次からたどれる。
+    - quote: コードの無い `.pptx` だけを渡した形は、測っていません。
+      kind: 留保の繰り返し
+      why: 冒頭の「直しの効き目を測ったのは、作ったコードと元の文書がある資料だけです」と同じ断りである。始める前に要る条件なので冒頭に残し、こちらを消しても失うものは無い。
+    - quote: 差があるかの判定を先に決めた実験ではないので、参考の値です。
+      kind: 読み手に要らない細部
+      why: 実験の計画の立て方は、どの頼み方を選ぶかに関わらない。要るのは「参考の値です」だけなので、前の文とつないで「人の目では測っていない、参考の値です」にすれば足りる。
+    - quote: この確かめを人が行ったときに、外れをどのくらい見つけられるかは、測っていません。
+      kind: 留保の繰り返し
+      why: 人では測っていないことは、表の前の「人の目では測っていません」で伝わっている。確かめの手順と、試しの資料での当てはめの間に挟まり、流れも切っている。消しても、読み手のすることは変わらない。
+    - quote: 試しの資料では、3 回とも、大きな赤い「181 件」が「144 件」に替わりました。
+      kind: 重複
+      why: 直した後の出力と「3 回ともこの結果になりました」で、すでに伝わっている。この段落で新しいのは、次の「題の数字を大きくしただけ」からである。
+    - quote: 「181 件の 80%」のように、割合や目標の値を横に足します。
+      kind: 重複
+      why: すぐ上の手順 3 の「割合や目標の値を横に足すか」と同じ指示である。例の「181 件の 80%」だけが新しいので、例を残し、指示の言い直しを片方にまとめる。
+    - quote: チェックのファイルを取ってきます。
+      kind: 基準
+      why: 「語と文」の、同じものを別の語で呼ばない、に当たる。check_focus.py を「1 つのファイル」「チェックのファイル」とも呼んでおり、後で出る check.txt（一覧）と取り違えやすい。見出しと手順を、check_focus.py の名前にそろえる。
+    - quote: "`python3` と打つ。`pip` が断るときは、`python3 -m venv .venv` で作った環境で行う"
+      kind: 形のそろわない箇条書きと表
+      why: 「箇条書きと表」の、セルは短くする、に当たる。起きることの列は「python が見つからない」なのに、直し方に pip が断る場合という別の症状が入っている。pip で止まった人は左の列から引けないので、行を分ける。
+  patterns:
+    - pattern: 「測っていません」の断りを、節ごとに置く
+      examples:
+        - 直しの効き目を測ったのは、作ったコードと元の文書がある資料だけです。
+        - 人の目では測っていません。
+        - 外れをどのくらい見つけられるかは、測っていません。
+        - コードの無い `.pptx` だけを渡した形は、測っていません。
+      why: 4 か所に分かれ、読み手は進むたびに、この手順を信じてよいかを考え直す。条件は要る所に 1 回書けば足りる。資料の条件は冒頭、測り方の条件は表の前の 2 か所にまとめる。
+    - pattern: 道具が挙げないものを、節の終わりに 1 文ずつ散らす
+      examples:
+        - 太字だけの所は挙がりません。
+        - 1 枚目は表紙とみなして、調べません。
+        - 画像や SmartArt の中の目立つ所が挙がらない
+      why: どれも「目立つのに一覧に出ない」という同じ困りごとの答えである。3 か所に分かれているので、困った時に引けない。「詰まりやすい所」の表の 1 行にまとめると、探す所が 1 つになる。
+    - pattern: 「181 件」と「144 件」のずれを、節が変わるたびに言い直す
+      examples:
+        - 題は「144 件」の話なのに、「181 件」がいちばん目立つ資料を作ります。
+        - 2 枚目が題とずれたスライドです。
+        - 大きな赤い「181 件」が「144 件」に替わりました。
+      why: 例は 1 つだけなので、最初の説明と 2 つの出力を見れば分かる。言い直しの分だけ、次にすることが後ろへずれる。
+  rewrite:
+    quote: 試しの資料では、3 回とも、大きな赤い「181 件」が「144 件」に替わりました。題の数字を大きくしただけなので、題を読んだ人に新しいことは伝わりません。
+    rewritten: 一覧が題と合っても、試しの資料の「144 件」は、題の数字を大きくしただけなので、題を読んだ人に新しいことは伝わりません。「181 件の 80%」のように、割合や目標の値を横に足します。
+  structure_note: 要るのは、根拠の表、check_focus.py の取得、一覧の作り方、頼む文、人の確かめ、自分の資料での使い方、詰まりやすい所である。削れるのは、節の終わりの断りと言い直しで、章ごと要らない所は無い。make_demo.py のコードは長いが、出るはずの結果を見せるのに使っているので残す。順は、根拠、試し、自分の資料と進み、読み手の問いにおおむね合う。弱いのは「自分の資料で使う」で、頼む文の 1 文目の替え方だけがあり、残りは前の章へ戻って写すことになる。替えた後の頼む文を、この章に全文で置くと、いちばんしたい作業が 1 か所で済む。
+  verdict: 直せば読める
+  verdict_note: "主張と手順は通っている。直すのは、結果（35% から 59%）を冒頭と見出しに出すこと、断りを 2 か所にまとめること、試しの資料の言い直しを消すことの 3 点である。候補に挙げて退けたもの: 画像も渡した 48% の行は、画像より一覧を選ぶ根拠になる自分の実測なので残す。focus.json の説明は、出力の最後の行に名前が出て読み手が戸惑うので残す。claude -p で 3 回試した条件と、時間と費用は、自分の場合に当てはめる材料なので残す。「18 本で測ったときの文にも、元の文書の名前が入っていました。」は、手順 3 で文を替える理由なので残す。"
+adoption:
+  - finding: C01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 字の大きさと色はふつうの字と、塗りは背景と比べる、に直した
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「約 80%」にした
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: F02
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 「大きいほど目立ちます」を消した
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: F03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「一覧の上では題と合っています」に直した
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: F04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 測ったときの文は書き出しが少し違うと書いた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 「割れている」の意味を、最初に出る所で 1 文で書いた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: cold.unintelligible[1]
+    decision: 不採用
+    rule: prose-standard
+    fix: 試したときに貼った文を、そのまま載せている。語を変えると、3 回試した結果と違う文になる
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 出る物を「focus.json との違い」と書き、打つコマンドの全体を載せた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: cold.unintelligible[3]
+    decision: 削る
+    rule: prose-standard
+    fix: 件数の説明を消し、「比べる対象に入っていない」にした
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: prose-standard
+    fix: CLAUDE.md などを読ませずに流した結果だと書いた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: cold.unintelligible[5]
+    decision: 直す
+    rule: prose-standard
+    fix: 「作った Python のコード」と書いた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: cold.unintelligible[6]
+    decision: 不採用
+    rule: prose-standard
+    fix: 読者役が自分で退けた候補。何と比べた差かは、一覧の前の文に書いてある
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: Claude Code への頼み方の文を載せた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: prose-standard
+    fix: コードが無いときに消す語を書いた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: cold.bounce_points[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 「1 本 6 枚」と書いた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 結果を冒頭の段落に出し、見出しにも「見直して」では変わらなかったことを書いた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[2]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した。条件は冒頭に 1 回だけ残した
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[3]
+    decision: 削る
+    rule: prose-standard
+    fix: 実験の計画の説明を消し、「参考の値です」だけにした
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[4]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[5]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[6]
+    decision: 直す
+    rule: prose-standard
+    fix: 例の数だけを残し、頼み方の文に替えた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[7]
+    decision: 直す
+    rule: prose-standard
+    fix: 見出しと手順を check_focus.py にそろえた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.cuts[8]
+    decision: 直す
+    rule: prose-standard
+    fix: pip の行を分けた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 断りを、冒頭と表の前の 2 か所にまとめた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 「詰まりやすい所」の 1 行にまとめた
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+  - finding: edit.patterns[2]
+    decision: 削る
+    rule: prose-standard
+    fix: 言い直しの 2 文を消した
+    fixed_in_sha256: 0dbedc59f67d14892dda2d9af9197b2ce3d85e40b17112f3db7957dbb4dbbce0
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 直させた結果（59%）は、差の判定を先に決めていない参考の値だと、冒頭と表の前に書いた
+    - 測ったのは、作ったコードと元の文書がある資料だけだと、冒頭に書いた
+    - Claude Code の答えは毎回同じではない。手順は 3 回とも同じ結果になったが、版が変われば変わりうる
+  reviewed_at: 2026-12-31
+  note: 事実の査読は主張 22 件（止める 0、直す 1）、読者役は分からない所 7・離脱 3、編集の読みは「直せば読める」で削れる所 9・型 3。直した後の版は、さらに別の担当が、指摘が解けたかと新しい誤りが無いかを確かめた（ガイドのリポジトリの research/reviews/recheck-s10-articles.md）。人の読み手には見せていない。
