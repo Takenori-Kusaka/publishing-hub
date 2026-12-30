@@ -12,7 +12,7 @@ subject:
     - AI
 canonical:
   - path: articles/ai-slide-visual-hierarchy-guide.md
-    sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
+    sha256: 968b17e6403b8d00fbda2923bf3f603dbdb1cf767ee773e3caa145b3a854d6bb
 reviewer:
   kind: agent
   fact_session_id: fact-n4t8w1ze
