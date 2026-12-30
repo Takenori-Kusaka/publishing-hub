@@ -6,7 +6,7 @@ source:
   path: articles/ai-slide-visual-hierarchy-guide.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-slide-visual-hierarchy-guide
   title: AI のスライドは、目立つ所が題とずれる。場所を文で頼むと、合う割合は 35% から 78% になった
-  revision: "54dc0a60f24521ee94333896eb99e8fd7ac2644d"
+  revision: "ca050467742a8a2748b68977657d8e85c9fa6ac5"
   subject_terms:
     - Claude Code
     - スライド
