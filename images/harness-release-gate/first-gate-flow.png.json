@@ -1,0 +1,32 @@
+{
+  "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
+  "source": "images/harness-release-gate/first-gate-flow.svg",
+  "sourceSha256": "04261cc60071a00f25fffd07874c9feb50ecea40dd33bb69c9a897222a73c542",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
+  "renderer": {
+    "brand": "@kusaka/brand@0.2.0",
+    "rasterizer": "@resvg/resvg-js@2.6.2"
+  },
+  "fonts": [
+    "BIZUDPGothic-Regular.ttf",
+    "BIZUDPGothic-Bold.ttf",
+    "NotoSansJP-Regular.otf",
+    "NotoSansJP-Bold.otf",
+    "UDEVGothic-Regular.ttf",
+    "UDEVGothic-Bold.ttf"
+  ],
+  "raster": {
+    "scale": 2
+  },
+  "natural": {
+    "width": 720,
+    "height": 640
+  },
+  "smallestFontSize": 23,
+  "output": {
+    "width": 1440,
+    "height": 1280,
+    "sha256": "3ebf9ea2fa54c54fe38ffd771a64f829da5cda32bdf4b7c6693c11999e25df5d"
+  },
+  "warnings": []
+}
