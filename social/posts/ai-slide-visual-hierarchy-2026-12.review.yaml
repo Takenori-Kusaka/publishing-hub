@@ -274,12 +274,12 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 1 つ目の投稿に、別の AI の判定であることと、割り引く理由が次にあることを書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 題のかぎかっこをやめ、「題の結論は」と書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: F03
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -288,37 +288,37 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「次の順で進めます」にした
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: cold.unintelligible[0]
     decision: 削る
     rule: prose-standard
     fix: 「題の言い方ごとに書き分けた」を消した
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: prose-standard
     fix: 採点したのが別の AI で、足した側に有利だったと、数の前後に理由を書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: prose-standard
     fix: 「足した側に有利でした」と、割り引く理由を書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: prose-standard
     fix: 試したことと結果を、箇条書きの前の文に分けた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: prose-standard
     fix: 「画像の左は」と書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: prose-standard
     fix: 何を見るかまで書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: cold.unintelligible[6]
     decision: 不採用
     rule: prose-standard
@@ -327,57 +327,57 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 場所の文だけなら時間と費用は増えない、と採る理由を書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: 「足さずに 36 本、足して 18 本」に替えた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.cuts[0]
     decision: 削る
     rule: prose-standard
     fix: 予告の文を消し、「差があるとは言えませんでした」を段落の最初に出した
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.cuts[1]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.cuts[2]
     decision: 直す
     rule: prose-standard
     fix: 理由を前の文へ移し、項目から外した
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.cuts[3]
     decision: 直す
     rule: prose-standard
     fix: 番号つきにし、採る理由を書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.cuts[4]
     decision: 直す
     rule: prose-standard
     fix: 何を確かめるかまで書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.cuts[5]
     decision: 直す
     rule: prose-standard
     fix: 「画像の左は」と書いた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.patterns[0]
     decision: 直す
     rule: prose-standard
     fix: 採点者、似た指示、数え直した値を 1 段落にまとめた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.patterns[1]
     decision: 直す
     rule: prose-standard
     fix: 効いたほうを「約 600 字の文」、効くと言えなかったほうを「大きさや色を細かく決める文」と呼び分けた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
   - finding: edit.patterns[2]
     decision: 直す
     rule: prose-standard
     fix: 結果と理由と判断を、別の文に分けた
-    fixed_in_sha256: 9f71fdc7ee42a83ce2284cb0a65f886b293b7af04c4aef9aa2a327b88fb38c1e
+    fixed_in_sha256: e2bf903136f3bc8f09696892d7f980bdba257446af8edaeb33ea86a8b212bf1e
 summary:
   verdict: go-with-fixes
   top_risks:
