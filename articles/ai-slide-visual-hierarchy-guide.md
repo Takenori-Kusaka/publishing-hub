@@ -3,7 +3,7 @@ title: "AI のスライドは、目立つ所が題とずれる。場所を文で
 emoji: "🔦"
 type: "tech"
 topics: ["claudecode", "powerpoint", "design", "prompt", "ai"]
-published: false
+published: true
 ---
 
 :::message
