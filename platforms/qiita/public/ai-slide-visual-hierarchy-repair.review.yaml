@@ -12,7 +12,7 @@ subject:
     - .pptx
 canonical:
   - path: articles/ai-slide-visual-hierarchy-guide.md
-    sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
 reviewer:
   kind: agent
   fact_session_id: fact-q7m2x9ka
@@ -474,7 +474,7 @@ adoption:
   - finding: edit.patterns[1]
     decision: 直す
     rule: prose-standard
-    fix: 「詰まりやすい所」の 1 行にまとめた
+    fix: 「詰まりやすい所」の 1 行にまとめた。1 枚目を調べないことは、すぐ上の出力の説明なので、その場に残した
     fixed_in_sha256: 5b82b3cac9e9a09afeeea11f826bede52533b386d84e337b61d186399eff6c23
   - finding: edit.patterns[2]
     decision: 削る

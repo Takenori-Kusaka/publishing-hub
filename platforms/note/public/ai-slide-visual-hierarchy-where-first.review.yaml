@@ -12,7 +12,7 @@ subject:
     - AI
 canonical:
   - path: articles/ai-slide-visual-hierarchy-guide.md
-    sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
 reviewer:
   kind: agent
   fact_session_id: fact-n4t8w1ze
@@ -306,42 +306,42 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 1 枚ずつ書く形は試していないと、頼み方の例のすぐ後に書いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「まで縮み」をやめ、2 つの値が何の値かを書いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「ずれの分かりやすい 1 枚を挙げます」と書いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: prose-standard
     fix: 題を読んだ人に、新しいことを伝えない箱だと理由を書いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: prose-standard
     fix: 何をしたか、どちらがどの頼み方の値かを書いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: prose-standard
     fix: 数え直しの話より前へ移した
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: prose-standard
     fix: 「1 つの量を言う題なら、その数字」と例を入れた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: prose-standard
     fix: いつ足すかと、「181 件の約 80%」の例を書いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: cold.unintelligible[5]
     decision: 不採用
     rule: prose-standard
@@ -350,12 +350,12 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 冒頭で、厳しく数え直した結果まで言った
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: 頼み方の例を本文に入れ、Zenn を「技術者向けの記事」と書いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: cold.bounce_points[2]
     decision: 不採用
     rule: prose-standard
@@ -364,67 +364,67 @@ adoption:
     decision: 削る
     rule: prose-standard
     fix: 段落を消し、頼み方の例を最後の節に置いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[1]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[2]
     decision: 削る
     rule: prose-standard
     fix: 予想の文にまとめた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[3]
     decision: 直す
     rule: prose-standard
     fix: 冒頭は数え直した結果に替え、人の目で測っていないことは後ろの節の 1 回にした
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[4]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[5]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[6]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[7]
     decision: 直す
     rule: prose-standard
     fix: スライドで増えるもの（大きさ・太字・色の選び方）を書いた
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[8]
     decision: 直す
     rule: prose-standard
     fix: 見出しを「厳しく数え直すと、差があるとは言えなかった」にした
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.cuts[9]
     decision: 直す
     rule: prose-standard
     fix: 冒頭で両方の結果を言い、次の節の見出しにも出した
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.patterns[0]
     decision: 直す
     rule: prose-standard
     fix: 181 件の例だけを残した
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.patterns[1]
     decision: 直す
     rule: prose-standard
     fix: 冒頭、勧めの文、最後の呼びかけの 3 回に減らした
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
   - finding: edit.patterns[2]
     decision: 直す
     rule: prose-standard
     fix: 「2 倍になる頼み方だとは言えません」と言い切った。受け止めは、試していない「メリハリ」の所だけに残した
-    fixed_in_sha256: 90a422465203702670d6f0f9700002cc53d168c8774e7aa9402de0debd10ed8c
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
 summary:
   verdict: go-with-fixes
   top_risks:

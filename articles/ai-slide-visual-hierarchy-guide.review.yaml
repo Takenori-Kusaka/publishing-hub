@@ -576,52 +576,52 @@ adoption:
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 因果の 1 文を消した。前の 2 文（41% と 2%）だけを残した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F01
     decision: 削る
     rule: AGENTS-2.3-2
     fix: C09 と同じ箇所。消した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「貼る文だけとは比べていないので」と、比べる相手を書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 条件に「画像で見直す手段は無し」を足した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F04
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「題の言うことを示す所が、題の数字だけの箱だったスライド」に直した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F05
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「後から数えた値で、14 枚は 3 種類の題の言い換え」と書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F06
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「別の AI に開かせると」と書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F07
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 後から足した数え方だと書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F08
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 360 本の文を消した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F09
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 参考だと書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fix: 参考だと書いた。14% の母数（主役なしを除いた 51 枚）は、結論を変えないので、リポジトリの結果の表に任せた
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: F10
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -630,32 +630,32 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: セルか行かの分け方が効くのは表なので、表の外だけを使う、と理由を書いた。2 つの値が何の値かも書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: prose-standard
     fix: 差が「あった」とする条件を、測り方の節に書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: prose-standard
     fix: 表の前で、強める・弱めるを 1 文ずつ説明した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: prose-standard
     fix: 画像の説明を「差があるとは言えない」に替えた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: prose-standard
     fix: 「このチェックに、目立つ所の一覧を作らせて渡します」と、することから書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: prose-standard
     fix: 2 つの母数を「貼る文を足した 90 枚」「依頼文だけの 90 枚」とそろえた。36 本のうち、開いて見たのが 90 枚
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: cold.unintelligible[6]
     decision: 不採用
     rule: prose-standard
@@ -664,12 +664,12 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 結論を見出しに出し、貼る文と外れの見つけ方の後ろへ移した。測った結果なので表は残した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: 割り引く理由の節を後ろへ移し、値ごとに、依頼文だけか貼る文かを書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: cold.bounce_points[2]
     decision: 不採用
     rule: prose-standard
@@ -678,92 +678,92 @@ adoption:
     decision: 削る
     rule: prose-standard
     fix: 「先に決めていました」を消し、直接に比べたのは 1 組だけ、という事実だけにした
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[1]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[2]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[3]
     decision: 削る
     rule: prose-standard
     fix: リンクごと消した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[4]
     decision: 直す
     rule: prose-standard
     fix: 12 問の正答の話を外し、割り引いた後の勧めとして短くした。全部を消すと、節が「差があるとは言えません」で終わり、どうするかが無くなる（見せ直しの指摘）
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[5..6]
     decision: 直す
     rule: prose-standard
     fix: 「読む人への伝わり方」に替え、3 項目の形をそろえた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[7]
     decision: 直す
     rule: prose-standard
     fix: スキルと Haiku の結果を、決まりを重ねた結果の節へ移した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[8]
     decision: 直す
     rule: prose-standard
     fix: 見出しを「決まりを重ねても、貼る文だけより良いとは言えない」にした
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[9]
     decision: 直す
     rule: prose-standard
     fix: 表の前に説明を置き、チェックの説明がある節を前に出した
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[10]
     decision: 直す
     rule: prose-standard
     fix: 本の出典を別の段落に分けた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[11]
     decision: 直す
     rule: prose-standard
     fix: 結果の文を先に、図の読み方を後にした
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[12]
     decision: 直す
     rule: prose-standard
     fix: 35% と 78% は、この分を含んだ値だと書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[13]
     decision: 直す
     rule: prose-standard
     fix: 2 つの項目に分けた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.cuts[14]
     decision: 直す
     rule: prose-standard
     fix: することを先に書き、チェックの置き場所をその場に書いた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.patterns[0]
     decision: 直す
     rule: prose-standard
     fix: 断りだけの文を消すか、文の頭の語にした
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.patterns[1]
     decision: 直す
     rule: prose-standard
     fix: 「題の言うことを示す所」にそろえた。「主役」は、貼る文と、AI に書かせた物だけに使う
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.patterns[2]
     decision: 直す
     rule: prose-standard
     fix: 「依頼文だけで」「貼る文で」を値の前に付けた
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
   - finding: edit.patterns[3]
     decision: 削る
     rule: prose-standard
     fix: 測り方の節の 1 回だけにした
-    fixed_in_sha256: cc8233f583aa6573e96f6af3857386ee4414f2e4da1f7b7f1742e16ec453af01
+    fixed_in_sha256: 5253c5676209d5fda713cfe66c36406ceb17790844a7b493ca40c4666ef001f7
 summary:
   verdict: go-with-fixes
   top_risks:
