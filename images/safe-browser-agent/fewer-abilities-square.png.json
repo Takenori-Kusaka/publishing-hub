@@ -1,0 +1,32 @@
+{
+  "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
+  "source": "images/safe-browser-agent/fewer-abilities-square.svg",
+  "sourceSha256": "cdbf58083b226887aa27dfaad498377f1603610502ea5154cfecaedef3a45040",
+  "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
+  "renderer": {
+    "brand": "@kusaka/brand@0.2.0",
+    "rasterizer": "@resvg/resvg-js@2.6.2"
+  },
+  "fonts": [
+    "BIZUDPGothic-Regular.ttf",
+    "BIZUDPGothic-Bold.ttf",
+    "NotoSansJP-Regular.otf",
+    "NotoSansJP-Bold.otf",
+    "UDEVGothic-Regular.ttf",
+    "UDEVGothic-Bold.ttf"
+  ],
+  "raster": {
+    "scale": 2
+  },
+  "natural": {
+    "width": 1080,
+    "height": 1080
+  },
+  "smallestFontSize": 36,
+  "output": {
+    "width": 2160,
+    "height": 2160,
+    "sha256": "3c352bebacde5efe432de2e9aa63ed260afcc31680fc508432214fdc3327c8dd"
+  },
+  "warnings": []
+}
