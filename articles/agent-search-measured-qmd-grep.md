@@ -58,7 +58,7 @@ grep も、語を変えて 3 回試せば、どれかの回で 16 問が 5 位�
 | `qmd query --no-rerank`（10 問の中央値） | 26.7 秒 | 10.3 秒 |
 | `qmd query`（GPU ありは 10 問の中央値、なしは 3 問の範囲） | 47.0 秒 | 184〜394 秒 |
 
-`--no-rerank` は、10 問中 9 問で GPU なしのほうが速く終わりました。GPU のほうが遅い理由は、調べていません。20 問に広げると、GPU なしの中央値は 12.2 秒、最長は 42.4 秒で、5 位以内の数は GPU ありと同じ 16 問でした。
+`--no-rerank` は、10 問中 9 問で GPU なしのほうが速く終わりました。GPU のほうが遅い理由は、調べていません。キーワードだけの `qmd search` は約 0.3 秒ですが、質問の文では 1 問も見つけられませんでした。20 問に広げると、GPU なしの中央値は 12.2 秒、最長は 42.4 秒で、5 位以内の数は GPU ありと同じ 16 問でした。
 
 だから、ふだんは GPU を使わず、再ランキングもしません。`vsearch` にしないのは、5 位以内の数が 1 問しか違わず、同じ 10 問の GPU なしの中央値が 14.7 秒で、`--no-rerank` より速くなかったからです。
 
@@ -78,7 +78,7 @@ flowchart TD
   Q -->|"答えが無い<br/>GPU がある"| R["qmd<br/>再ランキング<br/>約 47 秒"]
 ```
 
-CLAUDE.md には、コマンドまで書きます。先に、[grep と索引を分ける手順の記事](https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting)のとおりに qmd を入れ、埋め込みモデルを替えておきます。コマンドは bash の書き方で、`vulkan` は Windows で動いた指定です。`my-docs` は、qmd に登録した文書のまとまり（コレクション）の名前に替えてください。
+CLAUDE.md には、コマンドまで書きます。先に、最後の節のとおりに qmd を入れておきます。コマンドは bash の書き方で、`vulkan` は Windows で動いた指定です。`my-docs` は、qmd に登録した文書のまとまり（コレクション）の名前に替えてください。
 
 ```markdown
 - 文書を探す。ファイル名、エラー文、製品名などの語が指示にある: Grep ツール
@@ -90,7 +90,7 @@ CLAUDE.md には、コマンドまで書きます。先に、[grep と索引を�
 - コードを探す: Grep ツール
 ```
 
-コードは測っていないので、これまでどおり grep に任せます。
+コードは測っていないので、これまでどおり grep に任せます。Claude Code の会話記録は大きいので、どちらでもなく、[フックで grep を止めて SQLite の索引から探します](https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting)。
 
 ## 測り方
 
@@ -107,3 +107,43 @@ CLAUDE.md には、コマンドまで書きます。先に、[grep と索引を�
 20 問なので、1〜2 問の差で優劣は決められません。`vsearch` と `query` のどちらがよいかも、この結果からは言えません。文書の数がもっと多いときの時間は、測っていません。
 
 ほかの条件では、結果が変わります。会話の記録を探す試験で、[grep が意味の検索をおおむね上回った](https://arxiv.org/abs/2605.15184)という論文があります。日本語のノート 104 件で測った[先行する記事](https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search)では、エージェントに意味の検索を使わせても、正解に届く割合は grep とほぼ同じで、意味の検索のほうが費用は半分ほどで済んだと報告されています。
+
+## qmd を入れる
+
+検索の対象のほかに、約 2.6GB のモデルのファイルを置く場所が要ります。
+
+1. 版を固定し、install script を止めて入れ、署名を確かめます。止める理由は、[依存の install script を調べた記事](https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd)にあります。
+
+```bash
+npm install -g --ignore-scripts @tobilu/qmd@2.9.0
+cd "$(npm root -g)/@tobilu/qmd" && npm audit signatures   # 配布物の署名を確かめる
+```
+
+2. 設定のファイルに、検索の対象にするフォルダとファイルの型を書きます。
+3. 同じファイルで、`embed`（埋め込みモデル）を多言語のものに替えます。qmd の README に、初期設定のモデルは日本語などでの対応が限られる、とあります。
+
+```yaml
+# ~/.config/qmd/index.yml（Windows でも同じ場所）
+collections:
+  my-docs:
+    path: <文書のフォルダ>
+    pattern: "**/*.{md,yml,yaml,py}"
+models:
+  embed: hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf
+```
+
+4. 索引を作ります。文書を変えたときも、同じ 2 つを実行します。
+
+```bash
+qmd update   # 変わったファイルを索引に入れる
+qmd embed    # 埋め込みを作る
+```
+
+5. 検索して、読むと決めた 1 件を開きます。
+
+```bash
+QMD_FORCE_CPU=1 qmd query "<質問の文>" -c my-docs --no-rerank --files -n 5   # 当たった文書の一覧だけを返す
+qmd get <検索結果に出た文書の ID>
+```
+
+Windows で GPU を使うときは、`QMD_LLAMA_GPU=vulkan` を付けます。付けないと CUDA が使われ、筆者の環境では検索の途中でプロセスが落ちました（[qmd の Issue #1149](https://github.com/tobi/qmd/issues/1149) と同じ症状）。

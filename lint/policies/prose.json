@@ -4,7 +4,7 @@
   "types": {
     "articles/grep-oom-search-tool-vetting.md": "手順",
     "articles/mcp-install-checks-qmd.md": "解説",
-    "articles/agent-search-measured-qmd-grep.md": "解説",
+    "articles/agent-search-measured-qmd-grep.md": "実測",
     "social/posts/grep-oom-search-tool-vetting.yaml": "告知",
     "social/posts/agent-search-measured-qmd-grep.yaml": "告知",
     "articles/ai-slide-layout-basics-guide.md": "解説",
@@ -13,6 +13,6 @@
     "social/posts/ai-slide-layout-basics-2026-12.yaml": "告知",
     "social/posts/mcp-install-checks-qmd.yaml": "告知"
   },
-  "type_values": ["手順", "解説", "リファレンス", "チュートリアル", "告知"],
+  "type_values": ["実測", "手順", "解説", "リファレンス", "チュートリアル", "告知"],
   "//告知": "SNS の投稿など、記事へ案内する短い文。型ごとの決まりは無く、型を問わない決まりだけを見る。"
 }

@@ -1,8 +1,8 @@
 ---
-title: "AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める"
-emoji: "🔎"
+title: "Claude Code に会話記録を grep させない ― メモリ 68GB で PC が停止、フックで止めて SQLite で探す"
+emoji: "🛑"
 type: "tech"
-topics: ["claudecode", "sqlite", "search", "qmd", "ai"]
+topics: ["claudecode", "sqlite", "grep", "hooks", "ai"]
 published: true
 ---
 
@@ -10,47 +10,39 @@ published: true
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-AI コーディングエージェントの検索を、探すものに合わせて grep と索引に分け、会話記録への grep をフックで止める手順です。ファイル名やエラー文のような狙い撃ちの語があれば Claude Code が持つ Grep ツールを、なければ最初から索引を使わせます。エージェントがシェルで名前を直に書いて呼ぶ grep コマンドは、フックで止めます。筆者の環境では、96MB の会話記録への grep で Windows がメモリ不足になりました。会話記録は、エージェントがセッションごとに残す jsonl のファイルで、索引からだけ探させます。
+Claude Code が 96MB の会話記録に grep をかけ、grep.exe のメモリが 68GB まで増えて、Windows が止まりました。会話記録を SQLite の索引に入れると、207MB でも約 0.3 秒で探せ、使うメモリは 40MB までで済みました。だから、会話記録への grep はフックで止め、索引からだけ探させます。
 
-読み手は、Claude Code を毎日使い、検索の出力が長い、目当ての文書が出ないと感じている人です。grep と SQLite を使えることと、Python、uv、npm が入っていることを前提にします。フックは、Claude Code のセッションで、Bash で呼ぶ grep が止まることを確かめました。会話記録の検索は、作り物の会話記録で通しました。どちらも Windows 11 と Git Bash です。qmd は、Windows 11 と RTX 4060 の PC で動かしました。
+会話記録は、Claude Code がセッションごとに `~/.claude/projects` へ残す jsonl のファイルです。読み手は、Claude Code を毎日使い、過去のやりとりをエージェントに探させている人です。grep と SQLite を使えることと、Python と uv が入っていることを前提にします。確かめた環境は、Windows 11 と Git Bash です。
 
-同じ手順を図と表にまとめたスライド（16 枚）です。
+## 索引なら、メモリは 40MB までで足りた
 
-@[docswell](https://www.docswell.com/s/takenori_kusaka/ZL3WPP-text-search-tool-vetting)
+筆者の PC（メモリ 32GB）での結果です。2 行は対象と条件が違うので、速さの比較ではありません。
 
-## 使い分けを決める
+| 探し方 | 対象 | メモリの最大 | 時間 |
+| --- | --- | --- | --- |
+| grep（`-o` と、数千文字までの繰り返しの指定） | 96MB の 1 ファイル | 68GB | 終わる前に Windows が停止 |
+| SQLite の索引 | 207MB（8 ファイル） | 40MB | 最初の取り込みと索引づくり 約 2.6 秒、2 回目からの取り込み 約 1.3 秒、検索 約 0.3 秒 |
 
-検索を、探すものと場所で分けます。表に出る qmd は、文書を PC の中だけで検索する CLI です。`qmd query` は、キーワードでの検索と、意味の近さでの検索を組み合わせた、ハイブリッド検索のコマンドです。
+索引に入れるのは、ユーザーとエージェントの発言の本文だけです。207MB から取り込んだ発言は、1,122 件でした。
 
-| 探すもの | 使うもの | 理由 |
-| --- | --- | --- |
-| コードと、狙い撃ちの語がある文書 | Claude Code が持つ Grep ツール。出力は、件数かファイル名に絞らせる | 準備が要らず、語が当たっていれば、これで足りる |
-| 狙い撃ちの語が無い文書 | qmd のハイブリッド検索（`qmd query`） | 語を推測して grep するより、正解の文書に届いた |
-| 会話記録 | SQLite の全文検索の索引 | grep をかけると、メモリを使い切ることがある |
-
-文書の 2 行は、20 問で測って決めました。正解の文書が 5 位以内に入ったのは、推測した語で 1 回 grep して 11 問、`qmd query` が、候補の並べ直しなしで 16 問、ありで 18 問です。
-
-シェルの grep コマンドと、リポジトリの外への Grep ツールは、会話記録へ届く経路なので、フックで止めます。フックは、Claude Code がツールを呼ぶ前にスクリプトを走らせる仕組みです。判断の順は、次の図のとおりです。
+設定を入れると、エージェントが会話記録を探す経路は、次のように変わります。
 
 ```mermaid
-flowchart TD
-  Q["探すもの"] --> R{"会話記録か"}
-  R -- "はい" --> S["SQLite の索引"]
-  R -- "いいえ" --> W{"コードか、狙い撃ちの<br/>語があるか"}
-  W -- "はい" --> G["Grep ツール"]
-  W -- "いいえ" --> H["qmd のハイブリッド検索"]
-  G -- "当たらない" --> H
+flowchart LR
+  A["Claude Code"] -->|"シェルの grep"| X["フックが止め<br/>代わりの手を返す"]
+  A -->|"Grep ツール"| H{"会話記録か<br/>リポジトリの外か"}
+  H -->|"はい"| X
+  H -->|"いいえ"| R["リポジトリの検索"]
+  X --> S["chatsearch.sh"] --> D["SQLite の索引"]
 ```
-
-設定は、フック、会話記録の索引、ルール、qmd の順に入れます。文書を探すことが少なければ、qmd は後からで足ります。スクリプト 3 本は、[この記事のスクリプトのフォルダ](https://github.com/Takenori-Kusaka/publishing-hub/tree/main/slides/text-search-tool-vetting/research/scripts)にあります。
 
 ## grep をフックで止める
 
-会話記録への経路を、フックで止めます。会話記録は増え続けるので、コマンドの書き方には頼りません。筆者の環境では、エージェントが 96MB の会話記録に、長い一致を取り出す grep コマンド（`-o` と、数千文字までの繰り返しの指定）を実行しました。grep.exe のメモリが 68GB まで増え、Windows がメモリ不足で止まりました。
+シェルの grep コマンドと、リポジトリの外への Grep ツールを、フックで止めます。どちらも会話記録へ届く経路です。フックは、Claude Code がツールを呼ぶ前にスクリプトを走らせる仕組みです。会話記録は増え続けるので、grep の書き方を注意するルールだけには頼りません。
 
 フックを入れると、エージェントがシェルで実行する `git log | grep` のようなパイプも止まります。止まるものと止まらないものは、手順の後の表にまとめます。
 
-1. スクリプトのフォルダの `hooks/block_grep.py` を、リポジトリの `scripts/hooks/block_grep.py` に置きます。スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。
+1. [スクリプトのフォルダ](https://github.com/Takenori-Kusaka/publishing-hub/tree/main/slides/text-search-tool-vetting/research/scripts)の `hooks/block_grep.py` を、リポジトリの `scripts/hooks/block_grep.py` に置きます。スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。
 2. リポジトリの `.claude/settings.json` に、次の設定を足します。`<リポジトリ>` は、リポジトリの場所に置き換えます。効くのは、このリポジトリで動かした Claude Code だけです。
 
 ```json
@@ -82,7 +74,7 @@ echo '{"tool_name":"Bash","tool_input":{"command":"grep -r foo ."}}' | python -X
 終了コード: 2
 ```
 
-4. スクリプトの `HINT`（いま出た文）を、自分のリポジトリのコマンドと理由に書き換えます。
+4. スクリプトの `HINT`（いま出た文）を、自分のリポジトリのコマンドと理由に書き換えます。文書検索の CLI の qmd を使っていなければ、qmd の行は消します。
 5. Claude Code を起動し直し、「`grep -r foo .` を実行して」と頼みます。`PreToolUse:Bash hook error` に続けて同じ文が出れば、登録も正しく、エージェントは次の手を選べます。
 
 スクリプトが止めるものと通すものは、次のとおりです。
@@ -122,7 +114,7 @@ timestamp,role,session,snippet
 2026-12-26T01:00:05Z,assistant,a,【フック】は PreToolUse に登録します。索引は … 
 ```
 
-`chatsearch.sh` は、検索のたびに新しい発言だけを索引に足すので、索引を作り直す手間は要りません。筆者の会話記録（8 ファイル、207MB）では、最初の取り込みと索引づくりが約 2.6 秒、2 回目からの取り込みが約 1.3 秒、検索が約 0.3 秒でした。メモリは、どの処理も最大で 40MB までです。
+`chatsearch.sh` は、検索のたびに新しい発言だけを索引に足すので、索引を作り直す手間は要りません。
 
 詰まりやすい所は、次のとおりです。
 
@@ -131,80 +123,22 @@ timestamp,role,session,snippet
 | `Error: no such table: msgs` で止まる | `SRC` が、会話記録の無いフォルダを指している | `SRC` を直す |
 | コマンドの出力やエラーの文が見つからない | ツールの呼び出しと結果は、索引に入れていない | 発言の本文にある語で探す |
 
-## 使い分けをルールに書く
+## 会話記録の探し方をルールに書く
 
-フックは止めるだけなので、代わりの手順と理由を、エージェントへのルール（CLAUDE.md など）に書きます。qmd の行は、qmd を入れてから足します。
+フックは止めるだけなので、代わりの探し方と理由を、CLAUDE.md に書きます。
 
 ```markdown
-## 検索の使い分け
-- コードと、ファイル名やエラー文などの語がある文書: Grep ツール（リポジトリの中だけ。出力は files_with_matches か count に絞る）
-- 語が無いか、Grep で当たらない文書: 語を推測せず、質問の文のまま
-  `QMD_FORCE_CPU=1 qmd query "<質問の文>" -c my-repo --no-rerank --files -n 5`（約 12 秒）
-- 上の結果に答えが無い（GPU があるときだけ）:
-  `QMD_LLAMA_GPU=vulkan qmd query "<質問の文>" -c my-repo --files -n 5`（約 47 秒）
-- それでも無いか、GPU が無い: 語を変えて Grep ツール
-- 会話記録: scripts/chatsearch.sh "語" だけ。grep を使わない
-- シェルの grep コマンドは、フックが止める
-- 理由: 96MB の jsonl に長い一致の指定をかけて、メモリを使い切った
+## 会話記録の検索
+- 会話記録（~/.claude/projects の jsonl）: `bash scripts/chatsearch.sh "語"` だけで探す。grep を使わない
+- シェルの grep コマンドは、フックが止める。リポジトリの中を探すときは、Grep ツールを使う
+- 理由: 96MB の jsonl への grep が、メモリを使い切って PC を止めた
 ```
 
-## qmd で文書の索引を作る
+リポジトリの文書を探すときの、Grep ツールと意味の検索の使い分けは、[grep と qmd を測った記事](https://zenn.dev/takenori_kusaka/articles/agent-search-measured-qmd-grep)で決めています。両方の設定を図と表にまとめたスライド（16 枚）もあります。
 
-[qmd](https://github.com/tobi/qmd) を入れると、言い回しが一致しない質問でも、近い内容の文書を探せます。文書の言い回しを避けた 20 問で、正解の文書が 5 位以内に入った数と、1 回の時間は次のとおりです。
+@[docswell](https://www.docswell.com/s/takenori_kusaka/ZL3WPP-text-search-tool-vetting)
 
-| 探し方 | 5 位以内 | 時間（中央値） |
-| --- | --- | --- |
-| 質問の文で `qmd search`（キーワードだけ） | 0 / 20 | 約 0.3 秒 |
-| `qmd query --no-rerank`、GPU なし | 16 / 20 | 約 12 秒 |
-| `qmd query`、GPU あり | 18 / 20 | 約 47 秒（10 問） |
+## 確かめた範囲
 
-測り方と、grep との比較は、[grep と qmd を測った記事](https://zenn.dev/takenori_kusaka/articles/agent-search-measured-qmd-grep)にあります。
-
-検索の時間のほかに、約 2.6GB のモデルのファイルを置く場所が要ります。
-
-1. 版を固定し、install script を止めて入れ、配布物の署名を確かめます。npm 11 は、確認していない install script も、警告を出すだけで実行します。止めて入れた qmd は、Windows 11 で文書を 1〜2 つ入れて試すと、`qmd search`、`qmd embed`、`qmd query` が動きました。
-
-```bash
-npm install -g --ignore-scripts @tobilu/qmd@2.9.0
-cd "$(npm root -g)/@tobilu/qmd" && npm audit signatures   # 入れたフォルダの中で確かめる
-```
-
-署名が確かめられると、次のように出ます。
-
-```text
-157 packages have verified registry signatures
-35 packages have verified attestations
-```
-
-2. 設定のファイルに、検索の対象にするフォルダとファイルの型を「コレクション」として書きます。
-3. 同じファイルで、`embed`（文書を意味で比べるためのモデル）を多言語のものに替えます。qmd の README に、初期設定のモデルは日本語などでの対応が限られる、とあります。
-
-```yaml
-# ~/.config/qmd/index.yml（Windows でも同じ場所）
-collections:
-  my-repo:
-    path: <リポジトリの場所>
-    pattern: "**/*.{md,yml,yaml,py}"
-models:
-  embed: hf:Qwen/Qwen3-Embedding-0.6B-GGUF/Qwen3-Embedding-0.6B-Q8_0.gguf
-```
-
-4. 索引を作ります。
-
-```bash
-qmd update   # 変わったファイルを索引に入れる
-qmd embed    # 埋め込みを作る
-```
-
-5. 検索します。ふだんは GPU を使わず、候補を並べ直す段を `--no-rerank` で省きます。
-
-```bash
-QMD_FORCE_CPU=1 qmd query "言い回しが曖昧な質問" -c my-repo --files -n 5 --no-rerank   # 当たった文書の一覧だけを返す
-qmd get <検索結果に出た文書の ID>                                                      # 読むと決めた 1 件を読む
-```
-
-答えが見つからないときは、GPU を使って並べ直します。GPU なしの並べ直しは、3 問で 184〜394 秒かかりました。Windows で GPU を使うときは、環境変数 `QMD_LLAMA_GPU=vulkan` を付けます。付けないと CUDA が使われ、筆者の環境では検索の途中でプロセスが落ちました（[qmd の Issue #1149](https://github.com/tobi/qmd/issues/1149) と同じ症状）。
-
-```bash
-QMD_LLAMA_GPU=vulkan qmd query "言い回しが曖昧な質問" -c my-repo --files -n 5
-```
+- **フック:** Claude Code のセッションで止まると確かめたのは、Bash で呼ぶ grep。PowerShell と Grep ツールは、スクリプトに入力を渡して確認
+- **会話記録の検索:** 手順は、作り物の会話記録で確認。時間とメモリは、筆者の会話記録で計測
