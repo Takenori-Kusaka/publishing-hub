@@ -3,9 +3,9 @@
 schema: review-record/2
 subject:
   path: articles/agent-search-measured-qmd-grep.md
-  sha256: 6748ba3ad7c2e873202e57b2731d8877687fafa1587c9b8b0bf3723f7a27071b
-  reviewed_commit: 6c96ed560a55ef1bcff9d69abe2b63af6e413ab2
-  reviewed_snapshot: docs/records/reviews/zenn--agent-search-measured-qmd-grep/6748ba3.txt
+  sha256: bd9793e85068fd80ba42a7901c162dcb397f396bafb6d2d2d17df25bc0f6bdb5
+  reviewed_commit: 926b1b664dd9b03fa7b6d7b3c5833d81da82ec7c
+  reviewed_snapshot: docs/records/reviews/zenn--agent-search-measured-qmd-grep/bd9793e.txt
   medium: zenn
   terms:
     - grep
@@ -16,9 +16,9 @@ subject:
 canonical: []
 reviewer:
   kind: agent
-  fact_session_id: fact-meas3-fb819d94
-  cold_session_id: cold-meas3-b5f87eff
-  writer_session_id: writer-claude-f5313926-20261227-measured
+  fact_session_id: fact-split-7c41e9d2
+  cold_session_id: cold-qmdgrep-7f3a91
+  writer_session_id: writer-claude-f5313926-20261230-split
   allowed_inputs:
     fact:
       - subject
@@ -29,8 +29,8 @@ reviewer:
     editorial:
       - subject_body_only
       - prose_standard
-  persona_cold: Claude Code を毎日使い、設計メモや議事録を Markdown で溜めている実務 4 年の開発者。qmd は名前も知らない
-  editorial_session_id: edit-meas4-e3494f27
+  persona_cold: Claude Code を毎日使う実務 4 年の開発者。使える時間は 5 分
+  editorial_session_id: editorial-qmd-grep-split-20261230-a
   persona_editorial: 同じ人物。使える時間は 5 分
 brief:
   reader: Claude Code を毎日使い、設計メモや議事録を Markdown で溜めている実務 4 年の開発者。エージェントが語を推測して grep し、目当ての文書が出ないと感じている
@@ -44,66 +44,66 @@ brief:
   approved_at: 2026-12-27
   approved_by: オーナー
 premortem: |
-  (1) 47 秒と 18 問が GPU ありの値であることを冒頭で落とし、GPU の無い読み手が 3 分以上待つ。
-  (2) Windows で測った Vulkan の指定を、ほかの OS の CLAUDE.md にそのまま写させる。
-  (3) 20 問と 1 台の PC の結果を、一般の優劣として読ませる。
+  (1) 移した qmd の手順を写しても、bash では `qmd get` に ID が渡らず、最後の手順で止まる。
+  (2) 足した `qmd search` の文の後ろの数(12.2 秒、16 問)が、`qmd search` の結果として読まれる。
+  (3) 20 問の 1〜2 問の差が、優劣として引用される。
 fact_review:
   claims:
     - id: C01
-      quote: Claude Code の約 2 か月の履歴を数えると、検索につながった指示の約 8 割で、エージェントが最初に使った検索語は指示の中にありませんでした。
-      status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: どれかが指示の中にあったのは 59 件
-      severity: 任意
-      reason: 272 件中 213 件で 78.3%。期間は 10-31〜12-27。生の結果は無いので、記録との照合。
+      quote: qmd get <検索結果に出た文書の ID>
+      status: contradicts
+      source: https://github.com/tobi/qmd
+      source_quote: qmd get "#abc123"
+      severity: 直す
+      reason: '`--files` の結果に出る ID は `#da3776` のように `#` で始まる。記事のコードは bash なので、引用符なしで写すと `#` から後がコメントになり、ID が渡らない。qmd 2.9.0 で試すと使い方の表示だけが出て、引用符を付けると文書が返った。README の例は引用符つき。直し方の案(言い換え): `qmd get "<検索結果に出た文書の ID>"`。公開中の、もう 1 本の記事から移す前からある誤り。'
       rule: AGENTS-2.3-2
     - id: C02
-      quote: 語を推測させて 1 回 grep すると、正解の文書が 5 位以内に入ったのは 20 問中 11 問です。
+      quote: 272 件中 59 件（22%）
       status: supported
       source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "| 推測した語で grep（1 回目） | - | 11 | - |"
+      source_quote: のどれかが指示の中にあったのは 59 件。
       severity: 任意
-      reason: guess_results.json から数え直して 11。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C03
-      quote: 約 12 秒で 16 問、約 47 秒かければ 18 問でした。
-      status: unsupported
+      quote: 20 件中 9 件（45%）
+      status: supported
       source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "| `query` | 47.0（12.6） | 394、184、313（3 問だけ） |"
-      severity: 直す
-      reason: "数は合う(cpu20.json は中央値 12.175 秒・16 問、fresh.json は 46.98 秒)。ただし 47 秒は GPU ありの値で、条件が冒頭に無い。GPU なしでは 184〜394 秒かかる。直し方の案(言い換え): 「GPU なしの約 12 秒で 16 問、GPU で約 47 秒かければ 18 問でした。」"
+      source_quote: 文書だけを探すものは 20 件（9、10、1）。
+      severity: 任意
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C04
-      quote: "| 最初の検索語のどれかが、指示の中にあった（コードの検索も含む） | 272 件中 59 件（22%） |"
+      quote: GPU なしの約 12 秒で 16 問、GPU で約 47 秒かければ 18 問でした。
       status: supported
       source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: どれかが指示の中にあったのは 59 件
+      source_quote: 5 位以内 16、10 位以内 18。中央値 12.2 秒、最長 42.4 秒
       severity: 任意
-      reason: 59/272 = 21.7%。
+      reason: 47 秒は 10 問の中央値、18 問は 20 問の結果。やり直しの 20 問の中央値は 44.8 秒で、近い。
       rule: AGENTS-2.3-2
     - id: C05
-      quote: "| 文書を探す指示に、狙い撃ちの語があった | 20 件中 9 件（45%） |"
+      quote: キーワードだけの `qmd search` は約 0.3 秒ですが、質問の文では 1 問も見つけられませんでした。
       status: supported
       source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: 文書だけを探すものは 20 件（9、10、1）
+      source_quote: "`search` は 0.25 秒（20 問の中央値）。"
       severity: 任意
-      reason: 記録と合う。labels.json だけでは定型文の除外を再現できないので、20 件の内訳は記録との照合。
+      reason: 新しく足した文。0.25 秒を約 0.3 秒とし、10 位以内でも 0 問なので、数は合う。置き場所は F01。
       rule: AGENTS-2.3-2
     - id: C06
-      quote: "| 質問の文で `qmd vsearch` | 17 / 20 |"
+      quote: "| `qmd query --no-rerank`（10 問の中央値） | 26.7 秒 | 10.3 秒 |"
       status: supported
       source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "| 質問の文で `qmd vsearch` | 13 | 17 | 18 |"
+      source_quote: "`--no-rerank` は 26.7 秒と 10.3 秒（10 問中 9 問で GPU なしが速い）"
       severity: 任意
-      reason: 1 回目の生の結果は失われているので、記録との照合。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C07
-      quote: "| 質問の文で `qmd query --no-rerank` | 16 / 20 |"
+      quote: 47.0 秒 | 184〜394 秒
       status: supported
       source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "| 質問の文で `qmd query --no-rerank` | 12 | 16 | 17 |"
+      source_quote: "| `query` | 47.0（12.6） | 394、184、313（3 問だけ） |"
       severity: 任意
-      reason: 1 回目の生の結果は失われているので、記録との照合。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C08
       quote: 同じ日にもう 1 度測ると、16、15、18 でした。
@@ -111,268 +111,359 @@ fact_review:
       source: slides/search-measured/research/measurements-2026-12-27.md
       source_quote: "| 質問の文で `qmd query --no-rerank` | 11 | 15 | 16 |"
       severity: 任意
-      reason: results-rerun.json から数え直して 16、15、18。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C09
-      quote: どれかの回で 16 問まで届きます。
+      quote: 入った質問は 4 問ずつ違い
       status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: 3 回のどれかで 5 位以内は 16
+      source: articles/agent-search-measured-qmd-grep.review.yaml
+      source_quote: guess_results.json と cpu20.json を 1 問ずつ比べ、grep だけ 4、qmd だけ 4。
       severity: 任意
-      reason: guess_results.json から数え直して 16。
+      reason: 測定の記録には、3 回分の grep との比べ方が書かれていない。前の査読が生の結果で確かめた記録による。
       rule: AGENTS-2.3-2
     - id: C10
-      quote: 届いた質問は 4 問ずつ違い
+      quote: 検索の対象のほかに、約 2.6GB のモデルのファイルを置く場所が要ります。
       status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "GPU なし・`--no-rerank` を、保存を空にした索引で 20 問: 1 位 12、5 位以内 16、10 位以内 18"
+      source: slides/text-search-tool-vetting/research/measurements-2026-12-26.md
+      source_quote: 合わせて約 2.6GB です。
       severity: 任意
-      reason: guess_results.json と cpu20.json を 1 問ずつ比べ、grep だけ 4、qmd だけ 4。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C11
-      quote: 中央値で 1 回目が 3 件、語を広げた 3 回目が約 40 件でした。
+      quote: qmd の README に、初期設定のモデルは日本語などでの対応が限られる、とあります。
       status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: 候補の文書の中央値は 3、6、40.5 件
+      source: https://github.com/tobi/qmd
+      source_quote: "`embeddinggemma-300M` has limited coverage."
       severity: 任意
-      reason: 生の結果でも 3 と 40.5。
+      reason: ""
       rule: AGENTS-2.3-2
     - id: C12
-      quote: 正解の文書を見て選んだ 2 語なら、grep は 20 問すべてで 5 位以内に入れました。
+      quote: 止める理由は、[依存の install script を調べた記事](https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd)にあります。
       status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "| 正解から選んだ 2 語で grep | 18 | 20 | 20 |"
+      source: articles/mcp-install-checks-qmd.md
+      source_quote: npm 11.20.0 は、確認していない install script があると警告を出し、そのうえで実行します。
       severity: 任意
-      reason: results-rerun.json でも 20。
+      reason: 行き先に、止める理由と、止めても qmd の検索が動いた結果がある。
       rule: AGENTS-2.3-2
     - id: C13
-      quote: "| `qmd query --no-rerank`（10 問の中央値） | 26.7 秒 | 10.3 秒 |"
+      quote: 付けないと CUDA が使われ、筆者の環境では検索の途中でプロセスが落ちました
       status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "`--no-rerank` は 26.7 秒と 10.3 秒（10 問中 9 問で GPU なしが速い）"
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "CUDA では再ランキングの途中で落ちる（qmd の Issue #1149 と同じ症状）。"
       severity: 任意
-      reason: alt.json の中央値は 26.65 と 10.3。9 問も合う。
+      reason: "Issue #1149 は、2.9.0 の `vsearch` が CUDA のエラーで時々落ちる報告で、Vulkan では落ちていない。"
       rule: AGENTS-2.3-2
     - id: C14
-      quote: "| 47.0 秒 | 184〜394 秒 |"
+      quote: "[フックで grep を止めて SQLite の索引から探します](https://zenn.dev/takenori_kusaka/articles/grep-oom-search-tool-vetting)"
       status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "| `query` | 47.0（12.6） | 394、184、313（3 問だけ） |"
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: だから、会話記録への grep はフックで止め、索引からだけ探させます。
       severity: 任意
-      reason: fresh.json の中央値は 46.98。上の行の 10 問とは別の 10 問で測っている。GPU なしの 3 問は記録との照合。
+      reason: 約束した中身が行き先にある。
       rule: AGENTS-2.3-2
     - id: C15
-      quote: GPU なしの中央値は 12.2 秒、最長は 42.4 秒で、5 位以内の数は GPU ありと同じ 16 問でした。
-      status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: 中央値 12.2 秒、最長 42.4 秒
-      severity: 任意
-      reason: cpu20.json は 12.175、42.43、16 問。GPU ありは、やり直しでは 15 問。
-      rule: AGENTS-2.3-2
-    - id: C16
-      quote: 同じ 10 問の GPU なしの中央値が 14.7 秒で
-      status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "`vsearch` は 24.0 秒と 14.7 秒（10 問中 7 問）"
-      severity: 任意
-      reason: alt.json と合う。
-      rule: AGENTS-2.3-2
-    - id: C17
-      quote: 20 問では 2〜3 問多く届きました。
-      status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: "| 質問の文で `qmd query` | 11 | 18 | 19 |"
-      severity: 任意
-      reason: 1 回目は 18 と 16、やり直しは 18 と 15。GPU なしの --no-rerank が外した 4 問のうち、再ランキングで 2 問が 5 位以内に入ることも、生の結果で確かめた。
-      rule: AGENTS-2.3-2
-    - id: C18
-      quote: 262 ファイルの内訳は、Markdown が 201、Python が 47、YAML が 14 です。
-      status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: 262 ファイル（Markdown 201、Python 47、YAML 14）
-      severity: 任意
-      reason: 足すと 262。
-      rule: AGENTS-2.3-2
-    - id: C19
-      quote: 検索につながった指示から 120 件を無作為に選び、AI が 1 回分類。
-      status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: 365 件から 120 件を無作為に選び（seed 20261227）、AI の担当 1 つが 1 回分類した
-      severity: 任意
-      reason: labels.json も 120 件。
-      rule: AGENTS-2.3-2
-    - id: C20
-      quote: "[grep が意味の検索をおおむね上回った](https://arxiv.org/abs/2605.15184)という論文があります。"
+      quote: "[grep が意味の検索をおおむね上回った](https://arxiv.org/abs/2605.15184)"
       status: supported
       source: https://arxiv.org/abs/2605.15184
-      source_quote: grep generally yields higher accuracy than vector retrieval in our comparisons in experiment 1
+      source_quote: a 116-question sample from LongMemEval
       severity: 任意
-      reason: 要旨を開いて確かめた。LongMemEval の 116 問で grep がおおむね上。ハーネスと、ツールの呼び出し方で点が大きく変わる、とも書いている。
+      reason: 要旨を要約で読み、会話の記録の試験で、grep のほうが正答率がおおむね高かったことを確かめた。source_quote は、試験の対象を示す部分。
       rule: AGENTS-2.3-2
-    - id: C21
+    - id: C16
       quote: 正解に届く割合は grep とほぼ同じで、意味の検索のほうが費用は半分ほどで済んだと報告されています。
       status: supported
       source: https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search
-      source_quote: 埋め込みを足す理由は精度ではなく費用の半減にあり
+      source_quote: 費用が半分前後（0.35〜0.53 倍）です。
       severity: 任意
-      reason: 到達率は 0.99 と 0.95、1.00 と 1.00、0.95 と 0.98。104 ノートも合う。
+      reason: ""
       rule: AGENTS-2.3-2
   findings:
     - id: F01
-      quote: '`QMD_LLAMA_GPU=vulkan qmd query "<質問の文>" -c my-docs --files -n 5`'
+      quote: 20 問に広げると、GPU なしの中央値は 12.2 秒、最長は 42.4 秒で、5 位以内の数は GPU ありと同じ 16 問でした。
       severity: 直す
-      reason: "Vulkan は、筆者の Windows で CUDA が落ちるために選んだ指定だが、この記事には理由も OS の条件も無い。qmd 2.9.0 のコードは、指定した GPU を使えないと CPU に切り替えて続ける。Vulkan を使えない Mac などで写すと、GPU があっても 3 分以上かかりうる。直し方の案(言い換え): 見出しの行を「上の結果に答えが無い（GPU があるときだけ。`vulkan` は Windows での指定）」にする。"
+      reason: "`--no-rerank` の数だが、直前に `qmd search` の文を足したので、`qmd search` を 20 問に広げた結果と読める。前の版では、`--no-rerank` の話が続いていた。直し方の案(消す): 足した `qmd search` の文を消す(0 問は前の節の表にある)。時間を残すなら、この文の後ろへ移す。"
       rule: AGENTS-2.3-2
     - id: F02
-      quote: 届いた数に差が無く
+      quote: Claude Code の会話記録は大きいので、どちらでもなく
       severity: 任意
-      reason: 表は 17 と 16、やり直しも 16 と 15 で、2 回とも vsearch が 1 問多い。案:「届いた数の差は 1 問だけで」。
+      reason: 行き先の記事の理由は、大きさだけでなく、grep がメモリを使い切った事故。リンク先で分かるので、誤りとまでは言えない。
       rule: AGENTS-2.3-2
     - id: F03
-      quote: この試験は、grep に不利です。
+      quote: "`embed`（埋め込みモデル）を多言語のものに替えます。"
       severity: 任意
-      reason: 有利な点もある。順位は、実際の Grep ツールに無い並べ替えで付けた。「測り方」には書いてあるので、任意とする。
+      reason: 候補に挙げて退けた。README は、作成済みの索引でモデルを替えるときは `qmd embed -f` が要るとする。この手順は初めて入れる順なので、`qmd embed` で足りる。
       rule: AGENTS-2.3-2
     - id: F04
-      quote: qmd なら、1 回の検索で、上位の 5 件を読めば済みます。
+      quote: 先に、最後の節のとおりに qmd を入れておきます。
       severity: 任意
-      reason: 1 回目の grep の候補は中央値 3 件で、5 件より少ない。読む量で qmd が有利なのは、語を広げた 3 回目と比べたとき。
-      rule: AGENTS-2.3-2
-    - id: F05
-      quote: 無作為に選んだ Markdown から AI が作成。
-      severity: 任意
-      reason: 24 件を選び、質問が 1 つに定まらない 4 件を除いた。採点の道具は、正解の文書のほかに、正解とみなす文書も受け付ける。どちらも本文に無い。
+      reason: 候補に挙げて退けた。最後の節に、導入、モデルの替え方、索引づくり、検索がそろい、`my-docs` の名前もルールと同じ。
       rule: AGENTS-2.3-2
   not_checked:
-    - 履歴の集計(1,088、365、272、59 件)の生の結果。記録との照合にとどめた
-    - 1 回目の 20 問の順位と、GPU なしの再ランキング 3 問の時間の生の結果(失われている)
-    - 質問の文と、正解の文書の妥当性(私的なので開いていない)
-    - 論文の本文(要旨だけを見た)
-    - コマンドの実行(qmd の README とコードで、指定の名前と働きを確かめた)
+    - 1 問ごとの生の結果。測定の記録と、前の査読の記録だけを照合した
+    - 時間の測り直しと、CUDA で落ちる動きの再現
+    - "`npm install -g` と `qmd embed` を、まっさらな環境で通すこと"
+    - 論文と先行する記事の全文。要旨と、該当する箇所だけを見た
 cold_read:
-  first_lines_given: 5
-  subject_identified: AI エージェント(Claude Code)の文書探しで、grep と文書検索の CLI の qmd のどちらを使うかを、自分の履歴と 20 問で測った結果
+  first_lines_given: 8
+  subject_identified: エージェントの文書検索での grep と qmd の使い分け(設計メモや議事録を AI エージェントに探させている人向けの実測)
   subject_is_named_in_first_lines: true
   unintelligible:
-    - quote: QMD_FORCE_CPU=1 qmd query "<質問の文>" -c my-docs --no-rerank --files -n 5
-      why: "環境変数を前に置く形は bash の書き方だが、測った環境は Windows 11 とあるだけで、シェルの指定が無い。PowerShell で動かしている読者が CLAUDE.md に写すと、そのままでは動かない。直し方の案: ルールの前に「Git Bash などの bash で実行する形です」と 1 文添える。"
+    - quote: "**時間:** 初めての質問で計測し、モデルの読み込みを含む。GPU なしの再ランキングの 3 問だけは、保存された途中の結果を消さずに計測"
+      why: 「保存された途中の結果」が何か、本文のどこにも説明がない。残すと 184〜394 秒という値が速い側と遅い側のどちらにずれるのかも書かれていない
+    - quote: 人が打った、文書を探す指示は 20 件
+      why: 「人が打った」でない指示が何かの説明がない。冒頭の 272 件に人以外の指示が含まれるのかも分からず、約 8 割という数が自分の指示に当てはまるか判断できない
+    - quote: 語が当たっていれば、grep で足ります。正解の文書を見て選んだ 2 語なら、grep は 20 問すべてで 5 位以内に入れました。だから、狙い撃ちの語があるときは、grep のままにします。
+      why: 測ったのは「正解の文書を見て選んだ 2 語」で、「狙い撃ちの語」(指示の中にあるファイル名など)ではない。両者を同じと見てよい理由が書かれておらず、「だから」のつながりが取れなかった
+    - quote: qmd なら、1 回の検索で、上位の 5 件を読めば済みます。
+      why: grep は候補の総数(3 件、約 40 件)、qmd は上位 5 件で、比べている量の種類が違う。grep も 5 位以内で数えているのに、grep だけ全部読む前提なのかが、この段落では分からない。並べ替えが実際の Grep ツールに無いことは「測り方」まで出てこない
+    - quote: 設定のファイルに、検索の対象にするフォルダとファイルの型を書きます。
+      why: どのファイルかが文に無く、後のコードブロックのコメントで初めて場所が分かる。自分で作るのか、qmd が作るのかは書かれていない(軽い。コードまで読めば進める)
   bounce_points:
-    - quote: 届いた質問は 4 問ずつ違い
-      why: "どちらも 16 問で、4 問ずつ違うなら、qmd で外れた 4 問には、語を変えた 3 回の grep が届いていたと読める。それなら qmd の次の手は、約 47 秒の再ランキングのほかに、語を変えた grep もあるはずだが、使い分けには出てこない。GPU が無い読者は、qmd で外れた後の手が無いまま終わる。直し方の案: GPU が無いときの次の手として、語を変えた grep を図とルールに足す。勧めないなら、理由(3 回目は候補が約 40 件になる、など)を 1 文書く。"
-    - quote: 検索につながった指示の約 8 割で、エージェントが最初に使った検索語は指示の中にありませんでした
-      why: "次の節の表で、この 8 割はコードの検索も含む数だと分かる。文書を探す指示に限ると、狙い撃ちの語が無いのは約半分である。冒頭だけ読むと、文書探しの 8 割で qmd が要ると受け取り、導入の効き目を大きく見積もる。直し方の案: 冒頭の文に「コードの検索も含めて」を入れ、文書では約半分だったことを続ける。"
-  figure_only_subject: 探すものが文書かコードか、狙い撃ちの語があるかで、Grep ツールと qmd を選び、外れたら次へ進む流れ
-  next_step_clear: true
-  ending_natural: true
-  ending_note: 言えないことと、条件の違う他の結果で閉じる。実測の記事として自然で、自分の文書では違うかもしれないと受け取れる。
-  claim_restated: エージェントに文書を探させるときは、ファイル名やエラー文のような語があれば grep、無ければ語を推測させずに、質問の文のまま qmd に渡すほうが、正解に届きやすい。
+    - quote: 20 問に広げると、GPU なしの中央値は 12.2 秒、最長は 42.4 秒で、5 位以内の数は GPU ありと同じ 16 問でした。
+      why: 同じ探し方の時間が 10.3 秒、12.2 秒、冒頭の約 12 秒と出てきて、10 問と 20 問のどちらの値かを読み返して合わせる必要があった。5 分の読者は使い分けの節へ飛ばしたくなる
+    - quote: Claude Code の会話記録は大きいので、どちらでもなく、[フックで grep を止めて SQLite の索引から探します]
+      why: 文書の使い分けを受け取った直後に、3 つ目の対象と別の仕組みが 1 文で出る。リンク先を読まないと何をするか分からず、設定例にも入っていない
+    - quote: 環境は、Windows 11、Ryzen 7 3700X、メモリ 32GB、RTX 4060、qmd 2.9.0 です。
+      why: 使い分けと CLAUDE.md の例は前の節で受け取り終えている。ここから測り方と限界が 2 節続き、導入手順はその後なので、試したい読者はここで閉じるか飛ばす
+  claim_restated: エージェントに文書を探させるとき、候補を絞れる語が指示にあれば grep、無ければ語を推測させずに質問の文のまま qmd(GPU なし、再ランキングなし)で最初から探し、外れたときだけ再ランキングか語を変えた grep に進むのがよい。
   claim_can_be_restated: true
-  can_do_after: CLAUDE.md に、語の有無で grep と qmd を分けるルールを書ける。GPU が無くても、並べ直しを省けば約 12 秒で使えると分かる。qmd で外れた後の手は、GPU が無いと分からない。
+  can_do_after: qmd を入れて自分の文書のフォルダを索引にし、CLAUDE.md に grep と qmd の使い分けをコマンドつきで書ける。1 回の検索に約 12 秒かかることと、20 問の結果なので 1〜2 問の差は優劣にならないことも分かる
+  figure_only_subject: "探す対象(コードか文書か)と、狙い撃ちの語の有無で、Grep ツールと qmd を選び分ける手順。[画像: …] の図は無く、mermaid の流れ図で答えた"
+  next_step_clear: true
+  ending_natural: false
+  ending_note: 行動(qmd を入れて CLAUDE.md に書く)は途中の節で分かる。ただし原稿は導入手順の補足で終わり、結びの段落が無い。最後の一文は「付けないと CUDA が使われ、筆者の環境では検索の途中でプロセスが落ちました」で、Windows の GPU 利用者への注意であり、読者全体に次にさせたいことではない。手順の後に CLAUDE.md の例へ戻る案内も無い
 editorial_read:
   minutes_given: 5
-  gist_after_skim: 最初の検索語の約 8 割は指示に無い。語を推測した 1 回の grep は 20 問中 11 問、qmd は約 12 秒で 16 問。狙い撃ちの語があれば grep、なければ qmd を GPU なし・再ランキングなしで使う。冒頭と見出しだけで主張が言えた。
-  needed_share: 85
+  gist_after_skim: 文書を探すとき、狙い撃ちの語（ファイル名やエラー文）があれば grep、無ければ語を推測させずに質問の文のまま qmd に渡す。筆者の測定では、推測の grep 1 回で 20 問中 11 問、qmd で 16〜18 問が 5 位以内に入った。ふだんは GPU も再ランキングも使わず、CLAUDE.md に写せる指示がある。主張は題と冒頭の段落だけで言える。
+  needed_share: 65
   cuts:
-    - quote: 20 問では 2〜3 問多く届きました。
-      kind: 補う
-      why: "後ろの節の「20 問なので、1〜2 問の差で優劣は決められません」とぶつかる。2 問の差を根拠に、4 倍近い時間のかかる段を勧めていると読め、読み手は 47 秒待つ価値があるかを決められない。測った値は残す。直し方の案(補う): 差は確かとは言えないが、答えが無いときの次の手なので試す、と同じ段落で書く。見本は rewrite。"
-    - quote: 先に、埋め込みモデルを替えておきます。
+    - quote: だから、「語が分かれば grep」だけでは足りず、語が無い残りの半分をどう探すかを決める必要があります。
+      kind: 重複
+      why: 冒頭で答えを言い終えており、この文は次の節の予告にしかならない。すぐ下の見出しが同じことを言う。基準の「段落」の「先の予告や、前の振り返りを入れない」にも当たる。
+    - quote: だから、狙い撃ちの語があるときは、grep のままにします。
+      kind: 重複
+      why: 同じ段落の最初の「語が当たっていれば、grep で足ります」と、冒頭の結論の言い直し。使い分けの図と CLAUDE.md の例でも同じことを言う。直前の 20 問すべてという結果だけ残せば足りる。
+    - quote: GPU のほうが遅い理由は、調べていません。
+      kind: 読み手に要らない細部
+      why: 読み手の決め方（GPU なしで使う）は、理由が分からなくても変わらない。消しても失うものが無い。
+    - quote: キーワードだけの `qmd search` は約 0.3 秒ですが、質問の文では 1 問も見つけられませんでした。
+      kind: 重複
+      why: 後半は、前の節の表の 0 / 20 と同じ結果。GPU の有無を比べる段落の途中にあり、話題も違う。約 0.3 秒は自分で得た値なので消さず、時間の表の 1 行に移す。
+    - quote: qmd で外れた 4 問は、3 回の grep のどれかでは 5 位以内に入りました。
+      kind: 重複
+      why: 前の節の「入った質問は 4 問ずつ違い」と同じ事実を、別の言い方で 2 度書いている。次の手の根拠になるこちらを残し、前の節の側を削るのがよい。
+    - quote: 20 問なので、1〜2 問の差で優劣は決められません。
+      kind: 留保の繰り返し
+      why: 「1 問の差は、測るたびに動きます」「確かな差とは言えませんが」と、結果のそばで 2 度言い終えている。1 か所にまとめれば足りる。
+    - quote: "`vsearch` と `query` のどちらがよいかも、この結果からは言えません。"
+      kind: 留保の繰り返し
+      why: 直前の文から導けることの言い直し。`vsearch` を選ばない理由は、時間の節で「1 問しか違わず」と説明し終えている。
+    - quote: 先に、最後の節のとおりに qmd を入れておきます。
+      kind: 参照だけ
+      why: ほかの節へ行かせるだけの文。CLAUDE.md の例を写す読み手は、qmd の導入が要ることを分かっている。残すなら、導入の節をこの節の前に置くほうが、参照が要らなくなる。
+    - quote: Claude Code の会話記録は大きいので、どちらでもなく、[フックで grep を止めて SQLite の索引から探します]
+      kind: 要らないリンク
+      why: 原稿の範囲は設計メモや議事録などの文書で、会話記録の検索は冒頭の範囲に入っていない。使い分けを写そうとしている所で、別の題材の判断を 1 つ増やす。
+    - quote: 'QMD_FORCE_CPU=1 qmd query "<質問の文>" -c my-docs --no-rerank --files -n 5   # 当たった文書の一覧だけを返す'
+      kind: 重複
+      why: CLAUDE.md の例にあるコマンドと同じ。導入の手順では、入ったことを確かめる 1 回として意味を持たせ、出るはずの結果を添えるか、`qmd get` だけにする。
+    - quote: Windows で GPU を使うときは、`QMD_LLAMA_GPU=vulkan` を付けます。
+      kind: 重複
+      why: 使い分けの節の「`vulkan` は Windows で動いた指定です」と 2 か所に分かれている。CUDA で落ちたことは読み手の教訓になるので残し、コマンドを写す所に 1 回だけ書く。
+    - quote: 版を固定し、install script を止めて入れ、署名を確かめます。
       kind: 基準
-      why: "「前提は、手順の前に書く」に当たる。替え方と qmd の入れ方へのリンクが、写すコードの後ろの別の段落にある。qmd を知らない読み手は、入れずに CLAUDE.md だけを写しうる。直し方の案(移す): リンクの文をここへ移し、「先に、qmd を入れて、埋め込みモデルを替えておきます。方法は…の記事にあります。」とする。"
-    - quote: 検索につながった指示の約 8 割で、エージェントが最初に使った検索語は指示の中にありませんでした
-      kind: 補う
-      why: "この数はコードの検索も含むが、そう分かるのは後の表である。冒頭は文書の検索の話へ続くので、文書を探す指示の 8 割に語が無いと読める。文書での目安は約半分で、qmd を入れる見返りの見積もりが変わる。直し方の案(補う): 「検索（コードも含む）につながった指示の約 8 割で」とする。"
+      why: 「手順とコード」の「1 つの手順は 1 つの動作にし」に当たる。入れることと署名の確認が 1 項目に入っている。この項目には、出るはずの結果も無い（同じ節の「走らせ方と、出るはずの結果を書く」）。
+    - quote: 無作為に選んだ 24 件の Markdown から AI が作成。質問が 1 つに定まらない 4 件は除外。grep の語は別の AI が推測
+      kind: 基準
+      why: 「この基準で足した決まり」の「箇条書きの項目を、文章にしない」に当たる。3 文が 1 項目に入っている。最後の文は、本文の「grep の語は、文書を見ていない AI に、質問の文だけから推測させました」の繰り返しなので、消せる。
+    - quote: "[先行する記事](https://zenn.dev/rererr_engineer/articles/grep-vs-embedding-knowledge-search)では、エージェントに意味の検索を使わせても、正解に届く割合は grep とほぼ同じで、意味の検索のほうが費用は半分ほどで済んだと報告されています。"
+      kind: 基準
+      why: 「語と文」の「1 つの文は、1 つの考えにする」に当たる。件数、正解の割合、費用の 3 つが 1 文に入っている。正解の割合と費用で文を分ける。リンクの文字も、行き先の題か短い説明になっていない（「リンク」の決まり）。
+    - quote: "| 履歴で数えたもの | 結果 |"
+      kind: 形のそろわない箇条書きと表
+      why: 属性が 2 つしか無く、行も 2 つだけの表。しかも 1 行目はコードの検索も含み、2 行目は文書だけで、母数が違うものを縦に比べて見せている。2 文で書けば、違いも一緒に言える。数は消さない。
   patterns:
-    - pattern: 「届く」が、5 位以内に入ることと、エージェントが正解にたどり着くことの両方を指す
+    - pattern: 「だから、」で結論を言い直して段落を閉じる
       examples:
-        - どれかの回で 16 問まで届きます
-        - 届いた質問は 4 問ずつ違い
-        - 正解に届く割合は grep とほぼ同じ
-      why: "最後の例はほかの人の記事の結果で、5 位以内の数とは測ったものが違う。同じ語なので、筆者の結果とそのまま比べてしまう。直し方の案(言い換え): 自分の結果は「5 位以内に入る」にそろえる。"
+        - だから、文書を探すときは、狙い撃ちの語があれば grep、なければ最初から qmd を使います。
+        - だから、「語が分かれば grep」だけでは足りず
+        - だから、狙い撃ちの語があるときは、grep のままにします。
+        - だから、ふだんは GPU を使わず、再ランキングもしません。
+      why: 新しい決定を言うのは、冒頭と時間の節の 2 つだけ。残りの 2 つは同じ結論の繰り返しで、読み手は新しい話かと思って読み直す。
+    - pattern: 結果のすぐ後に、留保や調べていないことを添える
+      examples:
+        - 1 問の差は、測るたびに動きます。
+        - GPU のほうが遅い理由は、調べていません。
+        - 確かな差とは言えませんが、外れた後の手なので試します。
+        - 20 問なので、1〜2 問の差で優劣は決められません。
+      why: 1〜2 問の差に意味が無いことが 3 か所に分かれている。表のすぐ下に 1 回書けば、後ろの節はそれを前提にできる。
+    - pattern: 母数や条件の違う数を、近い所に並べる
+      examples:
+        - "`--no-rerank` は、同じ 10 問を GPU ありとなしで交互に測りました。"
+        - 20 問に広げると、GPU なしの中央値は 12.2 秒、最長は 42.4 秒で
+        - "`qmd query`（GPU ありは 10 問の中央値、なしは 3 問の範囲）"
+      why: 同じ探し方の時間が、冒頭と図では約 12 秒、表では 10.3 秒になる。読み手は、どちらが自分の待ち時間の目安かを、本文を戻って確かめることになる。
   rewrite:
-    quote: 答えが見つからないときだけ、次の手として GPU で再ランキングします。20 問では 2〜3 問多く届きました。GPU が無ければ 3 分以上かかるので、この段は使いません。
-    rewritten: 答えが見つからないときだけ、次の手として GPU で再ランキングします。20 問では 2〜3 問多く 5 位以内に入りました。確かな差とは言えませんが、答えが無いまま終えるよりは、約 47 秒待って試します。GPU が無ければ 3 分以上かかるので、この段は使いません。
-  structure_note: 語が無い場面の多さ、当たる数、時間、使い分け、測り方、限り、という順は、読み手の問いの順に合う。測り方を後ろに置いたのもよい。
-  verdict: 読める
-  verdict_note: 主張は最初の段落で言え、各節が結果から「だから」へ進む。守るものは、11 問と 16〜18 問の比較、GPU なしのほうが速かった結果、3 回の grep なら 16 問に入ること、正しい 2 語なら 20 問すべてに入ること。候補にして退けたものは 3 つ。「この試験は、grep に不利です。」は、結果を割り引くのに要る。`vsearch` を選ばない理由は、表で 17 問と 16 問が並ぶので要る。先行する論文と記事は、別の条件で結果が違うことを示すので残す。
+    quote: "`--no-rerank` は、10 問中 9 問で GPU なしのほうが速く終わりました。GPU のほうが遅い理由は、調べていません。"
+    rewritten: "`--no-rerank` は、10 問中 9 問で GPU なしのほうが速く終わりました。GPU なしで 20 問に広げると、中央値は 12.2 秒、最長は 42.4 秒です。5 位以内の数は、GPU ありと同じ 16 問でした。（約 0.3 秒の `qmd search` は、上の表の 1 行に移す）"
+  structure_note: 要るのは、冒頭の 2 段落、語が無いときの比較の節、時間の節の表と選び方、CLAUDE.md の例。履歴の節は数の 2 つだけで足りる。「測り方」と「言えないこと」は、自分の場合に当てはめる材料として短く残す。導入の節は、測って決めた所（埋め込みモデルの差し替え、CUDA で落ちたこと）が要り、残りは qmd の README で足りる手順に近い。章の順は、語が無い場面はどれだけあるか、どちらが見つけるか、待てる時間か、どう指示するか、と読み手の問いの順になっている。作業の順ではない。直すなら 2 点。(1) 「実際の Grep ツールに、この並べ替えは無い」は、grep の 11 / 20 の読み方を変える条件なのに、後ろの「測り方」にしか無い。比較の表のすぐ下へ移す。(2) 使い分けの図と CLAUDE.md の例は同じ分かれ道を 2 度示している。5 分の読み手が写すのは CLAUDE.md の例なので、図を残すなら、図だけで分かることがあるかを確かめる。
+  verdict: 直せば読める
+  verdict_note: 主張は題と冒頭だけで言え、節の順も読み手の問いに沿う。削る対象は、結論と留保の言い直し、後ろの節への参照、範囲の外の会話記録の話で、節の組み替えは要らない。候補に挙げて退けたものは 3 つ。「語の選び方は、grep に不利な試験です。」の段落は、結果の受け取り方を変えるので残す。「`vsearch` にしないのは」の文は、表で 17 問と 16 問を見た読み手が必ず持つ疑問への答えなので残す。5 行の比較の表は属性が 2 つだが、主役の結果で、行どうしを見比べるので残す。
 adoption:
-  - finding: C03
+  - finding: C01
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: GPU なしと GPU ありの条件を、時間に添えた
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
+    fix: ID を引用符で囲み、理由を書いた
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 「GPU があるときだけ」と、vulkan は Windows で動いた指定であることを書いた
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
+    fix: qmd search の時間を表に移した
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 「1 問しか違わず」に直した
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
-  - finding: F03
+    fix: 会話記録の案内を、使い分けの節の別の段落にした
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: F04
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 語の選び方が grep に不利、と範囲を絞った
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
-  - finding: F05
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 24 件から作り、4 件を除いたことを書いた
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
+    fix: 参照だけの文を消した
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: bash の書き方だと書いた
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
+    fix: 前の検索の結果が残っていたので、もっと長くかかる可能性がある、と書いた
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 定型文を除いた数だと書いた
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 語が文書にそのまま書かれていれば当たる、と条件を書いた
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 比べているのは、語を考える回数と返る候補の数だと書いた
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: ファイルの場所を手順の文に書いた
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 外れた後と GPU が無いときの次の手に、語を変えた grep を足した
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
+    fix: 10 問と 20 問の時間を、表の別の行に分けた
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: コードも含む数だと書き、文書では約半分だと続けた
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
-  - finding: edit.cuts[0]
+    fix: 会話記録の案内を別の段落にした
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: cold.bounce_points[2]
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 確かな差とは言えないが、外れた後の手なので試す、とつないだ
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
+    fix: 測り方を、qmd の入れ方の後ろに移した
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
   - finding: edit.cuts[1]
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 入れ方へのリンクを、写すコードの前へ移した
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
-  - finding: edit.cuts[2]
+    fix: 結論の言い直しを、理由とつないだ 1 文にした
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: edit.cuts[3]
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: コードも含む数だと書いた
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
-  - finding: edit.patterns[0]
+    fix: 表に移した
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: edit.cuts[7]
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 自分の結果は「5 位以内に入る」にそろえた
-    fixed_in_sha256: cb08f00115ba4870f8274cd631c97e1b554fc03552b499d06c78e3a00541f37f
-  - finding: F04
+    fix: 文を消した
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: edit.cuts[9]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 2 度目のコマンドを消し、前の節を指した
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: edit.cuts[11]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 動作ごとに文を分けた
+    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+  - finding: F03
     decision: 不採用
     rule: AGENTS-2.3-2
-    fix: "査読が挙げた任意の指摘、または退けた候補: grep の 1 回目の候補が中央値 3 件であることは、同じ段落に書いてある。qmd は 1 回で上位の 5 件に絞れるという文の意味は変わらない"
+    fix: 替える理由（README に、日本語などでの対応が限られるとある）を次の文に書いてあり、写す読み手の結果は変わらない
+  - finding: edit.cuts[0]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 履歴を数えた結果から、次の節で何を比べるかへつなぐ文で、消すと 2 つの測定の関係が分からなくなる
+  - finding: edit.cuts[2]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 理由を調べていないことは、読み手がほかの PC に当てはめるときの判断に要る
+  - finding: edit.cuts[4]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 自分の実測で、語を変えた grep を最後の手に残す根拠になっている
+  - finding: edit.cuts[5]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 16 問と 18 問の差を読み違えないための限りで、結果で言えないことの節に 1 回だけ置く
+  - finding: edit.cuts[6]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 表だけを見ると vsearch が上に見えるので、言えないことを書いておく
+  - finding: edit.cuts[8]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 文書と会話記録で道具が違うので、もう 1 本の記事への入り口として残す。別の段落に分けた
+  - finding: edit.cuts[10]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 付けないと落ちるという結果と原因は、入れるときに要る。使い分けの節には指定だけを置いた
+  - finding: edit.cuts[12]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 質問と語を誰が作ったかは、11 問と 16 問を信じてよいかを決める材料なので残す
+  - finding: edit.cuts[13]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 違う結果になった先行の測定で、自分の条件に近いほうを読み手が選べる
+  - finding: edit.cuts[14]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 母数の違いは各行に書いてあり、2 つの割合を並べて見る表なので残す
+  - finding: edit.patterns[0]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 2 か所は数の次に置いた判断で、読み手が結論だけを拾える。1 か所は直した
+  - finding: edit.patterns[1]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 断りは、数の読み方が変わる所だけに残した
+  - finding: edit.patterns[2]
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 題と冒頭の数は、2026-12-30 にオーナーと合意した形にする。本文の表では、条件ごとに行を分けた
 summary:
   verdict: go-with-fixes
   top_risks:
-    - 履歴の集計と、会話記録の時間・メモリは、生の結果が私的なので、別の担当は計算し直していない
+    - 履歴の集計は、生の結果が私的なので、別の担当は計算し直していない
     - 20 問と 1 台の PC での結果で、1〜2 問の差は動く
-  reviewed_at: 2026-12-27
-  note: 直した所は、別の担当が照合した（docs/records/reviews/zenn--agent-search-measured-qmd-grep/fix-check-2026-12-27.md）。その照合で出た 5 件の直しは、機械の検査だけで、別の担当には読ませていない
+  reviewed_at: 2026-12-30
+  note: 直した版は、別の編集者が 2 本続けて読み、同じ記事には見えないと答えた。直した所は、事実の担当が 2 回照合した（docs/records/reviews/zenn--grep-oom-search-tool-vetting/fix-check-2026-12-30.md）。その後の直し（検索の時間の測り直し、埋め込みの時間、表の言い方、スクリプトの確かめの順番）は、執筆者と機械の検査だけで確かめた
   growth:
     added_for:
+      - C01
+      - F01
+      - F02
+      - F04
       - cold.unintelligible[0]
-      - cold.bounce_points[0]
-      - cold.bounce_points[1]
-      - edit.cuts[0]
-      - edit.cuts[1]
-      - edit.cuts[2]
-    could_not_cut: 足したのは、査読が欠けていると答えた条件（GPU の有無、数の母数、確かめる手順）で、写して使う読み手の結果が変わる。重なる断りと、初期設定と同じ設定の行は消した
+      - cold.unintelligible[1]
+    could_not_cut: 足したのは、もう 1 本の記事から移した qmd の入れ方と、本文に散らばっていた時間の表の行。文書の使い分けを決めた読み手が、この 1 本で入れて使える
