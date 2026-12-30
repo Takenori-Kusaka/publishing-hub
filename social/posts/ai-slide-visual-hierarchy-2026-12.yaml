@@ -6,7 +6,7 @@ source:
   path: articles/ai-slide-visual-hierarchy-guide.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-slide-visual-hierarchy-guide
   title: AI のスライドは、目立つ所が題とずれる。場所を文で頼むと、合う割合は 35% から 78% になった
-  revision: "62f97fb0cf16d3c98da91574b2d8aa18daa95c07"
+  revision: "54dc0a60f24521ee94333896eb99e8fd7ac2644d"
   subject_terms:
     - Claude Code
     - スライド
@@ -28,7 +28,7 @@ linkedin:
 
     ただし、いちばん厳しく数え直すと 33% と 42% で、差があるとは言えませんでした。採点したのは人ではなく別の AI で、足した文と採点の指示が似ていたため、足した側に有利でした。Claude Opus 5.6 に、足さずに 36 本、足して 18 本作らせました。
 
-    大きさや色を細かく決める文も試しましたが、良くなるとは言えませんでした。場所の文だけなら、時間と費用は増えません。次の順で進めます。
+    大きさや色を細かく決める文を足しても、場所の文だけより良くなるとは言えませんでした。場所の文だけなら、時間と費用は増えません。次の順で進めます。
 
     1. 目立たせる場所を決めて頼む
     2. できたスライドの題を手で隠し、最初に見えた所で同じことが言えるかを、人が見る
