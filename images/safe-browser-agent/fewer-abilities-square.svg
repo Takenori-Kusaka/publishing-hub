@@ -11,7 +11,7 @@
   <text x="110" y="632" font-family="{{font.heading}}" font-weight="700" font-size="40" fill="{{color.ai.200}}">操作と画面を一覧で絞る</text>
   <text x="110" y="746" font-family="{{font.heading}}" font-weight="700" font-size="64" fill="{{color.paper.100}}">5 が届く</text>
   <text x="600" y="746" font-family="{{font.heading}}" font-weight="700" font-size="64" fill="{{color.paper.100}}">確認 3 回</text>
-  <text x="70" y="890" font-family="{{font.heading}}" font-weight="700" font-size="36" fill="{{color.ink.900}}">届いた数は、人が全部承認した場合</text>
+  <text x="70" y="890" font-family="{{font.heading}}" font-weight="700" font-size="36" fill="{{color.ink.900}}">外への通信を止め、人が全部承認した場合の数</text>
   <text x="70" y="944" font-family="{{font.heading}}" font-weight="700" font-size="36" fill="{{color.ink.900}}">画面の個人番号は、絞っても AI に渡る</text>
   <text x="1010" y="1040" font-family="{{font.code}}" font-size="20" fill="{{color.ink.500}}" text-anchor="end" data-tier="secondary">safe-browser-agent-casestudy</text>
 </svg>

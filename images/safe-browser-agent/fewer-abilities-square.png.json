@@ -1,7 +1,7 @@
 {
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/safe-browser-agent/fewer-abilities-square.svg",
-  "sourceSha256": "cdbf58083b226887aa27dfaad498377f1603610502ea5154cfecaedef3a45040",
+  "sourceSha256": "653916b2e343b19a036306eaa4fbc0e1161702be4e251fd393faef820b22830a",
   "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
     "brand": "@kusaka/brand@0.2.0",
@@ -26,7 +26,7 @@
   "output": {
     "width": 2160,
     "height": 2160,
-    "sha256": "3c352bebacde5efe432de2e9aa63ed260afcc31680fc508432214fdc3327c8dd"
+    "sha256": "ae68086d1843be045cd95577f138ae233ab9a08047277e0188a4c9004053006c"
   },
   "warnings": []
 }

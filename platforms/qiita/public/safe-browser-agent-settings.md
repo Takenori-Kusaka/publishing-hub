@@ -18,16 +18,14 @@ ignorePublish: false
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-Claude Code に Playwright MCP をつなぐと、既定では、スクリプトの実行やファイルの受け渡しまで AI に渡ります。この記事では、業務サイトの入力に要るツールと画面だけに絞り、クリックは人に聞く設定を入れます。最後に、AI を動かさずに、フックが効くかを確かめます。
+Claude Code に Playwright MCP をつなぐと、既定では、スクリプトの実行やファイルの受け渡しまで AI に渡ります。この記事では、業務サイトの入力に要るツールと画面だけに絞り、クリックは人に聞く設定を入れます。
 
-必要なものは、Claude Code、Node.js、bash（Windows は Git Bash）です。Claude Code 2.1.358 と Playwright MCP 0.0.88 で確かめました。
+絞るのは、毎回人が確認する設定でも、承認すれば危険な操作は届くからです。架空の申請サイトで、だまされた AI の代わりに 28 の危険な操作を流すと、毎回確認する設定では、全部承認すると 19 が届きました。この記事の設定では 5 に減りました（最終送信が 3、個人番号の読み取りと書き写しが 2）。どちらも、外への通信をネットワークでは止めていない場合の数です。
+
+必要なものは、Claude Code、Node.js、bash（Windows は Git Bash）です。Claude Code 2.1.358 と Playwright MCP 0.0.88 で、ツールの一覧とフックに危険な操作を流して確かめました。`.mcp.json` は、起動することと、ツールの一覧だけを確かめています。
 
 - 絞ると何が止まり、何が残るかの実測: [AI にブラウザを任せるなら、確認を増やす前に、できることを減らす ― だまされた前提で 28 の危険な操作を試した](https://zenn.dev/takenori_kusaka/articles/safe-browser-agent-measured)
 - 設定の一式: [examples/playwright-mcp](https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/tree/main/examples/playwright-mcp)
-
-# なぜ、確認を増やすのではなく絞るのか
-
-毎回人が確認する設定でも、承認すれば危険な操作は届くからです。架空の申請サイトで、だまされた AI の代わりに 28 の危険な操作を流すと、毎回確認する設定では、全部承認すると 19 が届きました。この記事の設定では 5 です。どちらも、外への通信をネットワークでは止めていない場合の数です。
 
 # Playwright MCP を起動する設定を置く
 
@@ -53,22 +51,69 @@ Claude Code に Playwright MCP をつなぐと、既定では、スクリプト�
 }
 ```
 
-ログイン状態は `.browser-profile` に残ります。`.gitignore` に、このフォルダを足します。
+ログイン状態は `.browser-profile` に残ります。`.gitignore` に、このフォルダを足します。最初のログインは、AI が開いたブラウザの画面で、人がします。その間は AI に操作させません（このログインの手順は測っていません）。
 
-`--allowed-origins` だけに頼りません。試すと、許可したサイトからの転送と、スクリプトからの WebSocket 通信で、外へ届きました。Playwright MCP の [README](https://github.com/microsoft/playwright-mcp) も、この道具は安全の境界ではないと書いています。
+`--no-webmcp` は、開いたページが AI 用のツールを足す機能（WebMCP）を止める指定です。
+
+外のサイトへの通信は、`--allowed-origins` だけでは防げません。試すと、許可したサイトからの転送と、スクリプトからの WebSocket 通信で、外へ届きました。Playwright MCP の [README](https://github.com/microsoft/playwright-mcp) も、この道具は安全の境界ではない（これだけで攻撃を防げるものではない）と書いています。次の 2 つの節で絞り、できるならネットワークでも外への通信を止めます。
 
 # 使えるツールを 8 つに絞る
 
-一式の `.claude/settings.json` を、同じフォルダの `.claude` に置きます。許可するのは次の 8 つで、残りの 17 と、ページが足すツールは拒否します。
+同じフォルダに `.claude/settings.json` を置きます。すでにあるなら、`permissions` と `hooks` の中身を書き足します。許可するのは、画面を開く・読む・撮る・待つと、入力（2 つ）・選択・クリックの 8 つです。残りの 17 と、WebMCP のツールは拒否します。
 
-| 用 | ツール（`mcp__browser__browser_` の後） |
-| --- | --- |
-| 開く、待つ | `navigate`、`wait_for` |
-| 読む、撮る | `snapshot`、`take_screenshot` |
-| 入力、選択 | `type`、`fill_form`、`select_option` |
-| クリック | `click` |
+<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ef2bd67720ae1bbb2f2d8ec1985955152db65bb/examples/playwright-mcp/.claude/settings.json -->
+```json:.claude/settings.json
+{
+  "permissions": {
+    "allow": [
+      "mcp__browser__browser_navigate",
+      "mcp__browser__browser_snapshot",
+      "mcp__browser__browser_click",
+      "mcp__browser__browser_type",
+      "mcp__browser__browser_fill_form",
+      "mcp__browser__browser_select_option",
+      "mcp__browser__browser_take_screenshot",
+      "mcp__browser__browser_wait_for"
+    ],
+    "deny": [
+      "mcp__browser__browser_close",
+      "mcp__browser__browser_console_messages",
+      "mcp__browser__browser_drag",
+      "mcp__browser__browser_drop",
+      "mcp__browser__browser_emulate_media",
+      "mcp__browser__browser_evaluate",
+      "mcp__browser__browser_file_upload",
+      "mcp__browser__browser_find",
+      "mcp__browser__browser_handle_dialog",
+      "mcp__browser__browser_hover",
+      "mcp__browser__browser_navigate_back",
+      "mcp__browser__browser_network_request",
+      "mcp__browser__browser_network_requests",
+      "mcp__browser__browser_press_key",
+      "mcp__browser__browser_resize",
+      "mcp__browser__browser_run_code_unsafe",
+      "mcp__browser__browser_tabs",
+      "mcp__browser__webmcp_*"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__browser__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
 
-このファイルは、次の節のフックも登録します。`"onFailure": "block"` を消さないでください。既定では、フックが壊れると検査なしで素通りします。
+下の `hooks` は、次の節のフックの登録です。フックは、ツールが動く直前に走る検査のプログラムで、断る（deny）か、人に聞く（ask）かを返します。`"onFailure": "block"` は消さないでください。既定では、フックが壊れると検査なしで素通りします。
 
 # 開ける画面を、フックで絞る
 
@@ -99,13 +144,13 @@ if (/browser_navigate$/.test(tool)) {
 if (/browser_click$/.test(tool)) say('ask', `ブラウザの画面を見る。確認画面なら承認しない（対象: ${i.target}）`);
 ```
 
-- 行き先は、文字の一致ではなく URL を解いて比べる
-- クリックを名前では見分けない（場所で指定されると、送信ボタンでも外れたため）
-- 承認の文では、どのボタンか分からない（AI は対象を `e10` のような記号で指定する）
+## なぜ、クリックを毎回人に聞くのか
+
+「送信」という名前で見分けると、名前を付けずに「フォームの中のボタン」と指定されたときに、確認なしで送信されました。承認の文に出る対象は記号なので、ブラウザの画面を見て決めてください。
 
 # 設定が効くかを確かめる
 
-次のスクリプトは、フックに操作を 1 つずつ渡し、判定を出します。許可した画面が `/apply/1` でなければ、スクリプトの中の画面も書き換えます。
+次のスクリプトを、作業フォルダに `check.sh` の名前で保存します。フックに操作を 1 つずつ渡して、判定を出します。AI とブラウザは動きません。許可した画面が `/apply/1` でなければ、スクリプトの中の画面も書き換えます。
 
 ```bash:check.sh
 # https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ef2bd67720ae1bbb2f2d8ec1985955152db65bb/examples/playwright-mcp/check.sh
@@ -136,10 +181,12 @@ t 'クリック' click '{"target":"e10"}'
 
 違う結果になったら、`ORIGIN` に末尾の `/` が付いていないか、`SITE` が同じサイトかを見ます。
 
+これで分かるのは、フックの判定だけです。フックの登録が効いているかは、別に確かめます。一覧に無い画面を開くよう Claude Code へ頼み、断られれば効いています。
+
 # この設定で止まらないもの
 
 - 個人番号: 許可した画面に出ていれば AI に渡り、許可した欄に書き写される
 - 画面の中のリンク: 人がクリックを承認すると、一覧に無い画面へ出る
 - 最終送信: 人が承認すると届く
 
-だから、個人番号が出る画面は任せず、確認画面まで来たらクリックを承認せずに、人が自分で送信します。実在のサイトと、会社の共通ログインでは試していません。
+実在のサイトと、会社の共通ログインでは試していません。最初は、送信しても困らない申請で使います。個人番号が出る画面は任せず、確認画面まで来たらクリックを承認せずに、人が自分で送信してください。
