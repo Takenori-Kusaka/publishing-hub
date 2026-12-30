@@ -150,7 +150,11 @@ if (/browser_click$/.test(tool)) say('ask', `ブラウザの画面を見る。�
 
 # 設定が効くかを確かめる
 
-次のスクリプトを、作業フォルダに `check.sh` の名前で保存します。フックに操作を 1 つずつ渡して、判定を出します。AI とブラウザは動きません。許可した画面が `/apply/1` でなければ、スクリプトの中の画面も書き換えます。
+フックの判定は、AI を動かさずに確かめられます。
+
+1. 下のスクリプトを、作業フォルダに `check.sh` の名前で保存する
+2. 許可した画面が `/apply/1` でなければ、スクリプトの中の画面を書き換える
+3. 作業フォルダで `SITE=https://使うサイト bash check.sh` を実行し、出た結果を下の 7 行と比べる
 
 ```bash:check.sh
 # https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ef2bd67720ae1bbb2f2d8ec1985955152db65bb/examples/playwright-mcp/check.sh
@@ -167,7 +171,7 @@ t 'ふつうの入力' type '{"target":"e5","text":"x"}'
 t 'クリック' click '{"target":"e10"}'
 ```
 
-作業フォルダで `SITE=https://使うサイト bash check.sh` を実行します。出るはずの結果は、次のとおりです。
+出るはずの結果は、次のとおりです。
 
 ```text
 許可した画面: 通す
