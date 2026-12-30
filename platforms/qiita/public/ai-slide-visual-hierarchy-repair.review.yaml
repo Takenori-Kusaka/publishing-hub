@@ -352,32 +352,32 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 字の大きさと色はふつうの字と、塗りは背景と比べる、に直した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「約 80%」にした
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: F02
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 「大きいほど目立ちます」を消した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「一覧の上では題と合っています」に直した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: F04
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 測ったときの文は書き出しが少し違うと書いた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: prose-standard
     fix: 「割れている」の意味を、最初に出る所で 1 文で書いた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: cold.unintelligible[1]
     decision: 不採用
     rule: prose-standard
@@ -386,22 +386,22 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 出る物を「focus.json との違い」と書き、打つコマンドの全体を載せた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: cold.unintelligible[3]
     decision: 削る
     rule: prose-standard
     fix: 件数の説明を消し、「比べる対象に入っていない」にした
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: prose-standard
     fix: CLAUDE.md などを読ませずに流した結果だと書いた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: prose-standard
     fix: 「作った Python のコード」と書いた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: cold.unintelligible[6]
     decision: 不採用
     rule: prose-standard
@@ -410,77 +410,77 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: Claude Code への頼み方の文を載せた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: コードが無いときに消す語を書いた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: prose-standard
     fix: 「1 本 6 枚」と書いた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[0]
     decision: 直す
     rule: prose-standard
     fix: 結果を冒頭の段落に出し、見出しにも「見直して」では変わらなかったことを書いた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[1]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[2]
     decision: 削る
     rule: prose-standard
     fix: 消した。条件は冒頭に 1 回だけ残した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[3]
     decision: 削る
     rule: prose-standard
     fix: 実験の計画の説明を消し、「参考の値です」だけにした
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[4]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[5]
     decision: 削る
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[6]
     decision: 直す
     rule: prose-standard
     fix: 例の数だけを残し、頼み方の文に替えた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[7]
     decision: 直す
     rule: prose-standard
     fix: 見出しと手順を check_focus.py にそろえた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.cuts[8]
     decision: 直す
     rule: prose-standard
     fix: pip の行を分けた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.patterns[0]
     decision: 直す
     rule: prose-standard
     fix: 断りを、冒頭と表の前の 2 か所にまとめた
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.patterns[1]
     decision: 直す
     rule: prose-standard
     fix: 「詰まりやすい所」の 1 行にまとめた。1 枚目を調べないことは、すぐ上の出力の説明なので、その場に残した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
   - finding: edit.patterns[2]
     decision: 削る
     rule: prose-standard
     fix: 言い直しの 2 文を消した
-    fixed_in_sha256: 6440c6d471ae66235390af6d74f1e9b6c57018ac8b1112134260b79a7d140dff
+    fixed_in_sha256: 9606bf27ce7942223dba2de8b71db47bcbfa90c6687e6098e877741fc8580cae
 summary:
   verdict: go-with-fixes
   top_risks:
