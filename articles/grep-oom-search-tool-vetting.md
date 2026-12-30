@@ -28,7 +28,7 @@ Claude Code が 96MB の会話記録に grep をかけ、grep.exe のメモリ�
 設定を入れると、エージェントが会話記録を探す経路は、次のように変わります。
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Claude Code"] -->|"シェルの grep"| X["フックが止め<br/>代わりの手を返す"]
   A -->|"Grep ツール"| H{"会話記録か<br/>リポジトリの外か"}
   H -->|"はい"| X
