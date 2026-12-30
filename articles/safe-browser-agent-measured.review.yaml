@@ -154,10 +154,10 @@ fact_review:
     - id: C14
       quote: "if (/browser_click$/.test(tool)) say('ask', `クリックする対象: ${i.target}`);"
       status: supported
-      source: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/main/examples/playwright-mcp/.claude/hooks/guard.mjs
+      source: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/884ac2687e2f60502ce77ac8adffdaad26680f7c/examples/playwright-mcp/.claude/hooks/guard.mjs
       source_quote: "if (/browser_click$/.test(tool)) say('ask', `クリックする対象: ${i.target}`);"
       severity: 任意
-      reason: コードブロックの全体が、設定例のファイルの連続した部分と逐語で一致（プログラムで照合）。
+      reason: コードブロックの全体が、設定例のファイルの連続した部分と逐語で一致（プログラムで照合）。読んだ時点の版に出典を固定した。この抜粋は、その後に記事から消した。
       rule: AGENTS-2.3-5
     - id: C15
       quote: 既定では検査なしで素通りし、最終送信まで確認なしで届いた
