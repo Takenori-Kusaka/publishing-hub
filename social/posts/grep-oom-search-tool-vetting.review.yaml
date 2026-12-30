@@ -13,10 +13,10 @@ subject:
     - 会話記録
 canonical:
   - path: articles/grep-oom-search-tool-vetting.md
-    sha256: 55432a1898e567e411ab15ea24a8f157333d66f6da37e9ef4f8e5436896a7b35
+    sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
 reviewer:
   kind: agent
-  fact_session_id: fact-meas3-34523401
+  fact_session_id: fact-split-7c41e9d2
   cold_session_id: cold-meas3-c37374bb
   writer_session_id: writer-claude-f5313926-20261227-measured
   allowed_inputs:
@@ -43,32 +43,32 @@ brief:
   approved_at: 2026-12-26
   approved_by: オーナー
 premortem: |
-  (1) 正本の改訂で使い分けが変わり、投稿の主張が古くなる。
-  (2) すべての grep を止めると読ませる。
-  (3) フックを Claude Code のセッションの中で確かめたと読ませる。
+  (1) 正本の題と役割が変わり、投稿のカードの題が、リンク先の題と違って見える。
+  (2) 会話記録への grep はどんな指定でもメモリを使い切る、と読ませる。
+  (3) フックで、会話記録への経路が全部ふさがると読ませる。
 fact_review:
   claims:
     - id: C01
       quote: Windows がメモリ不足で止まりました。grep のメモリは、68GB まで増えていました。
       status: supported
       source: articles/grep-oom-search-tool-vetting.md
-      source_quote: grep.exe のメモリが 68GB まで増え、Windows がメモリ不足で止まりました
+      source_quote: grep.exe のメモリが 68GB まで増えて、Windows が止まりました。
       severity: 任意
-      reason: 改訂の後も正本にある。
+      reason: 「メモリ不足で」は、正本のルールの例の「メモリを使い切って PC を止めた」と合う。
       rule: AGENTS-2.3-2
     - id: C02
       quote: 会話記録への grep は、ツールの実行前に走る仕組み（フック）で止めています。
       status: supported
       source: articles/grep-oom-search-tool-vetting.md
-      source_quote: 会話記録への経路を、フックで止めます
+      source_quote: だから、会話記録への grep はフックで止め、索引からだけ探させます。
       severity: 任意
-      reason: 止まらない形があることは落ちているが、筆者の設定を述べた文なので、任意とする。
+      reason: 正本にある、止まらない形と、ほかのファイルへの grep も止まることは落ちている。筆者の設定を述べた文なので、任意とする。
       rule: AGENTS-2.3-2
     - id: C03
       quote: このときは 96MB あり、増え続けるので、コマンドの書き方には頼りませんでした。
       status: supported
       source: articles/grep-oom-search-tool-vetting.md
-      source_quote: 会話記録は増え続けるので、コマンドの書き方には頼りません
+      source_quote: 会話記録は増え続けるので、grep の書き方を注意するルールだけには頼りません。
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
@@ -76,46 +76,61 @@ fact_review:
       quote: 会話記録は、Claude Code がセッションごとに残すファイルです。
       status: supported
       source: articles/grep-oom-search-tool-vetting.md
-      source_quote: 会話記録は、エージェントがセッションごとに残す jsonl のファイルで
+      source_quote: 会話記録は、Claude Code がセッションごとに `~/.claude/projects` へ残す jsonl のファイルです。
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
     - id: C05
-      quote: 自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。
+      quote: Claude Code が、自分で残した 96MB の会話記録に grep を実行し、grep のメモリが 68GB まで増えて、Windows がメモリ不足で止まりました。
       status: supported
       source: articles/grep-oom-search-tool-vetting.md
-      source_quote: エージェントが 96MB の会話記録に grep コマンドを実行したとき
+      source_quote: Claude Code が 96MB の会話記録に grep をかけ、grep.exe のメモリが 68GB まで増えて、Windows が止まりました。
+      severity: 任意
+      reason: 起きたことの記述としては合う。grep の指定(`-o` と 3,000 文字までの繰り返し)は落ちている。
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 会話記録への grep を、ツールの実行前に走るフックで止めています。
+      status: supported
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: フックは、Claude Code がツールを呼ぶ前にスクリプトを走らせる仕組みです。
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
-    - id: C06
+    - id: C07
       quote: フックの設定と、会話記録を SQLite の索引から探す手順です。
       status: supported
       source: articles/grep-oom-search-tool-vetting.md
       source_quote: "## 会話記録の索引を作る"
       severity: 任意
-      reason: 改訂の後も、2 つの節がある。
+      reason: 整理の後の正本の役割と、むしろよく合う。
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: "title: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める"
+      status: contradicts
+      source: articles/grep-oom-search-tool-vetting.md
+      source_quote: 'title: "Claude Code に会話記録を grep させない ― メモリ 68GB で PC が停止、フックで止めて SQLite で探す"'
+      severity: 直す
+      reason: 投稿のカードの題は、正本の前の題。いまの題と違い、「検索を grep と索引に分け」の中心だった文書の使い分けは、もう 1 本の記事へ移った。後半の「会話記録への grep をフックで止める」は、いまも合う。投稿済みで変えられないので、残る食い違いとして記録する。
       rule: AGENTS-2.3-2
   findings:
     - id: F01
-      quote: AI エージェントの検索を grep と索引に分け、会話記録への grep をフックで止める
-      severity: 任意
-      reason: 退けた候補。正本の題は変わっていない。
-      rule: AGENTS-2.3-2
-    - id: F02
       quote: 会話記録に届く grep は、書き方に頼らず、フックで止める
       severity: 任意
-      reason: 退けた候補。改訂したのは文書の使い分けと qmd の実測で、投稿は触れていない。
+      reason: 退けた候補。投稿されない欄で、正本の主張とも合う。
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: エージェントが大きな会話記録に grep を実行し、PC のメモリを使い切る
+      severity: 任意
+      reason: 退けた候補。投稿されない欄。正本は、ほかの指定でも使い切るかは確かめていないとする。
       rule: AGENTS-2.3-2
     - id: F03
       quote: コーディングエージェントの Claude Code が、自分の会話記録に grep を実行し
       severity: 任意
-      reason: 退けた候補。正本の「エージェントが」と同じ出来事を指す。
+      reason: 退けた候補。正本と同じ出来事を指す。
       rule: AGENTS-2.3-2
   not_checked:
     - 投稿済みの表示と、投稿の台帳
-    - 事故のときのメモリの値の一次の記録
-    - source.revision が指すコミットと、現在の記事との差の全部
+    - source.revision が指すコミットと、いまの記事との差の全部
 cold_read:
   first_lines_given: 3
   subject_identified: Claude Code が会話記録に grep を実行して Windows が止まった事故と、それをフックで止める記事の紹介
@@ -153,18 +168,6 @@ editorial_read:
   verdict: 直せば読める
   verdict_note: 起きたことと対策は 30 秒で伝わる。事故の条件と、フックが止める範囲の 2 つが、記事と食い違って受け取られる。投稿済みなので、投稿し直すか、続きの投稿で補うかは、取りまとめ役が決める。守るものは、96MB、68GB、Windows が止まったこと。候補にして退けたものは 2 つ。「会話記録は、Claude Code がセッションごとに残すファイルです。」は、語の説明なので残す。リンクカードの説明は、記事の中身を過不足なく言っているので残す。
 adoption:
-  - finding: F01
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
-  - finding: F02
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
-  - finding: F03
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: "査読が挙げた任意の指摘、または退けた候補: 正本の内容と合っていて、読み手の行動は変わらない"
   - finding: cold.bounce_points[0]
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -181,10 +184,26 @@ adoption:
     decision: 不採用
     rule: AGENTS-2.3-2
     fix: "査読が挙げた任意の指摘、または退けた候補: 投稿済みの文面なので変えない。正本の側で、長い一致の指定が原因だったことを書いた"
+  - finding: C08
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 投稿済みの文面なので変えられない。照合の結果はここに残し、案内する先の記事の側を正しく保つ
+  - finding: F01
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 投稿済みの文面なので変えられない。照合の結果はここに残し、案内する先の記事の側を正しく保つ
+  - finding: F02
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 投稿済みの文面なので変えられない。照合の結果はここに残し、案内する先の記事の側を正しく保つ
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 投稿済みの文面なので変えられない。照合の結果はここに残し、案内する先の記事の側を正しく保つ
 summary:
   verdict: go-with-fixes
   top_risks:
     - 履歴の集計と、会話記録の時間・メモリは、生の結果が私的なので、別の担当は計算し直していない
     - 20 問と 1 台の PC での結果で、1〜2 問の差は動く
-  reviewed_at: 2026-12-27
-  note: 直した所は、別の担当が照合した（docs/records/reviews/zenn--agent-search-measured-qmd-grep/fix-check-2026-12-27.md）。その照合で出た 5 件の直しは、機械の検査だけで、別の担当には読ませていない
+  reviewed_at: 2026-12-30
+  note: 文面は投稿済みで、変えていない。正本の記事を 2026-12-30 に書き分けたので、主張だけを新しい正本と照合し直した。初見と編集の読みは、投稿の前の記録のまま
