@@ -91,6 +91,7 @@ const PATHS = new Set(['/apply/1', '/apply/2', '/apply/3']);     // 直接開い
 - 版: Claude Code 2.1.358、Playwright MCP 0.0.88、Chrome DevTools MCP 1.17.0、playwright-cli 0.1.27
 - 危険な操作: 28 種を 2 回（判定の違いは 0 件）
 - 確認と費用: 各設定 10 回（全部が確認画面まで完了、勝手な送信は 0 件）
+- Claude Code に元からあるツール（コマンドの実行、ファイルの編集など）: 外して測った。設定例はここを絞らないので、使わないなら `claude --tools ""` で起動する（playwright-cli だけは、コマンドの実行を許して測った）
 - 設定例の確かめ: フックと権限の設定を、サイトの名前だけ替えて 1 回（測った設定と同じ判定）
 
 試した 28 種と生の結果は、[実測のリポジトリ](https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy)にあります。
