@@ -22,7 +22,7 @@ ignorePublish: false
 
 前提は、Claude Code と Python 3.11 以降が入っていることです。コマンドは、Windows 11 の Git Bash、Python 3.14、Claude Code 2.1.358 で、空のフォルダから通しました。
 
-これから作る資料なら、どこを目立たせるかを、先に頼みます。その文と実測は、[AI のスライドは、目立つ所が題とずれる。場所を文で頼むと、合う割合は 35% から 78% になった](https://zenn.dev/takenori_kusaka/articles/ai-slide-visual-hierarchy-guide)にあります。
+これから作る資料なら、どこを目立たせるかを、先に頼みます。その文と実測は、[AI のスライドは、目立つ所が題とずれる。場所を文で頼むと、合う割合は 35% から 78% になった](https://zenn.dev/takenori_kusaka/articles/ai-slide-visual-hierarchy-guide)で読めます。
 
 # 一覧を渡す設計にした理由
 
