@@ -6,7 +6,7 @@ source:
   path: articles/safe-browser-agent-measured.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/safe-browser-agent-measured
   title: "AI にブラウザを任せるなら、確認を増やす前に、できることを減らす ― だまされた前提で 28 の危険な操作を試した"
-  revision: "16abb7d834539897a4866b1be595a4110715e4f6"
+  revision: "e160cf0f32044e51f3d71528cc6e9937729ddeed"
   subject_terms:
     - AI
     - ブラウザ
