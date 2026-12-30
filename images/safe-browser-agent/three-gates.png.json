@@ -1,7 +1,7 @@
 {
   "//": "この画像の再現情報。手で編集しない。@kusaka/brand の scripts/render-svg.mjs が生成する",
   "source": "images/safe-browser-agent/three-gates.svg",
-  "sourceSha256": "1fbda923bcfdd67569c4f2c0220c755dd0ba13b051dd1f077f5c49569cbb50e0",
+  "sourceSha256": "0740cf9b3547691e562ec0214828d88c0580a66b5dec1b20fef7b3b25b7d82b8",
   "tokensSha256": "65ce3b4d599e9f9e4581762be8dc6885995cca3f5be4f647cd1058811f102a5e",
   "renderer": {
     "brand": "@kusaka/brand@0.2.0",
@@ -26,7 +26,7 @@
   "output": {
     "width": 1440,
     "height": 1120,
-    "sha256": "7000b5aa377e84187a5ced4b179b1cd6c0952e0801c81e551aa5c4b89ec1cd08"
+    "sha256": "f1810b04fa5b637a0cea90bae19d5dd19c76d7be44f29a2e909e5ffd07b139c6"
   },
   "warnings": []
 }
