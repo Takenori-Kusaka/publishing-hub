@@ -11,8 +11,11 @@ export PYTHONUTF8=1
 compgen -G "$SRC/*.jsonl" > /dev/null || { echo "会話記録がありません: $SRC（SRC の <project> を直す）" >&2; exit 1; }
 mkdir -p .cache
 python -I -X utf8 scripts/chat_to_ndjson.py "$SRC" | sqlite-utils insert "$DB" msgs - --nl --pk uuid --ignore
-if ! sqlite-utils tables "$DB" | python -I -c "import sys; sys.exit(0 if 'msgs_fts' in sys.stdin.read() else 1)"; then
-  sqlite-utils enable-fts "$DB" msgs text --fts5 --tokenize trigram --create-triggers
+has() { python -I -c "import sys; sys.exit(0 if sys.argv[1] in sys.stdin.read() else 1)" "$1"; }
+sqlite-utils tables "$DB" | has '"msgs"' || { echo "会話記録に発言がありません: $SRC（SRC の <project> を直す）" >&2; exit 1; }
+# 発言の追加に合わせて索引を更新するトリガーが無ければ、索引を作り直す（途中で止まった索引も直る）
+if ! sqlite-utils triggers "$DB" | has msgs_ai; then
+  sqlite-utils enable-fts "$DB" msgs text --fts5 --tokenize trigram --create-triggers --replace
 fi
 Q="$1"; N="${2:-10}"
 if [ "${#Q}" -ge 3 ]; then
