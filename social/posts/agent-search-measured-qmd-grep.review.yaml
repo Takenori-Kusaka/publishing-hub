@@ -13,7 +13,7 @@ subject:
     - 検索語
 canonical:
   - path: articles/agent-search-measured-qmd-grep.md
-    sha256: 58b00c455ff5404a85903a67e6c25afc85e34ebf3403982b63c909ad168d638a
+    sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
 reviewer:
   kind: agent
   fact_session_id: fact-split-7c41e9d2
