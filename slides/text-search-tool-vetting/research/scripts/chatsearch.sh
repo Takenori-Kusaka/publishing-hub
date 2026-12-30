@@ -7,6 +7,8 @@ cd "$(dirname "$0")/.."
 DB=.cache/chat.db
 SRC="$HOME/.claude/projects/<project>"
 export PYTHONUTF8=1
+# 記録が無いまま進むと、空の索引が残って、後の検索が 0 件になり続ける
+compgen -G "$SRC/*.jsonl" > /dev/null || { echo "会話記録がありません: $SRC（SRC の <project> を直す）" >&2; exit 1; }
 mkdir -p .cache
 python -I -X utf8 scripts/chat_to_ndjson.py "$SRC" | sqlite-utils insert "$DB" msgs - --nl --pk uuid --ignore
 if ! sqlite-utils tables "$DB" | python -I -c "import sys; sys.exit(0 if 'msgs_fts' in sys.stdin.read() else 1)"; then

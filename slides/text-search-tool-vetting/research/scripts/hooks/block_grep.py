@@ -1,7 +1,7 @@
-"""PreToolUse hook: stop grep-style searches and point to qmd / scripts/chatsearch.sh.
+"""PreToolUse hook: stop grep-style searches and point to the Grep tool / scripts/chatsearch.sh.
 
 Why: 2026-12-25, a grep with a long -o match on a 96MB conversation log grew to 68GB
-and Windows ran out of memory. Text search goes through qmd (repo) and sqlite-utils (conversation logs) instead.
+and Windows ran out of memory. Conversation logs are searched through a SQLite index instead.
 
 - Bash / PowerShell: block grep, egrep, fgrep, zgrep, rg, findstr, Select-String.
 - Grep tool: allowed inside this repo (ripgrep, for code); blocked on conversation logs
@@ -15,16 +15,10 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]  # scripts/hooks/ -> repo root
 HINT = (
-    "シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（2026-12-25 のメモリ枯渇事故の再発防止）。\n"
+    "シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（会話記録への grep でメモリを使い切るため）。\n"
     "代わりに:\n"
-    "  Grep ツール（path をリポジトリ内に。出力は files_with_matches か count に絞る）  # コードと、狙い撃ちの語（ファイル名、エラー文など）があるとき\n"
-    '  qmd search "語" -c <collection> --files -n 10      # 語を 1〜2 個（qmd update で差分更新）\n'
-    '  QMD_FORCE_CPU=1 qmd query "質問の文" -c <collection> --no-rerank --files -n 5  # 語が無い文書（約 12 秒）\n'
-    '  QMD_LLAMA_GPU=vulkan qmd query "質問の文" -c <collection> --files -n 5  # 上で答えが無く、GPU があるとき（約 47 秒）\n'
-    "  Grep ツールで、語を変えて探す  # それでも無いか、GPU が無いとき\n"
-    '  qmd get <qmd://<collection>/...>                   # 1件を読む\n'
-    '  scripts/chatsearch.sh "語" [件数]              # 会話記録はこれだけ（sqlite-utils + FTS5）\n'
-    "コードの構造は graphify query を使う。"
+    "  リポジトリの中: Grep ツール（出力は files_with_matches か count に絞る）\n"
+    '  会話記録: bash scripts/chatsearch.sh "語" [件数]'
 )
 SHELL_SEARCH = re.compile(
     r"(^|[\s|;&(`$])((e|f|z)?grep|rg|findstr)(\.exe)?(?=\s|$)|Select-String", re.IGNORECASE
