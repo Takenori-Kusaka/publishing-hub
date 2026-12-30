@@ -241,32 +241,32 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 題を、安全の根拠にならない、に変え、以前の自分の経験に読める言い方をやめた
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: C02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 許可しないと決めた、をやめ、それだけなら許可できない、という判断と、その理由の実験を書いた
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: C07
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 考えを変えた経緯の文を消した
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: C08
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 一覧に無いことは断る、という言い過ぎの文を消し、直接開ける画面と書いた
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: C11
     decision: 直す
     rule: AGENTS-2.3-2
     fix: どうしても減らなかった、をやめ、残りの 2 種の中身を書いた
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: C13
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 工夫をやめたという経緯を消した
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: F01
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -275,72 +275,72 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 許可していないサイトへの通信をネットワークの側で止めた数だと書き、届いたを、実行されたに変えた
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 窓口をやめ、番号を AI に見せない仕組みを自作しても、書き写しは残った、の 1 文にした
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ブラウザを動かすソフトをほかの 2 つに替えても、と書いた
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: cold.unintelligible[3]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 本文に無いログインの項目を外し、聞くことを 3 つにした
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: Claude を作る Anthropic、試験者 1,053 人と書き、出典のリンクを足した
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: だまされた後に何が起きるかを見るため、とプログラムを使った理由を書いた
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 説明の無い語を消し、結論へ直接つないだ
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: edit.cuts[0]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 見出しの言い直しと予告を消した
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: edit.cuts[1]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 数の言い直しを消した
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: edit.cuts[2]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 考えた順の説明を消した
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: edit.cuts[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 自作しても書き写しは残った、の 1 文に縮めた
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: edit.cuts[4]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: ログインの項目を外した
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: edit.patterns[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 試した順のつなぎを消し、段落の最初の文を結果か決めたことにした
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
   - finding: edit.patterns[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 残った、の繰り返しを 1 つの段落にまとめ、だから任せない、へつないだ
-    fixed_in_sha256: de28d1be35b3234e5547d6d9480fad3c76e674ee4646e574c6fbb636feb8d782
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
 summary:
   verdict: go-with-fixes
   reviewed_at: 2026-12-31
