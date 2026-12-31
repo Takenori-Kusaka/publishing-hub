@@ -15,7 +15,11 @@
     "platforms/qiita/public/ai-slide-layout-basics-stop-hook.md": "手順",
     "platforms/note/public/ai-slide-layout-basics-numbers-and-eyes.md": "解説",
     "social/posts/ai-slide-layout-basics-2026-12.yaml": "告知",
-    "social/posts/mcp-install-checks-qmd.yaml": "告知"
+    "social/posts/mcp-install-checks-qmd.yaml": "告知",
+    "articles/ai-slide-visual-hierarchy-guide.md": "実測",
+    "platforms/qiita/public/ai-slide-visual-hierarchy-repair.md": "手順",
+    "platforms/note/public/ai-slide-visual-hierarchy-where-first.md": "解説",
+    "social/posts/ai-slide-visual-hierarchy-2026-12.yaml": "告知"
   },
   "type_values": ["実測", "手順", "解説", "リファレンス", "チュートリアル", "告知"],
   "//告知": "SNS の投稿など、記事へ案内する短い文。型ごとの決まりは無く、型を問わない決まりだけを見る。"
