@@ -31,7 +31,7 @@ Claude Code に Playwright MCP をつなぐと、既定では、スクリプト�
 
 作業フォルダに `.mcp.json` を置きます。`https://app.example.com` を、使うサイトに書き換えます。
 
-<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/155dbd427322b4efc5d4028a91d29d8147e8a2ad/examples/playwright-mcp/.mcp.json -->
+<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ab8772004c906dc65fb0e61f5af880c26631f1d/examples/playwright-mcp/.mcp.json -->
 ```json:.mcp.json
 {
   "mcpServers": {
@@ -67,7 +67,7 @@ Claude Code に Playwright MCP をつなぐと、既定では、スクリプト�
 
 `defaultMode` は、操作を人に聞くモードの指定です。ターミナルの今の既定は、機械が判定するモードです。VS Code 拡張は、始めるときのモードにこの行を読みません（[公式文書](https://code.claude.com/docs/en/permission-modes)）。拡張で使うなら、人に聞くモードかを画面で確かめます。
 
-<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/155dbd427322b4efc5d4028a91d29d8147e8a2ad/examples/playwright-mcp/.claude/settings.json -->
+<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ab8772004c906dc65fb0e61f5af880c26631f1d/examples/playwright-mcp/.claude/settings.json -->
 ```json:.claude/settings.json
 {
   "enableArtifact": false,
@@ -130,7 +130,7 @@ Claude Code に Playwright MCP をつなぐと、既定では、スクリプト�
 `.claude/hooks/guard.mjs` に、次のフックを置きます。`ORIGIN` と `PATHS` の 2 行を、使うサイトに書き換えます。画面は `?` や `#` の後も含めて比べるので、番号が付くサイトでは、付いた形で書きます。
 
 ```js:.claude/hooks/guard.mjs
-// https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/155dbd427322b4efc5d4028a91d29d8147e8a2ad/examples/playwright-mcp/.claude/hooks/guard.mjs
+// https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ab8772004c906dc65fb0e61f5af880c26631f1d/examples/playwright-mcp/.claude/hooks/guard.mjs
 // PreToolUse フック：Playwright MCP で使える操作と、開ける画面を一覧で絞る。書き換えるのは次の 2 行。
 const ORIGIN = 'https://app.example.com';                        // 使うサイト。http(s):// から、ポートまで
 const PATHS = new Set(['/apply/1', '/apply/2', '/apply/3']);     // 直接開いてよい画面。? や # の後も含めて比べる
@@ -177,7 +177,7 @@ if (/browser_click$/.test(tool)) say('ask', `ブラウザの画面を見る。�
 3. 作業フォルダで `SITE=https://使うサイト bash check.sh` を実行し、9 行とも `OK` になるのを見る
 
 ```bash:check.sh
-# https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/155dbd427322b4efc5d4028a91d29d8147e8a2ad/examples/playwright-mcp/check.sh
+# https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ab8772004c906dc65fb0e61f5af880c26631f1d/examples/playwright-mcp/check.sh
 #!/usr/bin/env bash
 # フックだけを、AI もブラウザも使わずに確かめる。サイトを書き換えたら SITE も合わせる。1 つでも正解と違えば、終了コードは 1
 SITE=${SITE:-https://app.example.com}; ng=0
@@ -214,7 +214,7 @@ OK クリック: 聞く
 
 # 起動する
 
-<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/155dbd427322b4efc5d4028a91d29d8147e8a2ad/examples/playwright-mcp/README.md -->
+<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ab8772004c906dc65fb0e61f5af880c26631f1d/examples/playwright-mcp/README.md -->
 ```bash
 claude --tools "" --strict-mcp-config --mcp-config .mcp.json
 ```
