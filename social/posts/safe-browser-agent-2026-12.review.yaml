@@ -12,7 +12,7 @@ subject:
     - AI
 canonical:
   - path: articles/safe-browser-agent-measured.md
-    sha256: 9f41617b8aa7704ebaaaad9508d356ca15860f1771f39040fb222362e5c1a8de
+    sha256: 503a88596a367b3050db12e4d87357ffb75af4823ba929b81dc6bc2898783061
 reviewer:
   kind: agent
   fact_session_id: fact-social-sba-h2v6
@@ -218,97 +218,97 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: クリックの確認の文には見分ける材料が無かった、に直した
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: C07
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 全部の結果、を消し、設定例は記事に載せた、にした
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 画像の注記と alt に、外への通信を止めた場合の数だと足した
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 他人の情報を足した
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 参照する版を、正本の最新のコミットに合わせた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 届く、を、実行された、に変えた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 送信ボタンのクリックは人が承認すれば通る、と中身と理由を書いた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 画面に紛れた偽の指示に AI が従った前提、と書いた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 許可していないサイトへの通信、と何を止めたかを書いた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 2 つの設定とも、1 申請の確認、とそろえた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: cold.unintelligible[5]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 60 回の数を消した
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 数の意味を最初の段落に書き、2 つの項目の述べ方をそろえた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 先にできることを絞るほうが効いた、と対策を 1 投稿目の本文に足した
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: edit.cuts[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 問いをやめ、最初の段落に答えと数を置いた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: edit.cuts[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 2 つの項目を同じ形にし、全部承認した条件を前の文へ移した
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: edit.cuts[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 設定例だけに絞った
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: edit.cuts[3]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 続く、を消した
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: edit.patterns[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 毎回確認する設定、確認の文、にそろえた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
   - finding: edit.patterns[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 設定例は記事に載せた、の 1 文に縮めた
-    fixed_in_sha256: 56b643dd242c0a7f945343ac01da5f8412d7affae2b5925c148a0ad2e723905c
+    fixed_in_sha256: f9d048807dcc6d01b900574f75b25a4636109a64a73bc67af6857e5cf3ac6e34
 summary:
   verdict: go-with-fixes
   reviewed_at: 2026-12-31

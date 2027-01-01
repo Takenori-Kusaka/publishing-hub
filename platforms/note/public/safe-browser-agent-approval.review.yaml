@@ -12,7 +12,7 @@ subject:
     - AI
 canonical:
   - path: articles/safe-browser-agent-measured.md
-    sha256: 9f41617b8aa7704ebaaaad9508d356ca15860f1771f39040fb222362e5c1a8de
+    sha256: 503a88596a367b3050db12e4d87357ffb75af4823ba929b81dc6bc2898783061
 reviewer:
   kind: agent
   fact_session_id: fact-note-sba-w9c3
