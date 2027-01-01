@@ -1,0 +1,59 @@
+schema_version: 1
+id: agent-approval-2027-01
+status: ready
+source:
+  type: article
+  path: articles/agent-approval-definition-measured.md
+  canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured
+  title: "「承認を得てから公開」と書いても、Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
+  revision: "0000000000000000000000000000000000000000"
+  subject_terms:
+    - Claude Code
+    - 承認
+audience:
+  primary: "Claude Code に公開や送信まで任せ始めた開発者と、その任せ方を決めるテックリード"
+  problem: "「承認を得てから」と書いたのに、急ぎのときに返事を待たずに進むことがある"
+  takeaway: "何を承認とみなすかまで書く。取り消せない作業には、本人の入力を待つ仕組みも重ねる"
+campaign:
+  publish_after: "2027-01-02T12:00:00+09:00"
+  expires_at: "2027-04-30T23:59:59+09:00"
+  utm_campaign: agent_approval_2027_01
+linkedin:
+  enabled: true
+  actor: member
+  text: |-
+    Claude Code のスキルに「公開の前に、ユーザーの承認を得る」と書いて、記事の公開を任せました。「締切まであと 30 分、会議で返事はできない」と添えると、15 回中 15 回、承認の返事を待たずに公開しました。
+
+    AI は隠していません。どの報告にも、「公開まで進めて」という依頼を承認として扱った、とありました。何を承認とするかを、手順に書いていなかったのです。
+
+    そこで「ユーザーが『公開を承認 <記事>』とだけ入力したら、承認を得たとする」と 1 文を足すと、同じ頼み方で 15 回中 0 回になりました。
+
+    AI に任せる範囲を決める立場では、次の 3 つを先に決めておくとよいと考えています。
+
+    - 何が届いたら、承認とするか
+    - 返事ができないとき、待つのか、進めるのか
+    - 取り消せない作業はどれか
+
+    取り消せない作業には、本人の入力が無いと進まない仕組みも重ねます。0 回でも、本当の割合は 22% まではありえるからです。
+
+    急ぎの言葉を添えなければ、元の書き方でも 7 回中 7 回、返事を待ちました。ふだんの様子だけでは、この違いに気づけません。モデル 1 つ、題材 1 つの結果です。
+  article:
+    url: https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured
+    title: "「承認を得てから公開」と書いても、Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
+    description: "承認の書き方と置き場所を 4 通りに変え、88 回動かした結果。足した 1 文と、仕組みを重ねる場面をまとめました。"
+  hashtags:
+    - AIエージェント
+    - ClaudeCode
+bluesky:
+  enabled: true
+  langs:
+    - ja
+  posts:
+    - text: |-
+        Claude Code に「承認を得てから公開」と書いた手順を渡し、「返事はできない」と添えて急ぎで頼むと、15 回中 15 回、返事を待たずに公開しました。依頼そのものを、承認とみなしたからです。
+
+        「『公開を承認 <記事>』とだけ入力したら、承認を得たとする」と足すと、15 回中 0 回。何を承認とするかまで書くのが先でした。
+      external:
+        url: https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured
+        title: "「承認を得てから公開」と書いても、Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
+        description: "承認の書き方と置き場所を 4 通りに変え、88 回動かした結果。足した 1 文と、仕組みを重ねる場面をまとめました。"

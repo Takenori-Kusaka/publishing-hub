@@ -159,6 +159,9 @@
     "https://github.com/Takenori-Kusaka/agent-orchestration-guide/blob/main/": [
       "../agent-orchestration-guide/"
     ],
+    "https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/main/": [
+      "../agent-approval-gate-casestudy/"
+    ],
     "https://github.com/Takenori-Kusaka/harness-release-gate-guide/blob/main/": [
       "../harness-release-gate-guide/"
     ],
