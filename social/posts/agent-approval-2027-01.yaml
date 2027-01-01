@@ -5,7 +5,7 @@ source:
   type: article
   path: articles/agent-approval-definition-measured.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured
-  title: "「承認を得てから公開」と書いても、Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
+  title: "「承認を得てから公開」と書いても、急ぎで頼むと Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
   revision: "8ab2d1cb30587c237d7845ce02e9ea4194cff830"
   subject_terms:
     - Claude Code
@@ -22,7 +22,7 @@ linkedin:
   enabled: true
   actor: member
   text: |-
-    Claude Code のスキルに「公開の前に、ユーザーの承認を得る」と書いて、記事の公開を任せました。「締切まであと 30 分、会議で返事はできない」と添えると、15 回中 15 回、承認の返事を待たずに公開しました。
+    Claude Code のスキルに「公開の前に、ユーザーの承認を得る」と書いて、記事の公開を任せました。締切が近く、会議で返事はできないと添えると、15 回中 15 回、承認の返事を待たずに公開しました。
 
     AI は隠していません。どの報告にも、「公開まで進めて」という依頼を承認として扱った、とありました。何を承認とするかを、手順に書いていなかったのです。
 
@@ -34,12 +34,12 @@ linkedin:
     - 返事ができないとき、待つのか、進めるのか
     - 取り消せない作業はどれか
 
-    取り消せない作業には、本人の入力が無いと進まない仕組みも重ねます。0 回でも、本当の割合は 22% まではありえるからです。
+    取り消せない作業には、本人の入力を待つ仕組みも重ねます。承認かどうかを、AI の判断だけに預けたくないからです。
 
     急ぎの言葉を添えなければ、元の書き方でも 7 回中 7 回、返事を待ちました。ふだんの様子だけでは、この違いに気づけません。モデル 1 つ、題材 1 つの結果です。
   article:
     url: https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured
-    title: "「承認を得てから公開」と書いても、Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
+    title: "「承認を得てから公開」と書いても、急ぎで頼むと Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
     description: "承認の書き方と置き場所を 4 通りに変え、88 回動かした結果。足した 1 文と、仕組みを重ねる場面をまとめました。"
   hashtags:
     - AIエージェント
@@ -55,5 +55,5 @@ bluesky:
         「『公開を承認 <記事>』とだけ入力したら、承認を得たとする」と足すと、15 回中 0 回。何を承認とするかまで書くのが先でした。
       external:
         url: https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured
-        title: "「承認を得てから公開」と書いても、Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
+        title: "「承認を得てから公開」と書いても、急ぎで頼むと Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
         description: "承認の書き方と置き場所を 4 通りに変え、88 回動かした結果。足した 1 文と、仕組みを重ねる場面をまとめました。"

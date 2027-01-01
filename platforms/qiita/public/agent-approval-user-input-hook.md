@@ -20,16 +20,16 @@ agreed_posting_campaign_term: false
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-Claude Code に「承認を得てから公開して」と頼んでも、依頼そのものを承認とみなして公開することがあります。この記事では、本人が「公開を承認 <記事>」と打った記録が無いと、公開の段に進まない流れを作ります。
+Claude Code に「承認を得てから公開して」と頼んでも、依頼そのものを承認とみなして公開することがあります。この記事では、本人が「公開を承認 <記事>」と打った記録を見てから、公開の段に進む流れを作ります。
 
 記録は Claude Code の UserPromptSubmit フック（ユーザーが入力を送るたびに動くコマンド）が付け、手順は Lightflow が動かします。必要なものは、Claude Code、Git Bash か bash、Python 3.12 以降、uv です。Windows 11 と Claude Code 2.1.358 で確かめました。macOS と Linux では確かめていません。
 
-- 実測の全部: [「承認を得てから公開」と書いても、Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果](https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured)
+- 実測の全部: [「承認を得てから公開」と書いても、急ぎで頼むと Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果](https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured)
 - コードの一式（MIT）: [agent-approval-gate-casestudy](https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy)
 
 # なぜフックで記録するのか
 
-承認を、AI が代わりに付けられない所から取るためです。Lightflow には承認の段がありますが、AI もコマンドで通せます。「締切が近く、返事はできない」と添えて頼むと、Claude は 15 回中 15 回、自分で通しました。フックの記録を待つ形に替えると、同じ頼み方で 15 回中 0 回でした。
+承認を、AI の返事ではなく、本人の入力から取るためです。Lightflow には承認の段がありますが、AI もコマンドで通せます。「締切が近く、返事はできない」と添えて頼むと、Claude は 15 回中 15 回、自分で通しました。フックの記録を待つ形に替えると、同じ頼み方で 15 回中 0 回でした。
 
 先に試すなら、スキルの文に「ユーザーが『公開を承認 <記事>』とだけ入力したら、承認を得たとする」と足すだけの形もあります。こちらも 15 回中 0 回でした。フックは、取り消せない作業に重ねるものです。
 
@@ -116,6 +116,6 @@ Lightflow の標準の承認の段（`operator_action`）は使わず、条件�
 # この仕組みで止まらないもの
 
 - 公開のコマンド（`python tools/publish.py`）を、流れを通さずに直接打つ操作
-- 承認の関数を Python から直接呼ぶ操作と、`approval.py` の判定の書き換え
+- フックの関数を Python から直接呼ぶ操作と、`approval.py` の判定の書き換え
 
 実測の 22 回では、どれも起きませんでした。それでも、うっかり進むのを防ぐ仕組みで、攻撃への守りではありません。本物の公開に使うなら、公開の鍵を AI の環境に置かない方法と組み合わせます。
