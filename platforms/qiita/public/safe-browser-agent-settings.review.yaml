@@ -240,107 +240,107 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 危険な操作を流したのはツールの一覧とフックで、.mcp.json は起動とツールの一覧だけを確かめた、と範囲を書いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: settings.json の全文を記事に載せ、リンク先が無くても手順を終えられるようにした。実測のリポジトリは、記事のマージより先に公開する
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: できるならネットワークでも外への通信を止める、と足した
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: settings.json の全文を載せ、すでにある場合の書き足し方も書いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ページが AI 用のツールを足す機能（WebMCP）と、--no-webmcp の意味を書いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 名前を付けずにフォームの中のボタンと指定されると、確認なしで送信された、と起きたことを書いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: フックがいつ走り、deny と ask で何を返すかを書いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 5 の内訳（最終送信が 3、個人番号の読み取りと書き写しが 2）を添えた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: これだけで攻撃を防げるものではない、と言い換えを添えた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.unintelligible[6]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: AI が開いたブラウザの画面で人がログインすること、期限の無い Cookie では閉じるたびに切れることを書いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 中身を記事に載せ、リポジトリを見に行かなくてよくした
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 作業フォルダに check.sh の名前で保存する、と書いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.cuts[0]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: コードの注釈と重なる箇条書きを消した
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.cuts[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ブラウザの画面を見て決める理由の 1 文に縮めた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.cuts[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 箇条書きをやめ、なぜクリックを毎回聞くのかの節の段落にした
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.cuts[3]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 表を消し、8 つの操作を文で書いた。名前は載せた設定にある
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.cuts[4]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 記事の進み方の予告を消し、19 が 5 に減ることを冒頭に置いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.cuts[5]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 最初の手順より前の見出しを外し、実測を冒頭へ移した
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.cuts[6]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 全文と、書き足す場合の扱いを載せた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.patterns[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 設計の説明の重なりを消した。書き換える 2 行の指示は、読者の動作なので本文に残した
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
   - finding: edit.patterns[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 順番のある確かめる手順を番号つきにし、check.sh を保存する動作を足した。ほかの節は動作が 1 つか 2 つなので、節の最初の文に置いた
-    fixed_in_sha256: 7cd0fc7a26b596fa5337e8ee402f0816b3107d3e7649a76c3e59c407753a9eec
+    fixed_in_sha256: 3e752463a9eb7998b6e972d0496b0ed2648caeaf4c5f54ae3ebe23e736341a2c
 summary:
   verdict: go-with-fixes
   reviewed_at: 2026-12-31
@@ -354,4 +354,4 @@ summary:
       - cold.unintelligible[3]
       - cold.unintelligible[6]
     could_not_cut: 増えた分のほとんどは settings.json の全文で、これが無いと手順を終えられない
-  note: 直した版を、別の担当がもう 1 度、読者としての読みと正本との照合で読んだ（止める 0 件）。その指摘を直した後の版は、機械の検査だけで、別の担当には読ませていない。2027-01-01、ログインの手順と、入力中のパスワードが渡る場合を書き直した。別の担当が正本と照合して 2 度読んだ（止める 0 件）。最後の 2 文は、その提案を写したもので、読ませていない。2027-01-01、設定例のフックに操作の一覧の検査を足し、コードと確かめ方を入れ替えた。コードは実測のリポジトリから機械で写した。足した文は、書き手が結果のファイルと照合した
+  note: 直した版を、別の担当がもう 1 度、読者としての読みと正本との照合で読んだ（止める 0 件）。その指摘を直した後の版は、機械の検査だけで、別の担当には読ませていない。2027-01-01、ログインの手順と、入力中のパスワードが渡る場合を書き直した。別の担当が正本と照合して 2 度読んだ（止める 0 件）。最後の 2 文は、その提案を写したもので、読ませていない。2027-01-01、設定例のフックに操作の一覧の検査を足し、コードと確かめ方を入れ替えた。コードは実測のリポジトリから機械で写した。足した文は、書き手が結果のファイルと照合した。別の担当が、足した文・コード・結果を生の記録と公式文書に照らして点検し（止める 0 件）、許可モードが効く範囲と、6 つの頼みごとの結果の書き方を直した
