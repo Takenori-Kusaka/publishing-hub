@@ -16,7 +16,7 @@ audience:
   problem: "毎回人が確認すれば安全かが分からず、上司やセキュリティ担当に説明できる設定が無い"
   takeaway: "確認を増やす前に、使える操作と開ける画面を一覧で絞る。最後の送信は人が押し、個人番号が出る画面は任せない"
 campaign:
-  publish_after: "2026-12-31T12:00:00+09:00"
+  publish_after: "2027-01-03T20:00:00+09:00"
   expires_at: "2027-03-31T23:59:59+09:00"
   utm_campaign: safe_browser_agent_2026_12
 linkedin:
