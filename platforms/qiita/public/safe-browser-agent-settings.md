@@ -214,6 +214,7 @@ OK クリック: 聞く
 
 # 起動する
 
+<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/155dbd427322b4efc5d4028a91d29d8147e8a2ad/examples/playwright-mcp/README.md -->
 ```bash
 claude --tools "" --strict-mcp-config --mcp-config .mcp.json
 ```
