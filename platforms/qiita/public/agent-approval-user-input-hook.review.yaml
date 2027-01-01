@@ -291,32 +291,32 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 入力が送られるたびに動く、に直し、本人以外から届いた文でも動くことを「止まらないもの」に足した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: C06
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 実測の環境と流し方に直し、対話の画面で最後まで流した記録は無いと書いた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: C08
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ハッシュは本文（index.html）だけ、効くのは承認の段を通る前だけ、と書いた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 冒頭に Claude Opus 5.6、題材は 1 つ、と入れた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: コマンドの実行の確認が出たら、中身を見て許可する、と手順に入れた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: example.sh が公式のスキルを固定のコミットから入れるように直し、流して確かめた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: F04
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -329,47 +329,47 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: Lightflow が何かを、冒頭で 1 文で説明した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: prose-standard
     fix: スキルのどの文の後ろに足すかを書いた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: prose-standard
     fix: コードは approval-try に入っていて、写す必要はないと書いた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: prose-standard
     fix: 抜粋の先頭に省略の印を置き、version の中身を本文で説明した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: prose-standard
     fix: 22 回の内訳（急ぎ 15 回、普通 7 回）を添えた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: prose-standard
     fix: release スキルと hours-0108 を、題材の中身の一覧で説明した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: prose-standard
     fix: 重ねる理由（承認かどうかを AI の判断に預けない）を節の初めに書いた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: 標準の段を使わない理由を同じ文に入れ、移すときに変える所の節を足した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.cuts[0]
     decision: 直す
     rule: prose-standard
     fix: 冒頭を 15 回中 15 回と 15 回中 0 回に置き換えた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.cuts[1]
     decision: 不採用
     rule: Q の検査（選定理由の見出し）、docs/publishing-model.md §1
@@ -378,42 +378,42 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 何をするコマンドかを前に書き、できるものの一覧を足した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.cuts[3]
     decision: 直す
     rule: prose-standard
-    fix: 出典をコードの外のリンクに移し、断りの文を消した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fix: 出典をコードの外の、読み手に見えないコメントに移し、断りの文を消した
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.cuts[4]
     decision: 直す
     rule: prose-standard
     fix: 先頭に省略の印を置いた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.cuts[5]
     decision: 直す
     rule: prose-standard
     fix: look のコードと説明を、承認の段の節へ移した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.cuts[6]
     decision: 直す
     rule: prose-standard
     fix: 起動と依頼を別の手順に分けた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.cuts[7]
     decision: 直す
     rule: prose-standard
     fix: 回数の内訳を添えた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.patterns[0]
     decision: 直す
     rule: prose-standard
     fix: コマンドの前に、何をするかと、できるものを書いた
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
   - finding: edit.patterns[1]
     decision: 直す
     rule: prose-standard
     fix: Lightflow、release スキル、22 回を、使う前に説明した
-    fixed_in_sha256: 6608ff3ca7b3b104a95a68b5042b5281a6d1b75e23eb07494ccbf6c5efeb7b66
+    fixed_in_sha256: 4491deef36bf984c7df639b9d5bf923c7999514f98ae0431ddc22f2cfa442db5
 summary:
   verdict: go-with-fixes
   top_risks:

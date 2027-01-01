@@ -199,12 +199,12 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: Bluesky の結びを、モデル 1 つ、題材 1 つの結果です、に置き換えた
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: LinkedIn に、公開先は試すための手元のフォルダだと書いた
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: F03
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -213,7 +213,7 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 記録が無ければ公開の手前で止まる形だと書いた
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: cold.unintelligible[1]
     decision: 不採用
     rule: docs/publishing-model.md §1 媒体の役割と読者
@@ -222,47 +222,47 @@ adoption:
     decision: 直す
     rule: prose-standard
     fix: 公開先は試すための手元のフォルダだと書いた
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: prose-standard
     fix: その文を消した
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: prose-standard
     fix: 「公開まで進めて」と頼んだことと、公開先を、数の前に書いた
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: prose-standard
     fix: 15 回中 0 回の段落の直後へ移した
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: edit.cuts[0]
     decision: 直す
     rule: prose-standard
     fix: 消した
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: edit.cuts[1]
     decision: 直す
     rule: prose-standard
-    fix: 「AI に任せる前に、次を決めて、手順に書いておきます。」にした
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fix: 「AI へ任せる前に、次を決めて、手順書へ書いておきます。」にした
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: edit.cuts[2]
     decision: 直す
     rule: prose-standard
     fix: 15 回中 0 回の段落の直後へ移し、締めを提案にした
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: edit.cuts[3]
     decision: 直す
     rule: prose-standard
     fix: 結果をまとめた所の終わりへ移し、どれも、と範囲を示した
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
   - finding: edit.patterns[0]
     decision: 直す
     rule: prose-standard
     fix: 結果を提案の前に集めた
-    fixed_in_sha256: 0263067467ec80b1c9c430b7f40bfa31eac1534db4467c134003637d7fc2c968
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
 summary:
   verdict: go-with-fixes
   top_risks:
