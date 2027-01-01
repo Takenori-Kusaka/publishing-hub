@@ -1,0 +1,434 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: platforms/note/public/ai-slide-visual-hierarchy-where-first.md
+  sha256: 18dbfa3ffd10e601c6e45bd077d2b11a8a8803eb82f12951e124aee65c57e58a
+  reviewed_commit: 1350212a8dd7a6018760c7f1bd1d784364803406
+  reviewed_snapshot: docs/records/reviews/note--ai-slide-visual-hierarchy-where-first/18dbfa3.txt
+  medium: note
+  terms:
+    - スライド
+    - AI
+canonical:
+  - path: articles/ai-slide-visual-hierarchy-guide.md
+    sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+reviewer:
+  kind: agent
+  fact_session_id: fact-n4t8w1ze
+  cold_session_id: cold-ea548fdd
+  writer_session_id: writer-claude-62767514-20261231
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: 生成 AI を使い始めた会社員。会議の資料を AI に作らせている。プログラムは書かない。デザインは習っていない
+  editorial_session_id: edit-7kq2xv9m
+  persona_editorial: 同じ人物。使える時間は 5 分
+brief:
+  reader: AI に資料を作らせている人と、その上長。プログラムは書かない
+  after_reading: AI に頼む前に題を決め、目立たせる 1 か所を指して頼み、できた物を題を隠して見られる
+  claim: 「メリハリを付けて」と頼む代わりに、目立たせる所を、題から 1 か所決めて頼む。
+  supports:
+    - 目立たせ方を何も書かないと、題と合うのは 3 枚に 1 枚ほどだった
+    - 場所を決める文だけで、予想より大きく変わった
+    - 数え方を疑うと差は縮み、人が見る仕事は残った
+  approved_at: 2026-12-31
+  approved_by: 著者の承認ではない。書籍の回は計画の承認を待たない決定（2026-12-26）により、別の担当（反論役）の点検を通し、重大な指摘を直して確定した
+premortem: |
+  (1) 測ったのは題の種類ごとに決めた文なのに、人が 1 枚ずつ場所を書く頼み方の結果として読まれる。
+  (2) 35% と 78% が人の評価だと受け取られる。
+  (3) 試していない頼み方(「メリハリを付けて」)が、効かないと測ったように読まれる。
+fact_review:
+  claims:
+    - id: C01
+      quote: 題と合っているかは別の AI に決めさせた実験で、人の目では測っていません。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 題と合うかを決めたのは別の AI（Claude Sonnet 5.6）です。人の目では測っていません。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 目立たせ方を何も書かずに頼むと、題と合っていたのは 35%、およそ 3 枚に 1 枚でした。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| 依頼文だけ | 36 | 0.26 | 0.21〜0.31 | 35% | 13% | 5% |"
+      severity: 任意
+      reason: 依頼文(prompts/request.md)に、目立たせ方の指示は無い
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: あちこちに、目立つ色や塗りが付いていました。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 依頼文だけで作らせると、41% のスライドで、4 か所以上に目立つ色や塗りが付いていました。
+      severity: 任意
+      reason: 全部のスライドのようにも読めるが、集計では 2 か所以上が 83%(180 枚中 149 枚)なので、大筋は支えられる。条件を戻すなら「多くのスライドで、あちこちに」
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: ところが、いちばん目立つのは、赤く大きい「181件」です。144 件は、表の中の黒い字でした。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 左で目立つのは、全体の数の 181 件です。題の結論の 144 件は、表の中の黒い字でした。
+      severity: 任意
+      reason: 画像 s002.png とも合う
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 「メリハリを付けて」という頼み方そのものは、試していません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/design/experiment.md
+      source_quote: "| 頼み方 | 依頼文だけ（Opus 36、Haiku 18）、両方（Opus 18、Haiku 18）、どこを・心得・強める・弱める・主役を先に書かせる・チェックを返す・字を減らす（Opus 各 18） | 216 |"
+      severity: 任意
+      reason: 条件の一覧に無い
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: どのくらい大きくするか、何色にするかは書いていません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/prompts/where.md
+      source_quote: 題を除いて、その枚でいちばん目立たせる。
+      severity: 任意
+      reason: 全文に、大きさの値も色の指定も無い。「灰色に落とさない」はあるが、目立たせる色の指定ではない
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: これだけでは足りない、というのが作らせる前の予想でした。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 作らせる前の筆者は、貼る文だけでは足りないと予想していましたが、外れました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 結果は、35% が 78% になりました。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| どこを | 18 | 0.74 | 0.68〜0.80 | 78% | 16% | 51% |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 用意しておいた決まりを足しても、もっと良くなるとは言えませんでした。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 細かい決まりを足しても、貼る文だけより良いとは決められませんでした。
+      severity: 任意
+      reason: 「差が無い」とは書いておらず、強さは合っている
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: その AI に渡した指示が、頼み方の文と似ていました。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 題の言うことを示す所を選ぶ AI への指示が、貼る文と似ていたからです。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 題の数字をそのまま大きく書いただけの箱まで、合ったと数えていました。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 題の数字を大きく書いただけの箱が、5% から 16% のスライドに増えました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: この 2 つを厳しく見て数え直すと、33% と 42% まで縮み、差があるとは言えなくなりました。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 示す所が表の外にあるスライドだけを使い、箱も外れに数えると、33% と 42% でした。この数え方では、差があるとは言えません。
+      severity: 任意
+      reason: 差の区間は −3〜20 ポイント(results/casestudy.md)
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: 作る時間と費用は増えなかったので、まず場所を決めて頼んでみる。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 1 本あたり、依頼文だけで 3.2 分と 0.75 ドル、貼る文を足して 3.0 分と 0.71 ドルです
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 場所を決めて頼んでも、6 枚の資料 1 本に 1 枚ほどは外れました。
+      status: supported
+      source: articles/ai-slide-visual-hierarchy-guide.md
+      source_quote: 貼る文を足しても、6 枚の資料 1 本に 1 枚ほどは題と合わず、全部が合ったのは 18 本中 3 本でした。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: "- 2 つの案の差を言う題: 比べる 2 つの値が並ぶ、行か列の全体"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/prompts/where.md
+      source_quote: 題で言っている項目の行の全体。案が行に並ぶ表なら、列の全体。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: "- 「準備は 3 つ」のように、同じ重さで並べる題: どこも目立たせない"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/prompts/where.md
+      source_quote: 全部が同じ重さの題（「準備は 3 つ」）と、引くための枚（一覧、連絡先）：主役なし
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: 1 枚に 2 つのことを言わせていないかを見直します。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-guide/blob/main/docs/slides.json
+      source_quote: 1 つに選べないときは、題を 2 つに分けられないかを見る
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+  candidates_rejected:
+    - 「題を読めば選べます」は言いすぎではないか:直後に「選べないときは」と例外を書いているので退けた
+    - 「差があるとは言えなくなりました」が「差は無い」と読まれないか:正本と同じ強さなので退けた
+    - 「人に頼むときも、似ていると思います」は測っていない主張:「思います」「はずです」と感想として書いているので退けた
+    - 題の「1 つ決めた」と、行か列の全体を目立たせる決まりの食い違い:正本も行・列の全体を 1 か所と数えているので退けた
+  findings:
+    - id: F01
+      quote: 次に AI に資料を頼むとき、1 枚だけでも、目立たせる所を自分で決めてから頼んでみてください。
+      severity: 直す
+      reason: 勧めている頼み方と、測った頼み方が違うことが書かれていない。測ったのは、題の種類ごとの決まりを渡し、どこにするかは AI に選ばせた形で、人が 1 枚ずつ場所を決める形は条件に無い。35%・78%・42% と、時間と費用が増えないことが、この頼み方の結果として読まれる。後ろに「1 枚ずつ自分で決める形は、測っていません。」を足し、代わりに「選べないときは」の段落の 2 文目を削る
+      rule: AGENTS-2.3-4
+    - id: F02
+      quote: 33% と 42% まで縮み
+      severity: 任意
+      reason: 35% から 33% はほとんど変わらず、縮んだのは差。言い換え案:「33% と 42% になって差が縮み、差があるとは言えなくなりました」
+      rule: AGENTS-2.3-4
+    - id: F03
+      quote: ある 1 枚の題は
+      severity: 任意
+      reason: 正本は「違いの見える 2 枚を選びました」と断っている。代表の 1 枚と読まれるのを避けるなら、「ずれの分かりやすい 1 枚を挙げます。題は」に言い換える
+      rule: AGENTS-2.3-4
+  not_checked:
+    - コミット 1350212 より後の、原稿と正本の記事の変更
+    - 公開後のリンク先(記事とガイド)の表示
+    - 割合の、生の記録からの計算し直し
+    - 書き手の動機と気持ちの文(「そう頼みたくなります」など)
+cold_read:
+  first_lines_given: 15
+  subject_identified: AI にスライドを作らせるとき、頼む前に目立たせる所を 1 つ決めるという、頼み方の話
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 題の数字をそのまま大きく書いただけの箱まで、合ったと数えていました。
+      why: "なぜ合ったと数えてはいけないのかが書かれていない。後の一覧には「1 つの量を言う題: その数字」を目立たせるとあり、題の数字を大きくするのは正しいやり方に読めるので、食い違って見える。"
+    - quote: この 2 つを厳しく見て数え直すと、33% と 42% まで縮み、差があるとは言えなくなりました。
+      why: 「この 2 つ」が、指示が似ていたことと箱を数えたことを指すと分かるまで読み返した。33% と 42% のどちらが場所を決めた頼み方かも書かれておらず、35% と 78% の順から推測した。厳しく見るとは何をしたのかも分からない。
+    - quote: 場所を決めて頼んでも、6 枚の資料 1 本に 1 枚ほどは外れました。
+      why: 直前で 42% まで縮んだと読んだので、6 枚なら 3 枚以上外れるはずだと思った。1 枚ほどという数が、どちらの数え方によるものかが書かれていない。
+    - quote: 試したのは、どこを目立たせるかを、題の言い方ごとに決めた文です。
+      why: 「題の言い方」が何の種類分けなのか、この時点では分からない。後半の一覧まで読んで初めて分かった。実際の文の例も、この場所にはない。
+    - quote: 言えなければ、目立たせる所を付け直すか、割合や目標の値を横に足します。
+      why: 割合や目標の値を足す話は、ここで初めて出てくる。足すとなぜ題と同じことが言えるようになるのか、説明も例もない。
+    - quote: "- 順番の中の 1 つを言う題: その段の箱"
+      why: 退けた。「段の箱」は図の中の 1 つの枠のことだと推測できた。ただし題の例がないので、確信はない。
+  bounce_points:
+    - quote: だから、2 倍になる頼み方だ、とは勧めないと判断しました。
+      why: 35% が 78% になったと読んだ後で、差があるとは言えないと知らされる。それなら続きを読む理由があるのかと、ここで止まりかけた。次の文に、時間と費用は増えないのでまず試すとあり、読み続けた。
+    - quote: 頼む文の全文と、実験の数字は、Zenn の記事にまとめました。
+      why: AI に何と書いて頼めばよいかの文例が、この記事の中に 1 つもない。まねするには別の記事を開く必要がある。Zenn が何かの説明もない。
+    - quote: 大きさや色の決まりを足した頼み方も、いくつも用意していました。
+      why: 退けた。どんな決まりかの例がなく、自分に関係のない実験の話に見えた。段落が短く、すぐ結果が出るので、やめるほどではない。
+  claim_restated: AI にスライドを頼むときは、メリハリを付けてと任せず、題の結論を示す所を 1 か所自分で選んで伝えるとよい。効果は厳しく数えると確かとは言えないが、手間は増えないので、まず試す価値がある。
+  claim_can_be_restated: true
+  can_do_after: 題が 1 つの量か、2 案の差か、順番の中の 1 つか、同じ重さの並びかを見て、目立たせる所を選べる。できたスライドの題を手で隠し、最初に目が行った所が題と合うかを確かめられる。AI に渡す文は、例がないので自分で考えることになる。
+  figure_only_subject: "図なし（[画像: …] の行がない）"
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 最後の呼びかけは、次に AI に頼むとき 1 枚だけでも目立たせる所を自分で決めること。題から選ぶ一覧と、題を隠して見る確かめ方から自然につながる。ただし最後の一文そのものはガイドのスライドの案内で、行き先のリンクは 2 つある。頼む文は Zenn、選び方はガイドと書き分けてあり、迷わない。
+editorial_read:
+  minutes_given: 5
+  gist_after_skim: AI に資料を頼むときは、「メリハリを付けて」と言う前に、題の結論を示す所を 1 か所決めて、そこを目立たせてと頼む。場所は題を読めば選べる。主張は冒頭の段落だけで言える。ただし、効き目がどれだけ確かかは、拾い読みでは持ち帰れない。見出しと各節の最初の文には、数え直すと差があるとは言えなくなったことが出てこない。
+  needed_share: 70
+  cuts:
+    - quote: 人に頼むときも、似ていると思います。「いい感じに強弱を」と言われるより、「見てほしいのは、この数字」と言われるほうが、手を動かしやすいはずです。
+      kind: 型に入らない内容
+      why: 測っていない一般論で、実験から学んだことでも、次にすることでもない。段落ごと消しても、主張も手順も変わらない。残す価値があるのは「見てほしいのは、この数字」という言い方だけで、これは AI への頼み方の例として最後の節に移すと役に立つ。
+    - quote: 凝った決まりより手前に、先に決めることがありました。
+      kind: 重複
+      why: 冒頭の「その前に決めることがある」の言い直し。直前の「決まりを足しても、もっと良くなるとは言えませんでした」で結果は伝わっており、消しても失うものが無い。
+    - quote: 大きさや色の決まりを足した頼み方も、いくつも用意していました。
+      kind: 執筆の経緯
+      why: 実験の準備の話。次の段落の「用意しておいた決まりを足しても」で同じことが分かる。予想の文に「大きさや色の決まりも要る」と入れれば、この文は要らない。
+    - quote: 題と合っているかは別の AI に決めさせた実験で、人の目では測っていません。
+      kind: 留保の繰り返し
+      why: 「自分の数字を疑って残ったこと」の節で「題と合っているかを決めたのは、別の AI です」ともう一度書いている。冒頭では採点の方法より、数え直すと差があるとは言えなくなったという結果のほうが、読み手の判断に要る。人の目で測っていないことは、後ろの節に 1 回書けば足りる。
+    - quote: 目立たせるのを忘れていたのではありません。逆です。
+      kind: 形だけの整理
+      why: 読み手が持っていない誤解を立てて、打ち消している。次の「あちこちに、目立つ色や塗りが付いていました」だけで、見出しの「どこも目立つスライド」の中身は伝わる。
+    - quote: 良い結果が出たので、今度は数え方を疑いました。
+      kind: 執筆の経緯
+      why: 確かめた順番の話で、見出しの「自分の数字を疑って」とも重なる。この節の最初に読みたいのは、厳しく数え直すと 33% と 42% で、差があるとは言えなくなったという結果である。
+    - quote: 最後に見る仕事は、人に残ります。
+      kind: 重複
+      why: 一般的な締めの文。何をどう見るかは、次の節の「題を手で隠して見ます」の段落に具体的に書いてある。
+    - quote: 題の言い方ごとの選び方は、ガイドのスライドに載せています。
+      kind: 要らないリンク
+      why: 題の言い方ごとの選び方は、すぐ上の箇条書きで読んだばかりである。スライドに行くと何が増えるのかが書かれていないので、読み手は行くかどうかを決められない。増えるものを書くか、行き先を 1 つに絞る。
+    - quote: 自分の数字を疑って残ったこと
+      kind: 基準
+      why: 基準「学び」の、「どうだったから、どうする」を冒頭と見出しに出す、に当たる。見出しから、数え直しの結果も、残った勧めも分からない。たとえば「厳しく数え直すと、差があるとは言えなかった」とすれば、拾い読みでも限りが伝わる。
+    - quote: 結果は、35% が 78% になりました。
+      kind: 基準
+      why: 基準「この基準で足した決まり」の、後ろで打ち消すと読み手が両方を読むことになる、に当たる。ここでは良い数だけを見せ、33% と 42% は次の節まで出てこない。途中でやめた読み手は、2 倍になったと受け取る。数は消さず、同じ段落に厳しい数え方の結果を並べる。
+  patterns:
+    - pattern: 打ち消してから本題を言う
+      examples:
+        - 目立たせるのを忘れていたのではありません。逆です。
+        - 181 件も間違いではありません。ただ、題の結論ではありません。
+        - 足りないのは、強さではなく、場所の指定だと私は受け取りました。
+      why: 「A ではない、B だ」の形が 1 つの節に 3 回続く。読み手は、要らない A を毎回読むことになる。残すのは、数字の取り違えが分かる 181 件の例だけでよく、ほかは B だけを書けば足りる。
+    - pattern: 「先に場所を決める」を、節の終わりごとに言い直す
+      examples:
+        - 私は、その前に決めることがあると考えるようになりました。
+        - 凝った決まりより手前に、先に決めることがありました。
+        - まず場所を決めて頼んでみる。
+        - 目立たせる所を自分で決めてから頼んでみてください。
+      why: 題を含めると 5 回になる。言い直しても、情報は増えない。冒頭と最後の呼びかけの 2 回に絞り、空いた場所に、AI にそのまま渡せる頼み方の例を 1 つ置くほうが役に立つ。
+    - pattern: 結論の文末に、書き手の受け止めを付ける
+      examples:
+        - 場所の指定だと私は受け取りました。
+        - 2 倍になる頼み方だ、とは勧めないと判断しました。
+        - 人に頼むときも、似ていると思います。
+      why: 文が長くなり、測った結果と感想の境目がぼやける。推測だと示す必要があるのは、試していない「メリハリを付けて」の所だけである。勧めの文は「2 倍になるとは言えません」と言い切れる。
+  rewrite:
+    quote: これだけでは足りない、というのが作らせる前の予想でした。大きさや色の決まりを足した頼み方も、いくつも用意していました。
+    rewritten: 大きさや色の決まりも要る、と予想していました。ところが、場所を決めただけで 35% が 78% になり、決まりを足しても、もっと良くなるとは言えませんでした。ただし、厳しく数え直すと 33% と 42% で、差があるとは言えません。
+  structure_note: 要る所は、冒頭の 1 段落目、181 件と 144 件の例、結果と数え直しの数、最後の節の箇条書きと「題を手で隠して見ます」の段落。要らない所は、人に頼むときの段落、準備と順番の話、節の終わりの言い直し。節の順は、困りごと、試したこと、限り、やり方で、読み手の問いの順におおむね合っている。ただし、結果と限りが 2 つの節に分かれ、数え方を疑った順に並んでいる。書き直しの例は、引用した段落と次の段落（35% が 78% の段落）をまとめて置き換えるもの。足りないものが 2 つある。1 つは、AI に渡す文の例。読み手がいちばん使いたいものなのに、全文は Zenn の記事にあるとだけ書かれている。短い例を 1 つ、箇条書きの後に置くとよい（基準「文書の型」の、その場で要る短い文脈は本文に書く）。もう 1 つは、「6 枚の資料 1 本に 1 枚ほどは外れました」が、元の数え方と厳しい数え方のどちらの話か。厳しい数を読んだ直後なので、読み手は迷う。
+  verdict: 直せば読める
+  verdict_note: 主張は冒頭で言え、最後の節はそのまま使える。直す優先の順は、35% と 78% のそばに 33% と 42% を置く、人に頼むときの段落と言い直しを消す、頼み方の例を 1 つ本文に入れる、の 3 つ。候補に挙げて退けたものは 3 つ。「試験の前に、片方にだけ採点の決まりを教えたようなものです」は、専門でない読み手に数え直しの理由を伝えるので残す。「メリハリを付けて」という頼み方を試していないという断りは、題から試したと受け取られるので残す。URL だけの行は、基準「リンク」ではリンクの文字を行き先の題か説明にするとあるが、直前の文が行き先を説明しているので、削る対象にしなかった。
+adoption:
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 1 枚ずつ書く形は試していないと、頼み方の例のすぐ後に書いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「まで縮み」をやめ、2 つの値が何の値かを書いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: F03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「ずれの分かりやすい 1 枚を挙げます」と書いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 題を読んだ人に、新しいことを伝えない箱だと理由を書いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 何をしたか、どちらがどの頼み方の値かを書いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 数え直しの話より前へ移した
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 「1 つの量を言う題なら、その数字」と例を入れた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: prose-standard
+    fix: いつ足すかと、「181 件の約 80%」の例を書いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: cold.unintelligible[5]
+    decision: 不採用
+    rule: prose-standard
+    fix: 読者役が自分で退けた候補。図の中の枠だと推測できたと書いている
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 冒頭で、厳しく数え直した結果まで言った
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 頼み方の例を本文に入れ、Zenn を「技術者向けの記事」と書いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: cold.bounce_points[2]
+    decision: 不採用
+    rule: prose-standard
+    fix: 読者役が自分で退けた候補。その文は、編集の読みの指摘で消した
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: prose-standard
+    fix: 段落を消し、頼み方の例を最後の節に置いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[2]
+    decision: 削る
+    rule: prose-standard
+    fix: 予想の文にまとめた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 冒頭は数え直した結果に替え、人の目で測っていないことは後ろの節の 1 回にした
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[4]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[5]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[6]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[7]
+    decision: 直す
+    rule: prose-standard
+    fix: スライドで増えるもの（大きさ・太字・色の選び方）を書いた
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[8]
+    decision: 直す
+    rule: prose-standard
+    fix: 見出しを「厳しく数え直すと、差があるとは言えなかった」にした
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.cuts[9]
+    decision: 直す
+    rule: prose-standard
+    fix: 冒頭で両方の結果を言い、次の節の見出しにも出した
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 181 件の例だけを残した
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 冒頭、勧めの文、最後の呼びかけの 3 回に減らした
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+  - finding: edit.patterns[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 「2 倍になる頼み方だとは言えません」と言い切った。受け止めは、試していない「メリハリ」の所だけに残した
+    fixed_in_sha256: 2741ce56ce9b0c80dd804ff3e5a6dbac529d98429fc7ec0df378b1bf0fec8dee
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 勧める頼み方（自分で 1 か所を決めて書く）と、測った頼み方（題の種類ごとの決まりを渡す）が違う。試していないと本文に書いた
+    - 題と合うかを決めたのは別の AI で、いちばん厳しい数え方では差があるとは言えない。冒頭と 1 つの節に書いた
+  reviewed_at: 2026-12-31
+  note: 事実の査読は主張 17 件（止める 0、直す 1）、読者役は分からない所 6・離脱 3、編集の読みは「直せば読める」で削れる所 10・型 3。直した後の版は、さらに別の担当が、指摘が解けたかと新しい誤りが無いかを確かめた（ガイドのリポジトリの research/reviews/recheck-s10-articles.md）。人の読み手には見せていない。

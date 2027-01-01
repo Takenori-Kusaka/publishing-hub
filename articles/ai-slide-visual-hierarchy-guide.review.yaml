@@ -1,0 +1,774 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: articles/ai-slide-visual-hierarchy-guide.md
+  sha256: 896eb135f6c205a1a6b13895bb6e797ef1b8ca722133010e607d980f34c734f3
+  reviewed_commit: 1350212a8dd7a6018760c7f1bd1d784364803406
+  reviewed_snapshot: docs/records/reviews/zenn--ai-slide-visual-hierarchy-guide/896eb13.txt
+  medium: zenn
+  terms:
+    - スライド
+    - Claude Code
+canonical: []
+reviewer:
+  kind: agent
+  fact_session_id: fact-yi52phk3
+  cold_session_id: cold-lms6w3v9
+  writer_session_id: writer-claude-62767514-20261231
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: 資料づくりを Claude Code に任せている開発者。題は良いのに、どこを見ればよいか分からないスライドを毎回直している。デザインは習っていない
+  editorial_session_id: edit-ae2cdd3db9dd
+  persona_editorial: 同じ人物。使える時間は 5 分
+brief:
+  reader: 資料づくりを Claude Code に任せている開発者。題は良いのに、どこを見ればよいか分からないスライドを毎回直している。デザインは習っていない
+  after_reading: いつもの依頼文に貼る文を足して作らせ、できたスライドを、題を隠して 1 枚ずつ直すか決められる
+  claim: AI にスライドを頼むときは、どこを目立たせるかを文で決めて渡し、できた物は人が題を隠して全部見る。
+  supports:
+    - 貼る文を足すと、題と合う割合が 35% から 78% に増え、時間と費用は増えなかった
+    - 決まりを重ねても、字を減らしても、それより良いとは言えなかった
+    - 78% は厳しく数えると縮み、残る外れはチェックがほぼ見つけない
+  approved_at: 2026-12-31
+  approved_by: 著者の承認ではない。書籍の回は計画の承認を待たない決定（2026-12-26）により、別の担当（反論役）の点検を通し、重大な指摘を直して確定した
+premortem: |
+  (1) 目立つ所の数と題とのずれを、測っていない因果でつないだ文が残り、訂正になる。
+  (2) 35% と 78% が出た条件（画像で見直す手段が無い、条件を言う題は 3 種類だけ）が落ち、どの資料でも同じになると読まれる。
+  (3) 採点した AI への指示と貼る文が似ていることや、直接に比べた組と比べていない組の区別が崩れ、効き目が実際より確かに見える。
+fact_review:
+  claims:
+    - id: C01
+      quote: 依頼文の後ろに足すと、題と合うスライドは 35% から 78% に増えました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/casestudy.md
+      source_quote: "| 先に決めた数え方 | 35%（167 枚） | 78%（78 枚） | 43 | 36〜50 |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: どこを目立たせるかを決めた約 600 字の文
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/README.md
+      source_quote: "| 貼る文（どこを目立たせるか、約 600 字）を足す | 18 | 78% | 0.74 | あった |"
+      severity: 任意
+      reason: 手元で数えた値は、空白を除いて 571 字、改行と空白を入れて 625 字。貼る文のコードブロックは prompts/where.md と 1 字も違わない
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: いちばん厳しい数え方では、差があるとは言えません
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/guide.md
+      source_quote: の 95% 区間は、-3〜20 ポイント。差があるとは言えない。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 架空の文書 3 つから、6 枚の資料を、依頼文だけで 36 本、文を足して 18 本作らせました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/design/experiment.md
+      source_quote: "| 頼み方 | 依頼文だけ（Opus 36、Haiku 18）、両方（Opus 18、Haiku 18）、どこを・心得・強める・弱める・主役を先に書かせる・チェックを返す・字を減らす（Opus 各 18） | 216 |"
+      severity: 任意
+      reason: runs/*/run.json の開始日は 2026-12-30
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 題と合うかを決めたのは別の AI（Claude Sonnet 5.6）です
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: 選んだのも読んだのも AI（Claude Sonnet 5.6）で、**人の視線や評価ではない**。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 二重に出荷した 181 件のうち 144 件が中央倉庫だった
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/materials/incident/source.md
+      source_quote: "| 中央倉庫 | 2,310件 | 402件 | 258件 | 144件 | 22件 | 28秒 |"
+      severity: 任意
+      reason: 画像 s002.png の 2 枚の題とも合う。左は赤い 181件、右は濃い赤に塗られた 144件に輪があり、alt と合う
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: 41% のスライドで、4 か所以上に目立つ色や塗りが付いていました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/guide.md
+      source_quote: "| opus | 依頼文だけ | 180 | 3.0 | 3%（5/180） | 14%（26/180） | 42%（75/180） | 41%（74/180） |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 文を足すと 2% です
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/guide.md
+      source_quote: "| opus | どこを | 90 | 1.0 | 27%（24/90） | 43%（39/90） | 28%（25/90） | 2%（2/90） |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: あちこちを目立たせた結果、題の言うことが埋もれていました
+      status: unsupported
+      source: ""
+      source_quote: ""
+      severity: 止める
+      reason: 正本にあるのは、場所の数（41%）と、題と合う割合（35%）の別々の集計で、一方が他方の結果だとは、どこにも書いていない。extra.md では、いちばん目立つ所が 1 つに決まっている依頼文だけのスライドでも、合うのは 55%（33/60）で、数の多さだけでは説明できない。直し方：この 1 文を消す（前の 2 文で足りる）
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: 依頼文だけでは 36 本中 5 本、貼る文を足すと 18 本中 17 本でした
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/casestudy.md
+      source_quote: "| どこを | 18 | 50% | 75% | 100% | 17 |"
+      severity: 任意
+      reason: 依頼文だけの行は「| 依頼文だけ | 36 | 0% | 40% | 67% | 5 |」
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 依頼文だけの 36 本は 0% から 67% に散らばり全体で 35%、貼る文を足した 18 本は 50% から 100% で全体で 78%
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/casestudy.md
+      source_quote: "| 依頼文だけ | 36 | 0% | 40% | 67% | 5 |"
+      severity: 任意
+      reason: 画像 s003.png の点の数と両端の位置とも合う
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: 依頼文だけで 3.2 分と 0.75 ドル、貼る文を足して 3.0 分と 0.71 ドルです
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/ask.md
+      source_quote: "| opus | どこを | 3.0 | 22,247 | 0.71 |"
+      severity: 任意
+      reason: 依頼文だけの行は「| opus | 依頼文だけ | 3.2 | 23,937 | 0.75 |」
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: どちらも全問正解です
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/ask.md
+      source_quote: "| opus | どこを | 12.0 | 4.0 | 0.7 | 0 | 16% | 400 | 6.0 | 無し |"
+      severity: 任意
+      reason: runs/ask の quiz.json を数え、依頼文だけの 36 本と貼る文の 18 本が、全部 12 問中 12 問正解
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: どの形も、貼る文を含みます
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/bench/make.py
+      source_quote: "'check': (WHERE + ['both', 'declare', 'check'], 'sealed'),"
+      severity: 任意
+      reason: CONDS の 7 通りが WHERE を含み、short だけが含まない
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: "| 貼る文と、本の心得 | 83% | あった |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| A-2 | 心得 − 依頼文だけ | 0.46 | 0.39〜0.53 | 差があった | — | そろった |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: "| 貼る文と、主役を強める決まり | 87% | 比べていない |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/ask.md
+      source_quote: "| opus | 強める | 18 | 77 | 0.85 | 0.79〜0.91 | 87% | 13% | 14% | 0% |"
+      severity: 任意
+      reason: 判定 A の 6 組に、強めるは入っていない。「比べていない」は正しい
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: "| 貼る文と、周りを弱める決まり | 84% | 比べていない |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/ask.md
+      source_quote: "| opus | 弱める | 18 | 79 | 0.81 | 0.69〜0.91 | 84% | 14% | 12% | 1% |"
+      severity: 任意
+      reason: 判定 A の 6 組に、弱めるは入っていない
+      rule: AGENTS-2.3-2
+    - id: C18
+      quote: "| 貼る文と、強める・弱めるの両方 | 85% | あった |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| A-3 | 両方 − 依頼文だけ | 0.47 | 0.41〜0.54 | 差があった | — | そろった |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: "| 上の両方と、主役を先に書かせる | 85% | あった |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| A-4 | 主役を先に書かせる − 依頼文だけ | 0.51 | 0.44〜0.59 | 差があった | — | そろった |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: "| 上の全部と、チェックの結果を返す | 82% | あった |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| A-5 | チェックを返す − 依頼文だけ | 0.46 | 0.39〜0.54 | 差があった | — | そろった |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: "| 1 枚の字を減らすだけ（枚数は自由） | 43% | あるとは言えない |"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| A-6 | 字を減らす − 依頼文だけ | 0.03 | −0.03〜0.10 | 決められない |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: 3-03、4-03、7-03 節などの、人に向けた考えを筆者が要約した文です
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/prompts/README.md
+      source_quote: 4 行は上から、7-03・8-03（控えめにする）、4-03（強調の色）、4-03・7-01（濃い塗り）、3-03（大きさの差）にあたる。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C23
+      quote: 両方を足した形は高めに出ましたが、18 本ずつでは、差があるとは決められませんでした
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| B-5 | 両方 − どこを | 0.08 | 0.01〜0.16 | 決められない | 補正した p が .05 以上 | そろった |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C24
+      quote: 貼る文だけでは足りないと予想していましたが、外れました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| 「どこを」だけでも上がるが、0.5 には届かない | 0.74（依頼文だけとの判定：差があった） | 外れた |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C25
+      quote: 題の言うことを示す所を選ぶ AI への指示が、貼る文と似ていたからです
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/design/experiment.md
+      source_quote: 「どこを」の文も同じ分け方なので、渡した側は採点の決まりを先に教わったことになる。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C26
+      quote: 2 文でできた題は 24% から 2% に減りました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/casestudy.md
+      source_quote: "| 依頼文だけ | 180 | 24% | 76% |"
+      severity: 任意
+      reason: 貼る文の行は「| どこを | 90 | 2% | 91% |」
+      rule: AGENTS-2.3-2
+    - id: C27
+      quote: 題の数字を大きく書いただけの箱が、5% から 16% のスライドに増えました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/design/experiment.md
+      source_quote: 「題の言い直し」と名付けた数は、題と同じ文の箱ではなく、題にある数字や語だけの箱だった。
+      severity: 任意
+      reason: 数は合う（5% と 16%）。何を数えたかの言い方は F04 で直す
+      rule: AGENTS-2.3-2
+    - id: C28
+      quote: この箱を外れに数えると、34% と 63% です
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/casestudy.md
+      source_quote: "| この箱を外れに | 34%（167 枚） | 63%（78 枚） | 29 | 22〜36 |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C29
+      quote: 箱も外れに数えると、33% と 42% でした
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/casestudy.md
+      source_quote: "| 表の外だけで、この箱を外れに | 33%（77 枚） | 42%（36 枚） | 8 | -3〜20 |"
+      severity: 任意
+      reason: 画像 s023.png の 5 行とも合う
+      rule: AGENTS-2.3-2
+    - id: C30
+      quote: 6 枚の資料 1 本に 1 枚ほどは題と合わず、全部が合ったのは 18 本中 3 本でした
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/guide.md
+      source_quote: "| opus | どこを | 78%（61/78） | 3.4 / 4.3 | 17%（3/18） |"
+      severity: 任意
+      reason: 外れは 78 − 61 = 17 枚で、18 本に対して 1 本あたり約 0.9 枚
+      rule: AGENTS-2.3-2
+    - id: C31
+      quote: 90 枚中 4 枚で、目立たせた棒に字が隠れていました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/design/experiment.md
+      source_quote: 「どこを」の 4 枚は、どれも「手順の説明」の 2 枚目で、目立たせた棒の値か件数の字が棒に隠れていた
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C32
+      quote: 依頼文だけの資料でも、読めない所のあるスライドは 90 枚中 4 枚です
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: 悪い枚は 4/90、依頼文だけは 4/90。
+      severity: 任意
+      reason: results/guard-review-where.json の base_bad 4、base_of 90 とも合う
+      rule: AGENTS-2.3-2
+    - id: C33
+      quote: 条件を言う題で 36%（14 枚）、ほかの題で 88%（64 枚）でした
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/guide.md
+      source_quote: "| どこを | 36%（14 枚） | 88%（64 枚） |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C34
+      quote: 書かせた主役が題の言うことと違っていた 47 枚のうち、指摘が出たのは 1 枚だけです
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/extra.md
+      source_quote: "| 書いた主役が、題の証拠と違う | 指摘なし | 46 | 15%（7/46） |"
+      severity: 任意
+      reason: 指摘ありの行は 1 枚。46 + 1 = 47
+      rule: AGENTS-2.3-2
+    - id: C35
+      quote: 「見直して」と頼んでも 35% が 36% になっただけでした
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| 見直して | 18 | 0.27 | 0.19〜0.35 | 36% | 12.0 | 1.4 |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C36
+      quote: 目立つ所の一覧を渡し、題と合うように頼むと 59% です
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| 題に合わせて＋チェックの一覧 | 18 | 0.52 | 0.45〜0.61 | 59% | 12.0 | 1.5 |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C37
+      quote: 依頼文だけの資料で 13%、貼る文を足した資料で 16% は合います
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| どこを | 18 | 0.74 | 0.68〜0.80 | 78% | 16% | 51% |"
+      severity: 任意
+      reason: 依頼文だけの癖の分は 13%
+      rule: AGENTS-2.3-2
+    - id: C38
+      quote: 目立つ所が 1 つに決まっている別の見本 33 枚では、AI は 3 回ともその所を選びました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/design/experiment.md
+      source_quote: 目立たせた所の決まっている 33 枚は、3 回とも全部その所を選んだ。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C39
+      quote: 比べる組と、差があると言う条件は、作らせる前に決めました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "## 判定（本番の前に決めた 11 の比べ）"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C40
+      quote: 作らせた資料は、ここに載せていない分も合わせて 360 本です
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: 作った資料 360 本、数えた 360 本。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C41
+      quote: 公式の pptx スキルだけで作らせると 34%
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| 公式スキル | 9 | 0.22 | 0.13〜0.32 | 34% | 12.0 | 3.5 |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C42
+      quote: 主役を先に書かせる文を足すと 89% です（9 本ずつ、参考）
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/summary.md
+      source_quote: "| 公式スキル＋主役を先に書かせる | 9 | 0.87 | 0.81〜0.94 | 89% | 12.0 | 4.1 |"
+      severity: 任意
+      reason: CONDS の skill-declare は、貼る文・両方・先に書かせるの 3 つ
+      rule: AGENTS-2.3-2
+    - id: C43
+      quote: 題と合う割合は 14% から 68% に増えましたが、12 問の正答は 11.9 問から 11.0 問に減りました
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-casestudy/blob/main/results/ask.md
+      source_quote: "| haiku | 両方 | 18 | 87 | 0.65 | 0.56〜0.73 | 68% | 8% | 3% | 2% |"
+      severity: 任意
+      reason: 依頼文だけは 14%。設問は summary.md の 11.9 と 11.0
+      rule: AGENTS-2.3-2
+    - id: C44
+      quote: （58 枚）の 33 枚目からを見てください
+      status: supported
+      source: https://github.com/Takenori-Kusaka/ai-slide-visual-hierarchy-guide/blob/main/docs/slides.json
+      source_quote: 字の大きさで差を付けるなら、1.35 倍を目安にする
+      severity: 任意
+      reason: 手元の slides.json は 58 枚。33 枚目が大きさ、34 枚目が太字と紺の字、35 枚目が強調の色
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: あちこちを目立たせた結果、題の言うことが埋もれていました
+      severity: 止める
+      reason: C09 と同じ箇所。目立つ所の数と、題と合わないことを、原因と結果でつないでいる。正本に無い因果。1 文を消す
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: ほかの行は直接に比べていないので、数字の順に良いとは読めません
+      severity: 直す
+      reason: 「ほかの行どうしも比べていない」と読める。正本では、両方と心得（B-1）、弱めると強める（B-2）、先に書かせると両方（B-3）、チェックを返すと先に書かせる（B-4）を直接に比べ、どれも「決められない」だった。案：「ほかの行は、貼る文だけとは直接に比べていないので、数字の順に良いとは読めません」
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: （2026 年 12 月、Claude Opus 5.6）
+      severity: 直す
+      reason: 35% と 78% の条件が 1 つ落ちている。作る AI には、できたスライドを画像で見直す手段を渡していない（prompts/env.json の sealed「スライドを画像にして見る手段はありません」、ケーススタディのスライド 15 枚目）。読み手の Claude Code は画像で見直せることがあり、棒に字が隠れた 4 枚の読み方にも関わる。案：「（2026 年 12 月、Claude Opus 5.6、画像で見直す手段は無し）」。C09 の文を消した分で長さは収まる
+      rule: AGENTS-2.3-4
+    - id: F04
+      quote: 題の数字を大きく書いただけの箱が、5% から 16% のスライドに増えました
+      severity: 直す
+      reason: 数えたのは「題の言うことを示す所に選ばれたのが、題にある数字や語だけの箱だったスライド」で、大きさは条件に入っていない。runs/ask の記録では、依頼文だけの 9 枚は「気づかず　53分」のような箱で、どれもほかの字より大きくない（1.0 倍以下）。大きく書いた箱と言えるのは、貼る文の 12 枚（1.6〜3.6 倍）だけ。案：「題の言うことを示す所が、題の数字だけの箱だったスライドが、5% から 16% に増えました」
+      rule: AGENTS-2.3-2
+    - id: F05
+      quote: 結果を見た後に数えた値です
+      severity: 直す
+      reason: 直前の版にあった「条件を言う題は、架空の文書の似た題に偏っています」が消えた。runs/ask の記録で数えると、14 枚は「予行で元に戻せなかった変更は本番に出さない」が 6 枚、「2 月 22 日の判定で条件を満たしたときだけ切り替える」が 6 枚、「予定時間の 1.5 倍に達したら戻す」が 2 枚の、3 種類の言い換えで、障害報告の文書には 1 枚も無い。条件を言う題の全体に広げて読まれる。案：「結果を見た後に数えた値で、14 枚は 3 種類の題の言い換えです」
+      rule: AGENTS-2.3-4
+    - id: F06
+      quote: 貼る文を足した資料では、90 枚中 4 枚で、目立たせた棒に字が隠れていました
+      severity: 任意
+      reason: 開いて見たのも別の AI で、人ではない（ケーススタディのスライド 15 枚目「見たのも AI」）。「別の AI に開かせると」を足すと、人が見た結果と読まれない
+      rule: AGENTS-2.3-4
+    - id: F07
+      quote: 箱も外れに数えると、33% と 42% でした
+      severity: 任意
+      reason: 34% と 63%、33% と 42% は、結果を見た後に足した数え方。本文には無く、画像の中の文だけが断っている
+      rule: AGENTS-2.3-4
+    - id: F08
+      quote: 作らせた資料は、ここに載せていない分も合わせて 360 本です
+      severity: 任意
+      reason: ほかに仕組みの試し流しが 24 本ある（runs/pilot、結論に使っていない）。「数えた資料は」とすれば食い違わない
+      rule: AGENTS-2.3-2
+    - id: F09
+      quote: 題と合う割合は 14% から 68% に増えましたが
+      severity: 任意
+      reason: Haiku の依頼文だけは、スライドの 43% が「主役なし」で除かれ、14% は 51 枚だけの値（68% は 87 枚）。参考で、検定していないことも書いていない
+      rule: AGENTS-2.3-4
+    - id: F10
+      quote: 貼る文とチェックのファイル、全部の結果は
+      severity: 任意
+      reason: 本の心得は、実験で渡した 9 項目のうち 4 項目だけを公開している（prompts/README.md）。83% の行を試したい人は、同じ文を手に入れられない
+      rule: AGENTS-2.3-4
+  not_checked:
+    - 集計のコードからの計算し直し（公開された集計の表と照らした。設問の正答、条件を言う題の内訳、題の数字だけの箱の内訳だけは runs/ の記録から数えた）
+    - 目が行く所と題の証拠を選んだ AI の答えが正しいか（1 枚ずつは見ていない）
+    - 書籍の 3-03、4-03、7-03 節の原文（リポジトリの対応の説明とだけ照らした）
+    - 公開後のリンクが開くか（リポジトリと Web 版は未公開。道だけを手元で確かめた）
+    - 以前測った記事の中身（公開済みで、題材が合うことだけを確かめた）
+cold_read:
+  first_lines_given: 15
+  subject_identified: AI（Claude Code）に作らせるスライドの、目立つ所と題のずれを減らす、依頼文に足す文
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 2 つの弱点を避けるため、示す所が表の外にあるスライドだけを使い、箱も外れに数えると、33% と 42% でした。
+      why: 表の外に絞ると、なぜ 1 つ目の弱点（採点の指示と貼る文が似ていたこと）を避けられるのかが書かれていない。前の段落の「セル」「行か列」の分け方が表の話だからだと推測はしたが、確かめられない。いちばん厳しい数え方の説明なので、ここが取れないと 33% と 42% の重みが分からない。
+    - quote: 依頼文だけとの差（先に決めた比べ）
+      why: 表の見出しだけでは「あった」「比べていない」の意味が取れない。何をもって差が「あった」とするのかの基準は、本文のどこにも書かれていない。先に決めたことだけは、後ろの「測り方」で分かる。
+    - quote: 貼る文と、強める・弱めるの両方
+      why: 「主役を強める決まり」「周りを弱める決まり」が何を頼む文なのか、中身も例も無い。表と最後の節で何度も出るが、最後まで想像のまま読んだ。
+    - quote: いちばん厳しい数え方では 33% と 42% で、差の幅が 0 をまたぐ
+      why: 「差の幅が 0 をまたぐ」は統計の言い方で、説明が無い。本文の「差があるとは言えません」と同じ意味だろうと推測した。
+    - quote: 同じチェックが出す目立つ所の一覧を渡し、題と合うように頼むと 59% です。
+      why: 直前では、チェックは主役がいちばん目立つかを調べる物と説明されていて、目立つ所の一覧を出すことはここで初めて出る。直前で代わりにならないと言われたチェックが、直す所では役に立つという関係も、すぐには飲み込めなかった。
+    - quote: 依頼文だけの資料でも、読めない所のあるスライドは 90 枚中 4 枚です。
+      why: 依頼文だけの資料は 36 本と書いてあったので、表紙を除くと 180 枚のはず。なぜ 90 枚なのかが書かれていない。
+    - quote: 結論を変える条件（「ただし」「除く」「見込み」）は、面の下の注だけに置かず、題か主役の文に入れる。
+      why: 退けた。「面」が何かで一度止まったが、貼る文のすぐ後に「枚」と「面」はスライドのことだと説明がある。
+  bounce_points:
+    - quote: "| 貼る文と、強める・弱めるの両方 | 85% | あった |"
+      why: 中身の分からない組み合わせが 9 行並び、読んだ結論は「貼る文だけで足りる」だった。貼って使いたいだけの読者には、ここで読み飛ばしたくなる。
+    - quote: 78% の全部が、貼る文の効き目だとは言えません。
+      why: この節で 35% と 78%、34% と 63%、33% と 42% と数が入れ替わり、どれを信じて動けばよいかを見失いかけた。節の終わりの「それでも貼ることを勧めるのは」で持ち直した。
+    - quote: 想定する読み手は、Claude Code などに文書を渡して、`.pptx` を作らせている開発者です。
+      why: 退けた。自分のことだと分かり、読み続ける理由になった。
+  claim_restated: AI にスライドを作らせるときは、題の言うことを示す 1 か所だけを目立たせる決まりの文を依頼文の後ろに貼ると、手間を増やさずに題と目立つ所が合いやすくなるが、効き目は数え方しだいで小さくなり外れも残るので、最後は人が題を隠して全部のスライドを見るべきだ。
+  claim_can_be_restated: true
+  can_do_after: 貼る文を自分の依頼文の後ろにそのまま貼れる。できた資料は、題を手で隠して最初に目が行く所を指し、題と同じことが言えるかを確かめ、違えば目立たせる所を付け直せる。条件を言う題のスライドから先に見ればよいことも分かる。
+  figure_only_subject: 題がほぼ同じスライドでも、依頼文に文を足すと、目が行く所が題の数字に合うようになり、合う割合は 35% から 78% に増える。ただし、数え方を厳しくすると差は小さくなる。
+  next_step_clear: true
+  ending_natural: false
+  ending_note: 最後の一文は、大きさ・太字・色のどれで目立たせるかを決めるために、ガイドのスライドの 33 枚目からを見させたい文。行き先は具体的で分かる。ただし、どの手段で目立たせるかという問いは、本文では立てられておらず、結びで初めて出る。置き場所も「この結果で言えないこと」の節の中で、スキルや小さいモデルの補足の数字に続くため、まとめとしては唐突に読めた。まず貼って、題を隠して見るという主な行動は、結びではなく冒頭と「残る外れの見つけ方」にある。
+editorial_read:
+  minutes_given: 5
+  gist_after_skim: AI に作らせたスライドは、目立つ所が題とずれやすい。どこを目立たせるかを決めた文を依頼文の後ろに貼ると、題と合う割合が 35% から 78% に増えた。厳しく数えると差は縮むが、時間と費用は増えないので、まず貼り、できたスライドは題を隠して人が見る。ここまでは題と冒頭だけで言える。持ち帰れなかったのは、決まりを重ねた節の結論（見出しに出ていない）と、もう作ってある資料をどう直せばよいか。
+  needed_share: 50
+  cuts:
+    - quote: 貼る文だけとの直接の比べは、強める・弱めるの両方とだけ行うと、先に決めていました。
+      kind: 重複
+      why: 先に決めたことは、表の見出しの（先に決めた比べ）と、測り方の節の「作らせる前に決めました」でも言っている。読み手に要るのは、直接に比べたのが 1 組だけという事実で、決めた時期は測り方の 1 回で足りる。
+    - quote: 作らせた資料は、ここに載せていない分も合わせて 360 本です。
+      kind: 読み手に要らない細部
+      why: 載せていない分を含む総数なので、本文のどの割合の母数にもならない。消しても、結果の読み方は変わらない。
+    - quote: （チェックの指摘を受けて直した後の資料も含みます）
+      kind: 読み手に要らない細部
+      why: 言いたいのは、自動のチェックが 47 枚中 1 枚しか見つけなかったこと。47 枚の内訳の断りは、読み手の判断（人が見る）を変えない。文の途中に入り、結論の一文を遠ざけている。
+    - quote: 行間や余白の決まりは、[以前測った記事](https://zenn.dev/takenori_kusaka/articles/ai-slide-layout-basics-guide)にあります。
+      kind: 要らないリンク
+      why: 「この結果で言えないこと」の節の、スキルでの割合を述べた段落の末尾に、話題の違う行き先が付いている。目立つ所を直したい読み手が、ここで行く理由が書かれていない。残すなら、末尾のリンクの段落へ移し、行く理由を添える。
+    - quote: それでも貼ることを勧めるのは、作る時間と費用が増えず、12 問の正答が落ちなかったからです。
+      kind: 重複
+      why: 時間と費用が増えないことは、冒頭の「それでも時間と費用は増えないので」と、貼る文の節の「AI が作る時間と費用は増えませんでした」に続く 3 回目。12 問の正答も貼る文の節にある。勧める理由は冒頭で言い終えている。
+    - quote: 人の目が同じ所に行くか、読む人に伝わったか
+      kind: 留保の繰り返し
+      why: 冒頭の「人の目では測っていません」と同じ断り。どちらか 1 回で足りる。冒頭に残すなら、ここは「読む人に伝わったか」だけでよい。
+    - quote: 人の目が同じ所に行くか、読む人に伝わったか
+      kind: 形のそろわない箇条書きと表
+      why: この項目だけが「〜か」の節で、後の 2 項目は「〜での効き目」「〜の効き目」の名詞の句。3 つを同じ形にそろえる。
+    - quote: 公式の pptx スキルだけで作らせると 34%、貼る文と、強める・弱めるの両方と、主役を先に書かせる文を足すと 89% です（9 本ずつ、参考）。
+      kind: 基準
+      why: 学びの節「どうだったから、どうするを、冒頭と見出しに出す」。測って得た結果なのに、「この結果で言えないこと」という見出しの下にあり、拾い読みでは見つからない。次の段落の Claude Haiku 5.5 の結果も同じ。自分で得た結果なので消さず、決まりを重ねた結果の節へ移す。
+    - quote: 決まりを重ねた結果
+      kind: 基準
+      why: 学びの節「どうだったから、どうするを、冒頭と見出しに出す」。見出しが、結果がどうだったかを言っていない。節の最初の文にある「貼る文だけより良いとは決められない」を見出しに出せば、読み手は表を読まずに次へ進める。
+    - quote: "| 貼る文と、主役を強める決まり | 87% | 比べていない |"
+      kind: 基準
+      why: 語と文の節「語は、最初に出た所で定義する」。強める決まりと弱める決まりが何をさせる文なのか、本文のどこにも説明が無い。「チェックの結果を返す」も表が先で、チェックの説明は 2 つ後の節にある。表の前に、それぞれ 1 句の説明が要る。
+    - quote: 本の心得は、『パワーポイントスライドデザインのセオリー［改訂新版］』（藤田尚俊、技術評論社、2023 年）の 3-03、4-03、7-03 節などの、人に向けた考えを筆者が要約した文です。
+      kind: 基準
+      why: 段落の節「1 つの段落は 1 つの話題にする」と「最初の文で、その段落の中心を言う」。表の 1 行の出典で始まり、2 文目からは比べ方の話になる。最初の文だけを読む人は、表をどう読むかの注意を落とす。出典は別の段落に分ける。
+    - quote: 次の図は、点 1 つが資料 1 本です。
+      kind: 基準
+      why: 段落の節「最初の文で、その段落の中心を言う」。図の凡例で始まり、いちばん強い結果（半分を超えて合った資料が、36 本中 5 本から 18 本中 17 本になった）が後ろに回っている。順を入れ替える。
+    - quote: 中身を見ずに位置だけで選んでも、依頼文だけの資料で 13%、貼る文を足した資料で 16% は合います。
+      kind: 基準
+      why: 段落の節「何を伝えるか、なぜ読み手に要るか、どう使うかに答える」。この段落は数を 2 組置いて終わり、だから 35% や 78% をどう読めばよいかを言っていない。読み方を 1 文で言うか、結果の数のそばへ移す。
+    - quote: 場所が違えば、目立たせる所を付け直します。場所は合っていても言えなければ、割合や目標の値を横に足します。
+      kind: 基準
+      why: 手順とコードの節「1 つの手順は 1 つの動作にする」。1 つの項目に、条件の違う 2 つの直し方が入っている。場所が違うときと、場所は合っているが言えないときに分ける。
+    - quote: 同じチェックが出す目立つ所の一覧を渡し、題と合うように頼むと 59% です。
+      kind: 基準
+      why: 学びの節「どうだったから、どうするを出す」。毎回直している読み手がいちばん使える結果なのに、だから何をするかが書かれず、参考の断りで段落が終わる。一覧をどこで手に入れるかも、記事の最後の段落まで分からない。
+  patterns:
+    - pattern: 結果の数のすぐ後ろに、測った条件の断りを短い文や括弧で付け足す
+      examples:
+        - 結果を見た後に数えた値です。
+        - 作ったコードと元の文書がある 18 本を直させた、参考の結果です。
+        - （9 本ずつ、参考）
+      why: 断りで段落や文が終わるので、だからどうするかが残らない。結果の強さが分かる語（参考、後から数えた）を文の頭に 1 語で置けば、断りの文は要らない。
+    - pattern: 同じ所を、違う語で呼ぶ
+      examples:
+        - 題の言うことを示す所を選ぶ AI への指示が
+        - 示す所を選びやすい題になった分も
+        - 書かせた主役が題の言うことと違っていた 47 枚のうち
+        - 題で言っていることを示す所は、画像を見せず、
+      why: 題の言うことを示す所が、「示す所」「主役」「題で言っていることを示す所」と変わる。貼る文の中で「主役」を決めたのに、採点の説明では使わないので、同じ物か別の物かを読み手が考えることになる。「主役」と「いちばん目立つ所」の 2 語にそろえる。
+    - pattern: 2 つの割合を、どちらが何の値かを言わずに並べる
+      examples:
+        - この箱を外れに数えると、34% と 63% です。
+        - 箱も外れに数えると、33% と 42% でした。
+      why: 依頼文だけと貼る文の順だと、読み手が前の数から推し量ることになる。「依頼文だけで 34%、貼る文で 63%」と書けば、割り引く理由の節を 1 回で読める。
+    - pattern: 先に決めたという断りを、所を変えて繰り返す
+      examples:
+        - 依頼文だけとの差（先に決めた比べ）
+        - とだけ行うと、先に決めていました。
+        - 比べる組と、差があると言う条件は、作らせる前に決めました。
+      why: 測り方の信用に関わる断りで、読み手の行動は変わらない。測り方の節の 1 回で足りる。
+  rewrite:
+    quote: 貼る文だけとの直接の比べは、強める・弱めるの両方とだけ行うと、先に決めていました。両方を足した形は高めに出ましたが、18 本ずつでは、差があるとは決められませんでした。
+    rewritten: |-
+      貼る文だけと直接に比べたのは、強める・弱めるの両方を足した形だけです。高めに出ましたが、18 本ずつでは、差があるとは決められませんでした。ほかの行は、数字の順に良いとは読めません。
+
+      本の心得は、『パワーポイントスライドデザインのセオリー［改訂新版］』（藤田尚俊、技術評論社、2023 年）の 3-03、4-03、7-03 節などの、人に向けた考えを筆者が要約した文です。
+  structure_note: 行動に要るのは、冒頭、実物の 2 枚、貼る文、残る外れの見つけ方の 4 つで、目算で全体の半分ほど。前半（ずれの実物、貼る文）は読み手の問いの順になっている。崩れるのは「78% を割り引いて読む理由」からで、貼った後に何を見るか（残る外れの見つけ方）の前に、採点の仕組みの話が 3 段落入る。しかもこの節は、題の言うことを示す所を AI に選ばせたという測り方を知らないと読めないのに、その説明は 2 つ後の節にある。冒頭で差が縮むことは伝えてあるので、残る外れの見つけ方を先に出し、測り方、割り引いて読む理由、言えないことの順に後ろへまとめれば、どちらも直る。決まりを重ねた結果の表は、自分で測った結果なので残す。
+  verdict: 直せば読める
+  verdict_note: 主張は題と冒頭だけで言え、貼る文も早く出る。直す所は、節の順の入れ替え、言えないことの節に埋もれた結果の移動、重なった断りの削除の 3 つ。候補に挙げて退けたもの：（1）「違いの見える 2 枚を選びました。」は、実物が典型だと誤解されるのを防ぐので残す。（2）「作らせる前の筆者は、貼る文だけでは足りないと予想していましたが、外れました。」は経緯に見えるが、決まりを増やしたくなる読み手への教訓になるので残す。（3）「「枚」と「面」は、スライドのことです。」は、測った文を変えられない以上、写す人に要るので残す。
+adoption:
+  - finding: C09
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 因果の 1 文を消した。前の 2 文（41% と 2%）だけを残した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F01
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: C09 と同じ箇所。消した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「貼る文だけとは比べていないので」と、比べる相手を書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 条件に「画像で見直す手段は無し」を足した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「題の言うことを示す所が、題の数字だけの箱だったスライド」に直した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F05
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「後から数えた値で、14 枚は 3 種類の題の言い換え」と書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F06
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「別の AI に開かせると」と書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F07
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 後から足した数え方だと書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F08
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 360 本の文を消した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F09
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 参考だと書いた。14% の母数（主役なしを除いた 51 枚）は、結論を変えないので、リポジトリの結果の表に任せた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: F10
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 本の心得は、使うことを勧めていない行。全文を公開しない理由と、縮めた版であることは、リンク先のリポジトリの prompts/README.md に書いてある
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: セルか行かの分け方が効くのは表なので、表の外だけを使う、と理由を書いた。2 つの値が何の値かも書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 差が「あった」とする条件を、測り方の節に書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 表の前で、強める・弱めるを 1 文ずつ説明した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 画像の説明を「差があるとは言えない」に替えた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 「このチェックに、目立つ所の一覧を作らせて渡します」と、することから書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: cold.unintelligible[5]
+    decision: 直す
+    rule: prose-standard
+    fix: 2 つの母数を「貼る文を足した 90 枚」「依頼文だけの 90 枚」とそろえた。36 本のうち、開いて見たのが 90 枚
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: cold.unintelligible[6]
+    decision: 不採用
+    rule: prose-standard
+    fix: 読者役が自分で退けた候補。貼る文のすぐ後に「枚」と「面」の説明がある
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 結論を見出しに出し、貼る文と外れの見つけ方の後ろへ移した。測った結果なので表は残した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 割り引く理由の節を後ろへ移し、値ごとに、依頼文だけか貼る文かを書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: cold.bounce_points[2]
+    decision: 不採用
+    rule: prose-standard
+    fix: 読者役が自分で退けた候補。読み続ける理由になったと書いている
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: prose-standard
+    fix: 「先に決めていました」を消し、直接に比べたのは 1 組だけ、という事実だけにした
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[2]
+    decision: 削る
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[3]
+    decision: 削る
+    rule: prose-standard
+    fix: リンクごと消した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 12 問の正答の話を外し、割り引いた後の勧めとして短くした。全部を消すと、節が「差があるとは言えません」で終わり、どうするかが無くなる（見せ直しの指摘）
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[5..6]
+    decision: 直す
+    rule: prose-standard
+    fix: 「読む人への伝わり方」に替え、3 項目の形をそろえた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[7]
+    decision: 直す
+    rule: prose-standard
+    fix: スキルと Haiku の結果を、決まりを重ねた結果の節へ移した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[8]
+    decision: 直す
+    rule: prose-standard
+    fix: 見出しを「決まりを重ねても、貼る文だけより良いとは言えない」にした
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[9]
+    decision: 直す
+    rule: prose-standard
+    fix: 表の前に説明を置き、チェックの説明がある節を前に出した
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[10]
+    decision: 直す
+    rule: prose-standard
+    fix: 本の出典を別の段落に分けた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[11]
+    decision: 直す
+    rule: prose-standard
+    fix: 結果の文を先に、図の読み方を後にした
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[12]
+    decision: 直す
+    rule: prose-standard
+    fix: 35% と 78% は、この分を含んだ値だと書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[13]
+    decision: 直す
+    rule: prose-standard
+    fix: 2 つの項目に分けた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.cuts[14]
+    decision: 直す
+    rule: prose-standard
+    fix: することを先に書き、チェックの置き場所をその場に書いた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 断りだけの文を消すか、文の頭の語にした
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 「題の言うことを示す所」にそろえた。「主役」は、貼る文と、AI に書かせた物だけに使う
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.patterns[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 「依頼文だけで」「貼る文で」を値の前に付けた
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+  - finding: edit.patterns[3]
+    decision: 削る
+    rule: prose-standard
+    fix: 測り方の節の 1 回だけにした
+    fixed_in_sha256: e225bf15dc2191bea3ae92a77b4abe9d45dc671b67e5c475082434d02c8fa394
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 数字は、架空の文書 3 つ、6 枚の資料、Claude Opus 5.6 の結果。長い資料、会社のテンプレート、スキルの中に書いた形には広げられないと、記事に書いた
+    - 題と合うかを決めたのは別の AI。採点の指示が貼る文と似ていて、いちばん厳しい数え方では差があるとは言えないと、冒頭と 1 つの節に書いた
+    - 人の目では測っていない
+  reviewed_at: 2026-12-31
+  note: 事実の査読は主張 44 件（止める 1、直す 4）、読者役は分からない所 7・離脱 3、編集の読みは「直せば読める」で削れる所 15・型 4。直した後の版は、さらに別の担当が、指摘が解けたかと新しい誤りが無いかを確かめた（ガイドのリポジトリの research/reviews/recheck-s10-articles.md）。人の読み手には見せていない。
