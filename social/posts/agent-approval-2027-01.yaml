@@ -6,7 +6,7 @@ source:
   path: articles/agent-approval-definition-measured.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured
   title: "「承認を得てから公開」と書いても、急ぎで頼むと Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
-  revision: "3dfcc38ea30c999a03fd47361177029d99df7802"
+  revision: "1fd93076d46a74523e3b8424a0b9f746790a174c"
   subject_terms:
     - Claude Code
     - 承認
