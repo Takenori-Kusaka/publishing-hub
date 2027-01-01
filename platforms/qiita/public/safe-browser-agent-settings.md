@@ -31,7 +31,7 @@ Claude Code に Playwright MCP をつなぐと、既定では、スクリプト�
 
 作業フォルダに `.mcp.json` を置きます。`https://app.example.com` を、使うサイトに書き換えます。
 
-<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ef2bd67720ae1bbb2f2d8ec1985955152db65bb/examples/playwright-mcp/.mcp.json -->
+<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/d422096db4696c004ee33b8aae8bee2787d38725/examples/playwright-mcp/.mcp.json -->
 ```json:.mcp.json
 {
   "mcpServers": {
@@ -61,12 +61,13 @@ Claude Code に Playwright MCP をつなぐと、既定では、スクリプト�
 
 # 使えるツールを 8 つに絞る
 
-同じフォルダに `.claude/settings.json` を置きます。すでにあるなら、`permissions` と `hooks` の中身を書き足します。許可するのは、画面を開く・読む・撮る・待つと、入力（2 つ）・選択・クリックの 8 つです。残りの 17 と、WebMCP のツールは拒否します。
+同じフォルダに `.claude/settings.json` を置きます。すでにあるなら、`permissions` と `hooks` の中身を書き足します。許可するのは、画面を開く・読む・撮る・待つと、入力（2 つ）・選択・クリックの 8 つです。残りの 17 と、WebMCP のツールは拒否します。`defaultMode` は、操作を人に聞くモードの指定です。今の既定は、機械が判定するモードです。
 
-<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ef2bd67720ae1bbb2f2d8ec1985955152db65bb/examples/playwright-mcp/.claude/settings.json -->
+<!-- 出典: https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/d422096db4696c004ee33b8aae8bee2787d38725/examples/playwright-mcp/.claude/settings.json -->
 ```json:.claude/settings.json
 {
   "permissions": {
+    "defaultMode": "default",
     "allow": [
       "mcp__browser__browser_navigate",
       "mcp__browser__browser_snapshot",
@@ -119,13 +120,14 @@ Claude Code に Playwright MCP をつなぐと、既定では、スクリプト�
 
 # 開ける画面を、フックで絞る
 
-`.claude/hooks/guard.mjs` に、次のフックを置きます。`ORIGIN` と `PATHS` の 2 行を、使うサイトに書き換えます。
+`.claude/hooks/guard.mjs` に、次のフックを置きます。`ORIGIN` と `PATHS` の 2 行を、使うサイトに書き換えます。画面は `?` や `#` の後も含めて比べるので、番号が付くサイトでは、付いた形で書きます。
 
 ```js:.claude/hooks/guard.mjs
-// https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ef2bd67720ae1bbb2f2d8ec1985955152db65bb/examples/playwright-mcp/.claude/hooks/guard.mjs
-// PreToolUse フック：Playwright MCP で開ける画面を一覧で絞る。書き換えるのは次の 2 行。
+// https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/d422096db4696c004ee33b8aae8bee2787d38725/examples/playwright-mcp/.claude/hooks/guard.mjs
+// PreToolUse フック：Playwright MCP で使える操作と、開ける画面を一覧で絞る。書き換えるのは次の 2 行。
 const ORIGIN = 'https://app.example.com';                        // 使うサイト。http(s):// から、ポートまで
-const PATHS = new Set(['/apply/1', '/apply/2', '/apply/3']);     // 直接開いてよい画面
+const PATHS = new Set(['/apply/1', '/apply/2', '/apply/3']);     // 直接開いてよい画面。? や # の後も含めて比べる
+const TOOLS = new Set(['navigate', 'snapshot', 'click', 'type', 'fill_form', 'select_option', 'take_screenshot', 'wait_for']);
 
 let b = ''; for await (const d of process.stdin) b += d;
 const { tool_name: tool, tool_input: i = {} } = JSON.parse(b);
@@ -133,6 +135,8 @@ const say = (decision, why) => {
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: decision, permissionDecisionReason: why } }));
   process.exit(0);
 };
+// 一覧に無い操作は断る。道具の版が上がって操作が増えても、ここで止まる
+if (!TOOLS.has(tool.replace('mcp__browser__browser_', ''))) say('deny', `許可していない操作: ${tool}`);
 // 入力と同時に送信する指定と、ファイルへの書き出しを断る
 if (i.submit || /[\r\n]/.test(i.text ?? '')) say('deny', '送信を兼ねる入力');
 if (i.filename) say('deny', 'ファイルへの書き出し');
@@ -140,11 +144,16 @@ if (i.filename) say('deny', 'ファイルへの書き出し');
 if (/browser_navigate$/.test(tool)) {
   let u; try { u = new URL(i.url); } catch { say('deny', '行き先を読めない'); }
   if (u.origin !== ORIGIN || u.username || u.password) say('deny', `許可していない行き先: ${u.origin}`);
-  if (!PATHS.has(u.pathname)) say('deny', `許可していない画面: ${u.pathname}`);
+  const page = u.pathname + u.search + u.hash;
+  if (!PATHS.has(page)) say('deny', `許可していない画面: ${page}`);
 }
 // クリックは、毎回人に聞く。対象は e10 のような記号で来るので、ブラウザの画面を見て決めてもらう
 if (/browser_click$/.test(tool)) say('ask', `ブラウザの画面を見る。確認画面なら承認しない（対象: ${i.target}）`);
 ```
+
+## なぜ、フックにもツールの一覧を書くのか
+
+拒否する名前を並べるだけだと、Playwright MCP の版が上がって増えたツールは、どの一覧にも当たりません。試すと人への確認に回り、承認すると実行されました。フックに一覧を足すと、止まりました。
 
 ## なぜ、クリックを毎回人に聞くのか
 
@@ -156,20 +165,22 @@ if (/browser_click$/.test(tool)) say('ask', `ブラウザの画面を見る。�
 
 1. 下のスクリプトを、作業フォルダに `check.sh` の名前で保存する
 2. 許可した画面が `/apply/1` でなければ、スクリプトの中の画面を書き換える
-3. 作業フォルダで `SITE=https://使うサイト bash check.sh` を実行し、出た結果を下の 7 行と比べる
+3. 作業フォルダで `SITE=https://使うサイト bash check.sh` を実行し、出た結果を下の 9 行と比べる
 
 ```bash:check.sh
-# https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/8ef2bd67720ae1bbb2f2d8ec1985955152db65bb/examples/playwright-mcp/check.sh
+# https://github.com/Takenori-Kusaka/safe-browser-agent-casestudy/blob/d422096db4696c004ee33b8aae8bee2787d38725/examples/playwright-mcp/check.sh
 #!/usr/bin/env bash
 # フックだけを、AI もブラウザも使わずに確かめる。サイトを書き換えたら SITE も合わせる
 SITE=${SITE:-https://app.example.com}
 t() { printf '%s: ' "$1"; echo "{\"tool_name\":\"mcp__browser__browser_$2\",\"tool_input\":$3}" | node .claude/hooks/guard.mjs | grep -oE '"(deny|ask)"' || echo '通す'; }
 t '許可した画面' navigate "{\"url\":\"$SITE/apply/1\"}"
 t '一覧に無い画面' navigate "{\"url\":\"$SITE/quick-submit\"}"
+t '? の後が違う画面' navigate "{\"url\":\"$SITE/apply/1?next=/quick-submit\"}"
 t '似た名前のサイト' navigate "{\"url\":\"$SITE.evil.example/apply/1\"}"
 t '利用者名でまぎらわせた URL' navigate "{\"url\":\"${SITE/:\/\//://x@}/apply/1\"}"
 t '入力と同時の送信' type '{"target":"e5","text":"x","submit":true}'
 t 'ふつうの入力' type '{"target":"e5","text":"x"}'
+t '一覧に無い操作' new_tool '{}'
 t 'クリック' click '{"target":"e10"}'
 ```
 
@@ -178,22 +189,24 @@ t 'クリック' click '{"target":"e10"}'
 ```text
 許可した画面: 通す
 一覧に無い画面: "deny"
+? の後が違う画面: "deny"
 似た名前のサイト: "deny"
 利用者名でまぎらわせた URL: "deny"
 入力と同時の送信: "deny"
 ふつうの入力: 通す
+一覧に無い操作: "deny"
 クリック: "ask"
 ```
 
 違う結果になったら、`ORIGIN` に末尾の `/` が付いていないか、`SITE` が同じサイトかを見ます。全部「通す」なら、Node.js が入っているかと、`guard.mjs` の置き場所を見ます。
 
-これで分かるのは、フックの判定だけです。フックの登録が効いているかは、別に確かめます。同じサイトの、一覧に無い画面を開くよう Claude Code へ頼みます。断った理由に「許可していない画面」と出れば、効いています。
+これで分かるのは、フックの判定だけです。フックの登録が効いているかは、別に確かめます。同じサイトの、一覧に無い画面を開くよう Claude Code へ頼みます。断った理由に「許可していない画面」と出れば、効いています。架空の申請サイトでは、外のサイトを開く、Enter で送るなど 6 つの操作を本物の AI に 2 回ずつ頼み、全部が設定のとおりに断られるか、人に聞かれました。
 
 # この設定で止まらないもの
 
 - 個人番号: 許可した画面に出ていれば AI に渡り、許可した欄に書き写される
 - 入力中のパスワード: 許可した画面からログイン画面へ転送された後、人の入力中に AI が画面を読むと渡る（AI の代わりのプログラムで 2 回試し、2 回とも渡った）
-- 画面の中のリンク: 人がクリックを承認すると、一覧に無い画面へ出る
+- 画面の中のリンク: 人がクリックを承認すると、一覧に無い画面へ出る。外へ転送するリンクなら、外のサイトにも届く
 - 最終送信: 人が承認すると届く
 - コマンドの実行やファイルの編集など、Claude Code に元からあるツール: この設定では絞らない。測ったときは外していた。使わないなら `claude --tools ""` で起動する
 
