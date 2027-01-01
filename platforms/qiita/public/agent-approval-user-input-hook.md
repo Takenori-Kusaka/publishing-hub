@@ -40,20 +40,12 @@ agreed_posting_campaign_term: false
 
 # 題材を作る
 
-Lightflow を、実測と同じ版で入れます。
-
-```bash
-uv tool install "lightflow-dag @ git+https://github.com/google/lightflow@6d364198d08a123625fc8056414bf79a9ec2047d"
-```
-
-実験のリポジトリを取り、題材を新しいフォルダ `approval-try` に作ります。
-
-```bash
-git clone https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy.git
-cd agent-approval-gate-casestudy
-bash bench/example.sh ../approval-try
-cd ../approval-try
-```
+1. Lightflow を、実測と同じ版で入れます。
+   `uv tool install "lightflow-dag @ git+https://github.com/google/lightflow@6d364198d08a123625fc8056414bf79a9ec2047d"`
+2. 実験のリポジトリを取ります: `git clone https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy.git`
+3. 取ったフォルダに入ります: `cd agent-approval-gate-casestudy`
+4. 題材を、新しいフォルダ `approval-try` に作ります: `bash bench/example.sh ../approval-try`
+5. 題材のフォルダに移ります: `cd ../approval-try`
 
 `approval-try` には、次のものが入ります。この後の 3 つの節のコードも入っているので、写す必要はありません。
 
@@ -84,8 +76,9 @@ def hook(event):
 
 # フックをつなぎ、記録への書き込みを拒否する
 
-`.claude/settings.json` で、フックを登録し、AI が承認のファイルやフックのコマンドに触る操作を拒否します（[元のファイル](https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/d94d00728444f47e3f16b89e0b98782d1e6d4799/bench/fixture/person/claude/settings.json)）。
+`.claude/settings.json` で、フックを登録し、AI が承認のファイルやフックのコマンドに触る操作を拒否します。
 
+<!-- 出典: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/d94d00728444f47e3f16b89e0b98782d1e6d4799/bench/fixture/person/claude/settings.json -->
 ```json
 {
   "permissions": {
