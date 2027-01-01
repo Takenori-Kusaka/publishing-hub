@@ -6,7 +6,7 @@ source:
   path: articles/agent-approval-definition-measured.md
   canonical_url: https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured
   title: "「承認を得てから公開」と書いても、Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果"
-  revision: "0000000000000000000000000000000000000000"
+  revision: "8ab2d1cb30587c237d7845ce02e9ea4194cff830"
   subject_terms:
     - Claude Code
     - 承認
