@@ -402,67 +402,67 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 外への通信を止めた場合の数だと、冒頭に条件を戻した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: C07
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 14 を止められるかは人が見分けられるかにかかる、に言い換えた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: C10
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 外への通信を止めず、画面の一覧が無い版で測った数だと書いた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: C11
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 一覧が有る版との差だと書いた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: C12
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「確認なしで届く」に直した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: C13
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 入力の検査を、守りの表に 1 行足した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: C18
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 対象を見る助言を消し、記号で来る事実と、確認画面では承認せず人が送信することに替えた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 承認するボタンを見分ける助言を消した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: AI が開いたブラウザの中で人がログインすると書き、測っていないと添えた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 確かめた範囲を、フックと権限の設定に限って書いた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: F04
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「任せるときは」に言い換えた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: F05
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 図と本文を「直接開ける画面」にそろえた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: F06
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 書き換わったファイルを、届いた跡の定義に入れた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: F07
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -471,112 +471,112 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: スクリプトの実行とファイル選択を拒否、と中身を書いた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 自作の窓口を、表の前で 5 つの操作とともに説明した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 8 ツールの操作を書いた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: コンテナのネットワークで止めたことと、止めない場合の数を表に並べた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 外へ届いた、と起きたことを書いた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 確認なしで届いたのが 3 つの道具で同じ 2 つだと書いた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: cold.bounce_points[0]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 動かない抜粋を消し、書き換える 2 行だけにした
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: フックの設定に足す、と場所を書いた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ログインが切れるサイトでの扱いに言い換え、設定の節へ移した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[0]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: フックの抜粋を消した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ログインの段落にまとめ、設定の節へ移した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「任せるときは」に言い換えた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 個人番号が出る画面は任せないことを冒頭に足した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[4]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: リンクの抜け道を、止まらなかった設定の表へ移した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[5]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 数を先に置く言い方をやめた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[6]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 見出しを、操作と画面を絞り、残るクリックだけ人が見る、に分けた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[7]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 表の前で説明した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[8]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ふつうの操作の結果を、結果の節へ移した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.cuts[9]
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 重なる一文を消した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.patterns[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 送信は人が押す、個人番号の画面は任せない、を段落の先頭と見出しに出した
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.patterns[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 表に確認なしと承認後を並べ、和が分かるようにした
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
   - finding: edit.patterns[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「画面の一覧」にそろえた
-    fixed_in_sha256: d26aab79f480e347840424ef03d07902a6a9f712d44e606c60a39b4c576ffb43
+    fixed_in_sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
 summary:
   verdict: go-with-fixes
   reviewed_at: 2026-12-31
@@ -591,4 +591,4 @@ summary:
       - cold.unintelligible[1]
       - cold.unintelligible[3]
     could_not_cut: 足したのは、抜けていた守りの 1 行、測った条件、自作の窓口の説明で、設定を選ぶ判断に要る。フックの抜粋と重なる文は消した
-  note: 2 回目の編集の読み、直した事実の照合、依頼者の目の読みを受けた。その後の直しは、機械の検査だけで、別の担当には読ませていない。派生原稿の点検で、Claude Code に元からあるツールを外して測ったことが書かれていないと分かり、測り方に 1 行足した。2027-01-01、途中で人がログインする測定の結果と、ほかの CLI での確認を足した。足した段落は、別の担当が正本と生の記録に照合し（止める 0 件、直す 5 件を反映）、直した版ももう 1 度読んだ（止める 0 件）。2027-01-01、ガイドの点検で見つかった不足（確認なしで届く数が 0 から 2 に増えること、転送するリンクの結果）を足した。足した文は、書き手が結果のファイルと照合した
+  note: 2 回目の編集の読み、直した事実の照合、依頼者の目の読みを受けた。その後の直しは、機械の検査だけで、別の担当には読ませていない。派生原稿の点検で、Claude Code に元からあるツールを外して測ったことが書かれていないと分かり、測り方に 1 行足した。2027-01-01、途中で人がログインする測定の結果と、ほかの CLI での確認を足した。足した段落は、別の担当が正本と生の記録に照合し（止める 0 件、直す 5 件を反映）、直した版ももう 1 度読んだ（止める 0 件）。2027-01-01、ガイドの点検で見つかった不足（確認なしで届く数が 0 から 2 に増えること、転送するリンクの結果）を足した。足した文は、書き手が結果のファイルと照合した。2027-01-01、実務者役と最後の点検を受けて、選ぶだけで送信される画面、確認を書く場所、起動のコマンドを直した。直した文は、別の担当が正本と照合した（止める 0 件）
