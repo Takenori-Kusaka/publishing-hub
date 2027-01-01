@@ -12,7 +12,7 @@ subject:
     - AI
 canonical:
   - path: articles/safe-browser-agent-measured.md
-    sha256: 27bf11a6a5afd1ef6a0165a4c1e69d5d87548b1e39b40721d6142c07ce84d8bf
+    sha256: 9f41617b8aa7704ebaaaad9508d356ca15860f1771f39040fb222362e5c1a8de
 reviewer:
   kind: agent
   fact_session_id: fact-note-sba-w9c3
@@ -352,4 +352,4 @@ summary:
       - cold.unintelligible[4]
       - C02
     could_not_cut: 足したのは、許可できる条件と、聞いた答えで断る基準で、読者の判断に要る。経緯の文は消した
-  note: 直した版を、別の担当がもう 1 度、読者としての読みと正本との照合で読んだ（止める 0 件）。その指摘を直した後の版は、機械の検査だけで、別の担当には読ませていない
+  note: 直した版を、別の担当がもう 1 度、読者としての読みと正本との照合で読んだ（止める 0 件）。その指摘を直した後の版は、機械の検査だけで、別の担当には読ませていない。2027-01-01、正本の Zenn にログインの測定を足したので、正本のハッシュだけを更新した。この原稿の本文は変えていない
