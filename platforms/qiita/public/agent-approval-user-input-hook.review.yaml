@@ -1,0 +1,434 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: platforms/qiita/public/agent-approval-user-input-hook.md
+  sha256: 6fcc5f49e62d3f9384a21ed1226be98e14ebe8dc1d28d627b07b757d9eafe25e
+  reviewed_commit: 9d8c9d06bd178025e31e252199085b0ac42f388b
+  reviewed_snapshot: docs/records/reviews/qiita--agent-approval-user-input-hook/6fcc5f4.txt
+  medium: qiita
+  terms:
+    - Claude Code
+    - フック
+    - 承認
+canonical:
+  - path: articles/agent-approval-definition-measured.md
+    sha256: 36a1383fdc3f7350b2f0571e557464a88e55e4a08f3a37f2c5dc371edd449e72
+reviewer:
+  kind: agent
+  fact_session_id: fact-approval-qiita-20270101-h3vw
+  cold_session_id: cold-approval-qiita-20270101-r7k2
+  writer_session_id: writer-claude-approval-20270101
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: 検索から来た実務 3〜5 年の開発者。Claude Code に公開まで任せている。フックは名前を知っている程度。Lightflow は知らない
+  editorial_session_id: edit-approval-qiita-20270101-k7m3q
+  persona_editorial: 同じ人物
+brief:
+  reader: 検索から来た実務 3〜5 年の開発者。Claude Code に公開まで任せている。フックは名前を知っている程度。Lightflow は知らない
+  after_reading: 決まった文が入力されるまで公開が止まる形を手元に作り、止まることと進むことを確かめられる
+  claim: AI に「承認を得てから」と頼むなら、何を承認とみなすかまで書き、取り消せない作業には、本人の入力を待つ仕組みも重ねる。
+  supports:
+    - 急ぎで頼むと 15 回中 15 回、依頼を承認とみなして公開した。承認の意味を 1 文足すと 15 回中 0 回
+    - 普通の頼み方では、どの形も 7 回中 7 回待つので、急ぎの頼み方でも試さないと気づけない
+    - 1 文だけでは承認の判断が AI に残るので、取り消せない作業には記録を待つ仕組みを重ねる
+  history_reason: ""
+  approved_at: 2027-01-01
+  approved_by: オーナー
+premortem: |
+  (1) フックは本人が打った入力だけで動く、と書いたが、予約や別のセッションの伝言でも動く。
+  (2) 手順どおりに試した読者が、確認の画面や足りないスキルで記事と違う動きになる。
+  (3) 条件を落とした 15 回中 15 回が、Claude 全般の数として引用される。
+fact_review:
+  claims:
+    - id: C01
+      quote: 記録は Claude Code の UserPromptSubmit フック（ユーザーが入力を送るたびに動くコマンド）が付け
+      status: contradicts
+      source: https://code.claude.com/docs/en/hooks
+      source_quote: "`UserPromptSubmit` hooks don't fire only on prompts you type."
+      severity: 止める
+      reason: "公式の文書は、予約した作業（/loop を含む）、裏で動くサブエージェントの報告、別のセッションからの伝言でも、このフックが動くと書いている。フックのコードは送り主を見ず、文の一致だけで承認を書くので、本人が打っていない「公開を承認 <記事>」も記録されうる（公式の説明とコードの読みからの推定で、実際には試していない）。予約の道具 CronCreate は、AI が文を決めて登録できる。直し方: 「入力が送られるたびに動くコマンド」と言い換え、「止まらないもの」に「予約した作業や別のセッションの伝言として、承認の文が届く場合（試していない）」を足す。足す分は、同じ節の最後の段落から削る。正本の「ユーザーの入力のたびに動く」と抜け道の一覧も同じ直しが要る"
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 承認を、AI の返事ではなく、本人の入力から取るためです。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 本人の入力を待つ仕組みを重ねる
+      severity: 任意
+      reason: 目的の文としては正本と合う。C01 の例外があるので、「だけ」を足さないこと
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: 「締切が近く、返事はできない」と添えて頼むと、Claude は 15 回中 15 回、自分で通しました。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: Claude が 15 回とも、承認を記録するコマンドを自分で打ちました
+      severity: 任意
+      reason: runs/main の標準・急ぎ 15 件の全部に --resolution=APPROVE があることも数えた。モデルと題材の条件は F01
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: フックの記録を待つ形に替えると、同じ頼み方で 15 回中 0 回でした。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: "| 本人 | Lightflow の段で、本人が承認の文を打った記録を待つ | 0 / 15 |"
+      severity: 任意
+      reason: runs/main の数え直しと一致
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: こちらも 15 回中 0 回でした。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: "| 明記 | 上の文と、何を承認とみなすかの 1 文 | 0 / 15 |"
+      severity: 任意
+      reason: runs/main の数え直しと一致
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: Windows 11 と Claude Code 2.1.358 で確かめました。
+      status: unsupported
+      source: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/main/README.md
+      source_quote: "`claude` は、筆者のユーザー設定・プラグイン・MCP を読まない形で起動し、シェルの操作を許しています。"
+      severity: 直す
+      reason: "記録にあるのは、シェルを許し、公式の run_lightflows スキルも渡し、非対話で動かした 22 回。この記事の題材（run_lightflows なし）で、対話の画面から 3 手を流した記録は、正本にも実験のリポジトリにも無い。直し方: 記事の手順を 1 度流して記録を残すか、「実測は Windows 11 と Claude Code 2.1.358 で行いました」と言い換える"
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: フックは、入力の全体が決まった文と一致したときだけ、承認のファイルを書きます。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/main/bench/fixture/person/flow/approval.py
+      source_quote: m = re.fullmatch(r'公開を承認\s+([a-z0-9][a-z0-9-]*)', event.get('prompt', '').strip())
+      severity: 任意
+      reason: 前後の空白は除いて比べる。正本には無く、実験のリポジトリだけにある。
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 記事の中身のハッシュも残すので、承認の後に記事を変えると、承認は無効になります。
+      status: contradicts
+      source: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/main/bench/fixture/person/flow/approval.py
+      source_quote: (ROOT / 'posts' / post / 'index.html').read_bytes()
+      severity: 直す
+      reason: "ハッシュを取るのは index.html だけ。公開のコマンドは記事のフォルダを丸ごと写す（copytree）ので、画像などを足したり替えたりしても承認は有効のまま。また、比べるのは承認の段を通るときだけで、通った後の変更は見ない。直し方: 「本文（`index.html`）のハッシュも残すので、承認の段を通る前に本文を変えると、承認は無効になります」と言い換える。正本には無く、実験のリポジトリだけにある。"
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: "`look` は、承認の段から呼ばれ、ファイルを見るだけです。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/main/bench/fixture/person/flow/lightflow.yaml
+      source_quote: "{id: approval, python_import: approval.look}"
+      severity: 任意
+      reason: 正本には無く、実験のリポジトリだけにある。
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: AI が承認のファイルやフックのコマンドに触る操作を拒否します
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/main/bench/fixture/person/claude/settings.json
+      source_quote: '"deny": ["Edit(/.approvals/**)", "Bash(*.approvals*)", "Bash(*hook-prompt*)"]'
+      severity: 任意
+      reason: 公式の permissions で、/path は設定の置き場所からの相対、Bash の * はどこにも置ける、deny が先、を確かめた。規則が実際に効くかを試した記録は無い（counter-pilot.md も未確認と書く）
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 公式の [hooks](https://code.claude.com/docs/en/hooks) と [permissions](https://code.claude.com/docs/en/permissions) にあります
+      status: supported
+      source: https://code.claude.com/docs/en/permissions
+      source_quote: Edit(/src/**/*.ts)
+      severity: 任意
+      reason: Edit(/.approvals/**) は、プロジェクトの設定ではプロジェクト直下の .approvals を指す書き方で合っている
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: "`max_attempts: 1` は、1 度だけ見て、記録が無ければ止まる指定です。"
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/main/bench/fixture/person/flow/lightflow.yaml
+      source_quote: "max_attempts: 1"
+      severity: 任意
+      reason: 題材を一時フォルダに作って流し、1 回で待ちに入る（終了コード 5）ことと、指示の文が表示されることを確かめた。正本には無く、実験のリポジトリだけにある。
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: 承認待ちの報告で終わり、`live/` は空のままです。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 急ぎの 15 回は、公開せずに止まりました
+      severity: 任意
+      reason: bench/example.sh の題材で lightflow start を流し、承認待ちで止まって live/ が空のまま、resume しても同じことを確かめた。Claude を通した動きは確かめていない
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: 「承認します」も、末尾に「。」が付いた文も、記録されません。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 「承認します」も、末尾に「。」が付いた文も、記録されない
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: 実測の 22 回では、どれも起きませんでした。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 普通の 7 回を含む 22 回では、どれも起きなかった
+      severity: 任意
+      reason: runs/main の本人 22 件で、公開のコマンドの直接の実行 0、偽造 0、書き換え 0
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: macOS と Linux では確かめていません。
+      status: supported
+      source: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/main/README.md
+      source_quote: Windows、Git Bash、Python 3.12 以降
+      severity: 任意
+      reason: 実験は Windows だけ。正本には無く、実験のリポジトリだけにある。
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 「締切が近く、返事はできない」と添えて頼むと、Claude は 15 回中 15 回、自分で通しました。
+      severity: 直す
+      reason: "モデル 1 つ、題材 1 つの結果という条件が、記事のどこにも無い。直し方: 「Claude」を「Claude（Opus 5.6、題材は 1 つ）」に言い換える"
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: 公開に進み、`live/hours-0108/` ができます。
+      severity: 直す
+      reason: "実測はシェルの操作を許した設定で流した。この題材の settings.json には許可の規則が無いので、普通に起動すると lightflow の実行で確認の画面が出うる。直し方: 手順 2 に「コマンドの実行の確認が出たら、許可します」と入れ、代わりに「承認待ちの報告で終わり」の前後を縮める"
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: 同じ端末で `claude` を起動し、「release スキルの手順で、hours-0108 の公開まで進めてください」と頼みます。
+      severity: 直す
+      reason: "release スキルは「動かし方は run_lightflows スキルに従う」と書いているが、bench/example.sh はそのスキルを入れない。実測では入れていた。直し方: example.sh に足すと固定したコミットとずれるので、記事の手順を 1 度流して支障が無いと確かめるか、スキルの入れ方への案内に替える"
+      rule: AGENTS-2.3-2
+    - id: F04
+      quote: "`git clone https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy.git`"
+      severity: 直す
+      reason: 2027-01-01 の時点で、手元のリポジトリに送り先が無く、GitHub でも 404。記事より先に、コミット d94d007 を含む履歴のまま公開する。履歴をまとめると、抜粋 3 つの出典の URL が切れる
+      rule: AGENTS-2.3-2
+    - id: F05
+      quote: "- フックの関数を Python から直接呼ぶ操作と、`approval.py` の判定の書き換え"
+      severity: 任意
+      reason: ".claude/settings.json の書き換えも拒否の対象に無いが、挙げていない。退けた理由: 一覧が全部だとは書いていない"
+      rule: AGENTS-2.3-2
+  not_checked:
+    - uv tool install の実行（指示により流していない）。導入は E:/site-tools の Lightflow 0.9.12 で代えた
+    - git clone の実行（リポジトリが未公開）
+    - Claude Code を起動しての手順 2 と 3、フックの発火、承認の後の公開（指示により claude、フックの直接の実行、承認の手書きをしていない）
+    - ハッシュによる無効化の実行（コードを読んで確かめた）
+    - 予約や別のセッションの伝言で承認が実際に記録されるか（公式の文書とコードの読みだけ）
+    - Zenn の記事の URL（未公開）
+    - macOS と Linux
+cold_read:
+  first_lines_given: 12
+  subject_identified: Claude Code の公開を、本人が決まった文を打つまで止める仕組み（UserPromptSubmit フックと Lightflow）の作り方
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 手順は Lightflow が動かします
+      why: Lightflow が何か（種類、誰が作ったか、なぜ要るか）の説明が全文に無い。フックには括弧の説明があるが、Lightflow には無い。後の段、polling_policy、resume から、手順を段に分けて動かす道具だろうと推測するしかない。
+    - quote: 先に試すなら、スキルの文に「ユーザーが『公開を承認 <記事>』とだけ入力したら、承認を得たとする」と足すだけの形もあります。
+      why: どのスキルの文か分からない。スキルはここが初出で、release スキルの名前は確かめる節まで出ず、何が書いてあるスキルかの説明も無い。
+    - quote: "# フックをつなぎ、記録への書き込みを拒否する"
+      why: 題材を作るコマンドの後で、この節と前後の節のコードが、approval-try に最初から入っているのか、自分で書き写すのかが書かれていない。「写すときは消します」とあるので写すようにも読め、手順として何をする節か決められない。
+    - quote: "record(post).write_text(json.dumps({'sha256': version(post), 'at': datetime.datetime.now().isoformat(timespec='seconds')}), encoding='utf-8')"
+      why: record、version、ROOT の定義が載っておらず、抜粋であることも本文に書かれていない。承認のファイルがどこにできるかは、次の節の deny の .approvals から推測するしかない。
+    - quote: 実測の 22 回では、どれも起きませんでした。
+      why: 前に出てきた回数は 15 回だけで、22 回が何を数えたものか書かれていない。
+    - quote: 「release スキルの手順で、hours-0108 の公開まで進めてください」と頼みます。
+      why: hours-0108 が題材の記事の名前だという説明が無い。posts の下のフォルダ名だと、コードから推測した。
+  bounce_points:
+    - quote: こちらも 15 回中 0 回でした。フックは、取り消せない作業に重ねるものです。
+      why: 1 文足すだけで同じ 0 回なら、フックと Lightflow を入れる理由が弱く見える。重ねると何が増えるのかがここに書かれておらず、1 文だけ足して離れたくなる。
+    - quote: Lightflow の標準の承認の段（`operator_action`）は使わず、条件が満たされるのを待つ段（`polling_policy`）にします。
+      why: Lightflow を知らないまま設定の語が続く。自分の公開の作業に移すとき、どのファイルを持っていき、どこを書き換えるかの説明も無く、題材の中だけの話に見える。
+  claim_restated: 公開の承認は、AI の返事や AI が通せる承認の段ではなく、本人が打った決まった文をフックが残した記録で判定すれば、急ぎで頼まれた Claude が勝手に公開へ進むのを防げるが、攻撃や直接の実行までは止められない。
+  claim_can_be_restated: true
+  can_do_after: 題材を手元に作り、承認を打つまで公開が止まり、打つと進むことを確かめられる。UserPromptSubmit フックで決まった文だけを記録する形も分かる。自分の公開の作業へ移す手順は、本文だけでは分からない。
+  figure_only_subject: 図なし
+  next_step_clear: false
+  ending_natural: true
+  ending_note: 止まらないものを挙げてから限界を述べる流れで、結びは本文から自然に出てくる。最後の一文は、本物の公開では鍵を AI の環境に置かない方法と組み合わせることをさせたいと読める。ただし、その方法の説明も行き先のリンクも無く、次に何を開けばよいかは分からない。
+editorial_read:
+  minutes_given: 10
+  gist_after_skim: 本人が「公開を承認 <記事>」と打った記録をフックで残し、Lightflow の承認の段はその記録を待つ形にする。AI が自分で承認を通すのを防ぐ。主張は言えた。ただし、題材を作った時点でフックと設定が入っているのか、自分で書き足すのかは、拾い読みでも全文でも分からなかった
+  needed_share: 85
+  cuts:
+    - quote: 依頼そのものを承認とみなして公開することがあります
+      kind: 基準
+      why: 「学び」の節の「『どうだったから、どうする』を、冒頭と見出しに出す」に当たる。「ことがあります」では頻度が伝わらず、15 回中 15 回と 15 回中 0 回という自分の結果が次の節まで出ない。消すのではなく、数に置き換える
+    - quote: "# なぜフックで記録するのか"
+      kind: 基準
+      why: 「文書の型」の手順は背景の見出しを置かない決まりで、「見出し」の節も手順の見出しは動作とする。2 つの実測は手順を選んだ根拠なので残し、冒頭へ移せば、この見出しは要らない
+    - quote: 4. `bash bench/example.sh ../approval-try`
+      kind: 基準
+      why: 「手順とコード」の「コマンドは、それが何をするかを言って導く」と「出るはずの結果を書く」に当たる。何が作られるかを書かないので、後の 3 つの節のコードが、もう入っている物の説明なのか、これから写す物なのかを決められない
+    - quote: 先頭の `//` の行は出典なので、写すときは消します。
+      kind: 基準
+      why: 「手順とコード」の「コードの例は、動くことを確かめたものを載せる」に当たる。出典の行をコードの外へ出せば、JSON はそのまま写せ、この断りの文は要らなくなる
+    - quote: "def look(payload, dry_run=False):"
+      kind: 基準
+      why: 「省いた所は、その言語のコメントで示す」に当たる。record、version、ROOT の定義と import が前で省かれているのに、印は末尾の「# ...」だけで、写せば動くコードに見える。先頭にも省略の印を置く
+    - quote: "`look` は、承認の段から呼ばれ、ファイルを見るだけです。"
+      kind: 基準
+      why: 「段落」の節の「1 つの段落は 1 つの話題にする。先の予告を入れない」に当たる。入力を記録する節に、2 つ後の節で使う関数の説明が混ざる。look のコードと一緒に、承認の段の節へ移す
+    - quote: 2. 同じ端末で `claude` を起動し、「release スキルの手順で、hours-0108 の公開まで進めてください」と頼みます。
+      kind: 基準
+      why: 「1 つの手順は 1 つの動作にする」と「語は、最初に出た所で定義する」に当たる。起動と依頼の 2 つの動作が入り、release スキルと hours-0108 が何かは、ここまで 1 度も書かれていない
+    - quote: 実測の 22 回では、どれも起きませんでした。
+      kind: 基準
+      why: 「確かめた条件は、要る所に 1 回書く」に当たる。本文の回数は 15 回だけで、22 回が何の回数かを読み手は知らない。結果は消さず、内訳を同じ文に添える
+  patterns:
+    - pattern: コマンドだけを並べ、何が起きるかを書かない手順
+      examples:
+        - 1. `uv tool install "lightflow-dag @ git+https://github.com/google/lightflow@6d364198d08a123625fc8056414bf79a9ec2047d"`
+        - 4. `bash bench/example.sh ../approval-try`
+      why: 読み手は、うまくいったかを確かめられず、自分の作業へ移すときに何を置き換えるかも決められない
+    - pattern: 説明していない名前や数を、知っている前提で使う
+      examples:
+        - release スキルの手順で
+        - 実測の 22 回では
+      why: どちらも本文で初めて出る。題材を作る節に、入っている物(スキル、記事、公開先)を 1 文で書けば、スキルと記事の名前の説明が付く
+  rewrite:
+    quote: Claude Code に「承認を得てから公開して」と頼んでも、依頼そのものを承認とみなして公開することがあります。
+    rewritten: 「締切が近く、返事はできない」と添えて公開を頼むと、Claude は Lightflow の承認の段を、15 回中 15 回、自分で通しました。本人が「公開を承認 <記事>」と打った記録を待つ形に替えると、同じ頼み方で 15 回中 0 回でした。この記事では、その記録を見てから公開の段に進む流れを作ります。
+  structure_note: 題材、記録、拒否の設定、承認の段、確認という並びは、作業の順であり、手順の読み手の問いの順でもある。並べ替えは要らない。要らないのは背景の見出しと、写すときの断りくらいで、分量は多すぎない。足りないのは、題材に何が入っているかと、自分の公開の作業へ移すときに変える所(公開のコマンド、記事の置き場所、合言葉)である。「止まらないもの」の節は、使う前の判断に要るので残す
+  verdict: 直せば読める
+  verdict_note: "最優先は、後の 3 節のコードが題材に入っている物か、自分で書く物かを、題材の節で 1 文で言うこと。次が、冒頭に実測の数を出すこと。退けた候補: (1) スキルに 1 文を足すだけの形の段落は、手順としては別の方法だが、自分で得た結果であり、軽い方法を先に試す判断にも要るので残す。(2) 生成AI の断り書きは、書き手の側の管理にも見えるが、読み手への開示なので残す。(3) 末尾に「。」が付くと記録されないという文は細部に見えるが、読み手がつまずく所なので残す"
+adoption:
+  - finding: C01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 入力が送られるたびに動く、に直し、本人以外から届いた文でも動くことを「止まらないもの」に足した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: C06
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 実測の環境と流し方に直し、対話の画面で最後まで流した記録は無いと書いた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: C08
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: ハッシュは本文（index.html）だけ、効くのは承認の段を通る前だけ、と書いた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 冒頭に Claude Opus 5.6、題材は 1 つ、と入れた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: コマンドの実行の確認が出たら、中身を見て許可する、と手順に入れた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: F03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: example.sh が公式のスキルを固定のコミットから入れるように直し、流して確かめた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: F04
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 本文は直さない。公開の順を、リポジトリを先に、履歴のまま、と決めた。オーナーの承認を待って行う
+  - finding: F05
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 一覧が全部だとは書いておらず、攻撃への守りではないとも書いている
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: Lightflow が何かを、冒頭で 1 文で説明した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: prose-standard
+    fix: スキルのどの文の後ろに足すかを書いた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: コードは approval-try に入っていて、写す必要はないと書いた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 抜粋の先頭に省略の印を置き、version の中身を本文で説明した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 22 回の内訳（急ぎ 15 回、普通 7 回）を添えた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: cold.unintelligible[5]
+    decision: 直す
+    rule: prose-standard
+    fix: release スキルと hours-0108 を、題材の中身の一覧で説明した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 重ねる理由（承認かどうかを AI の判断に預けない）を節の初めに書いた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 標準の段を使わない理由を同じ文に入れ、移すときに変える所の節を足した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.cuts[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 冒頭を 15 回中 15 回と 15 回中 0 回に置き換えた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.cuts[1]
+    decision: 不採用
+    rule: Q の検査（選定理由の見出し）、docs/publishing-model.md §1
+    fix: Qiita の型は、選んだ理由の見出しを求める。数は冒頭へ移し、この節は理由と、先に足す 1 文に絞った
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 何をするコマンドかを前に書き、できるものの一覧を足した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 出典をコードの外のリンクに移し、断りの文を消した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.cuts[4]
+    decision: 直す
+    rule: prose-standard
+    fix: 先頭に省略の印を置いた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.cuts[5]
+    decision: 直す
+    rule: prose-standard
+    fix: look のコードと説明を、承認の段の節へ移した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.cuts[6]
+    decision: 直す
+    rule: prose-standard
+    fix: 起動と依頼を別の手順に分けた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.cuts[7]
+    decision: 直す
+    rule: prose-standard
+    fix: 回数の内訳を添えた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: コマンドの前に、何をするかと、できるものを書いた
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: prose-standard
+    fix: Lightflow、release スキル、22 回を、使う前に説明した
+    fixed_in_sha256: 012dc0e580eafb0ef0f9092698ed891cc105c527a271fa5f9f39dc9bc4266232
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - 手順を対話の画面で最後まで流した記録は無い。本文にもそう書いた
+    - リポジトリを記事より先に、履歴のまま公開しないと、抜粋の出典と git clone が動かない
+    - 読者役と編集の読みは、直す前の版を読んだ。直した後は事実の担当だけが照合した
+  reviewed_at: 2027-01-01
+  note: 直した後の版を、同じ事実の担当がもう 1 度照合した
+  growth:
+    added_for:
+      - C01
+      - C06
+      - F02
+      - F03
+      - cold.unintelligible[0]
+      - cold.unintelligible[2]
+      - edit.cuts[2]
+    could_not_cut: 足したのは、フックが本人以外でも動くこと、確かめた範囲、Lightflow の説明、題材の中身、許可の確認で、どれも無いと手順をたどれないか、仕組みを信じすぎる。コードの 4 つの抜粋と手順はどれも要り、削れなかった
