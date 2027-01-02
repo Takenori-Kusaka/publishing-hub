@@ -13,7 +13,7 @@ subject:
     - 手順書
 canonical:
   - path: articles/agent-approval-definition-measured.md
-    sha256: 156e9f0945cac7362900d25de5b687e6587534feee9094df9ad93ee18887bb01
+    sha256: 0b2d9c86a3be86bdf9824fde7a84b36026848121b944be2fff01155e7b6baf0e
 reviewer:
   kind: agent
   fact_session_id: fact-note-approval-20270102-c5d4
