@@ -14,5 +14,7 @@
     "articles/mcp-install-checks-qmd.md": { "channels": ["qiita", "note"], "reason": "2026-12-27 のオーナーの決定。元の記事の紹介の再掲になるので、Zenn と SNS だけに出す" },
     "articles/what-is-enterprise-harness.md": { "channels": ["qiita", "note", "linkedin", "bluesky"], "reason": "この検査(2026-12-26)より前に公開した記事。さかのぼって作るかは決めていない" }
   },
-  "pending": {}
+  "pending": {
+    "articles/agent-approval-definition-measured.md": { "channels": ["linkedin", "bluesky"], "reason": "2027-01-02 のオーナーの決定。記事を書き直すので、古い題と文面の投稿を止めた。直した記事の公開に合わせて、新しい文面で出す" }
+  }
 }
