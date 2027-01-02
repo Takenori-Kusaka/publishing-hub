@@ -327,7 +327,7 @@ publish-qiita・publish-note・social-publish は、公開の直前に `scripts/
 
 - **本を追加した**: `lint/policies/zenn.json` の `books` に genre を登録する。作品が記述規範を宣言するなら `conventions` に書く。固有の造語は `lint/terms/<book>.yaml` を作り、`index.yaml` にスコープを足す。長い固有名詞は `lint/textlint/zenn.json` の漢字連続の許可リストへ。
 - **記事を追加した**: `type` で genre が決まる。付録なら `genre_overrides`。
-- **記事を公開する**: Qiita・note・SNS（LinkedIn と Bluesky の両方）の原稿を同じ PR に入れる。出さない媒体は `lint/policies/channels.json` に理由を書く（CH1）。
+- **記事を公開する**: Qiita・note の原稿を同じ PR に入れる。SNS（LinkedIn と Bluesky の両方）は、記事が公開された後の PR に回し、`pending` に書く。出さない媒体は `lint/policies/channels.json` に理由を書く（CH1）。
 - **Qiita 派生物を追加した**: `platforms/qiita/public/<id>.md`。`<id>` を正本 `articles/<id>.md` か SNS 原稿の id に揃えると variants が対応づける。
 - **note 派生物を追加した**: `platforms/note/public/<id>.md` に frontmatter（source、canonical_url、status: draft）を書く。
 - **SNS 原稿を追加した**: `status: draft` で作り、`npm run social:validate` を通す。

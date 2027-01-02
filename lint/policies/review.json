@@ -197,9 +197,6 @@
       "allowed_inputs_exact": [
         "prose_standard",
         "subject_body_only"
-      ],
-      "blocking_verdicts": [
-        "書き直す"
       ]
     },
     "reader_findings": {

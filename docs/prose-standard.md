@@ -4,12 +4,13 @@
 
 | 何が | どこに |
 | --- | --- |
-| 書き方の基準(決まりと、その出典) | [.claude/skills/article-write/references/prose-standard.md](../.claude/skills/article-write/references/prose-standard.md) |
-| 型ごとの骨組み(書く前に写して埋める) | [.claude/skills/article-write/references/skeletons.md](../.claude/skills/article-write/references/skeletons.md) |
+| 伝えたいこと、題、冒頭、話の運びの基準(こちらが優先する) | [.claude/skills/article-write/references/editorial-standard.md](../.claude/skills/article-write/references/editorial-standard.md) |
+| オーナーが良いとした入口と、退けた入口 | [.claude/skills/article-write/references/entry-examples.md](../.claude/skills/article-write/references/entry-examples.md) |
+| 文の基準(誤解を生む所を直す決まりと、その出典) | [.claude/skills/article-write/references/prose-standard.md](../.claude/skills/article-write/references/prose-standard.md) |
 | 記事を書く手順 | [.claude/skills/article-write/SKILL.md](../.claude/skills/article-write/SKILL.md) |
 | 機械の検査 | `npm run prose:check`(`scripts/lint/check-prose.mjs` が、スキルの `scripts/check_prose.mjs` を呼ぶ) |
 
-写しは、手で直しません。直すときは、正本のリポジトリ(kusaka-ai-skills)を直し、`scripts/skills-sync.mjs` で写し直します。`npm run skills:check` が、写しと記録のずれを検査します。
+写しは、手で直しません。直すときは、正本のリポジトリ(kusaka-ai-skills)を直し、そのリポジトリの `scripts/skills-sync.mjs` で写し直します。`npm run skills:check` が、写しと記録のずれを検査します。
 
 ## このリポジトリで足していること
 
