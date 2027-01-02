@@ -1,6 +1,6 @@
 schema_version: 1
 id: agentops-reliability-2026-11
-status: ready
+status: draft
 source:
   type: article
   path: articles/agentops-reliability-guide.md

@@ -103,7 +103,7 @@ CLAUDE.md には、コマンドまで書きます。コマンドは bash の書�
 
 モデルのファイルは、初めて使うときにダウンロードされます。3 つで約 2.6GB です。
 
-1. 版を固定し、install script を止めて入れます。続けて、配布物の署名を確かめます。止める理由は、[依存の install script を調べた記事](https://zenn.dev/takenori_kusaka/articles/mcp-install-checks-qmd)にあります。
+1. 版を固定し、install script を止めて入れます。続けて、配布物の署名を確かめます。install script は、入れるときに自動で動くプログラムです。
 
 ```bash
 npm install -g --ignore-scripts @tobilu/qmd@2.9.0

@@ -3,7 +3,7 @@ title: "RAG の次に学ぶ AgentOps ― 間違えても危険な操作が通ら
 emoji: "🛡️"
 type: "tech"
 topics: ["aiagent", "llm", "agentops", "evaluation", "生成ai"]
-published: true
+published: false
 ---
 
 :::message

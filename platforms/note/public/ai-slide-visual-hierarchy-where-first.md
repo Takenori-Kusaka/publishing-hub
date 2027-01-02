@@ -1,6 +1,6 @@
 ---
 title: "「メリハリを付けて」と AI に頼む前に、目立たせる所を 1 つ決めた"
-status: ready
+status: retired
 source: articles/ai-slide-visual-hierarchy-guide.md
 canonical_url: https://zenn.dev/takenori_kusaka/articles/ai-slide-visual-hierarchy-guide
 tags: ["生成AI", "資料作成", "プレゼン資料", "意思決定", "仕事術"]

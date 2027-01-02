@@ -3,7 +3,7 @@ title: "エンタープライズハーネスとは何か ―― Thoughtworks Tec
 emoji: "🏎️"
 type: "tech"
 topics: ["ai", "thoughtworks", "platformengineering", "llm", "claudecode"]
-published: true
+published: false
 ---
 
 :::message
