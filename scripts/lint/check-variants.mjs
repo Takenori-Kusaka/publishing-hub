@@ -501,7 +501,7 @@ export function checkVariants({ policy = readJson(POLICY), channel = null } = {}
         report.error(v, 'V1', `正本 ${canonical} へのリンクがありません。note は正本への導線(SEO 評価の集中)が必須です`);
       } else if (kind === 'qiita' && !toCanonical && !toGithub) {
         report.error(v, 'V1', `正本 ${canonical} または ${policy.canonical.github_owner}/... へのリンクがありません`);
-      } else if (kind === 'qiita' && !toCanonical) {
+      } else if (kind === 'qiita' && !toCanonical && !sourceUnpublished) {
         report.warn(v, 'V1', `GitHub への導線はありますが、正本 ${canonical} へのリンクがありません。両方あると SEO 評価が正本に集まります`);
       }
 
@@ -548,9 +548,9 @@ export function checkVariants({ policy = readJson(POLICY), channel = null } = {}
         report.error(v, 'V3', `タイトルが正本と同一です。媒体の読者に向けたタイトルにしてください`);
       }
 
-      // V6 published variant whose source is unpublished
+      // V6 published variant whose source is unpublished. A qiita article that stands on GitHub alone has no dead link
       const variantPublic = kind === 'qiita' ? t.qiitaPublic : isPublishable(t.noteStatus);
-      if (sourceUnpublished && variantPublic) {
+      if (sourceUnpublished && variantPublic && (kind === 'note' || toCanonical)) {
         report.warn(v, 'V6', `派生物は公開状態ですが、正本 ${t.source} は published: false です。正本を先に公開しないと導線が死にます`);
       }
 
