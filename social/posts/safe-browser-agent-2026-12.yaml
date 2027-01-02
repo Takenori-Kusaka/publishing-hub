@@ -1,6 +1,6 @@
 schema_version: 1
 id: safe-browser-agent-2026-12
-status: ready
+status: draft
 source:
   type: article
   path: articles/safe-browser-agent-measured.md
