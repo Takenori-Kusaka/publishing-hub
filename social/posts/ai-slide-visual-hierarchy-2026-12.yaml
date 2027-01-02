@@ -1,6 +1,6 @@
 schema_version: 1
 id: ai-slide-visual-hierarchy-2026-12
-status: ready
+status: draft
 source:
   type: article
   path: articles/ai-slide-visual-hierarchy-guide.md
