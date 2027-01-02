@@ -1,6 +1,6 @@
 schema_version: 1
 id: agent-approval-2027-01
-status: ready
+status: draft
 source:
   type: article
   path: articles/agent-approval-definition-measured.md
