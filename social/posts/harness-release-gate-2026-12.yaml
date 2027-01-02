@@ -1,6 +1,6 @@
 schema_version: 1
 id: harness-release-gate-2026-12
-status: ready
+status: draft
 source:
   type: article
   path: articles/harness-release-gate-guide.md

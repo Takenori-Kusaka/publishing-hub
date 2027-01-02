@@ -16,6 +16,7 @@
   },
   "pending": {
     "articles/agent-approval-definition-measured.md": { "channels": ["linkedin", "bluesky"], "reason": "2027-01-02 のオーナーの決定。記事を書き直すので、古い題と文面の投稿を止めた。直した記事の公開に合わせて、新しい文面で出す" },
-    "articles/safe-browser-agent-measured.md": { "channels": ["linkedin", "bluesky"], "reason": "2027-01-02 のオーナーの決定。記事を見直してから出すので、自動の投稿を止めた" }
+    "articles/safe-browser-agent-measured.md": { "channels": ["linkedin", "bluesky"], "reason": "2027-01-02 のオーナーの決定。記事を見直してから出すので、自動の投稿を止めた" },
+    "articles/harness-release-gate-guide.md": { "channels": ["linkedin", "bluesky"], "reason": "記事を見直してから出すので、自動の投稿を止めた(2027-01-02)" }
   }
 }
