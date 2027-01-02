@@ -1,5 +1,5 @@
 ---
-title: Claude Code の公開を、本人が「公開を承認」と打つまで止める（UserPromptSubmit フックと Lightflow）
+title: Claude Codeの公開を、決まった文を打つまで止めるフックの作り方
 tags:
   - ClaudeCode
   - AIエージェント
@@ -20,7 +20,9 @@ agreed_posting_campaign_term: false
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-スキルに「公開の前に、ユーザーの承認を得る」と書き、Claude Code に公開を任せました。「締切が近く、返事はできない」と添えると、15 回中 15 回、返事を待たずに公開しました。「公開を承認 <記事>」と入力された記録を待つ形に替えると、同じ頼み方で 15 回中 0 回でした（Claude Opus 5.6、題材は 1 つ）。この記事では、その形を手元で作り、止まることと進むことを確かめます。
+Claude Code に公開まで任せると、「公開まで進めて」という最初の依頼が、そのまま承認として扱われることがあります。取り消しにくい公開だけは、自分が確かに OK を出すまで止めておきたい。そのための仕組みです。
+
+「公開を承認 <記事>」と打つとフックが記録を残し、記録が無ければ公開の手前で止まります。急ぎの頼み方で 15 回試すと、元のスキルは 15 回とも待たずに公開し、この形は 15 回とも止まりました（Claude Opus 5.6、題材は 1 つ）。コードは取ってくるだけで動きます。止まることと進むことを、手元で確かめます。
 
 - 記録を付けるもの: Claude Code の UserPromptSubmit フック。入力が送られるたびに動くコマンドです
 - 手順を動かすもの: [Lightflow](https://github.com/google/lightflow)。YAML に書いた順で手順を動かし、途中で止めて待てる、Google のオープンソースの道具です
@@ -29,7 +31,7 @@ agreed_posting_campaign_term: false
 
 実測の環境は、Windows 11、Claude Code 2.1.358、Lightflow 0.9.12 です。実測は、シェルの操作を許した設定で、対話の画面を使わずに流しました。この記事の手順を対話の画面で最後まで流した記録は無く、macOS と Linux でも確かめていません。
 
-- 実測の全部: [「承認を得てから公開」と書いても、急ぎで頼むと Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果](https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured)
+- 実測の全部: [Claude Codeを止めるフックを作ったら、手順書の1文でも止まった](https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured)
 - コードの一式（MIT）: [agent-approval-gate-casestudy](https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy)
 
 # なぜフックで記録するのか
