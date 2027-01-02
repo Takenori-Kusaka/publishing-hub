@@ -13,7 +13,7 @@ subject:
     - 検索語
 canonical:
   - path: articles/agent-search-measured-qmd-grep.md
-    sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
 reviewer:
   kind: agent
   fact_session_id: fact-split-7c41e9d2
@@ -228,7 +228,7 @@ summary:
     - 履歴の集計と、会話記録の時間・メモリは、生の結果が私的なので、別の担当は計算し直していない
     - 20 問と 1 台の PC での結果で、1〜2 問の差は動く
   reviewed_at: 2026-12-30
-  note: 文面は投稿済みで、変えていない。正本の記事を 2026-12-30 に書き分けたので、主張だけを新しい正本と照合し直した。初見と編集の読みは、投稿の前の記録のまま
+  note: "文面は投稿済みで、変えていない。正本の記事を 2026-12-30 に書き分けたので、主張だけを新しい正本と照合し直した。初見と編集の読みは、投稿の前の記録のまま。2027-01-02: 正本の変更は、リンク 1 つを外したことだけ"
   growth:
     added_for:
       - cold.unintelligible[0]

@@ -13,7 +13,7 @@ subject:
     - Python
 canonical:
   - path: articles/agentops-reliability-guide.md
-    sha256: b22c658a1eae343700dddef6a6b211fde4ffcbe849eb5aca3199fc8375970a0b
+    sha256: a55dacbb6e63f0d2116fcb63c680583a0abea6fa6c4d91aa7982c24ac50ef578
 reviewer:
   kind: agent
   fact_session_id: fact-qiita-agentops-20261114-01
@@ -223,36 +223,36 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 正本に「pass^k は τ-bench が導入した指標です」を足し(スライドのノートに根拠)、派生物の文はそのまま正本に支えられる形にした
-    fixed_in_sha256: dedabd2fba2043f7954b357a608dab2c036d15793e7dd13f8fb703f1de4cc673
+    fixed_in_sha256: c9032a513d3ff17301a1512fff1880241167c08becdf8ca507cb21f70b3256d9
   - finding: C09
     decision: 削る
     rule: AGENTS-2.3-6
     fix: Wilson 区間を選んだ理由の文を削った
-    fixed_in_sha256: dedabd2fba2043f7954b357a608dab2c036d15793e7dd13f8fb703f1de4cc673
+    fixed_in_sha256: c9032a513d3ff17301a1512fff1880241167c08becdf8ca507cb21f70b3256d9
   - finding: C16
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 正本に採点器の組み合わせと軌跡の評価の段落を足した(スライド Part 2 に根拠)。結びにスライドへのリンクも足した
-    fixed_in_sha256: dedabd2fba2043f7954b357a608dab2c036d15793e7dd13f8fb703f1de4cc673
+    fixed_in_sha256: c9032a513d3ff17301a1512fff1880241167c08becdf8ca507cb21f70b3256d9
   - finding: F03
     decision: 直す
     rule: AGENTS-2.3-2
     fix: pass@k の定義を本文に足した
-    fixed_in_sha256: dedabd2fba2043f7954b357a608dab2c036d15793e7dd13f8fb703f1de4cc673
+    fixed_in_sha256: c9032a513d3ff17301a1512fff1880241167c08becdf8ca507cb21f70b3256d9
   - finding: cold:CSV の実物・import 文・McNemar・必要件数
     decision: 直す
     rule: docs/publishing-model.md §1
     fix: CSV の列と行の例を本文で説明し、抜粋が関数だけで先頭で import していることを書き、記事で扱わない McNemar と必要件数の言及を削った
-    fixed_in_sha256: dedabd2fba2043f7954b357a608dab2c036d15793e7dd13f8fb703f1de4cc673
+    fixed_in_sha256: c9032a513d3ff17301a1512fff1880241167c08becdf8ca507cb21f70b3256d9
   - finding: writer:Docswell のスライドへのリンク
     decision: 直す
     rule: docs/publishing-model.md §1
     fix: 冒頭のリンク一覧に、Docswell に公開したスライド(104 枚)へのリンク 1 行を足した。主張の文は変えていない
-    fixed_in_sha256: dedabd2fba2043f7954b357a608dab2c036d15793e7dd13f8fb703f1de4cc673
+    fixed_in_sha256: c9032a513d3ff17301a1512fff1880241167c08becdf8ca507cb21f70b3256d9
 summary:
   verdict: go-with-fixes
   top_risks:
     - コードは commit 3af7244 の tools/eval_stats.py から逐語(査読で照合済み)
     - 結果は手元の例での計算
   reviewed_at: 2026-11-14
-  note: "fact: 主張 16 件、止める 3(C05・C09・C16)と直す 1 をすべて直した・削った。cold: 再現に要る情報の不足を直した"
+  note: "fact: 主張 16 件、止める 3(C05・C09・C16)と直す 1 をすべて直した・削った。cold: 再現に要る情報の不足を直した。2027-01-02: 非公開にする Zenn の記事へのリンクを 2 か所外した。この直しは機械の検査だけで確かめ、査読はやり直していない。2027-01-02: 正本の変更は、非公開にしたことだけ"
