@@ -3,7 +3,7 @@ title: "npm で入れるエージェントの道具は、依存の install scrip
 emoji: "🧾"
 type: "tech"
 topics: ["npm", "security", "mcp", "claudecode", "ai"]
-published: true
+published: false
 ---
 
 :::message

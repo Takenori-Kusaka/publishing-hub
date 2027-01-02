@@ -7,7 +7,7 @@
 // (docs/linting.md「Zenn の同期」)。止められるのは、main へ取り込む前だけである。
 //
 //   DP1 Zenn が配る場所(articles/、books/)を変える取り込みが、直近の時間の窓の中で上限に達している。警告
-//   DP2 下書き(published: false)の記事を、main へ取り込もうとしている。エラー
+//   DP2 下書き(published: false)の記事を、main へ取り込もうとしている。エラー(公開中の記事を非公開に戻す変更は除く)
 //   DP3 新しい記事(本)を公開しようとしていて、前の投稿から決めた時間がたっていないか、止まっている記事がある。警告(止まっても、次の main への取り込みで出る)
 //   DP4 main で公開にした記事が、Zenn でまだ開けない(投稿数の上限で止まった疑い)。警告
 //
@@ -60,6 +60,9 @@ export function isDraft(text) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text || '');
   return !!m && /^published:\s*false\s*$/m.test(m[1]);
 }
+
+/** A draft that main does not already show. Switching a published article off (a withdrawal) is not a draft. */
+export const isNewDraft = (text, baseText) => isDraft(text) && !isPublished(baseText, 'articles');
 
 /**
  * Pure evaluation.
@@ -141,7 +144,7 @@ function gather(base, policy) {
   ]);
   const drafts = [...changed].filter((f) => /^articles\/[^/]+\.md$/.test(f)).filter((f) => {
     const p = path.join(ROOT, f);
-    return fs.existsSync(p) && isDraft(fs.readFileSync(p, 'utf8'));
+    return fs.existsSync(p) && isNewDraft(fs.readFileSync(p, 'utf8'), show(base, f));
   });
   const since = new Date(Date.now() - policy.windowHours * 3600 * 1000).toISOString();
   const recent = lines(git('log', base, '--first-parent', `--since=${since}`, '--format=%H%x09%cI%x09%s')).map((l) => {

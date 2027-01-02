@@ -6,7 +6,8 @@
   },
   "sources": {
     "//": "id(platforms/qiita/public/<id>.md や platforms/note/public/<id>.md)→ 正本のパス。本文の正本リンクや同名の articles/<id>.md から導けないときだけ書く",
-    "//example": "\"my-recipe\": \"books/quickscribe-design/engine-abstraction.md\""
+    "//example": "\"my-recipe\": \"books/quickscribe-design/engine-abstraction.md\"",
+    "agent-eval-passk-wilson-python": "articles/agentops-reliability-guide.md"
   },
   "duplicate": {
     "description": "派生物の文のうち、正本と同一の文の割合。閾値を超えると重複コンテンツ(コピペ配信)と見なす",

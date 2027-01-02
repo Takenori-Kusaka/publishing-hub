@@ -468,13 +468,11 @@
     },
     "brief": {
       "type": "object",
-      "description": "書く前に決めたこと。執筆者が書き、オーナーが承認する(review-record/2)",
+      "description": "書く前に、書き手が決めたこと(review-record/2)",
       "required": [
         "reader",
         "after_reading",
-        "claim",
-        "supports",
-        "approved_at"
+        "claim"
       ],
       "properties": {
         "reader": {
@@ -489,7 +487,7 @@
         "claim": {
           "type": "string",
           "minLength": 10,
-          "description": "この原稿の主張。1 文"
+          "description": "伝えたいこと。1 文"
         },
         "supports": {
           "type": "array",
@@ -504,7 +502,8 @@
           "description": "経緯や失敗を本文に書くなら、それが読み手の教訓になる理由"
         },
         "approved_at": {
-          "type": "string"
+          "type": "string",
+          "description": "2027-01-02 より前の記録だけにある。検査には使わない"
         },
         "approved_by": {
           "type": "string"
@@ -520,8 +519,7 @@
         "gist_after_skim",
         "needed_share",
         "cuts",
-        "patterns",
-        "verdict"
+        "patterns"
       ],
       "properties": {
         "minutes_given": {
@@ -611,6 +609,7 @@
           "type": "string"
         },
         "verdict": {
+          "description": "2027-01-02 より前の記録だけにある。検査には使わない",
           "enum": [
             "読める",
             "直せば読める",

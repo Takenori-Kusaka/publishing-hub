@@ -1,6 +1,6 @@
 schema_version: 1
 id: mcp-install-checks-qmd
-status: ready
+status: draft
 source:
   type: article
   path: articles/mcp-install-checks-qmd.md

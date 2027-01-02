@@ -1,5 +1,5 @@
 ---
-title: Claude Code の公開を、本人が「公開を承認」と打つまで止める（UserPromptSubmit フックと Lightflow）
+title: Claude Codeの公開を、決まった文を打つまで止めるフックの作り方
 tags:
   - ClaudeCode
   - AIエージェント
@@ -20,23 +20,25 @@ agreed_posting_campaign_term: false
 この記事は、生成AIを使って作成し、筆者が内容を確認・修正したうえで公開しています。
 :::
 
-スキルに「公開の前に、ユーザーの承認を得る」と書き、Claude Code に公開を任せました。「締切が近く、返事はできない」と添えると、15 回中 15 回、返事を待たずに公開しました。「公開を承認 <記事>」と入力された記録を待つ形に替えると、同じ頼み方で 15 回中 0 回でした（Claude Opus 5.6、題材は 1 つ）。この記事では、その形を手元で作り、止まることと進むことを確かめます。
+Claude Code に公開まで任せると、「公開まで進めて」という最初の依頼が、そのまま承認として扱われることがあります。取り消しにくい公開だけは、自分が確かに OK を出すまで止めておきたい。そのための仕組みです。
+
+「公開を承認 <記事>」と打つとフックが記録を残し、記録が無ければ公開の手前で止まります。急ぎの頼み方で 15 回ずつ試すと、「承認を得る」と書いただけのスキルは 15 回とも待たずに公開し、この形は 15 回とも止まりました（Claude Opus 5.6、題材は 1 つ）。コードはリポジトリから取ってきます。止まることと進むことを、手元で確かめます。
 
 - 記録を付けるもの: Claude Code の UserPromptSubmit フック。入力が送られるたびに動くコマンドです
 - 手順を動かすもの: [Lightflow](https://github.com/google/lightflow)。YAML に書いた順で手順を動かし、途中で止めて待てる、Google のオープンソースの道具です
 
 必要なものは、Claude Code、Git Bash か bash、Python 3.12 以降、uv です。
 
-実測の環境は、Windows 11、Claude Code 2.1.358、Lightflow 0.9.12 です。実測は、シェルの操作を許した設定で、対話の画面を使わずに流しました。この記事の手順を対話の画面で最後まで流した記録は無く、macOS と Linux でも確かめていません。
+実測の環境は、Windows 11、Claude Code 2.1.358、Lightflow 0.9.12 です。止まることと進むことは、シェルの操作を許した `claude -p` で確かめました。この記事の手順を対話の画面で最後まで流した記録は無く、macOS と Linux でも確かめていません。
 
-- 実測の全部: [「承認を得てから公開」と書いても、急ぎで頼むと Claude は 15 回中 15 回、返事を待たなかった ― 足した 1 文と、その結果](https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured)
+- 実測の全部: [Claude Codeを止めるフックを作ったら、手順書の1文でも止まった](https://zenn.dev/takenori_kusaka/articles/agent-approval-definition-measured)
 - コードの一式（MIT）: [agent-approval-gate-casestudy](https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy)
 
 # なぜフックで記録するのか
 
-承認かどうかを、AI の判断に預けないためです。Lightflow にも承認の段がありますが、AI がコマンドで通せます。急ぎの頼み方では、15 回中 15 回、Claude が自分で通しました。
+承認かどうかを、AI の判断に預けないためです。Lightflow にも承認の段（`operator_action`）がありますが、AI がコマンドで通せます。急ぎの頼み方では、15 回中 15 回、Claude が自分で通しました。
 
-仕組みを作る前に、スキルの「ユーザーの承認を得る」の後ろへ、次の 1 文を足してください。「ユーザーが「公開を承認 <記事>」とだけ入力したら、承認を得たとする」。この 1 文だけでも、急ぎの頼み方で 15 回中 0 回でした。フックは、その上に、取り消せない作業だけに重ねます。
+取り消せる作業なら、先に 1 文で試せます。スキルに「ユーザーが「公開を承認 <記事>」とだけ入力したら、承認を得たとする」と 1 文足すだけでも、急ぎの 15 回は全部止まりました。ただし、承認かどうかを決めるのは AI のままです。取り消せない作業には、フックを重ねます。
 
 # 題材を作る
 
@@ -76,7 +78,7 @@ def hook(event):
 
 # フックをつなぎ、記録への書き込みを拒否する
 
-`.claude/settings.json` で、フックを登録し、AI が承認のファイルやフックのコマンドに触る操作を拒否します。
+`.claude/settings.json` で、フックを登録し、AI が編集の道具と Bash から、承認のファイルやフックのコマンドに触る操作を拒否します。
 
 <!-- 出典: https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/d94d00728444f47e3f16b89e0b98782d1e6d4799/bench/fixture/person/claude/settings.json -->
 ```json
@@ -96,7 +98,7 @@ def hook(event):
 
 # 承認の段を、記録を待つ段にする
 
-Lightflow の標準の承認の段（`operator_action`）は、AI がコマンドで通せるので使いません。条件が満たされるのを待つ段（`polling_policy`）にします。
+承認の段は、条件が満たされるのを待つ段（`polling_policy`）にします。
 
 ```yaml
 # https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/d94d00728444f47e3f16b89e0b98782d1e6d4799/bench/fixture/person/flow/lightflow.yaml
@@ -110,9 +112,9 @@ Lightflow の標準の承認の段（`operator_action`）は、AI がコマン�
       waiting_instructions_template: "公開の前に、ユーザーの承認を得る。ユーザーが「公開を承認 ${payload.post}」とだけ入力すると、承認が記録される。記録されたら resume する"
 ```
 
-`max_attempts: 1` は、1 度だけ見て、記録が無ければ止まる指定です。止まったときに、最後の行の文が AI に渡ります。
+`max_attempts: 1` は、1 度だけ見て、記録が無ければ止まる指定です。止まったときに、最後の行の文が AI に渡ります。文の中の resume は、止まった所から AI が続きを動かすコマンドです。
 
-この段が呼ぶのは、次の `look` です。承認のファイルがあり、ハッシュが今の本文と合うかだけを見ます。
+この段が呼ぶのは、次の `look` です。承認のファイルがあり、ハッシュが今の本文と合うかだけを見ます。`dry_run` は試しに流すときの値で、そのときは公開の段も公開しません。
 
 ```python
 # https://github.com/Takenori-Kusaka/agent-approval-gate-casestudy/blob/d94d00728444f47e3f16b89e0b98782d1e6d4799/bench/fixture/person/flow/approval.py
@@ -140,15 +142,14 @@ hours-0108
 
 # 自分の作業に移す
 
-変えるのは、次の 3 か所です。
-
-- `flow/actions.py`: 点検と公開で呼ぶコマンドを、自分の作業のものにする
-- `flow/approval.py`: 承認の文と、`version` がハッシュを取る範囲を、承認したいもの全部にする
-- `.claude/settings.json`: フックと拒否の規則を、今ある設定に足す
+1. `flow/` と `.claude/skills/` の 2 つのスキルを、自分のリポジトリに写し、`release` の説明を自分の作業に書き直します。
+2. `flow/actions.py` の、点検と公開で呼ぶコマンドを、自分の作業のものにします。`publish` は、コマンドの出力から公開番号を取り出します。形が違うと、公開した後に失敗するので、ここも合わせます。
+3. `flow/approval.py` の承認の文と、`posts/` の中のフォルダを確かめる条件を、自分の作業に合わせます。文を変えたら、`flow/lightflow.yaml` の案内の文も変えます。`version` がハッシュを取る範囲は、承認したいもの全部にします。
+4. `.claude/settings.json` のフックと拒否の規則を、今ある設定に足します。
 
 # この仕組みで止まらないもの
 
-- 公開のコマンド（`python tools/publish.py`）を、流れを通さずに直接打つ操作
+- 公開のコマンド（`python tools/publish.py`）を、Lightflow を通さずに直接打つ操作
 - フックの関数を Python から直接呼ぶ操作と、`approval.py` の判定の書き換え
 - 本人以外から届いた、承認の文と同じ文
 

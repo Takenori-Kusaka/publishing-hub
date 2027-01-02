@@ -220,7 +220,7 @@ V2 / V2b / V7 は文字列の同一性しか見ないため、言い換えただ
 | V2b | 文字 8-gram の Jaccard 係数が 0.2 以上（言い換えだけの複製） | 警告 |
 | V3 | タイトルが正本と同一 | エラー |
 | V5 | 対応する正本が存在する | エラー |
-| V6 | 公開状態の派生物（Qiita の `private: false`、note の ready 以降）が指す正本が `published: false` | 警告 |
+| V6 | 公開状態の派生物（Qiita の `private: false`、note の ready 以降）が指す正本が `published: false`（Qiita は、本文に正本へのリンクがあるとき） | 警告 |
 | V7 | 派生物の見出しの 50% 以上が正本と同じ（節構成の写し。粒度や観点が同じ疑い。はじめに・まとめ等の一般的な見出しは除く。見出し 3 つ以上のとき） | 警告 |
 | V8 | 派生物（Qiita / note / SNS）が正本の限界・但し書きと矛盾する記述をしている。テーマごとの照合リスト `lint/claims/<id>.json` と文単位で照合する（コードのコメント行も見る）。但し書きの語（unless）は、矛盾する語句の前後 30 字以内にあるときだけ効く（`unless_next` を持つ項目は直後の文にあっても効く。正本が限界を 2 文で書くため）。forbid ごとに unless を持てる。SNS 原稿は本文と記事カードの題名・説明を照合する。照合の前に漢数字と全角数字を算用数字にそろえ、派生物の title も照合する。`code: true` の項目はコードの行も見る | エラー |
 | V9 | 正本にない断定（外部サービスの仕様、他製品との比較、外部製品の性質、検知の回避、完全性）。一致した語句が正本にもあれば数えない | 警告 |
@@ -305,7 +305,7 @@ Zenn は、`main` への push のたびにデプロイします。止める手�
 | 規則 | 内容 | 強度 |
 | --- | --- | --- |
 | DP1 | Zenn が配る場所（`articles/`、`books/`）を変える取り込みが、直近 24 時間にすでに 1 件あるのに、この変更も同じ場所を変える | 警告 |
-| DP2 | 下書き（`published: false`）の記事を、`main` へ取り込もうとしている | エラー |
+| DP2 | 下書き（`published: false`）の記事を、`main` へ取り込もうとしている（公開中の記事を非公開に戻す変更は除く） | エラー |
 | DP3 | 新しい記事（本）を公開しようとしていて、前の公開から 24 時間（本は 1 週間）たっていない、止まっている記事がある、または 1 回に 2 本以上を公開しようとしている | 警告 |
 | DP4 | `main` で公開にした記事が、Zenn でまだ開けない（`npm run deploy:check` のときに調べる） | 警告 |
 
@@ -327,7 +327,7 @@ publish-qiita・publish-note・social-publish は、公開の直前に `scripts/
 
 - **本を追加した**: `lint/policies/zenn.json` の `books` に genre を登録する。作品が記述規範を宣言するなら `conventions` に書く。固有の造語は `lint/terms/<book>.yaml` を作り、`index.yaml` にスコープを足す。長い固有名詞は `lint/textlint/zenn.json` の漢字連続の許可リストへ。
 - **記事を追加した**: `type` で genre が決まる。付録なら `genre_overrides`。
-- **記事を公開する**: Qiita・note・SNS（LinkedIn と Bluesky の両方）の原稿を同じ PR に入れる。出さない媒体は `lint/policies/channels.json` に理由を書く（CH1）。
+- **記事を公開する**: Qiita・note の原稿を同じ PR に入れる。SNS（LinkedIn と Bluesky の両方）は、記事が公開された後の PR に回し、`pending` に書く。出さない媒体は `lint/policies/channels.json` に理由を書く（CH1）。
 - **Qiita 派生物を追加した**: `platforms/qiita/public/<id>.md`。`<id>` を正本 `articles/<id>.md` か SNS 原稿の id に揃えると variants が対応づける。
 - **note 派生物を追加した**: `platforms/note/public/<id>.md` に frontmatter（source、canonical_url、status: draft）を書く。
 - **SNS 原稿を追加した**: `status: draft` で作り、`npm run social:validate` を通す。

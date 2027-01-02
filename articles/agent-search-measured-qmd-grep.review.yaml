@@ -314,87 +314,87 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ID を引用符で囲み、理由を書いた
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: qmd search の時間を表に移した
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 会話記録の案内を、使い分けの節の別の段落にした
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: F04
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 参照だけの文を消した
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 前の検索の結果が残っていたので、もっと長くかかる可能性がある、と書いた
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 定型文を除いた数だと書いた
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 語が文書にそのまま書かれていれば当たる、と条件を書いた
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 比べているのは、語を考える回数と返る候補の数だと書いた
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: ファイルの場所を手順の文に書いた
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 10 問と 20 問の時間を、表の別の行に分けた
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 会話記録の案内を別の段落にした
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 測り方を、qmd の入れ方の後ろに移した
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: edit.cuts[1]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 結論の言い直しを、理由とつないだ 1 文にした
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: edit.cuts[3]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 表に移した
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: edit.cuts[7]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 文を消した
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: edit.cuts[9]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 2 度目のコマンドを消し、前の節を指した
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: edit.cuts[11]
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 動作ごとに文を分けた
-    fixed_in_sha256: ca2b7631fb66205cabd60b0fb7191c851ad2f924cd9d446c1a80372bd8913095
+    fixed_in_sha256: 57dcbe44fae16b23aa74186521154c9842ea135fe0c18c9ec5ead8777524715d
   - finding: F03
     decision: 不採用
     rule: AGENTS-2.3-2
@@ -457,7 +457,7 @@ summary:
     - 履歴の集計は、生の結果が私的なので、別の担当は計算し直していない
     - 20 問と 1 台の PC での結果で、1〜2 問の差は動く
   reviewed_at: 2026-12-30
-  note: 直した版は、別の編集者が 2 本続けて読み、同じ記事には見えないと答えた。直した所は、事実の担当が 2 回照合した（docs/records/reviews/zenn--grep-oom-search-tool-vetting/fix-check-2026-12-30.md）。その後の直し（検索の時間の測り直し、埋め込みの時間、表の言い方、スクリプトの確かめの順番）は、執筆者と機械の検査だけで確かめた
+  note: "直した版は、別の編集者が 2 本続けて読み、同じ記事には見えないと答えた。直した所は、事実の担当が 2 回照合した（docs/records/reviews/zenn--grep-oom-search-tool-vetting/fix-check-2026-12-30.md）。その後の直し（検索の時間の測り直し、埋め込みの時間、表の言い方、スクリプトの確かめの順番）は、執筆者と機械の検査だけで確かめた。2027-01-02: 非公開にする記事へのリンクを外し、install script の説明を 1 文入れた。この直しは機械の検査だけで確かめ、査読はやり直していない"
   growth:
     added_for:
       - C01

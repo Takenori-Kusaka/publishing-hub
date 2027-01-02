@@ -15,7 +15,7 @@ subject:
     - c3c50350c794edf71096aeead5fc9e65a2385d60
 canonical:
   - path: articles/pit-in-process-overview.md
-    sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - path: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/gate-criteria.md
   - path: https://github.com/Takenori-Kusaka/process-compass/blob/main/src/content/docs/phase4-process-design/roles-responsibilities.md
   - path: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
@@ -437,7 +437,7 @@ fact_review:
       quote: README の例は次の形で、`checks-only.json` と `checks-only-pr.json` を指しています。
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json   # PR を必須にする
+      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json # PR を必須にする
       severity: 任意
       reason: README の例の 2 行と一致。
       rule: AGENTS-2.3-2
@@ -450,18 +450,18 @@ fact_review:
       reason: 一致。例が 2 行になり、両方を写すと読める(F11)。
       rule: AGENTS-2.3-2
     - id: C52
-      quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only.json      # 直接の push を許す(既定)
+      quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only.json # 直接の push を許す(既定)
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only.json      # 直接の push を許す(既定)
+      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only.json # 直接の push を許す(既定)
       severity: 任意
       reason: 逐語で一致。
       rule: AGENTS-2.3-2
     - id: C53
-      quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json   # PR を必須にする
+      quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json # PR を必須にする
       status: supported
       source: https://github.com/Takenori-Kusaka/pit-in-template/blob/main/README.md
-      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json   # PR を必須にする
+      source_quote: gh api repos/{owner}/{repo}/rulesets --input .github/rulesets/checks-only-pr.json # PR を必須にする
       severity: 任意
       reason: 逐語で一致。
       rule: AGENTS-2.3-2
@@ -825,4 +825,4 @@ summary:
     - 読者役の指摘 13 件のうち 10 件を直した。直した後の版は読者役の再実施を受けていない
     - 版は未発行。結びの「強制される」は構成(team・safety・regulated)の条件つき
   reviewed_at: 2026-11-26T09:20:00.000Z
-  note: "fact: 照合 27 件+追加 15 件。止める 4・直す 4 を直し、追加の指摘 F05 を直した。cold: 読者像は AI に PR を作らせているリポジトリの技術者。結びの矛盾(ending_natural: false)を直した。採否表 25 行"
+  note: "fact: 照合 27 件+追加 15 件。止める 4・直す 4 を直し、追加の指摘 F05 を直した。cold: 読者像は AI に PR を作らせているリポジトリの技術者。結びの矛盾(ending_natural: false)を直した。採否表 25 行。2027-01-02: 正本の変更は、ブランチ保護の 1 か所だけで、この原稿はその主張を使っていない"

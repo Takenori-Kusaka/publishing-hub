@@ -476,27 +476,27 @@ adoption:
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない) / docs/diagrams.md(SVG を直して描き直す) / 取りまとめ役の方針(2026-11-26)
     fix: SVG の下の文を「ほかのゲートは調整で変わる。S0 でも G-3 と G-8 は適用する。」に、G-4 の判定者を「価値責任者または委譲先」にし、描き直した(第2章 2.5、第4章 G-4 の見出し)
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: F02
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない) / docs/diagrams.md(SVG を直して描き直す)
     fix: 札を「生成コードの挙動を説明」にした(第3章 3.4 の任命基準)。本文の表と揃う
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: F03
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない) / 取りまとめ役の方針(2026-11-26)
     fix: 主語を「附属書A(参考)は」にした。図の下の文を「工程ゲートの判定は合議にしない。作成指示とレビューを兼ねない。」にし、描き直した。本文で、図はこの記事のために 3 つを並べたもので、附属書A の表そのものではないと書いた
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: F04
     decision: 直す
     rule: 捏造禁止(条件を落とさない)
     fix: 軸B を箇条にし、G-7 は Q1「はい」の案件でも適用に戻ると書いた。引き上げの条件を箇条にし、差し戻し率は範囲から上下どちらにも外れていないこと、低すぎても満たさないと書いた(第5章 5.4.5、第8章 軸B)
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: F05
     decision: 直す
     rule: AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
     fix: 「出荷の後に発生した(…出荷前のゲートや検証で見つけた欠陥は数えない)」とした(第5章 5.4.6 の注)
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: F06
     decision: 不採用
     rule: 査読が退けた候補
@@ -505,47 +505,47 @@ adoption:
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 「次の工程へ進めてよいかを判定する8つの場。第4節」と書いた
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / 取りまとめ役の方針(2026-11-26)
     fix: 初出に「標準が B-1〜B-4 の記号で定める4つの会議体の1つ」と添えた
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / 取りまとめ役の方針(2026-11-26)
     fix: 標準の章を「標準の第4章(ゲートと判定基準)」「標準の第8章の例1」「標準の第6章」と書き分けた。記事の節は「第N節」のまま
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: G-6 だけ既定値で組織が記録して置き換えられる、48時間などは置き換えてよいかを標準が型の語で示していない、と結論の形で書いた
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[4]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: ほかの基準の一部(Medium 以下の指摘、ライセンスを判定できない依存)は台帳に記録すれば通過できる、と先に書いた(第4章 G-5 の表)
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[5]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / AGENTS.md 1章3・2.3 手順2(正本に無い主張・正本と矛盾する主張をしない)
     fix: "一部直す: 範囲と値は「案件の開始時の企画承認(G-1)で組織が定める」と書いた。変更失敗率の定義は標準本文に無いため補わない"
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[6]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 「標準は、2026-08-05 時点の生成AIのエージェントの能力を前提に、出発点(ベースライン)を L1 としています」とした(第5章 5.4.2)
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[7]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 3 席に責務を 1 句ずつ添えた(第3章 3.4 の任命基準)
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[8]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 第6節で逸脱を「条件と代償措置を定めて認めた離脱」と定義し、第9節で「列挙に無い離脱」を定義した(第1章 1.4)
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.unintelligible[9]
     decision: 不採用
     rule: 査読が退けた候補
@@ -554,17 +554,17 @@ adoption:
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること) / 取りまとめ役の方針(2026-11-26)
     fix: "一部直す: 消さずに 1 文に縮め、スライドの案内の段落へまとめた(断り書きの独立した段落をなくした)"
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 段落を 3 項目の箇条にし、コア機能の定義は第7節の初出へ移した
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.bounce_points[2]
     decision: 直す
     rule: docs/social-editorial-guide.md §2.0(初見の読者に伝わること)
     fix: 「AI に作らせた変更は、指示した人とは別の人が承認しなければ G-6 の確認に数えられない。リポジトリの設定だけではマージの時点で止められない」の段落を足した
-    fixed_in_sha256: 4cfcfda539776711dab57f93cc0744bc2949ead769a6b5dd967c2b01d7a83be9
+    fixed_in_sha256: e7a9f5b839fa12bd3976fbcf5368e7287d337d951a9ba80ab18e5f17c0912882
   - finding: cold.figure_only_subject
     decision: 不採用
     rule: docs/publishing-model.md §1(媒体別の読み手)
@@ -581,4 +581,4 @@ summary:
     - fig-bandwidth は附属書A と合わないため外した。変更失敗率の定義は標準本文に無く、記事も定義しない
     - 版は未発行。記事は作業中の版の時点の内容で、版の発行と標準の改訂で古くなる
   reviewed_at: 2026-11-26T09:00:00.000Z
-  note: "fact: fact-zenn-20261126、cold: cold-zenn-20261126(読者像: 検索から来た実務 3〜5 年目の技術者)。採否表は 21 行"
+  note: "fact: fact-zenn-20261126、cold: cold-zenn-20261126(読者像: 検索から来た実務 3〜5 年目の技術者)。採否表は 21 行。2027-01-02: 指示した本人の承認がブランチ保護を通る、という言い切りを直し、GitHub の文書(Copilot の PR)を足した。文書の原文は執筆者が確かめた。この直しは機械の検査だけで確かめ、査読はやり直していない"

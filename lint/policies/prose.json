@@ -6,7 +6,7 @@
     "platforms/qiita/public/safe-browser-agent-settings.md": "手順",
     "platforms/note/public/safe-browser-agent-approval.md": "解説",
     "social/posts/safe-browser-agent-2026-12.yaml": "告知",
-    "articles/grep-oom-search-tool-vetting.md": "手順",
+    "articles/grep-oom-search-tool-vetting.md": "実測",
     "articles/mcp-install-checks-qmd.md": "解説",
     "articles/agent-search-measured-qmd-grep.md": "実測",
     "articles/harness-release-gate-guide.md": "解説",

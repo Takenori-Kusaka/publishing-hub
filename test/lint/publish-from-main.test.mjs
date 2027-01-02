@@ -301,6 +301,9 @@ test('V6 warns about an unsynced public Qiita article whose Zenn source is unpub
 
   write('platforms/qiita/public/v6-fixture.md', qiita('private: false\nupdated_at: ""\nid: null'));
   assert.deepStrictEqual(v6(), ['platforms/qiita/public/v6-fixture.md'], '未同期でも private: false なら、最初の同期で公開の状態で作られる');
+  write('platforms/qiita/public/v6-fixture.md', qiita('private: false\nupdated_at: ""\nid: null').replace('https://zenn.dev/takenori_kusaka/articles/v6-fixture', 'https://github.com/Takenori-Kusaka/x'));
+  write('lint/policies/variants.json', JSON.stringify({ ...JSON.parse(fs.readFileSync(path.join(ROOT, 'lint/policies/variants.json'), 'utf8')), sources: { 'v6-fixture': 'articles/v6-fixture.md' } }));
+  assert.deepStrictEqual(v6(), [], '非公開に戻した正本へリンクしていなければ、切れるリンクは無い');
   write('platforms/qiita/public/v6-fixture.md', qiita('private: true\nupdated_at: ""\nid: null'));
   assert.deepStrictEqual(v6(), [], 'private: true(限定共有)は公開の状態として数えない');
 });

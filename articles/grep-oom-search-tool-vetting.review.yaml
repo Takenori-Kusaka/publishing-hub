@@ -3,22 +3,27 @@
 schema: review-record/2
 subject:
   path: articles/grep-oom-search-tool-vetting.md
-  sha256: 76f23a5c4d882684b5470354ffa5ac6b2caea4f214bdf0a6909c65ba04d58d47
-  reviewed_commit: fd0f0b68dbb64d2028ffe75b7e6111e35f064fa1
-  reviewed_snapshot: docs/records/reviews/zenn--grep-oom-search-tool-vetting/76f23a5.txt
+  sha256: 49cd257ed3634d1443fa81b2d30adf12b04c6bfc0cdbe0236b9baf309592205d
+  reviewed_commit: 36d78051c1bd63d48bb7b402f0a5099de98dc5d2
+  reviewed_snapshot: docs/records/reviews/zenn--grep-oom-search-tool-vetting/49cd257.txt
   medium: zenn
   terms:
     - grep
     - フック
-    - 会話記録
-    - 索引
+    - 会話の記録
     - SQLite
-canonical: []
+canonical:
+  - path: slides/text-search-tool-vetting/research/source-excerpt.md
+    sha256: 2ad1325af62f1067fe51ce8bc057b8ed312f300cda10c322f6a2fd9c1f556c19
+  - path: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+    sha256: 56999795c6f56d046e46c2449e6a86761a9887a23c97aa81c9fcf05cc918fcf9
+  - path: slides/text-search-tool-vetting/research/scripts/chatsearch.sh
+    sha256: bb14968f0261ca86e9840a3683438674a7dcd8800bdce3b12c1a63e26cfc994d
 reviewer:
   kind: agent
-  fact_session_id: fact-split-7c41e9d2
-  cold_session_id: cold-split-7f3a9c
-  writer_session_id: writer-claude-f5313926-20261230-split
+  fact_session_id: fact-grep-oom-20270102-b83e5f17
+  cold_session_id: cold-grep-oom-20270102-7f3a
+  writer_session_id: writer-claude-9df285f8-20270102
   allowed_inputs:
     fact:
       - subject
@@ -29,393 +34,482 @@ reviewer:
     editorial:
       - subject_body_only
       - prose_standard
-  persona_cold: Claude Code を毎日使う実務 4 年の開発者。使える時間は 5 分
-  editorial_session_id: editorial-read-r3-20261230
-  persona_editorial: 同じ人物。使える時間は 5 分
+  persona_cold: Claude Code を毎日使う実務 4 年の開発者。タイムラインで題を見て開いた。使える時間は 5 分
+  editorial_session_id: editorial-grep-oom-20270102-a
+  persona_editorial: Claude Code を毎日使う実務 4 年の開発者。使える時間は 5 分
 brief:
-  reader: Claude Code を毎日使う開発者。過去のやりとりを、エージェントに探させている。grep と SQLite は使える。会話記録が大きくなり続けることは意識していない
-  after_reading: 会話記録への grep をフックで止め、SQLite の索引から探させる設定を、自分のリポジトリに入れられる
-  claim: Claude Code の会話記録への grep はフックで止め、SQLite の索引からだけ探させる。
-  supports:
-    - 止め方(フックの設定と、止まるもの・止まらないもの)
-    - 代わりの探し方(会話記録の索引と、使うメモリ・時間)
-    - ルールに書く文面
-  history_reason: 会話記録への grep でメモリを使い切った事故だけを書く。読み手も同じ条件で起こしえて、避ける方法(フック)を本文が示す。文書を grep と qmd のどちらで探すかは、articles/agent-search-measured-qmd-grep.md に分けた(2026-12-30 のオーナーの決定。2 本の中身が重なり、同じ記事に見えたため)
-  approved_at: 2026-12-30
-  approved_by: オーナー
+  reader: Claude Code を毎日使い、過去の会話を Claude に探させることがある開発者
+  after_reading: 会話の記録への grep を止め、代わりの探し方を用意できる
+  claim: grep の出力を短くしても、使うメモリーは減らないので、会話の記録はgrep とは別の方法で探させる。
+  history_reason: PC が止まった場面が、この話の中心である。読み手も、Claude に過去の会話を探させれば同じ形の grep に出会う
 premortem: |
-  (1) 詰まったときの直し方のとおりにしても直らず、会話記録の検索が、エラーなしで空の結果を返し続ける。
-  (2) 会話の本文を入れた索引がリポジトリの中にでき、気づかずにコミットされる。
-  (3) 冒頭の「約 0.3 秒」と「grep で止まった」が、条件(取り込みの時間、長い一致の指定)を落として読まれる。
+  (1) 引いた ugrep の例が、2.1.235 で直っていること、ファイルが約 4MB だったことを書かず、古い情報と、外れた目安(数十 MB)を渡す。
+  (2) 手順どおりに置いたのに、2 文字の日本語の語が黙って 0 件になるか、パスの誤りで Bash の呼び出しが全部止まる。
+  (3) 記録で省かれている部分の中身や、1 件だけの例からの一般化を、確かめた事実のように書く。
 fact_review:
   claims:
     - id: C01
-      quote: "| `Error: no such table: msgs` で止まる | `SRC` が、会話記録の無いフォルダを指している | `SRC` を直す |"
-      status: contradicts
-      source: slides/text-search-tool-vetting/research/scripts/chatsearch.sh
-      source_quote: if ! sqlite-utils tables "$DB" | python -I -c "import sys; sys.exit(0 if 'msgs_fts' in sys.stdin.read() else 1)"; then
-      severity: 止める
-      reason: "原因は合うが、直し方が足りない。空のフォルダで実行すると、このエラーで止まる前に、中身とトリガーの無い msgs_fts の表だけが .cache/chat.db に残る。SRC を直しても、スクリプトは msgs_fts があると見て索引づくりを飛ばす。作り物の記録で再現した。直した後は終了コード 0 で、見出しの行だけが返り、発言を足しても 3 文字以上の語では何も当たらない。.cache/chat.db を消すと直った。直し方の案(言い換え): 「`SRC` を直し、`.cache/chat.db` を消す」。スクリプトを直す手もある。同じ文は、公開中の版とスライドの 10 枚目にもある。"
-      rule: AGENTS-2.3-2
-    - id: C02
-      quote: Claude Code が 96MB の会話記録に grep をかけ、grep.exe のメモリが 68GB まで増えて、Windows が止まりました。
+      quote: 探していたファイルは 96MB なのに、`grep.exe` は 68GB まで大きくなっていました。
       status: supported
       source: slides/text-search-tool-vetting/research/source-excerpt.md
       source_quote: を96MBの jsonl に実行し、grep.exe が68GBまで膨張して Windows がメモリ不足で停止した。
       severity: 任意
-      reason: 数は合う。長い一致の指定という条件は冒頭に無いが、すぐ下の表の 1 行目にある。
+      reason: ""
       rule: AGENTS-2.3-2
-    - id: C03
-      quote: 207MB でも約 0.3 秒で探せ、使うメモリは 40MB までで済みました。
-      status: contradicts
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: 取り込み 1.9 秒、索引 0.7 秒、取り込み直し 1.3 秒、検索 0.3 秒（5 回）。
-      severity: 直す
-      reason: "0.3 秒は検索の問い合わせだけの時間。記事が使わせる chatsearch.sh は、検索のたびに先に取り込みを走らせるので、1 回の実行には約 1.3 秒も加わる。記事の表と、「検索のたびに新しい発言だけを索引に足す」という後の文とも合わない。メモリの 40MB は合う(最大 39.1MB)。直し方の案(言い換え): 「207MB でも、新しい発言の取り込みを含めて 2 秒かからずに探せ」(1.3 秒と 0.3 秒の足し算なので、通しで測っていないなら「取り込み約 1.3 秒と検索約 0.3 秒で探せ」)。"
-      rule: AGENTS-2.3-2
-    - id: C04
-      quote: "| SQLite の索引 | 207MB（8 ファイル） | 40MB | 最初の取り込みと索引づくり 約 2.6 秒、2 回目からの取り込み 約 1.3 秒、検索 約 0.3 秒 |"
+    - id: C02
+      quote: 私の PC に積んであるメモリーは 32GB です。
       status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: メモリの最大は、取り出し 28.5MB、取り込み 38.0MB、索引 39.1MB、検索 33.3MB。
-      severity: 任意
-      reason: 1.9 + 0.7 = 2.6 秒。40MB は処理ごとの最大。
-      rule: AGENTS-2.3-2
-    - id: C05
-      quote: "| grep（`-o` と、数千文字までの繰り返しの指定） | 96MB の 1 ファイル | 68GB | 終わる前に Windows が停止 |"
-      status: supported
-      source: slides/text-search-tool-vetting/research/source-excerpt.md
-      source_quote: 2026-12-25、`grep -o "...[^\"]\{0,3000\}"` を96MBの jsonl に実行し
-      severity: 任意
-      reason: 上限は 3000 文字で、「数千文字まで」と合う。
-      rule: AGENTS-2.3-2
-    - id: C06
-      quote: 207MB から取り込んだ発言は、1,122 件でした。
-      status: supported
-      source: slides/search-measured/research/measurements-2026-12-27.md
-      source_quote: 取り込んだ発言は 1,122 件。
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "- メモリ: 31.9GB"
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
+    - id: C03
+      quote: 翌日に数えると、最大の行は 3.21MB ありました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: "- 最大の行は 3.21MB。3MB を超える行は 1 つ、5MB を超える行は 0"
+      severity: 任意
+      reason: 6 ファイル合計の中の最大で、96MB だったファイルの行とは限らない。本文は「会話の記録」の最大の行と読めるので合う。
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 探している間に使うメモリーは、ファイルの約 700 倍まで増えました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: を96MBの jsonl に実行し、grep.exe が68GBまで膨張して Windows がメモリ不足で停止した。
+      severity: 任意
+      reason: 68GB ÷ 96MB は約 708(1024 で換算すると約 725)。
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 目印の語を見つけたら、その後ろを、次の引用符の手前まで最大 3000 字だけ切り出す、という指定です。
+      status: unsupported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: 2026-12-25、`grep -o "...[^\"]\{0,3000\}"` を96MBの jsonl に実行し
+      severity: 直す
+      reason: "正本には「...」としか無く、省かれた部分が目印の語だったことを示す記録は無い。「手元の記録で省かれている部分」という直前の説明とも、断定の強さが合わない。直し方の案(言い換え): 「省かれた部分に当たったら、その後ろを、次の引用符の手前まで最大 3000 字だけ切り出す、という指定です」。"
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 4.7GB のメモリーを使ったまま 4 時間近く終わらなかった
+      status: supported
+      source: https://github.com/anthropics/claude-code/issues/87901
+      source_quote: 4.7 GB RSS and ran for
+      severity: 任意
+      reason: 続きは「3 h 58 m without completing」。issue の作成は 2026-08-19 で「2026 年 8 月」も合う。4 時間続いたのは、報告者がかけたメモリーの制限(MemoryHigh)で、落とされずに遅くなったためだと issue にある。
+      rule: AGENTS-2.3-2
     - id: C07
-      quote: 索引に入れるのは、ユーザーとエージェントの発言の本文だけです。
+      quote: こちらは Claude Code に同梱の ugrep で起きたもので、私の `grep.exe` と原因が同じかは分かりません。
+      status: supported
+      source: https://github.com/anthropics/claude-code/issues/87901
+      source_quote: Claude Code routes `grep` to its bundled `ugrep`. The invocation was
+      severity: 直す
+      reason: "事実は合うが、大事な続きが落ちている。issue のコメントと CHANGELOG によると、2.1.235 で、ネイティブの macOS / Linux 版の同梱 grep は、この形の指定をすぐ誤りで止めるように直り、issue は閉じている。今も未解決の例と読まれ、更新で避けられる読み手に伝わらない。直し方の案(言い換え): 「こちらは Claude Code に同梱の ugrep で起きたもので、macOS と Linux のネイティブ版では 2.1.235 で直っています。私の `grep.exe` と原因が同じかは分かりません」。削る候補は、同じ段落の最後の文。"
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 「長い行から、周りの数百字だけを切り出す」という書き方を Claude が選ぶことは、よそでも起きています。
+      status: supported
+      source: https://github.com/anthropics/claude-code/issues/87901
+      source_quote: ugrep -G -o "[^\"]\{0,120\}SOME_LITERAL[^\"]\{0,200\}" transcript.jsonl
+      severity: 直す
+      reason: "裏づけは 1 件だけ。指定の形(前 120 字、後ろ 200 字、-o、会話の記録)は合うが、「起きています」は広く起きていると読める。直し方の案: 文ごと消す(前の文までで足りる)。残すなら「よそでも 1 件ありました」。"
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 数十 MB のファイルがあれば、Claude に「前の会話を探して」と頼む前に、
+      status: contradicts
+      source: https://github.com/anthropics/claude-code/issues/87901
+      source_quote: "`.jsonl` — ~4 MB, but each line is a single JSON object, so individual lines reach"
+      severity: 直す
+      reason: "記事が引いた例のファイルは約 4MB で、数十 MB に届かない。効いているとみられるのは行の長さ。このままだと、数 MB の記録しか無い人は安全だと読む。「どの大きさのファイルから危ないのか」は「分かりません」という、前の節の文とも合わない。直し方の案(言い換え): 「大きさがいくつでも、」に替えるか、引いた例が約 4MB だったことを 2 つ目の節で示し、ここの目安を外す。"
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: これは、書き方についてのお願いです。
+      status: supported
+      source: slides/text-search-tool-vetting/research/source-excerpt.md
+      source_quote: "## Large-file search safety"
+      severity: 任意
+      reason: "直前の引用のルールは、正本の 6 節と、先頭の「**IMPORTANT**: 」を除いて逐語で同じ。"
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: スクリプトが終了コード 2 を返すと、その呼び出しは止まり、標準エラーに書いた文が Claude に渡ります。
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: Exit code 2 = block; stderr is shown to Claude.
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: "- シェルからの grep の仲間（`grep`、`rg`、`findstr`、`Select-String` など）は、どこを探すものでも止める"
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: "- Bash / PowerShell: block grep, egrep, fgrep, zgrep, rg, findstr, Select-String."
+      severity: 任意
+      reason: JSON を渡して、4 つの名前と、パイプの後の grep、事故と同じ形の grep で終了コード 2 を確かめた。/usr/bin/grep と ugrep は通るが、後の節が抜け道があると断っている。
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: "- Claude Code の Grep ツールは、リポジトリの中なら通し、会話の記録とリポジトリの外なら止める"
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: 'if ".jsonl" in target or ".jsonl" in glob or ".claude" in target.replace("\\", "/").split("/"):'
+      severity: 任意
+      reason: path が中なら 0、外・.claude・.jsonl なら 2 を確かめた。path を省くと、作業フォルダー(cwd)が外でも通る。リポジトリの中の .jsonl と .claude も止まる。
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: "`grep -r foo .` の呼び出しをスクリプトに渡すと、こう返ります。"
+      status: supported
+      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
+      source_quote: '"シェルの grep 系と、会話記録・リポジトリ外への Grep は止めています（会話記録への grep でメモリを使い切るため）。\n"'
+      severity: 任意
+      reason: 実行した出力は、本文の 4 行と同じ。
+      rule: AGENTS-2.3-2
+    - id: C15
+      quote: フックを入れたその日のうちに、引用符とヒアドキュメントの中は見ないように直しました。
+      status: supported
+      source: slides/text-search-tool-vetting/research/reviewer-measurements-2026-12-26.md
+      source_quote: 非公開のリポジトリの `git log` で、フックのファイルの履歴を見ました。2026-12-25 に、次の題名の修正があります。
+      severity: 任意
+      reason: 事故も同じ 12 月 25 日なので、入れた日と直した日は同じ日になる。
+      rule: AGENTS-2.3-2
+    - id: C16
+      quote: 32 通りの呼び出しを渡して調べると、`bash -c "grep x ."` は素通りでした。
+      status: supported
+      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
+      source_quote: 別の担当が、同じスクリプトに 32 通りの呼び出しを渡して確かめた結果である。次の形は、終了コード 0 で通った。
+      severity: 任意
+      reason: bash -c、sls、awk、sed が 0 で通ることを、こちらでも確かめた。
+      rule: AGENTS-2.3-2
+    - id: C17
+      quote: 会話の記録から私と Claude の発言だけを取り出し、SQLite の全文検索で探すようにしました。
       status: supported
       source: slides/text-search-tool-vetting/research/scripts/chat_to_ndjson.py
       source_quote: "per message: uuid, session, timestamp, role, text. Tool calls/results and thinking are skipped."
       severity: 任意
       reason: ""
       rule: AGENTS-2.3-2
-    - id: C08
-      quote: スクリプトは、置き場所の 2 つ上のフォルダをリポジトリとみなします。
-      status: supported
-      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
-      source_quote: "REPO = Path(__file__).resolve().parents[2]  # scripts/hooks/ -> repo root"
-      severity: 任意
-      reason: ""
-      rule: AGENTS-2.3-2
-    - id: C09
-      quote: "| Bash、PowerShell | `grep`、`egrep`、`fgrep`、`zgrep`、`rg`、`findstr`、`Select-String` を、名前を直に書いて呼ぶコマンド | 止める |"
-      status: supported
-      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
-      source_quote: "- Bash / PowerShell: block grep, egrep, fgrep, zgrep, rg, findstr, Select-String."
-      severity: 任意
-      reason: 7 つの名前をスクリプトに渡し、どれも終了コード 2 になった。
-      rule: AGENTS-2.3-2
-    - id: C10
-      quote: "| Grep ツール | jsonl のファイルと、`.claude` のフォルダ（リポジトリの中でも） | 止める |"
-      status: supported
-      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
-      source_quote: 'if ".jsonl" in target or ".jsonl" in glob or ".claude" in target.replace("\\", "/").split("/"):'
-      severity: 任意
-      reason: jsonl のファイルを直に指したときと、リポジトリの中の .claude で、終了コード 2 を確かめた。jsonl を含むフォルダをリポジトリの中で指したときは通る。
-      rule: AGENTS-2.3-2
-    - id: C11
-      quote: "| Grep ツール | リポジトリの外 | 止める |"
-      status: supported
-      source: slides/text-search-tool-vetting/research/scripts/hooks/block_grep.py
-      source_quote: "if target:"
-      severity: 任意
-      reason: path でリポジトリの外を指すと止まる。path を省き、作業フォルダ(cwd)がリポジトリの外にあるときは、調べずに通す(cwd を外にした入力で、終了コード 0)。このリポジトリで動かす前提では起きにくい。
-      rule: AGENTS-2.3-2
-    - id: C12
-      quote: 引用符やヒアドキュメントの中に書いた grep コマンド、パスを付けて呼んだ grep コマンド、PowerShell の別名の `sls`、別の道具（awk や sed など）での同じ読み方です。
-      status: supported
-      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
-      source_quote: "| PowerShell の `sls foo a.jsonl` | `Select-String` の別名は、名前の一覧に無い |"
-      severity: 任意
-      reason: パスつきの grep、sls、awk が通ることを、こちらでも確かめた。
-      rule: AGENTS-2.3-2
-    - id: C13
-      quote: Claude Code のセッションで止まると確かめたのは、Bash で呼ぶ grep。
-      status: supported
-      source: docs/records/reviews/zenn--agent-search-measured-qmd-grep/fix-check-2026-12-27.md
-      source_quote: 用意された環境で、Claude Code に `grep -r foo .` を 1 回実行させた
-      severity: 任意
-      reason: ""
-      rule: AGENTS-2.3-2
-    - id: C14
-      quote: 手順は、作り物の会話記録で確認。時間とメモリは、筆者の会話記録で計測
-      status: supported
-      source: slides/text-search-tool-vetting/research/walkthrough-2026-12-26.md
-      source_quote: 記事の手順を、空のフォルダと作り物の会話記録で通した記録である。
-      severity: 任意
-      reason: ""
-      rule: AGENTS-2.3-2
-    - id: C15
-      quote: "`chatsearch.sh` は、検索のたびに新しい発言だけを索引に足すので、索引を作り直す手間は要りません。"
+    - id: C18
+      quote: 検索のたびに、増えた発言を先に取り込みます。
       status: supported
       source: slides/text-search-tool-vetting/research/scripts/chatsearch.sh
       source_quote: "# 会話記録の全文検索（sqlite-utils 4.4 + FTS5 trigram）。検索の前に差分を取り込む。"
       severity: 任意
-      reason: 例外は C01 の場合で、そのときは索引を消す必要がある。
+      reason: 作り物の記録に発言を 1 つ足し、次の検索で当たることを確かめた。
+      rule: AGENTS-2.3-2
+    - id: C19
+      quote: 200MB ほどの記録でも、検索は 1 回 2 秒ほどで終わり、
+      status: supported
+      source: slides/search-measured/research/measurements-2026-12-27.md
+      source_quote: "- 直した版: 2.09、2.12、2.16、2.22、2.24、2.32、2.39、2.40、2.43、2.50（中央値 2.28）"
+      severity: 任意
+      reason: 渡された research/ には時間の記録が無い。根拠は、直前の版の「約 2.3 秒」(227MB、10 回の中央値)と、その測定の記録。
+      rule: AGENTS-2.3-2
+    - id: C20
+      quote: 使うメモリーは処理ごとに 40MB まででした。
+      status: supported
+      source: slides/search-measured/research/measurements-2026-12-27.md
+      source_quote: メモリの最大は、取り出し 28.5MB、取り込み 38.0MB、索引 39.1MB、検索 33.3MB。
+      severity: 任意
+      reason: 渡された research/ には無く、直前の版と、その測定の記録が根拠。207MB での値。
+      rule: AGENTS-2.3-2
+    - id: C21
+      quote: Claude Code を動かして止まることを確かめたのは、Bash で呼ぶ grep です。
+      status: supported
+      source: docs/records/reviews/zenn--agent-search-measured-qmd-grep/fix-check-2026-12-27.md
+      source_quote: 用意された環境で、Claude Code に `grep -r foo .` を 1 回実行させた
+      severity: 任意
+      reason: research/ の walkthrough は「通していない」と書くが、翌日の照合の記録で確かめている。
+      rule: AGENTS-2.3-2
+    - id: C22
+      quote: 会話の記録を SQLite に入れて Claude に探させる方法には、
+      status: supported
+      source: slides/text-search-tool-vetting/research/prior-art.md
+      source_quote: 会話記録を SQLite に取り込み、Claude に grep ではなく DB を検索させる
+      severity: 任意
+      reason: リンク先の公開日は 2026-10-13 で、「先に書かれた」も合う。
       rule: AGENTS-2.3-2
   findings:
     - id: F01
-      quote: "`chatsearch.sh` の `SRC` を、自分の会話記録のフォルダ（`~/.claude/projects/<プロジェクト>`）に書き換えます。"
+      quote: 1. `hooks/block_grep.py`、`chat_to_ndjson.py`、`chatsearch.sh` を、リポジトリの `scripts` フォルダーに同じ並びで置きます。
       severity: 直す
-      reason: "スクリプトの SRC は二重引用符の中にあり、書かれたとおり `~` で始まるパスを入れると展開されない。再現すると `Error: no such table: msgs` で止まり、C01 の壊れた索引が残った。直し方の案(言い換え): 「`SRC` の `<project>` を、自分の会話記録のフォルダの名前に書き換えます」。"
+      reason: "置いた chatsearch.sh は、LANG が空のシェルで、2 文字の日本語の語を黙って 0 件にする。この査読を動かした Claude Code の Bash ツールがその状態だった。作り物の記録に「索引」を含む発言を入れても、見出しの行だけが返り、終了コードは 0。${#Q} が文字でなくバイトを数え(「索引」が 6)、2 文字以下を部分一致に回す分かれ道に入らないため。LANG が ja_JP.UTF-8 か C.UTF-8 なら当たる。Claude は「無い」と受け取る。直し方の案: 原稿でなくスクリプトの export PYTHONUTF8=1 の行に LC_ALL=C.UTF-8 を足す。足した写しで「索引」も「フック」も当たることを確かめた。"
       rule: AGENTS-2.3-2
     - id: F02
-      quote: スクリプトのフォルダの `chat_to_ndjson.py` と `chatsearch.sh` を、リポジトリの `scripts/` に置きます。
+      quote: 5. `.claude/settings.json` に、次のフックを登録します。
       severity: 直す
-      reason: "索引はリポジトリの中の `.cache/chat.db` にでき、会話の本文が入る。スクリプトの注記は gitignore を前提にするが、記事には置き場所も `.gitignore` に足す手順も無い。空の git リポジトリで試すと、`.cache/chat.db` は未追跡のファイルとして出て、`git add .` で入る状態だった。直し方の案(足す): この手順に「`.gitignore` に `.cache/` を足す(会話の本文が入る索引ができる)」。同じ節から削る文は「索引を作り直す手間は要りません」の部分。"
+      reason: "設定の <リポジトリ> を自分の場所に直す手順と、C:/work/my-repo の形で書くことが、直前の版から落ちた。パスが違うと、python はファイルを開けずに終了コード 2 を返す(存在しないパスと、C:\\\\ の逆斜線のパスで確かめた)。2 は「止める」の合図なので、grep でない Bash、PowerShell、Grep の呼び出しも全部止まる。直し方の案(言い換え): 「`.claude/settings.json` に、次のフックを登録します。`<リポジトリ>` は、`C:/work/my-repo` の形で自分の場所に直します」。"
       rule: AGENTS-2.3-2
     - id: F03
-      quote: "- 理由: 96MB の jsonl への grep が、メモリを使い切って PC を止めた"
+      quote: 「前に決めたあれ、どの会話だっけ」と Claude に探させることがあるなら、同じことは起こりえます。
       severity: 任意
-      reason: 整理の前の版の「長い一致の指定をかけて」が落ちた。起きたことの記述としては正しく、ルールは grep を一律に止めるので、動きは変わらない。
+      reason: 候補に挙げて退けた。「起こりえる」は可能性の文で、後ろの節に、ほかの環境の grep は分からないという断りがある。C07 の直しが入れば足りる。
       rule: AGENTS-2.3-2
     - id: F04
-      quote: 文書検索の CLI の qmd を使っていなければ、qmd の行は消します。
+      quote: 2. `uv tool install sqlite-utils==4.4` で、sqlite-utils を入れます。
       severity: 任意
-      reason: 返す文には `graphify query` の行と、qmd の後を前提にした「それでも無いか、GPU が無いとき」の行もある。前の文の「自分のリポジトリのコマンドと理由に書き換えます」で足りるので、残してもよい。
+      reason: uv が要ることは、手順の前の「Python 3 と sqlite-utils 4.4」の文に無い。コマンドから分かるので、止める理由にはしない。
       rule: AGENTS-2.3-2
     - id: F05
-      quote: 両方の設定を図と表にまとめたスライド（16 枚）もあります。
+      quote: 文章の中に grep と書いただけのコマンドまで止まります。
       severity: 任意
-      reason: 候補に挙げて退けた。スライドの原稿には、フック、会話記録の索引、ルール、qmd の入れ方がそろい、枚数も 16 で、約束は行き先にある。
+      reason: 候補に挙げて退けた。git commit の例は、いまのスクリプトでは通る。本文は、文字列だけを見た場合の話として書き、直した後とは分けている。
       rule: AGENTS-2.3-2
   not_checked:
     - 事故の再現(68GB まで増えること)。記録の数だけを照合した
-    - 207MB の会話記録での時間とメモリの測り直し
-    - Claude Code の新しいセッションでフックが止める動き。記録との照合だけ
-    - Docswell で公開中のスライドの表示。リポジトリの原稿だけを見た
-    - previous.md は図の向きしか違わない版だったので、公開中の本文は、整理の前のコミット d9a7435 から取って比べた
+    - 200MB ほどの記録での時間とメモリーの測り直し。記録との照合だけ
+    - 32 通りの呼び出しの全部。こちらで渡したのは 23 通り
+    - Claude Code の新しいセッションで、フックの登録から止まるまでを通すこと
+    - ugrep の不具合の再現と、2.1.235 での直り。issue のコメントと CHANGELOG の文だけを読んだ
+    - 非公開のリポジトリの git log とルールの原文。写しだけを読んだ
+    - Docswell のスライドの中身と、mermaid の図の表示
+    - LANG が空になるのが、ほかの人の Claude Code でも同じか
 cold_read:
-  first_lines_given: 8
-  subject_identified: Claude Code の会話記録の検索(grep をフックで止め、SQLite の索引で探す)
+  first_lines_given: 12
+  subject_identified: Claude Code に会話の記録を grep させて起きたメモリー不足と、その対策(Claude Code の利用者向け)
   subject_is_named_in_first_lines: true
   unintelligible:
-    - quote: 207MB でも約 0.3 秒で探せ
-      why: 表には「2 回目からの取り込み 約 1.3 秒、検索 約 0.3 秒」とあり、後ろには「検索のたびに新しい発言だけを索引に足す」とある。chatsearch.sh を 1 回実行して待つ時間が 0.3 秒なのか、取り込みを足した約 1.6 秒なのかが分からない
-    - quote: grep（`-o` と、数千文字までの繰り返しの指定）
-      why: 実際のコマンドが載っていない。なぜ 96MB のファイルで 68GB になるのかの説明も無く、自分がふだん使う単純な grep でも起きるのかを判断できない
-    - quote: 文書検索の CLI の qmd を使っていなければ、qmd の行は消します。
-      why: 載っている出力例は「（以下、代わりのコマンドが続く）」で省かれ、qmd の行が見えない。HINT のどの行を消し、何を残すのかが、スクリプトを開くまで分からない
-    - quote: "`<リポジトリ>` は、リポジトリの場所に置き換えます。"
-      why: 環境は Windows と Git Bash だが、C:/... と /c/... のどちらの形で書くのかが書かれていない
-    - quote: "`chatsearch.sh` は、検索のたびに新しい発言だけを索引に足すので、索引を作り直す手間は要りません。"
-      why: 索引のファイルがどこにできるのかが、本文のどこにも無い。会話の本文が入るので、リポジトリの中にできてコミットの対象になるのかを知りたい
+    - quote: JSON は python で読むか、`grep -F` で行を絞ってから `cut` する。
+      why: ルールは grep -F を勧めているのに、後のフックはシェルの grep をどこを探すものでも止める。両方を入れたとき、このルールを残すのか直したのかが書かれていない。
+    - quote: シェルからの grep の仲間（`grep`、`rg`、`findstr`、`Select-String` など）は、どこを探すものでも止める
+      why: "ファイルを探さず、ほかのコマンドの出力をパイプで絞る grep(例: npm test | grep FAIL)も止まるのかが読み取れない。毎日使う形なので、入れるかどうかの判断に要る。"
+    - quote: 使うメモリーは処理ごとに 40MB まででした。
+      why: 「処理ごと」が何の単位か(取り込みと検索のそれぞれか、プロセスごとか)の説明がない。
+    - quote: こちらは Claude Code に同梱の ugrep で起きたもので、私の `grep.exe` と原因が同じかは分かりません。
+      why: ugrep の説明がなく、著者の grep.exe が何の grep か(Git Bash のものか)もここでは書かれていない。自分の環境がどちらに当たるのか分からない。
+    - quote: "`grep.exe` は 68GB まで大きくなっていました。私の PC に積んであるメモリーは 32GB です。"
+      why: "積んである量の 2 倍を超えてなぜ膨らめたのか(仮想メモリーの値か)と、どう測った値かが書かれていない。退ける候補: 止まったという話の筋は追える。"
   bounce_points:
-    - quote: フックを入れると、エージェントがシェルで実行する `git log | grep` のようなパイプも止まります。
-      why: 冒頭は「会話記録への grep はフックで止め」と書くが、実際はシェルの grep をすべて止める。毎日の作業への影響が大きいのに、会話記録だけを止めない理由が書かれておらず、導入をためらう
-    - quote: 2 行は対象と条件が違うので、速さの比較ではありません。
-      why: 題と冒頭は grep と索引の対比で読ませるが、比較ではないと断られる。ふつうの grep で測った値も無く、grep を丸ごとやめる根拠が弱く見える
-  claim_restated: エージェントに会話記録を grep させると、書き方しだいでメモリを使い切って PC が止まるので、注意書きに頼らずフックでシェルの grep ごと止め、発言の本文だけを入れた SQLite の索引から探させるべきだ。
+    - quote: その代わり、引用符の中に本物の grep があっても通ります。32 通りの呼び出しを渡して調べると、`bash -c "grep x ."` は素通りでした。
+      why: 代わりの探し方を知りたい所で、フックの抜け道の細かい話が続く。5 分の読み手はここで次の見出しへ飛ぶ。
+    - quote: 3. `chatsearch.sh` の `<project>` を、自分の会話の記録があるフォルダーの名前に直します。
+      why: フォルダーの名前の調べ方や例がない。リポジトリごとに 5 つの手順が要るように見え、全プロジェクトで使う方法も書かれていないため、手を止めやすい。
+  claim_restated: grep の出力を短く切り出す指定をしても使うメモリーは抑えられないので、Claude Code に大きな会話の記録を探させるなら、ルールに頼らずフックで grep を止め、発言だけを入れた SQLite の検索のような代わりの探し方へ案内するべきだ。
   claim_can_be_restated: true
-  can_do_after: block_grep.py を PreToolUse に登録して終了コード 2 で止まることを確かめ、chatsearch.sh で自分の会話記録を検索し、CLAUDE.md に探し方のルールを書ける。スクリプトの中身は本文に無いので、リンク先から取る必要がある
-  figure_only_subject: Claude Code の検索のうち、シェルの grep と、会話記録・リポジトリの外への Grep ツールをフックが止め、chatsearch.sh と SQLite の索引へ回す流れ(画像ではなく mermaid の図)
+  can_do_after: 自分の ~/.claude/projects の JSONL の大きさを確かめ、PreToolUse フックで grep を止めて代わりの探し方を返す設定を、配布のスクリプトで試せる。
+  figure_only_subject: Claude Code の検索の呼び出しを、フックが通すか止めるかに分け、会話の記録は SQLite の検索へ回す流れ(画像の alt はなく、mermaid の図から読んだ)
   next_step_clear: true
-  ending_natural: false
-  ending_note: 次の行き先(grep と qmd の記事、スライド)は「確かめた範囲」の前にある。最後の一文は「時間とメモリは、筆者の会話記録で計測」という検証条件の記録で、読者に何かをさせる文ではない。結びの段落は無い
+  ending_natural: true
+  ending_note: 「まず、自分の記録の大きさを見る」は本文から自然に出てくる。その後に導入の手順が続き、最後の一文はスライドを開かせる案内になる。その文の「文書の探し方」は本文で扱っておらず、何が載っているのか分からない。
 editorial_read:
   minutes_given: 5
-  gist_after_skim: Claude Code が会話記録に grep をかけるとメモリを使い切って PC が止まりうる。grep はフックで止め、会話記録は SQLite の索引(chatsearch.sh)から探させ、その探し方を CLAUDE.md に書く。索引なら 207MB でもメモリは 40MB までで済む。題と最初の段落と見出しだけで、主張とすることの 3 つが言えた。
-  needed_share: 85
+  gist_after_skim: Claude Code が会話の記録(96MB)に grep -o をかけ、grep.exe が 68GB まで膨らんで PC が止まった。出力を短くしてもメモリーは減らない。ルールだけでは止まらないので、フックで grep を止め、代わりの探し方(発言だけを入れた SQLite の検索)を返す。主張は言える。ただし、自分も同じものを入れるべきか、どの大きさから気にすべきかは、拾い読みでは決められなかった。
+  needed_share: 70
   cuts:
-    - quote: 設定を入れると、エージェントが会話記録を探す経路は、次のように変わります。
+    - quote: 全体の行き先は、次のようになります。
       kind: 重複
-      why: この文と直後の図を消しても、失うものが無い。図の中身(シェルの grep と、会話記録・リポジトリの外への Grep ツールを止め、chatsearch.sh へ回す)は、次の節の最初の文と、止めるもの・通すものの表にある。索引の結果を示す節の中にあり、節の話題からも外れる
-    - quote: 止まるものと止まらないものは、手順の後の表にまとめます。
-      kind: 参照だけ
-      why: 後ろの表を予告するだけの文。表は同じ節にあり、順に読めば着く。止まらないものは表ではなく表の後の段落にあるので、案内としても合っていない。直前の git log | grep も止まるという文は、入れるかどうかの判断に要るので残す
-    - quote: 両方の設定を図と表にまとめたスライド（16 枚）もあります。
+      why: "続く図は、フックの決まりの箇条書きと、止めた文の例で既に分かることの描き直しである。さらに、図では止めた後の行き先が SQLite だけで、止めた文にある「リポジトリの中: Grep ツール」への道が無い。リポジトリの中でシェルの grep を止められたときも会話の記録を探す、と読めてしまう。図ごと消しても失うものは無い。残すなら、止めた後を 2 つに分ける。"
+    - quote: 会話の記録を SQLite に入れて Claude に探させる方法には、[先に書かれた記事](https://zenn.dev/babarot/articles/claude-code-session-recall)もあります。
       kind: 要らないリンク
-      why: 設定は、この記事の手順で終わっている。同じ設定をまとめ直したスライドへ行く理由が書かれておらず、5 分の読み手には行き先が 1 つ増えるだけ。直後の埋め込みも一緒に消せる
-    - quote: リポジトリの文書を探すときの、Grep ツールと意味の検索の使い分けは、
+      why: 行き先で何が分かるのか、この記事の方法と何が違うのかが書かれていないので、読み手は開くかを決められない。違いを 1 句添えるか、消す。直後の図の導入と合わせて、1 文だけの段落が続く所にもなっている(基準の「段落」P2)。
+    - quote: 設定から文書の探し方までを、図と表でまとめたスライドもあります。
       kind: 要らないリンク
-      why: 冒頭の範囲は会話記録の探し方で、リポジトリの文書の探し方は入っていない。CLAUDE.md に書く内容を示す節の終わりで、話題が変わる。残すなら、関連する記事として 1 文に縮める
-    - quote: 時間とメモリは、筆者の会話記録で計測
+      why: 「文書の探し方」は本文で扱っていない話題で、スライドに何が足されているのかが分からない。手順を終えた読み手の次の行動に関わらない。残すなら、本文に無くてスライドにあることを言う。
+    - quote: 1. `hooks/block_grep.py`、`chat_to_ndjson.py`、`chatsearch.sh` を、リポジトリの `scripts` フォルダーに同じ並びで置きます。
+      kind: 型に入らない内容
+      why: ここから 5 段の導入手順と設定の JSON は、型でいえば「手順」で、実測の記事の「どう決めるかの材料」ではない。スクリプトと同じフォルダーの説明書に移し、本文は置き場所、動かしている環境、入ったかの確かめ方の 3 文で足りる。手順を本文に残す判断をするなら、フックだけ入れたい人に要る段(1 と 5)と、検索に要る段(2〜4)を分ける。
+    - quote: フックを入れたその日のうちに、引用符とヒアドキュメントの中は見ないように直しました。
+      kind: 執筆の経緯
+      why: 「その日のうちに直した」という時期は、読み手の用に関わらない。要るのは「引用符とヒアドキュメントの中は見ない」といういまの動きと、その理由だけである。
+    - quote: 32 通りの呼び出しを渡して調べると、
+      kind: 読み手に要らない細部
+      why: 32 通りの内訳も、何通りが止まり何通りが通ったかも書かれていないので、数から何も判断できない。素通りした書き方の例だけで足りる。数を残すなら、結果の内訳を添える。
+    - quote: grep をやめたわけではありません。
+      kind: 重複
+      why: 直前の箇条書きに「リポジトリの中なら通し」とあり、次の文も同じことを言う。否定の前置きを消しても、Grep ツールを使い続けていることは伝わる。
+    - quote: 案内板なら、行き先が書いていないと役に立ちません。
+      kind: 重複
+      why: 節の最初の「止めるだけでは、Claude は探しものを終えられません」と同じ主張を、たとえで言い直している。前の「行き先を変える案内板です」で節は終われる。
+    - quote: こちらは Claude Code に同梱の ugrep で起きたもので、私の `grep.exe` と原因が同じかは分かりません。
       kind: 留保の繰り返し
-      why: 結果の表の前に「筆者の PC（メモリ 32GB）での結果です。」とある。測った条件は、結果のそばに 1 回あれば足りる。会話記録が筆者のものだと言いたいなら、表の前の文に足す
-    - quote: 手順は、作り物の会話記録で確認。
-      kind: 留保の繰り返し
-      why: 出力例の前の「次は、作り物の会話記録で実行した結果です。」と同じ内容。読み手は、出力例の所で条件を受け取っている
-    - quote: Claude Code のセッションで止まると確かめたのは、Bash で呼ぶ grep。PowerShell と Grep ツールは、スクリプトに入力を渡して確認
+      why: 原因を切り分けていないことは、後ろの「確かめたことと、確かめていないこと」でもう一度書かれる。ここは「Claude Code に同梱の ugrep での例」と道具の違いだけを示し、原因が分からないことは後ろの 1 か所に寄せる。
+    - quote: 翌日に数えると、
+      kind: 執筆の経緯
+      why: 数えた日は、最大の行が 3.21MB だったという事実の使い道を変えない。消すと、1 行が長いという段落の中心がまっすぐ読める。
+    - quote: 数十 MB のファイルがあれば、Claude に「前の会話を探して」と頼む前に、grep の入口を止め、代わりの探し方を 1 つ用意しておくことを勧めます。
       kind: 基準
-      why: 内容は要るが、場所と形が合わない。「この基準で足した決まり」の「確かめた条件は、要る所に 1 回書く」と「箇条書きの項目を、文章にしない」に当たる。止めるもの・通すものの表のすぐ後に、文で置く
-    - quote: "`<リポジトリ>` は、リポジトリの場所に置き換えます。"
+      why: 基準の「学び」の「条件を添えて載せる」に当たる。すぐ前の節で「どの大きさのファイルから危ないのか」は分からないと書きながら、ここでは数十 MB を境目として勧めている。読み手には実測から出た値に見える。「私の例は 96MB」と結び付けるか、目安であることをこの文の中で言う。
+    - quote: シェルからの grep の仲間（`grep`、`rg`、`findstr`、`Select-String` など）は、どこを探すものでも止める
       kind: 基準
-      why: 「手順とコード」の「1 つの手順は 1 つの動作にし、命令の形で始める」に当たる。設定を足す動作と置き換える動作が 1 つの番号に入り、間に効く範囲の説明も続く。置き換えは、別の番号に分ける
-    - quote: 文書検索の CLI の qmd を使っていなければ、qmd の行は消します。
+      why: 基準の「段落」の「なぜ読み手に要るか」に答えていない。リポジトリの中の Grep ツールは通すのに、シェルの grep はリポジトリの中でも止める理由が無い。まねる読み手がいちばん迷う決まりなので、消すのではなく、書き手が理由を知っているなら 1 文で足す。
+    - quote: "## 止めた文に、次の手を書く"
       kind: 基準
-      why: 「手順とコード」の「1 つの手順は 1 つの動作にし、命令の形で始める」に当たる。書き換える動作に、条件つきの消す動作が付いている。「自分のリポジトリのコマンドに書き換えます」に含まれるので、使わない行は消す、の一言で足りる
+      why: 基準の「語と文」の「同じものを、別の語で呼ばない」に当たる。同じものが「代わりの検索」「次の手」「代わりの探し方」「行き先」と呼び分けられ、次の節の「3 つ目が、その行き先です」で、冒頭の 3 つ目と結び付けるのに戻り読みが要る。「代わりの探し方」にそろえる。
   patterns:
-    - pattern: 止める範囲を、形を変えて何度も言う
+    - pattern: 読み手が言っていない見方を先に立て、打ち消してから本題に入る
       examples:
-        - シェルの grep コマンドと、リポジトリの外への Grep ツールを、フックで止めます。
-        - スクリプトが止めるものと通すものは、次のとおりです。
-        - 設定を入れると、エージェントが会話記録を探す経路は、次のように変わります。
-      why: 図、節の最初の文、表の 3 か所で同じ範囲を説明している。節の最初の文で要点を言い、表で細部を示せば足り、図は要らない
-    - pattern: 確かめた条件を、本文と末尾の節の両方に書く
+        - 乱暴なコマンドには見えません。
+        - grep をやめたわけではありません。
+        - つまり、このフックは、すべてを防ぐ壁ではありません。
+      why: 打ち消しの文は、それだけでは情報を持たない。最初の例は意外さを作る働きがあるので残せるが、後の 2 つは、次の文から始めても同じことが伝わる。1 本に 1 回までにする。
+    - pattern: 中身の前に、これから言うことの数や存在だけを告げる
       examples:
-        - 筆者の PC（メモリ 32GB）での結果です。
-        - 時間とメモリは、筆者の会話記録で計測
-        - 次は、作り物の会話記録で実行した結果です。
-        - 手順は、作り物の会話記録で確認。
-      why: 末尾の節の 4 つの内容のうち、本文に無いのはフックの確認の範囲だけ。それを表の後へ移せば、節ごと消せる
+        - フックに載せた決まりは、次の 2 つです。
+        - この文が要る理由は、もう 1 つあります。
+        - 引き換えに、探せなくなるものもあります。
+      why: 段落の最初の文が予告になり、最初の文だけを拾う読み手に中心が残らない。たとえば 3 つ目は「ツールの実行結果に出ていた文字列は見つかりません」を先頭に置ける。箇条書きの導入である 1 つ目は残してよい。
+    - pattern: 段落や節の終わりに、言い終えたことを短い文で言い直す
+      examples:
+        - 実行された後で気づいても遅いのです。
+        - 案内板なら、行き先が書いていないと役に立ちません。
+        - 出力を短くする指定は、メモリーを守ってくれませんでした。
+      why: 決めの文が続くと、どれが記事の結論か分からなくなる。結論を持つのは 3 つ目だけなので、そこを残して前の 2 つを削ると効く。
   rewrite:
-    quote: Claude Code のセッションで止まると確かめたのは、Bash で呼ぶ grep。PowerShell と Grep ツールは、スクリプトに入力を渡して確認
-    rewritten: Claude Code のセッションで止まると確かめたのは、Bash で呼ぶ grep です。PowerShell と Grep ツールは、スクリプトに入力を渡して確かめました。(止めるもの・通すものの表のすぐ後に置き、「確かめた範囲」の節は消す)
-  structure_note: 要るのは、冒頭、結果の表、フックの手順と止まる範囲の表、索引の手順、CLAUDE.md の文。要らないのは、経路の図、CLAUDE.md の節の終わりの 2 つの行き先、「確かめた範囲」の節の大半で、合わせて 15% ほど。章の順は、なぜするか、grep を止める、代わりを作る、ルールに書く、で読み手の問いの順になっている。作業の順ではない。
-  verdict: 読める
-  verdict_note: "主張は最初の段落で言え、削れる箇所は局所にとどまる。挙げて退けた候補は次の 4 つ。(1)「2 行は対象と条件が違うので、速さの比較ではありません。」は、表の読み違いを防ぐので残す。(2)「207MB から取り込んだ発言は、1,122 件でした。」は、索引が小さく済む理由が分かる実測なので残す。(3) 引用符の中を見ない理由の文は、抜け道が不具合ではないと分かるので残す。(4) CLAUDE.md の例にある「理由: 96MB の jsonl への grep が、メモリを使い切って PC を止めた」は事故の話の繰り返しだが、写した先で要るので残す。"
+    quote: コマンドの文字列に grep があるかどうかを見るだけだと、`git commit -m "stop grep on logs"` のように、文章の中に grep と書いただけのコマンドまで止まります。
+    rewritten: このフックには抜け道があります。`git commit -m "stop grep on logs"` のように文章の中に grep と書いただけのコマンドを止めないよう、引用符とヒアドキュメントの中は見ていません。そのため、`bash -c "grep x ."` は素通りします。PowerShell で `Select-String` の別名にあたる `sls` も、`awk` や `sed` で会話の記録を読むコマンドも通ります。防げるのは、いちばん普通の書き方の grep だけです。だから、止めた文で代わりの探し方へ案内することが要ります。
+  structure_note: |
+    要る部分は約 70% と見積もる。止まったコマンドと「短くなるのは出力だけ」、ルールでは止まらない理由、フックの決まりと止めた文、SQLite の検索の結果と探せなくなるもの、確かめていないこと、自分の記録の大きさを見る勧めは要る。要らないのは、全体の図、先に書かれた記事とスライドへの案内、導入手順の大半である。
+    章の順は、何が起きたか、なぜ起きたか、どう止めるか、代わりに何を使うか、どこまで確かか、自分はどうするか、と読み手の問いの順になっている。作業の順にはなっていない。ただし「まず、自分の記録の大きさを見る」で話が終わった後に、導入手順とスライドが続き、終わりが 2 回ある。
+    候補に挙げて退けたもの: (1)「先頭の `...` は、手元の記録で省かれている部分です。」は、コマンドをそのまま写せない理由なので残す。(2)「PC が止まった grep は、もう一度走らせていません。」は、結果の限りを 1 か所で伝えるので残す。(3)「出力を短くする指定は、メモリーを守ってくれませんでした。」は前の節と重なるが、学びを最後に残す文なので残す。(4) 全プロジェクトのルールの引用は、読み手が写して使えるので残す。
+    最初に直すべき所は次の 3 つ。
+    1. 全体の図。止めた後の行き先が SQLite だけで、止めた文の案内と食い違い、読み手を誤らせる。消すのがいちばん早い。
+    2. 「数十 MB のファイルがあれば」の勧め。直前の「どの大きさのファイルから危ないのか」は分からない、とぶつかり、行動を決める値の根拠が読めない。
+    3. 導入手順の 5 段と設定の JSON。実測の型に入らず、話が終わった後に長く続く。スクリプトの置き場所の側へ移す。
 adoption:
-  - finding: C01
+  - finding: C05
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 配るスクリプトを、発言が無ければ索引を作る前に止まり、途中で止まった索引は作り直す形に変えた。作り物の記録で、公開中の版が壊した索引も直ると確かめた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
-  - finding: C03
+    fix: 「目印の語」をやめ、省いた部分を「...」と書いた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: C07
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 冒頭を、取り込みと起動を含む 1 回の検索の約 2.3 秒（10 回の中央値）に直した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    fix: macOS と Linux のネイティブ版は 2.1.235 で直ったと書いた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: C08
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 「よそでも起きています」の文を消した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: C09
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 「数十 MB」の目安を消し、96MB と約 4MB の 2 つの例を並べ、小さければ安全とは言えないと書いた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: <project> だけを書き換える手順にした
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    fix: 原稿ではなく、配るスクリプトに LC_ALL=C.UTF-8 を足した。LANG が空のシェルで、作り物の記録の「索引」が当たると確かめた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
-    fix: 索引の置き場所と、.gitignore に足す手順を書いた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
-  - finding: F04
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 配るスクリプトの案内文から qmd の行を外し、手順も消した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
-  - finding: F05
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: スライドで何が見られるかを書いた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    fix: <リポジトリ> の書き方と、間違えたときに起きることを手順 5 に足した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[0]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 1 回の検索の時間に直した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    rule: article-write/prose-standard
+    fix: フックを入れていないリポジトリで効くのはルールだけ、と書き分けた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[1]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 実行した指定を書き、ほかの指定は確かめていないと書いた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    rule: article-write/prose-standard
+    fix: パイプも止まると例つきで書いた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[2]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 案内文から qmd の行を外した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    rule: article-write/prose-standard
+    fix: 処理を 1 つずつ測った値だと書いた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[3]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: Windows での書き方を足した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    rule: article-write/prose-standard
+    fix: どちらの道具で起きたかと、直った版を書いた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[4]
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 索引の置き場所を書いた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    decision: 不採用
+    rule: article-write/prose-standard
+    fix: 68GB の数え方の細かい記録は残っていない。足すと記録に無い説明になる
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.bounce_points[0]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 会話記録だけに絞らない理由を書き、冒頭にも、ほかのファイルへの grep も止まると書いた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    rule: article-write/prose-standard
+    fix: 抜け道の話を 1 段落に縮め、32 通りを消した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.bounce_points[1]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 断りの文を消し、条件は表の列に入れた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
-  - finding: edit.cuts[1]
+    rule: article-write/prose-standard
+    fix: フォルダーの名前の調べ方を足した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: edit.cuts[0]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 予告の文を消した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    rule: article-write/prose-standard
+    fix: 図に「リポジトリの中」への道を足した。図は zenn の規則 Z3 で要る
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: article-write/prose-standard
+    fix: 行き先の違いを書けないリンクを消した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[2]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 行く理由を書いた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    rule: article-write/prose-standard
+    fix: スライドに何が足されているかを書いた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[3]
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 1 文に縮めた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    decision: 不採用
+    rule: article-write/prose-standard
+    fix: 置き場所の側に説明書が無く、手順を消すと公開中の版で入れた読み手が手順を失う
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[4]
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 「確かめた範囲」の節を消した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    decision: 削る
+    rule: article-write/prose-standard
+    fix: 「その日のうちに」を消した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[5]
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 「確かめた範囲」の節を消した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    decision: 削る
+    rule: article-write/prose-standard
+    fix: 32 通りの数を消し、素通りの例だけを残した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[6]
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 表のすぐ後の文に移した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    decision: 削る
+    rule: article-write/prose-standard
+    fix: 否定の前置きを消した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[7]
-    decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 場所の書き方だけを残し、動作を 1 つにした
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    decision: 削る
+    rule: article-write/prose-standard
+    fix: たとえの言い直しを消した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[8]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 手順ごと消した
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    rule: article-write/prose-standard
+    fix: 道具の違いだけを書き、原因を切り分けていないことは後ろの 1 か所に寄せた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: edit.cuts[9]
+    decision: 不採用
+    rule: article-write/prose-standard
+    fix: 止まった時点の値ではないので、2 回目の照合で「翌日に見た」を戻した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: edit.cuts[10]
+    decision: 直す
+    rule: article-write/prose-standard
+    fix: C09 と同じ直し
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: edit.cuts[11]
+    decision: 直す
+    rule: article-write/prose-standard
+    fix: リポジトリの中でも止める理由を 1 文で足した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: edit.cuts[12]
+    decision: 直す
+    rule: article-write/prose-standard
+    fix: 「代わりの探し方」「代わりの検索」にそろえた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: article-write/prose-standard
+    fix: 後の 2 つのうち 1 つを消し、残る 1 つは前の文とつなげた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.patterns[1]
     decision: 直す
-    rule: AGENTS-2.3-2
-    fix: 末尾の節を消し、条件は使う所に 1 回だけ書いた
-    fixed_in_sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
-  - finding: F03
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: ルールの例は短く保つ。どんな指定だったかは、同じ記事の最初の表のすぐ下に書いてある
-  - finding: edit.cuts[0]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: 図は、フックを入れた後にどこを通って探すかを 1 枚で見せる。この型の記事には図を 1 つ置く決まりもあるので残す
-  - finding: edit.patterns[0]
-    decision: 不採用
-    rule: AGENTS-2.3-2
-    fix: 冒頭は代償、図は経路、表は対象の一覧で、読む場面が違う。予告の文だけを消した
+    rule: article-write/prose-standard
+    fix: 後の 2 つを、中身から始める文に変えた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
+  - finding: edit.patterns[2]
+    decision: 直す
+    rule: article-write/prose-standard
+    fix: 前の 2 つを消し、結論の文だけを残した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
 summary:
   verdict: go-with-fixes
   top_risks:
-    - 事故の再現はしていない。時間とメモリは 1 台の PC の値で、別の担当は測り直していない
-    - スライドの 6 枚目と 10 枚目は、直す前の手順のまま
-  reviewed_at: 2026-12-30
-  note: 直した版は、別の編集者が 2 本続けて読み、同じ記事には見えないと答えた。直した所は、事実の担当が 2 回照合した（docs/records/reviews/zenn--grep-oom-search-tool-vetting/fix-check-2026-12-30.md）。その後の直し（検索の時間の測り直し、埋め込みの時間、表の言い方、スクリプトの確かめの順番）は、執筆者と機械の検査だけで確かめた
-  growth:
-    added_for:
-      - C01
-      - C03
-      - F01
-      - F02
-      - F04
-      - F05
-    could_not_cut: 足したのは、写して使う読み手がつまずく所（索引の置き場所、.gitignore、Windows での書き方、2 文字以下の語、ほかのプロジェクトの記録）だけで、「確かめた範囲」の節は消した
+    - PC が止まった grep の再現はしていない。原因も切り分けていない
+    - 時間とメモリーは 1 台の PC の値で、この回では測り直していない
+  reviewed_at: 2027-01-02
+  note: 直した版は、事実の担当が 2 回目の照合をした。その指摘 4 件(40MB の測り方、ほかの環境の grep、3.21MB を見た日、止まる呼び出しの範囲)を直した後の版は、機械の検査だけで確かめた

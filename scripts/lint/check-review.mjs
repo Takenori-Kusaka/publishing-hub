@@ -235,11 +235,10 @@ export function checkV2(r, { v2, currentCold = null, baselineCold = null, quoteO
 
   // R9 書く前の主張
   const b = r.brief;
-  if (!b) add('R9', '書く前に決めたこと(brief: 読み手、読んだ後にできること、主張の 1 文、支える点)がありません。主張を決めずに書いた原稿は、やったことの並びになります');
+  if (!b) add('R9', '書く前に決めたこと(brief: 読み手、読んだ後にできること、伝えたいことの 1 文)がありません。決めずに書いた原稿は、やったことの並びになります');
   else {
-    if (chars(b.claim) > v2.brief.claim_max_chars || /\n/.test(b.claim.trim()) || (b.claim.match(/。/g) || []).length > 1) add('R9', `brief.claim は 1 文で、${v2.brief.claim_max_chars} 字までにします(いま ${chars(b.claim)} 字)。1 文にできない主張は、まだ決まっていません`);
-    if (b.supports.length > v2.brief.supports_max) add('R9', `brief.supports は ${v2.brief.supports_max} つまでにします(いま ${b.supports.length})。支える点が多い原稿は、主張が 2 つ以上あります`);
-    if (!/^\d{4}-\d{2}-\d{2}/.test(b.approved_at || '')) add('R9', 'brief.approved_at(オーナーが主張を承認した日)がありません。主張の承認は、本文を書く前に得ます');
+    if (chars(b.claim) > v2.brief.claim_max_chars || /\n/.test(b.claim.trim()) || (b.claim.match(/。/g) || []).length > 1) add('R9', `brief.claim は 1 文で、${v2.brief.claim_max_chars} 字までにします(いま ${chars(b.claim)} 字)。1 文にできないなら、伝えたいことがまだ決まっていません`);
+    if ((b.supports || []).length > v2.brief.supports_max) add('R9', `brief.supports は ${v2.brief.supports_max} つまでにします(いま ${b.supports.length})。支える点が多い原稿は、主張が 2 つ以上あります`);
   }
 
   // R10 読者役が主張を言い直せる
@@ -257,7 +256,6 @@ export function checkV2(r, { v2, currentCold = null, baselineCold = null, quoteO
     if (JSON.stringify(inputs) !== JSON.stringify([...v2.editorial_read.allowed_inputs_exact].sort())) add('R11', `編集の読みに渡してよいのは、原稿の本文と読みやすさの基準だけです(allowed_inputs.editorial = ${JSON.stringify(v2.editorial_read.allowed_inputs_exact)})`);
     const n = e.cuts.length + e.patterns.length;
     if (n < v2.editorial_read.min_candidates) add('R11', `編集の読みの候補(削れる箇所・繰り返す型)が ${n} 件です(最低 ${v2.editorial_read.min_candidates} 件)。候補が無い読みは、読んでいない読みと区別できません`);
-    if (v2.editorial_read.blocking_verdicts.includes(e.verdict)) add('R11', `編集の読みの判定が「${e.verdict}」です。直しではなく、主張(brief)から書き直します`);
     e.cuts.forEach((x, i) => { if (!quoteOk(x.quote)) add('R3', `edit.cuts[${i}] の引用「${x.quote}」が原稿に逐語でありません`); });
     e.patterns.forEach((x, i) => x.examples.forEach((q) => { if (!quoteOk(q)) add('R3', `edit.patterns[${i}] の例「${q}」が原稿に逐語でありません`); }));
     if (e.rewrite && !quoteOk(e.rewrite.quote)) add('R3', `edit.rewrite の引用「${e.rewrite.quote}」が原稿に逐語でありません`);

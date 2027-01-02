@@ -24,7 +24,6 @@ agreed_posting_campaign_term: false
 
 AIエージェントの評価で「成功率 90%」と報告すると、次の 3 つが抜け落ちます。同じタスクを繰り返して毎回成功するか、その 90% がどれだけ確かか、危険な操作 0 件の意味は何か、です。この記事は、この 3 つを Python の標準ライブラリだけで計算する手順です。外部パッケージは使いません。
 
-- 正本（Zenn）: [RAG の次に学ぶ AgentOps ― 間違えても危険な操作が通らないエージェントの作り方](https://zenn.dev/takenori_kusaka/articles/agentops-reliability-guide)
 - コード: [GitHub リポジトリ](https://github.com/Takenori-Kusaka/agentops-reliability-guide)（`tools/eval_stats.py`）
 - スライド(104 枚): [Docswell](https://www.docswell.com/s/takenori_kusaka/KR8R8W-agentops-reliability-guide)
 
@@ -110,4 +109,4 @@ def zero_failure_upper(n: int, conf: float = 0.95) -> float:
 - 成功率には信頼区間を添える。20 件では 90% と 70% を区別できない
 - 評価で 0 件でも危険率 0 の証明ではない。上限はおよそ 3/n
 
-評価の設計の全体（採点器の組み合わせ、軌跡の評価、評価器の監査）と、出力・行動の制御、回復、運用は、正本の [Zenn の記事](https://zenn.dev/takenori_kusaka/articles/agentops-reliability-guide) と [スライド](https://takenori-kusaka.github.io/agentops-reliability-guide/) にまとめています。
+評価の設計の全体（採点器の組み合わせ、軌跡の評価、評価器の監査）と、出力・行動の制御、回復、運用は、[スライド](https://takenori-kusaka.github.io/agentops-reliability-guide/) にまとめています。

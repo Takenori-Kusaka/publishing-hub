@@ -11,7 +11,7 @@ updated_at: '2026-12-31T10:34:58+09:00'
 id: 8285fb616b5a589347f9
 organization_url_name: null
 slide: false
-ignorePublish: false
+ignorePublish: true
 posting_campaign_uuid: null
 agreed_posting_campaign_term: false
 ---

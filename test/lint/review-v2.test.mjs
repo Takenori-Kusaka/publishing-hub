@@ -27,15 +27,15 @@ test('v2: そろった記録は、指摘が無い', () => {
   assert.deepStrictEqual(run(full()), []);
 });
 
-test('R9: 書く前の主張が無い、2 文ある、支える点が多い、承認の日が無い', () => {
+test('R9: 書く前の主張が無い、2 文ある、支える点が多い', () => {
   const none = full(); delete none.brief;
   assert.deepStrictEqual(codes(run(none)), ['R9']);
   const two = full(); two.brief.claim = '索引を足す。会話記録は grep しない。';
   assert.match(run(two)[0].message, /1 文で/);
   const many = full(); many.brief.supports = ['a', 'b', 'c', 'd'];
   assert.match(run(many)[0].message, /3 つまで/);
-  const un = full(); un.brief.approved_at = '';
-  assert.match(run(un)[0].message, /承認した日/);
+  const un = full(); delete un.brief.approved_at;
+  assert.deepStrictEqual(run(un), []); // 公開の前の承認は求めない
 });
 
 test('R10: 読者役が主張を言い直せなければ止まる', () => {
@@ -45,13 +45,15 @@ test('R10: 読者役が主張を言い直せなければ止まる', () => {
   assert.deepStrictEqual(codes(run(e)), ['R10']);
 });
 
-test('R11: 編集の読みが無い、候補が足りない、判定が「書き直す」、執筆者と同じセッション、入力が広い', () => {
+test('R11: 編集の読みが無い、候補が足りない、執筆者と同じセッション、入力が広い', () => {
   const none = full(); delete none.editorial_read; none.adoption = none.adoption.slice(0, 1);
   assert.deepStrictEqual(codes(run(none)), ['R11']);
   const few = full(); few.editorial_read.cuts = []; few.editorial_read.patterns = []; few.adoption = few.adoption.slice(0, 1);
   assert.match(run(few)[0].message, /候補.*0 件/);
   const rewrite = full(); rewrite.editorial_read.verdict = '書き直す';
-  assert.match(run(rewrite)[0].message, /主張\(brief\)から書き直します/);
+  assert.deepStrictEqual(run(rewrite), []); // AI の合否は関門にしない
+  delete rewrite.editorial_read.verdict; delete rewrite.brief.supports;
+  assert.deepStrictEqual(run(rewrite), []);
   const same = full(); same.reviewer.editorial_session_id = 'writer-0001';
   assert.deepStrictEqual(codes(run(same)), ['R11']);
   const wide = full(); wide.reviewer.allowed_inputs.editorial = ['subject_body_only', 'prose_standard', 'canonical'];
