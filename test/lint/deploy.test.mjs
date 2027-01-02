@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate, isDraft, isPublished, nextFree, postOf, readPolicy, withLive } from '../../scripts/lint/check-deploy.mjs';
+import { evaluate, isDraft, isNewDraft, isPublished, nextFree, postOf, readPolicy, withLive } from '../../scripts/lint/check-deploy.mjs';
 import { STAGES } from '../../scripts/lint/check-all.mjs';
 
 const policy = { windowHours: 24, zennPaths: ['articles/', 'books/'], zennMergesPerWindow: 1, newPosts: { source: 'x', articles: { windowHours: 24, max: 1 }, books: { windowHours: 168, max: 1 } } };
@@ -34,6 +34,14 @@ test('DP1 does not fire when the earlier merge is outside the window, or when ei
 
 test('DP1 counts books/ as a place Zenn deploys', () => {
   assert.deepEqual(codes(evaluate({ changed: ['books/b/1.md'], recent: [merge(1, ['articles/a.md'])], policy, now })), ['warning:DP1']);
+});
+
+test('DP2: switching off an article that main shows is a withdrawal, not a draft', () => {
+  const on = '---\npublished: true\n---\n';
+  const off = '---\npublished: false\n---\n';
+  assert.equal(isNewDraft(off, on), false);
+  assert.equal(isNewDraft(off, off), true);
+  assert.equal(isNewDraft(off, ''), true);
 });
 
 test('DP2: a draft article in the change is an error, whatever the frequency', () => {
