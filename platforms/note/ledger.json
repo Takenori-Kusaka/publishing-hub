@@ -120,6 +120,14 @@
       "title": "「承認を取ってから」と頼んだのに、AI は待たなかった ―― 足りなかったのは、仕組みの前に 1 文だった",
       "published_at": "2027-01-02T03:33:24.000Z",
       "updated_at": "2027-01-02T03:33:30.663Z"
+    },
+    "safe-browser-agent-approval": {
+      "note_key": "n35098049b160",
+      "url": "https://note.com/t_k_official/n/n35098049b160",
+      "fingerprint": "ea6d39e245f8052ebcb893705200ab28d8d652c7c061a7efa566f32e2f82fefb",
+      "title": "「毎回、人が確認する」だけでは、安全の根拠にならない ―― AI にブラウザを任せる前に決めること",
+      "published_at": "2027-01-02T03:35:38.000Z",
+      "updated_at": "2027-01-02T03:35:44.241Z"
     }
   }
 }
