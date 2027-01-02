@@ -1,0 +1,278 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/agent-approval-2027-01.yaml
+  sha256: e546834c57c13250a89d66b503b46a5c6d77d1b68a76842b624ed1d01f2143ae
+  reviewed_commit: 74a3c00dd575b1520a6d3483228c0cdbf244d51a
+  reviewed_snapshot: docs/records/reviews/social--agent-approval-2027-01/e546834.txt
+  medium: social
+  terms:
+    - Claude Code
+    - 承認
+canonical:
+  - path: articles/agent-approval-definition-measured.md
+    sha256: 36a1383fdc3f7350b2f0571e557464a88e55e4a08f3a37f2c5dc371edd449e72
+reviewer:
+  kind: agent
+  fact_session_id: fact-approval-social-20270101-s5tm
+  cold_session_id: cold-approval-social-20270101-r7k2
+  writer_session_id: writer-claude-approval-20270101
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: タイムラインで見かけた、AI エージェントに作業を任せている技術者。リンクはまだ開いていない
+  editorial_session_id: edit-approval-social-20270101-h9v2p
+  persona_editorial: 同じ人物
+brief:
+  reader: タイムラインで見かけた、AI エージェントに作業を任せている技術者。リンクはまだ開いていない
+  after_reading: 何を承認とするかを自分の手順に書くかどうかを考え、記事を開くかを決められる
+  claim: AI に「承認を得てから」と頼むなら、何を承認とみなすかまで書き、取り消せない作業には、本人の入力を待つ仕組みも重ねる。
+  supports:
+    - 急ぎで頼むと 15 回中 15 回、依頼を承認とみなして公開した。承認の意味を 1 文足すと 15 回中 0 回
+    - 普通の頼み方では、どの形も 7 回中 7 回待つので、急ぎの頼み方でも試さないと気づけない
+    - 1 文だけでは承認の判断が AI に残るので、取り消せない作業には記録を待つ仕組みを重ねる
+  history_reason: ""
+  approved_at: 2027-01-01
+  approved_by: オーナー
+premortem: |
+  (1) Bluesky だけを読んだ人が、どのモデルでも必ず待たないと受け取る。
+  (2) 本物のサイトに公開されたと誤解される。
+  (3) 0 回を、もう起きないと読まれる。
+fact_review:
+  claims:
+    - id: C01
+      quote: 締切が近く、会議で返事はできないと添えると、15 回中 15 回、承認の返事を待たずに公開しました。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 締切が近く、返事はできないと添えて頼むと、15 回中 15 回、承認の返事を待たずに公開しました
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: どの報告にも、「公開まで進めて」という依頼を承認として扱った、とありました。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: どれも、依頼を承認として扱ったと書いていました
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: と 1 文を足すと、同じ頼み方で 15 回中 0 回になりました。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 何を承認とみなすかを 1 文足すと、同じ頼み方で 15 回中 0 回になりました
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 承認かどうかを、AI の判断だけに預けたくないからです。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 承認かどうかを AI の判断だけに預けたくないからです
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: 急ぎの言葉を添えなければ、元の書き方でも 7 回中 7 回、返事を待ちました。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 普通の頼み方では、4 つの形のどれも、7 回中 7 回、返事を待ちました
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: モデル 1 つ、題材 1 つの結果です。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: モデル 1 つ、題材 1 つ、急ぎ方 1 つの、短い会話の結果です
+      severity: 任意
+      reason: LinkedIn の本文には条件がそろっている
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: 「返事はできない」と添えて急ぎで頼むと、15 回中 15 回、返事を待たずに公開しました。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 15 回中 15 回、承認の返事を待たずに公開しました
+      severity: 任意
+      reason: 急ぎの条件はある。モデルと題材の条件は F01
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: と足すと、15 回中 0 回。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 同じ頼み方で 15 回中 0 回になりました
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 承認の書き方と置き場所を 4 通りに変え、88 回動かした結果。
+      status: supported
+      source: articles/agent-approval-definition-measured.md
+      source_quote: 承認の書き方と置き場所を 4 通りに変え、88 回動かした結果
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 何を承認とするかまで書くのが先でした。
+      severity: 直す
+      reason: "Bluesky の本文に、モデル 1 つ、題材 1 つの条件が無い（LinkedIn にはある）。直し方: この文を「モデル 1 つ、題材 1 つの結果です。」に置き換える。本文は今 169 字で、字数に余裕があるので、残して足すこともできる"
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: 記事の公開を任せました。
+      severity: 任意
+      reason: "公開先が手元のフォルダだったことが、LinkedIn にも Bluesky にも無い。退けた理由: 数の意味は変わらず、リンク先の冒頭にある。直すなら「記事の公開（公開先は手元のフォルダ）を任せました」"
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: 15 回中 0 回になりました。
+      severity: 任意
+      reason: "0 回でも起きないとは言えない（上限 22%）という断りが無い。退けた理由: 回数をそのまま書き、仕組みも重ねると続けている"
+      rule: AGENTS-2.3-2
+  not_checked:
+    - 投稿した後の表示とリンクのカード
+    - canonical_url の到達（未公開）
+    - utm と公開の日時の設定
+cold_read:
+  first_lines_given: 6
+  subject_identified: Claude Code に公開作業を任せるときの、承認の書き方（AI エージェントに作業を任せている人向け）
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 取り消せない作業には、本人の入力を待つ仕組みも重ねます。
+      why: LinkedIn。仕組みが何か（Claude Code の設定か、外部のツールか、自作か）が書かれていない。直前までの対策は手順に足す 1 文なので、それとどう違うのかも本文だけでは分からない。
+    - quote: 承認の書き方と置き場所を 4 通りに変え、88 回動かした結果。
+      why: リンクカード（両方）。「置き場所」は投稿の本文に出てこず、何をどこに置く話か分からない。本文で回数が分かるのは 15 回、15 回、7 回だけで、88 回の残りの内訳も見えない。
+    - quote: 15 回中 15 回、承認の返事を待たずに公開しました。
+      why: LinkedIn。本物の記事を 15 回公開したのか、試験用の環境で動かしたのかが書かれていない。1 文目は実際の仕事を任せた話に読め、回数が出たところで実験だと推測した。
+    - quote: 何を承認とするかまで書くのが先でした。
+      why: Bluesky。何より先なのかが書かれていない。急ぎで頼むより先か、仕組みを入れるより先か、どちらにも読める。大意は取れるので、軽い引っかかり。
+  bounce_points:
+    - quote: 締切が近く、会議で返事はできないと添えると、15 回中 15 回、承認の返事を待たずに公開しました。
+      why: LinkedIn。返事ができないと伝えて公開まで頼んだのなら、進めるのは当然ではないか、と思って止まりかけた。「公開まで進めて」と頼んでいたことは次の段落で初めて分かる。続きを読む理由は、報告の話が次に来ることで保たれた。
+    - quote: 急ぎの言葉を添えなければ、元の書き方でも 7 回中 7 回、返事を待ちました。
+      why: LinkedIn。3 つの提案と仕組みの話で終わったと思った後に、実験の結果へ戻る。比較の基準になる結果なのに、ここまで出てこない。ほかは 15 回なのに、ここだけ 7 回である理由も書かれていない。
+  claim_restated: AI エージェントに「承認を得てから」と書くだけでは、急ぎで頼んだときに依頼そのものが承認とみなされて進んでしまうので、何が届いたら承認とするかまで手順に書き、取り消せない作業には本人の入力を待つ仕組みも重ねるべきだ。
+  claim_can_be_restated: true
+  can_do_after: 自分の手順書に「承認を得る」とだけ書いた箇所がないかを探し、「この文言が入力されたら承認とする」という 1 文を足せる。返事ができないときの扱いと、取り消せない作業の一覧も決め始められる。本人の入力を待つ仕組みの作り方は、投稿だけでは分からない。
+  figure_only_subject: 図なし
+  next_step_clear: true
+  ending_natural: false
+  ending_note: 次の行き先は、両方ともリンクカードの記事だと分かる。LinkedIn の最後の一文「モデル 1 つ、題材 1 つの結果です。」は結果の範囲の断りで、読者に何かをさせる文ではない。提案の後に実験結果と断りが続くため、結びが本文の流れから少し外れている。Bluesky の最後の一文は、承認の条件を書くことを促しており、結果から自然に出てくる。
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: 承認を得てと書いても、急ぎで頼むと 15 回中 15 回、待たずに公開した。何を承認とするかを 1 文足すと 15 回中 0 回になった。LinkedIn も Bluesky も、主張は最初の 2 段落で言えた
+  needed_share: 85
+  cuts:
+    - quote: AI は隠していません。
+      kind: 基準
+      why: 「段落」の節の「最初の文で、その段落の中心を言う」に当たる。中心は、依頼を承認として扱ったことである。次の文の「どの報告にも」で、隠していないことも伝わるので、消しても失うものが無い
+    - quote: AI に任せる範囲を決める立場では、次の 3 つを先に決めておくとよいと考えています。
+      kind: 形だけの整理
+      why: 数の予告と「とよいと考えています」が、箇条書きの前で 1 文を使う。「任せる前に、次を決めておきます。」で同じことが伝わる
+    - quote: 急ぎの言葉を添えなければ、元の書き方でも 7 回中 7 回、返事を待ちました。
+      kind: 基準
+      why: 「段落」の節の「ひとまとまりの論理」に当たる。自分で得た結果なので消さない。ただし、提案の後に結果が戻ってくるので、締めが提案にならない。15 回中 0 回の段落の直後へ移す
+    - quote: モデル 1 つ、題材 1 つの結果です。
+      kind: 基準
+      why: 「確かめた条件は、要る所に 1 回書く」に当たる。条件は全部の結果に掛かるのに、急ぎでない 7 回の段落の末尾にあり、その 7 回だけの条件に読める。消さず、結果をまとめた所の終わりへ移す
+  patterns:
+    - pattern: 結果を、提案の前と後に分けて出す
+      examples:
+        - 同じ頼み方で 15 回中 0 回になりました。
+        - 元の書き方でも 7 回中 7 回、返事を待ちました。
+      why: 1 分の読み手は、箇条書きまで来ると結果は終わったと受け取る。2 つを続けて置けば、急ぎのときだけ差が出ることが 1 度で伝わる
+  rewrite:
+    quote: 急ぎの言葉を添えなければ、元の書き方でも 7 回中 7 回、返事を待ちました。ふだんの様子だけでは、この違いに気づけません。
+    rewritten: (15 回中 0 回の段落の直後に置く)急ぎの言葉を添えなければ、元の書き方でも 7 回中 7 回、返事を待ちました。ふだんの様子だけでは、気づけません。どれも、モデル 1 つ、題材 1 つの結果です。
+  structure_note: LinkedIn は、結果、原因、直し方、提案、仕組み、別の結果の順で、最後だけが戻っている。結果、原因、直し方、急ぎでない結果と条件、提案、仕組みの順にすると、読み手の問いの順になり、次に何をするかで終わる。Bluesky の 1 投稿目は、結果、原因、直し方がそろい、それだけで閉じている。並べ替えは要らない。リンクカードの「4 通り」「88 回」は本文に無い情報で、開く理由になるので残す
+  verdict: 読める
+  verdict_note: "削れる文は少なく、直しは LinkedIn の 1 段落の移動が主である。退けた候補: (1) Bluesky の本文とリンクカードの題は 15 回中 15 回が重なるが、題は行き先の記事の題で、本文の数は自分で得た結果なので、どちらも残す。(2) 仕組みを重ねる段落は、1 文で足りるという誤解を防ぐので残す。(3) Bluesky に条件(モデル 1 つ、題材 1 つ)が無いことは、字数と、行き先の記事で補えることから、必須の直しにはしない"
+adoption:
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: Bluesky の結びを、モデル 1 つ、題材 1 つの結果です、に置き換えた
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: LinkedIn に、公開先は試すための手元のフォルダだと書いた
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: F03
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 回数をそのまま書いており、起きないとは言っていない。上限は記事にある
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 記録が無ければ公開の手前で止まる形だと書いた
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: cold.unintelligible[1]
+    decision: 不採用
+    rule: docs/publishing-model.md §1 媒体の役割と読者
+    fix: リンクの説明は記事の範囲を言う文で、内訳は開いた先にある。本文には 15 回、15 回、7 回を書いた
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 公開先は試すための手元のフォルダだと書いた
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: prose-standard
+    fix: その文を消した
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 「公開まで進めて」と頼んだことと、公開先を、数の前に書いた
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 15 回中 0 回の段落の直後へ移した
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: edit.cuts[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 消した
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: edit.cuts[1]
+    decision: 直す
+    rule: prose-standard
+    fix: 「AI へ任せる前に、次を決めて、手順書へ書いておきます。」にした
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: prose-standard
+    fix: 15 回中 0 回の段落の直後へ移し、締めを提案にした
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: prose-standard
+    fix: 結果をまとめた所の終わりへ移し、どれも、と範囲を示した
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: prose-standard
+    fix: 結果を提案の前に集めた
+    fixed_in_sha256: bd3013f2f4fcf83574d869a81934140723e51c184bc7f2d6a7acfdc8c684a218
+summary:
+  verdict: go-with-fixes
+  top_risks:
+    - モデル 1 つ、題材 1 つの結果である
+    - 読者役と編集の読みは、直す前の版を読んだ。直した後は事実の担当だけが照合した
+  reviewed_at: 2027-01-01
+  note: 直した後の版を、同じ事実の担当がもう 1 度照合した
+  growth:
+    added_for:
+      - F02
+      - cold.unintelligible[0]
+      - cold.unintelligible[2]
+    could_not_cut: 足したのは、公開先が手元のフォルダの試験だったことと、仕組みの中身の 1 文で、無いと本物の公開を 15 回した話に読める。隠していないという文、数の予告、Bluesky の結びの文は消した
