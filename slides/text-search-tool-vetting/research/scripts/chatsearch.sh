@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DB=.cache/chat.db
 SRC="$HOME/.claude/projects/<project>"
-export PYTHONUTF8=1
+export PYTHONUTF8=1 LC_ALL=C.UTF-8  # 無いと ${#Q} がバイト数になり、2 文字の日本語が 0 件になる
 # 記録が無いまま進むと、空の索引が残って、後の検索が 0 件になり続ける
 compgen -G "$SRC/*.jsonl" > /dev/null || { echo "会話記録がありません: $SRC（SRC の <project> を直す）" >&2; exit 1; }
 mkdir -p .cache
