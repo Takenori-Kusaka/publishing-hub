@@ -365,151 +365,151 @@ adoption:
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「目印の語」をやめ、省いた部分を「...」と書いた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: C07
     decision: 直す
     rule: AGENTS-2.3-2
     fix: macOS と Linux のネイティブ版は 2.1.235 で直ったと書いた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: C08
     decision: 削る
     rule: AGENTS-2.3-2
     fix: 「よそでも起きています」の文を消した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: C09
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 「数十 MB」の目安を消し、96MB と約 4MB の 2 つの例を並べ、小さければ安全とは言えないと書いた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: F01
     decision: 直す
     rule: AGENTS-2.3-2
     fix: 原稿ではなく、配るスクリプトに LC_ALL=C.UTF-8 を足した。LANG が空のシェルで、作り物の記録の「索引」が当たると確かめた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: F02
     decision: 直す
     rule: AGENTS-2.3-2
     fix: <リポジトリ> の書き方と、間違えたときに起きることを手順 5 に足した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[0]
     decision: 直す
     rule: article-write/prose-standard
     fix: フックを入れていないリポジトリで効くのはルールだけ、と書き分けた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[1]
     decision: 直す
     rule: article-write/prose-standard
     fix: パイプも止まると例つきで書いた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[2]
     decision: 直す
     rule: article-write/prose-standard
-    fix: 「取り込みも検索も 40MB まで」に言い換えた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fix: 処理を 1 つずつ測った値だと書いた
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[3]
     decision: 直す
     rule: article-write/prose-standard
     fix: どちらの道具で起きたかと、直った版を書いた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.unintelligible[4]
     decision: 不採用
     rule: article-write/prose-standard
     fix: 68GB の数え方の細かい記録は残っていない。足すと記録に無い説明になる
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.bounce_points[0]
     decision: 直す
     rule: article-write/prose-standard
     fix: 抜け道の話を 1 段落に縮め、32 通りを消した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: cold.bounce_points[1]
     decision: 直す
     rule: article-write/prose-standard
     fix: フォルダーの名前の調べ方を足した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[0]
     decision: 直す
     rule: article-write/prose-standard
     fix: 図に「リポジトリの中」への道を足した。図は zenn の規則 Z3 で要る
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[1]
     decision: 削る
     rule: article-write/prose-standard
     fix: 行き先の違いを書けないリンクを消した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[2]
     decision: 直す
     rule: article-write/prose-standard
     fix: スライドに何が足されているかを書いた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[3]
     decision: 不採用
     rule: article-write/prose-standard
     fix: 置き場所の側に説明書が無く、手順を消すと公開中の版で入れた読み手が手順を失う
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[4]
     decision: 削る
     rule: article-write/prose-standard
     fix: 「その日のうちに」を消した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[5]
     decision: 削る
     rule: article-write/prose-standard
     fix: 32 通りの数を消し、素通りの例だけを残した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[6]
     decision: 削る
     rule: article-write/prose-standard
     fix: 否定の前置きを消した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[7]
     decision: 削る
     rule: article-write/prose-standard
     fix: たとえの言い直しを消した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[8]
     decision: 直す
     rule: article-write/prose-standard
     fix: 道具の違いだけを書き、原因を切り分けていないことは後ろの 1 か所に寄せた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[9]
-    decision: 削る
+    decision: 不採用
     rule: article-write/prose-standard
-    fix: 「翌日に数えると」を消した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fix: 止まった時点の値ではないので、2 回目の照合で「翌日に見た」を戻した
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[10]
     decision: 直す
     rule: article-write/prose-standard
     fix: C09 と同じ直し
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[11]
     decision: 直す
     rule: article-write/prose-standard
     fix: リポジトリの中でも止める理由を 1 文で足した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.cuts[12]
     decision: 直す
     rule: article-write/prose-standard
     fix: 「代わりの探し方」「代わりの検索」にそろえた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.patterns[0]
     decision: 直す
     rule: article-write/prose-standard
     fix: 後の 2 つのうち 1 つを消し、残る 1 つは前の文とつなげた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.patterns[1]
     decision: 直す
     rule: article-write/prose-standard
     fix: 後の 2 つを、中身から始める文に変えた
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
   - finding: edit.patterns[2]
     decision: 直す
     rule: article-write/prose-standard
     fix: 前の 2 つを消し、結論の文だけを残した
-    fixed_in_sha256: 321eadafb2b300b7520f253ef2f9d3a919ee8fc62286a00d179e7b62771ec58e
+    fixed_in_sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
 summary:
   verdict: go-with-fixes
   top_risks:
     - PC が止まった grep の再現はしていない。原因も切り分けていない
     - 時間とメモリーは 1 台の PC の値で、この回では測り直していない
   reviewed_at: 2027-01-02
-  note: 査読の後に直した文は、執筆者と機械の検査だけで確かめた
+  note: 直した版は、事実の担当が 2 回目の照合をした。その指摘 4 件(40MB の測り方、ほかの環境の grep、3.21MB を見た日、止まる呼び出しの範囲)を直した後の版は、機械の検査だけで確かめた

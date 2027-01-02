@@ -13,7 +13,7 @@ subject:
     - 会話記録
 canonical:
   - path: articles/grep-oom-search-tool-vetting.md
-    sha256: cc5496f9dbd0adccb8c29e83ff66f874a3dcf3b48d8850da593fd5bfef044605
+    sha256: 60627837e78dfd3ebb3d67a2f33622f592afad11714bce58ed86ef122496fa33
 reviewer:
   kind: agent
   fact_session_id: fact-split-7c41e9d2
@@ -205,5 +205,5 @@ summary:
   top_risks:
     - 履歴の集計と、会話記録の時間・メモリは、生の結果が私的なので、別の担当は計算し直していない
     - 20 問と 1 台の PC での結果で、1〜2 問の差は動く
-  reviewed_at: 2026-12-30
-  note: 文面は投稿済みで、変えていない。正本の記事を 2026-12-30 に書き分けたので、主張だけを新しい正本と照合し直した。初見と編集の読みは、投稿の前の記録のまま
+  reviewed_at: 2027-01-02
+  note: 文面は投稿済みで、変えていない。正本の記事を 2026-12-30 に書き分けたので、主張だけを新しい正本と照合し直した。初見と編集の読みは、投稿の前の記録のまま。2027-01-02 に記事を書き直したので、主張だけを事実の担当がもう一度照合した（食い違いなし）
