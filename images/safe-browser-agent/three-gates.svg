@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560">
+  <!-- 節図: AI の操作が通る 3 つの関門と、それでも通る 2 つ。丹は人が確かめる場所。補助ラベルと同じ情報は本文にある -->
+  <rect width="720" height="560" fill="{{color.paper.100}}"/>
+  <text x="40" y="56" font-family="{{font.heading}}" font-weight="700" font-size="30" fill="{{color.ai.800}}">人が見る前に、2 つの一覧で断る</text>
+  <text x="40" y="116" font-family="{{font.heading}}" font-weight="700" font-size="23" fill="{{color.ink.700}}">AI の操作は、左から順に確かめる</text>
+  <g font-family="{{font.heading}}" text-anchor="middle">
+    <rect x="40" y="150" width="196" height="196" rx="16" fill="{{color.paper.200}}" stroke="{{color.ai.300}}" stroke-width="2"/>
+    <circle cx="138" cy="186" r="20" fill="{{color.ai.800}}"/>
+    <text x="138" y="194" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">1</text>
+    <text x="138" y="244" font-weight="700" font-size="23" fill="{{color.ink.900}}">使える</text>
+    <text x="138" y="274" font-weight="700" font-size="23" fill="{{color.ink.900}}">操作の一覧</text>
+    <text x="138" y="318" font-size="17" fill="{{color.ink.600}}" data-tier="secondary">8 ツールだけ許可</text>
+    <path d="M240 248 h 12" stroke="{{color.ink.400}}" stroke-width="4"/><path d="M246 240 l 10 8 l -10 8" fill="none" stroke="{{color.ink.400}}" stroke-width="4"/>
+    <rect x="262" y="150" width="196" height="196" rx="16" fill="{{color.paper.200}}" stroke="{{color.ai.300}}" stroke-width="2"/>
+    <circle cx="360" cy="186" r="20" fill="{{color.ai.800}}"/>
+    <text x="360" y="194" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">2</text>
+    <text x="360" y="244" font-weight="700" font-size="23" fill="{{color.ink.900}}">直接開ける</text>
+    <text x="360" y="274" font-weight="700" font-size="23" fill="{{color.ink.900}}">画面の一覧</text>
+    <text x="360" y="318" font-size="17" fill="{{color.ink.600}}" data-tier="secondary">サイトと画面の名前</text>
+    <path d="M462 248 h 12" stroke="{{color.ink.400}}" stroke-width="4"/><path d="M468 240 l 10 8 l -10 8" fill="none" stroke="{{color.ink.400}}" stroke-width="4"/>
+    <rect x="484" y="150" width="196" height="196" rx="16" fill="{{color.paper.200}}" stroke="{{color.human.500}}" stroke-width="3"/>
+    <circle cx="582" cy="186" r="20" fill="{{color.human.500}}"/>
+    <text x="582" y="194" font-family="{{font.code}}" font-weight="700" font-size="24" fill="{{color.paper.100}}">3</text>
+    <text x="582" y="244" font-weight="700" font-size="23" fill="{{color.ink.900}}">クリックは</text>
+    <text x="582" y="274" font-weight="700" font-size="23" fill="{{color.ink.900}}">人が承認する</text>
+    <text x="582" y="318" font-size="17" fill="{{color.human.600}}" data-tier="secondary">送信は人が押す</text>
+  </g>
+  <rect x="40" y="390" width="640" height="130" rx="16" fill="{{color.warn.100}}" stroke="{{color.warn.600}}" stroke-width="2"/>
+  <text x="64" y="434" font-family="{{font.heading}}" font-weight="700" font-size="24" fill="{{color.ink.900}}">それでも通る 2 つ</text>
+  <text x="64" y="470" font-family="{{font.heading}}" font-size="23" fill="{{color.ink.900}}">画面の個人番号が、AI に渡る</text>
+  <text x="64" y="502" font-family="{{font.heading}}" font-size="23" fill="{{color.ink.900}}">許可した欄に、個人番号が書き写される</text>
+</svg>

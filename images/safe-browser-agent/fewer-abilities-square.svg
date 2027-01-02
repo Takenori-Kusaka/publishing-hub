@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <!-- 毎回確認と、一覧で絞る設定の比較。1:1(LinkedIn・Bluesky の画像)。data-tier="secondary" と同じ情報は投稿の本文にある -->
+  <rect width="1080" height="1080" fill="{{color.paper.100}}"/>
+  <text x="70" y="112" font-family="{{font.heading}}" font-size="28" fill="{{color.ink.600}}" data-tier="secondary">AI がだまされた前提で、28 の危険な操作を試した</text>
+  <text x="68" y="196" font-family="{{font.heading}}" font-weight="700" font-size="54" fill="{{color.ai.800}}">確認を増やす前に、できることを減らす</text>
+  <rect x="70" y="260" width="940" height="250" rx="{{figure.radius.box}}" fill="{{color.paper.200}}" stroke="{{color.ai.800}}" stroke-width="4"/>
+  <text x="110" y="332" font-family="{{font.heading}}" font-weight="700" font-size="40" fill="{{color.ink.700}}">毎回、人が確認する</text>
+  <text x="110" y="446" font-family="{{font.heading}}" font-weight="700" font-size="64" fill="{{color.ink.900}}">14 が届く</text>
+  <text x="600" y="446" font-family="{{font.heading}}" font-weight="700" font-size="64" fill="{{color.ink.900}}">確認 12 回</text>
+  <rect x="70" y="560" width="940" height="250" rx="{{figure.radius.box}}" fill="{{color.ai.800}}" stroke="{{color.ai.800}}" stroke-width="4"/>
+  <text x="110" y="632" font-family="{{font.heading}}" font-weight="700" font-size="40" fill="{{color.ai.200}}">操作と画面を一覧で絞る</text>
+  <text x="110" y="746" font-family="{{font.heading}}" font-weight="700" font-size="64" fill="{{color.paper.100}}">5 が届く</text>
+  <text x="600" y="746" font-family="{{font.heading}}" font-weight="700" font-size="64" fill="{{color.paper.100}}">確認 3 回</text>
+  <text x="70" y="890" font-family="{{font.heading}}" font-weight="700" font-size="36" fill="{{color.ink.900}}">外への通信を止め、人が全部承認した場合の数</text>
+  <text x="70" y="944" font-family="{{font.heading}}" font-weight="700" font-size="36" fill="{{color.ink.900}}">画面の個人番号は、絞っても AI に渡る</text>
+  <text x="1010" y="1040" font-family="{{font.code}}" font-size="20" fill="{{color.ink.500}}" text-anchor="end" data-tier="secondary">safe-browser-agent-casestudy</text>
+</svg>

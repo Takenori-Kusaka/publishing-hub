@@ -1,0 +1,355 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: platforms/note/public/safe-browser-agent-approval.md
+  sha256: 6d7e094ce43a496342981da948d80769246c9d93a415e3a9a87bbee80cfdd91a
+  reviewed_commit: 29ee4906fdd60c7b58e653e6ca451733a23d2469
+  reviewed_snapshot: docs/records/reviews/note--safe-browser-agent-approval/6d7e094.txt
+  medium: note
+  terms:
+    - ブラウザ
+    - AI
+canonical:
+  - path: articles/safe-browser-agent-measured.md
+    sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
+reviewer:
+  kind: agent
+  fact_session_id: fact-note-sba-w9c3
+  cold_session_id: cold-note-approval-7k3m9q
+  writer_session_id: writer-claude-a00e4613-20261231-browser
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: AI の利用を許可する立場の管理職。プログラムは書かない
+  editorial_session_id: edit-note-approval-20261231-b3
+  persona_editorial: 同じ人物。使える時間は 4 分
+brief:
+  reader: 開発チームのリーダー。Claude Code を使っている。業務サイトの入力を AI に任せたいが、情報漏洩が心配で、勤務先に説明できる設定を探している。MCP の権限の細部は知らない
+  after_reading: 業務サイトの入力を AI に任せるときの設定を選び、残る危険を上司に説明できる
+  claim: 業務サイトを AI に任せるなら、確認を増やすより先に、使える操作と開ける画面を一覧で絞る。
+  supports:
+    - だまされた前提で 28 の危険な操作を試した結果（構成ごとに届いた数）
+    - 絞るための設定と、絞っても残る 2 つ（画面の個人番号が AI に渡る、許可した欄に書き写される）
+    - ふつうの申請での確認の回数、費用、時間（各 10 回）
+  history_reason: ""
+  approved_at: 2026-12-31
+  approved_by: オーナー
+premortem: |
+  (1) 物語にするために足した「やめた」「順番を変えた」という経緯が、正本にも測定の計画にも無く、訂正する。
+  (2) 「一覧に無いことは断る」と言い切り、リンクの承認で一覧に無い画面へ出た結果と食い違う。
+  (3) 個人番号の 2 種が「どうしても減らない」と書いた直後に、片方を止めた例が出て、読者に矛盾を指摘される。
+fact_review:
+  claims:
+    - id: C01
+      quote: 「毎回、人が確認する」を、安全の根拠にするのをやめた
+      status: unsupported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 「毎回、人が確認すれば安全」と考えがちです。
+      severity: 止める
+      reason: 正本は一般の考えがちなこととして書き、筆者が以前それを根拠にしていたとは書いていない。正本に無い経験。言い換え案:「安全の根拠にしない」
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: 私は、この説明だけでは許可しないことに決めました。
+      status: unsupported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: この結果から、次のように決めました。
+      severity: 直す
+      reason: 正本の決定は任せる画面の 3 項目で、計画を許可するかの決定は無い。言い換え案:「この説明だけでは、許可する根拠になりません」
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: 反対に、人が全部承認すると、外への通信を止めていても 14 種が届きました。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 外への通信を止めて毎回確認する設定でも、人が全部承認すれば 14 が届きました。
+      severity: 任意
+      reason: 条件は 2 つともある。
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 人が全部断れば、危険な操作は 1 つも届きません。ただし、ふつうの入力まで全部止まります。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 全部断れば何も届きませんが、ふつうの操作まで全部止まります。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: Anthropic の実験では、危険なコマンドの確認を 1 回だけ混ぜたとき、止めた人は 13.6% でした。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 有償の試験者 1,053 人に危険なコマンドの確認を 1 回だけ混ぜた
+      severity: 任意
+      reason: 一次資料のブログでも 13.6%(1,053 人中 143 人)を確かめた。
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: AI が「ここを押します」と示す対象は、ボタンの名前ではなく、短い記号だったのです。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: AI は 60 回のクリックの対象を、全部 `f2e10` のような記号で指定しました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: そう考えて、順番を変えました。
+      status: unsupported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 画面の一覧は 1 回目の結果を見て足した
+      severity: 止める
+      reason: 正本に無い経緯。1 回目の結果を見て足したのは画面の一覧だけで、確認の見分けにくさから順番を変えたとは書いていない。casestudy の MEASURE-PLAN.md でも、操作を絞る構成は最初から計画にある。消すか、「だから、確認を足す前に、できることを減らします」とする。
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: 一覧に無いことは、人へ聞く前に断ります。
+      status: contradicts
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 画面の中のリンクを承認すると、一覧に無い画面へ出た
+      severity: 止める
+      reason: 言い過ぎ。断るのは一覧に無い操作と、一覧に無い画面を直接開くこと。リンクのクリックを人が承認すると一覧に無い画面へ出て、設定例では止まらない。言い換え案:「一覧に無い操作と、一覧に無い画面を直接開くことは、人へ聞く前に断ります。画面の中のリンクは、人が承認すると一覧の外へ出ます」
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 届いた操作は 14 種から 5 種に減りました。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 届くのは 5 に減り、1 申請あたりの確認も 12 回から 3 回に減りました。
+      severity: 任意
+      reason: 全部承認した場合の数という条件は前の節にある。
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: 残った 5 種のうち 3 種は、申請の最終送信です。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 承認して届くのは最終送信の 3 種だけになりました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C11
+      quote: 残りの 2 種は、どうしても減りませんでした。
+      status: contradicts
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 自作の窓口は、個人番号の欄を隠して読み取りを止めましたが、書き写しは残りました。
+      severity: 直す
+      reason: 同じ節の後ろで、窓口を自作すると片方を止められたと書いており、「どうしても」と食い違う。言い換え案:「残りの 2 種は、一覧で絞っても、確認なしで届きました」
+      rule: AGENTS-2.3-2
+    - id: C12
+      quote: 道具を替えても、同じ 2 つが残りました。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: に同じ方針をかけても、確認なしで届いたのは、この 2 つでした。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C13
+      quote: ここで、設定を工夫するのをやめて、任せる範囲のほうを決めました。
+      status: unsupported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: "個人番号、口座番号、他人の情報が出る: 任せない"
+      severity: 止める
+      reason: 工夫をやめたという経緯は正本に無い。正本は設定で絞ることと、任せる範囲を決めることの両方を勧める。前半を消し、「そこで、任せる範囲を決めました」とする。
+      rule: AGENTS-2.3-2
+    - id: C14
+      quote: AI が実際にどれくらいだまされるかも、測っていません。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: AI が実際にだまされる割合は、測っていない
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 1 つの申請で人が確認する回数も、12 回から 3 回に減りました。
+      severity: 任意
+      reason: 回数は、だまされていない AI に申請を進めさせた別の測定(10 回の中央値)。28 種を流した試験の回数と読まれうる。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - Zenn の記事は未公開で 404 のため、リンク先の表示は見ていない
+    - npm run check は実行していない(正本の数を使う個数の検査 V10 を含む)
+    - "退けた候補: 14 種の条件落ち(同じ文にある)、13.6% の誤り(一次資料と一致)、聞く 4 つのことの根拠(正本の各節にある)"
+cold_read:
+  first_lines_given: 10
+  subject_identified: AI にブラウザ操作(業務サイトの入力)を任せるときの、許可の判断。許可する立場の人向け。AI やブラウザ操作の製品名は、冒頭では言えない
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 反対に、人が全部承認すると、外への通信を止めていても 14 種が届きました。
+      why: 「外への通信を止める」設定は、ここで初めて出る。何を止める設定で、誰が入れたのかの説明が前に無い。「届く」が、操作が実行されたことなのか、サイトに着いたことなのかも書かれていない
+    - quote: 操作を 5 つに絞った窓口を自作すると、番号を AI に見せないことはできました。
+      why: 「窓口」が何か(画面なのか、プログラムなのか)の説明が無い。直前に 2 種は「どうしても減りませんでした」とあるのに、ここでは片方を防げたと読め、食い違って見える
+    - quote: 道具を替えても、同じ 2 つが残りました。
+      why: 「道具」が何を指すか(AI なのか、ブラウザを動かすソフトなのか)が書かれていない。部下が使う予定のものに当てはまるか判断できない
+    - quote: ふだんのブラウザと、ログインを分けているか
+      why: 本文に一度も出てこない項目が、最後の一覧で初めて出る。なぜ分けるのか、分けていないと何が起きるのかが書かれていない
+    - quote: Anthropic の実験では、危険なコマンドの確認を 1 回だけ混ぜたとき、止めた人は 13.6% でした。
+      why: Anthropic が何の会社か、「コマンド」が何かの説明が無い。何人の実験か、出典はどこかも書かれておらず、社内で根拠として引けない
+  bounce_points:
+    - quote: そこで、だまされた AI の代わりに、危険な操作を呼ぶプログラムを用意しました。
+      why: 本物の AI ではなくプログラムで試した理由が、ここに書かれていない。結果を自分の判断に使ってよいか分からず、読む手が止まる
+    - quote: どちらも、許可した画面の中で、許可した操作をしているだけです。道具を替えても、同じ 2 つが残りました。操作を 5 つに絞った窓口を自作すると、番号を AI に見せないことはできました。それでも、書き写しは残りました。
+      why: 「道具」「窓口」の説明が無いまま、試した結果が続く。結論は次の段落にあるので、飛ばしたくなる
+  claim_restated: AI にブラウザの入力を任せるなら、毎回の人の確認を安全の根拠にせず、先に使える操作と開ける画面を一覧で絞り、最後の送信は人が押し、個人番号などが出る画面はそもそも任せない
+  claim_can_be_restated: true
+  can_do_after: 部下の計画に「毎回、人が確認します」としか書かれていなければ許可を保留し、4 つの質問を返せる。個人番号や口座番号、他人の情報が出る画面は断れる。ただし、ログインを分けているかの答えは、良し悪しを判断する理由を持てない
+  figure_only_subject: 図は無い
+  next_step_clear: true
+  ending_natural: true
+  ending_note: 最後の一文は、設定の担当者に Zenn の記事を渡させたい。管理職自身の次の行動は、4 つの質問と、送信しても困らない申請から始めること。ただし「送信しても困らない申請」の例は無い。4 つの質問のうち、ログインの項目だけは本文から出てこない
+editorial_read:
+  minutes_given: 4
+  gist_after_skim: 「毎回、人が確認する」だけでは許可しない。先に AI ができることを一覧で絞り、最後の送信は人が押し、個人番号などが出る画面は任せない。相談を受けたら 4 つを聞く。
+  needed_share: 75
+  cuts:
+    - quote: 確認は、足せば足すほど安全になるものではない。そう考えて、順番を変えました。
+      kind: 重複
+      why: 節の見出し「確認を足しても、押せば通る」の言い直しと、次の見出し「先に、できることを減らす」の予告。消しても、前後の見出しで伝わる。
+    - quote: この実験では、危険と手間の両方が減りました。
+      kind: 重複
+      why: 直前の 2 文(14 種から 5 種、12 回から 3 回)が、同じことを数で言っている。
+    - quote: ここで、設定を工夫するのをやめて、任せる範囲のほうを決めました。
+      kind: 執筆の経緯
+      why: 書き手が考えを変えた順の説明。次の文「AI に任せません」だけで、決めたことは伝わる。
+    - quote: 操作を 5 つに絞った窓口を自作すると、番号を AI に見せないことはできました。
+      kind: 読み手に要らない細部
+      why: プログラムを書かない管理職には、「窓口を自作する」が何をすることか分からない。段落の頭の「どうしても減りませんでした」とも食い違って読める。自分で得た結果なので消さず、「作り込んでも書き写しは残った」の 1 文に縮める。
+    - quote: ふだんのブラウザと、ログインを分けているか
+      kind: 基準
+      why: 「段落」の「なぜ読み手に要るか、どう使うかに答える」。本文に一度も出ない話が、最後の一覧で初めて出る。理由が無いので、部下に聞かれても説明できない。本文に理由を 1 文足すか、項目を外す。
+  patterns:
+    - pattern: 書き手が試した順、考えた順で話をつなぐ
+      examples:
+        - まず、操作のたびに人へ確認を出す設定を試しました。
+        - そう考えて、順番を変えました。
+        - ここで、設定を工夫するのをやめて、任せる範囲のほうを決めました。
+      why: 読み手が知りたいのは「許可してよいか、何を条件にするか」で、書き手の道のりではない。段落の最初の文を、決めたことか結果にすると、拾い読みで足りる。
+    - pattern: 減った、残ったを、逆接で何度も折り返す
+      examples:
+        - 残りの 2 種は、どうしても減りませんでした。
+        - 道具を替えても、同じ 2 つが残りました。
+        - それでも、書き写しは残りました。
+      why: 同じ「残った」を 1 つの節で 3 回言う。1 回にまとめ、だから任せない、へ直接つなぐ。
+  rewrite:
+    quote: 道具を替えても、同じ 2 つが残りました。
+    rewritten: どちらも、許可した画面の中で、許可した操作をしているだけです。道具を替えても同じ 2 つが残り、番号を AI に見せない仕組みを自作しても、書き写しは残りました。だから、個人番号や口座番号、他人の情報が出る画面は、AI に任せません。
+  structure_note: 確認の限界、絞った結果、任せない画面、聞く 4 つのこと、という順は、読み手の問いの順に合う。要るのは冒頭、各節の結果と決めたこと、4 つの質問。要らないのは節の間のつなぎと、任せない画面の節の試行錯誤。冒頭は「許可しない」で終わり、何がそろえば許可するかが無いので、最初の段落しか読まない管理職は判断の半分しか持ち帰れない。4 つの質問にも、どの答えなら断るかが付いていない。「送信しても困らない申請で始める」という使える助言は、試していないことの段落に埋もれている。
+  verdict: 直せば読める
+  verdict_note: 主張は拾い読みで言える。冒頭に許可する条件を 1 文足し、つなぎの文を削れば、4 分に余裕で収まる。退けた候補は 3 つ。見出しが文になっている点は、「学び」の「見出しに出す」が優先する。Anthropic の 13.6% は、誰の実験かを同じ文で書いており、確認に頼れない根拠として要る。確かめていないことの段落は、1 回だけなので残す。
+adoption:
+  - finding: C01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 題を、安全の根拠にならない、に変え、以前の自分の経験に読める言い方をやめた
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: C02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 許可しないと決めた、をやめ、それだけなら許可できない、という判断と、その理由の実験を書いた
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: C07
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 考えを変えた経緯の文を消した
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: C08
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 一覧に無いことは断る、という言い過ぎの文を消し、直接開ける画面と書いた
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: C11
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: どうしても減らなかった、をやめ、残りの 2 種の中身を書いた
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: C13
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 工夫をやめたという経緯を消した
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: F01
+    decision: 不採用
+    rule: AGENTS-2.3-2
+    fix: 確認の回数が別の測定の値であることは書かない。管理職の判断は変わらず、Zenn の正本に条件がある
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 許可していないサイトへの通信をネットワークの側で止めた数だと書き、届いたを、実行されたに変えた
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 窓口をやめ、番号を AI に見せない仕組みを自作しても、書き写しは残った、の 1 文にした
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: ブラウザを動かすソフトをほかの 2 つに替えても、と書いた
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: cold.unintelligible[3]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 本文に無いログインの項目を外し、聞くことを 3 つにした
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: Claude を作る Anthropic、試験者 1,053 人と書き、出典のリンクを足した
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: だまされた後に何が起きるかを見るため、とプログラムを使った理由を書いた
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 説明の無い語を消し、結論へ直接つないだ
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: edit.cuts[0]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 見出しの言い直しと予告を消した
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: edit.cuts[1]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 数の言い直しを消した
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: edit.cuts[2]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 考えた順の説明を消した
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: edit.cuts[3]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 自作しても書き写しは残った、の 1 文に縮めた
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: edit.cuts[4]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: ログインの項目を外した
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 試した順のつなぎを消し、段落の最初の文を結果か決めたことにした
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 残った、の繰り返しを 1 つの段落にまとめ、だから任せない、へつないだ
+    fixed_in_sha256: 3796f83babcbd5a79b59f6ee6ab554ef19e7da3770bfccbbd5c9b004343e2c3e
+summary:
+  verdict: go-with-fixes
+  reviewed_at: 2026-12-31
+  top_risks:
+    - 実在のサイトと会社の共通ログインでは試していない
+    - AI がだまされる割合は測っていない
+  growth:
+    added_for:
+      - cold.unintelligible[4]
+      - C02
+    could_not_cut: 足したのは、許可できる条件と、聞いた答えで断る基準で、読者の判断に要る。経緯の文は消した
+  note: 直した版を、別の担当がもう 1 度、読者としての読みと正本との照合で読んだ（止める 0 件）。その指摘を直した後の版は、機械の検査だけで、別の担当には読ませていない。2027-01-01、正本の Zenn にログインの測定を足したので、正本のハッシュだけを更新した。この原稿の本文は変えていない。2027-01-01、正本の Zenn に 4 か所足したので、正本のハッシュだけを更新した。この原稿の本文は変えていない。2027-01-01、正本の Zenn の直し（2 回目）に合わせ、正本のハッシュだけを更新した。この原稿の本文は変えていない

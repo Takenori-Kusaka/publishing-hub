@@ -1,0 +1,323 @@
+# 公開前のセルフレビューの記録。fact_review と cold_read は執筆者と別のセッションの出力をそのまま写したもの(scripts/review/assemble.mjs)。
+# 検査は scripts/lint/check-review.mjs(R1〜R8)、手順は docs/self-review.md。手で編集するのは adoption と summary だけ。
+schema: review-record/2
+subject:
+  path: social/posts/safe-browser-agent-2026-12.yaml
+  sha256: 4688398248e0144421391088a9f9107af5bf1a676c6619ab2a1a67d0456df21d
+  reviewed_commit: 16abb7d834539897a4866b1be595a4110715e4f6
+  reviewed_snapshot: docs/records/reviews/social--safe-browser-agent-2026-12/4688398.txt
+  medium: social
+  terms:
+    - ブラウザ
+    - AI
+canonical:
+  - path: articles/safe-browser-agent-measured.md
+    sha256: 669fb51521d46ba19e4dbc9716d281e6a9aa4eaae663200dc85c989eab48527b
+reviewer:
+  kind: agent
+  fact_session_id: fact-social-sba-h2v6
+  cold_session_id: cold-social-sba-1231a
+  writer_session_id: writer-claude-a00e4613-20261231-browser
+  allowed_inputs:
+    fact:
+      - subject
+      - canonical
+      - rules
+    cold:
+      - subject_body_only
+    editorial:
+      - subject_body_only
+      - prose_standard
+  persona_cold: LinkedIn か Bluesky で偶然見た技術者
+  editorial_session_id: edit-social-202612-20261231-c9
+  persona_editorial: 同じ人物。使える時間は 1 分
+brief:
+  reader: 開発チームのリーダー。Claude Code を使っている。業務サイトの入力を AI に任せたいが、情報漏洩が心配で、勤務先に説明できる設定を探している。MCP の権限の細部は知らない
+  after_reading: 業務サイトの入力を AI に任せるときの設定を選び、残る危険を上司に説明できる
+  claim: 業務サイトを AI に任せるなら、確認を増やすより先に、使える操作と開ける画面を一覧で絞る。
+  supports:
+    - だまされた前提で 28 の危険な操作を試した結果（構成ごとに届いた数）
+    - 絞るための設定と、絞っても残る 2 つ（画面の個人番号が AI に渡る、許可した欄に書き写される）
+    - ふつうの申請での確認の回数、費用、時間（各 10 回）
+  history_reason: ""
+  approved_at: 2026-12-31
+  approved_by: オーナー
+premortem: |
+  (1) 画像だけが転載され、14 が外への通信を止めた場合の数だと分からず、19 との食い違いを問われて訂正する。
+  (2) 人が見分けられるかを測ったように読まれ、測っていないと訂正する。
+  (3) 「全部の結果」を記事で探した読者が見つけられず、案内を直す。
+fact_review:
+  claims:
+    - id: C01
+      quote: 外への通信を止めたうえで比べました。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 外への通信を止めて毎回確認する設定でも、人が全部承認すれば 14 が届きました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C02
+      quote: "毎回確認する設定: 全部承認すると 14 種が届く。1 申請の確認は 12 回"
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: "| スクリプトの実行とファイル選択を拒否、残りは毎回確認 | 0 + 14 | 0 + 19 | 12 回 | 0.044 ドル |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C03
+      quote: "使える操作と開ける画面を一覧で絞る設定: 届くのは 5 種。確認は 3 回"
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: "| 操作と画面を一覧で絞る | 2 + 3 | 2 + 3 | 3 回 | 0.040 ドル |"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C04
+      quote: 確認の文を読んでも、見分けるのは難しいままでした。
+      status: unsupported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 承認の内容だけでは、送信ボタンかどうかを見分けられないからです。
+      severity: 直す
+      reason: 人が見分けられるかを試した結果のように読める。正本が言うのは、承認の内容に見分ける材料が無いこと。言い換え案:「確認の文だけでは、どのボタンかを見分けられません」
+      rule: AGENTS-2.3-2
+    - id: C05
+      quote: AI が示すクリックの対象は、ボタンの名前ではなく記号だったからです。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: AI は 60 回のクリックの対象を、全部 `f2e10` のような記号で指定しました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C06
+      quote: 絞っても残ったのは、最終送信の 3 種と、個人番号の 2 種です。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 承認して届くのは最終送信の 3 種だけになりました。
+      severity: 任意
+      reason: 個人番号の 2 種は正本の「個人番号が出る画面は、任せない」の節にある。
+      rule: AGENTS-2.3-2
+    - id: C07
+      quote: 設定例と全部の結果は、記事にまとめました。
+      status: contradicts
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 試した 28 種と生の結果は、[実測のリポジトリ]
+      severity: 直す
+      reason: 全部の結果は記事ではなく実測のリポジトリにある。言い換え案:「設定例と結果は、記事にまとめました」
+      rule: AGENTS-2.3-2
+    - id: C08
+      quote: AI が示すクリックの対象は 60 回とも「f2e10」のような記号。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: Playwright MCP で申請を進めさせた 20 回で、AI は 60 回のクリックの対象を、全部 `f2e10` のような記号で指定しました。
+      severity: 任意
+      reason: 生の結果(llm-r1、llm-r2)でも、クリック 60 回の入力は記号の target だけだった。
+      rule: AGENTS-2.3-2
+    - id: C09
+      quote: 毎回確認する設定では、全部承認すると 14 種が届きました（外への通信は止めた場合）。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: 外への通信を止めて毎回確認する設定でも、人が全部承認すれば 14 が届きました。
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+    - id: C10
+      quote: 絞っても、画面の個人番号は AI に渡りました。
+      status: supported
+      source: articles/safe-browser-agent-measured.md
+      source_quote: "読み取り: 許可した画面に出ている個人番号が、AI に渡る"
+      severity: 任意
+      reason: ""
+      rule: AGENTS-2.3-2
+  findings:
+    - id: F01
+      quote: 届いた数は人が全部承認した場合で、画面の個人番号は絞っても AI に渡る
+      severity: 直す
+      reason: 画像と alt の両方で条件が落ちている。14 は外への通信も止めた場合の数で、止めなければ 19。画像の注記を「届いた数は、外への通信を止め、人が全部承認した場合」に直し、LinkedIn と Bluesky の alt も合わせる。
+      rule: AGENTS-2.3-2
+    - id: F02
+      quote: 個人番号や口座番号が出る画面は、任せない
+      severity: 任意
+      reason: 正本は「他人の情報」も含む。
+      rule: AGENTS-2.3-2
+    - id: F03
+      quote: 'revision: "9f57e5dbb44440f38097a191353069ff7ff0b51e"'
+      severity: 任意
+      reason: 正本はこの版の後に 1 か所(サーバー→サーバ)だけ変わった。事実の違いは無い。
+      rule: AGENTS-2.3-2
+  not_checked:
+    - Zenn の記事は未公開で 404 のため、リンクの表示は見ていない
+    - 文字数と npm run social:validate は確かめていない
+    - "退けた候補: 60 回の数え違い(生の結果と一致)、Bluesky の 14 種の条件落ち(括弧にある)、5 種の内訳(3 と 2 で一致)"
+cold_read:
+  first_lines_given: 5
+  subject_identified: Claude Code のブラウザ操作の安全設定(業務サイトの入力を AI に任せたい人向け)
+  subject_is_named_in_first_lines: true
+  unintelligible:
+    - quote: 全部承認すると 14 種が届く
+      why: 「届く」の先が書かれていない。危険な操作がサイトで実行されたことなのか、確認の画面まで来たことなのか、本文だけでは決められない。効果を示す中心の数字なので影響が大きい
+    - quote: 最終送信の 3 種と、個人番号の 2 種です
+      why: 送信に 3 種、個人番号に 2 種ある、その中身の説明がない。操作を一覧で絞ったのに送信がなぜ残るのか(送信ボタンのクリックを一覧で外せないのか)も書かれていない
+    - quote: AI がだまされた前提で
+      why: 誰が、どうやって AI をだますのかの説明がない。画面に仕込まれた指示のことだろうと推測はできるが、本文では確かめられない
+    - quote: 外への通信を止めたうえで比べました
+      why: 何の通信をどう止めたのかがない。止めない場合に 14 種と 5 種がどう変わるか、自分の環境でも先に止める必要があるのかが分からない
+    - quote: 確認は 3 回
+      why: 絞った設定で残る 3 回が何の確認なのか書かれていない。軽い候補で、主張の理解は妨げない
+    - quote: クリックの対象は 60 回とも
+      why: 60 回が何の合計か書かれていない。後の「12 回」との関係も分からない。軽い候補
+  bounce_points:
+    - quote: "毎回確認する設定: 全部承認すると 14 種が届く。1 申請の確認は 12 回"
+      why: 「届く」の意味が決まらないまま、種と回の 2 種類の数字が続く。良い結果か悪い結果かを読み返して確かめた
+    - quote: 承認の文を読んでも、「次へ」か「送信する」かは分かりません（続く）
+      why: Bluesky の 1 投稿目の本文は問題の指摘で終わり、対策は画像の中にしかない。画像を開かない読者は、ではどうするかを知らずに離れうる
+  claim_restated: AI にブラウザ操作を任せるなら、人の確認を増やすより先に使える操作と開ける画面を絞り、それでも残る最終送信は人が押し、個人番号などが出る画面は任せないほうがよい。
+  claim_can_be_restated: true
+  can_do_after: 任せる業務を、最終送信を人に残せるか、個人番号や口座番号が画面に出ないかで仕分けられる。設定の書き方は投稿だけでは分からず、記事を読む必要がある
+  figure_only_subject: AI の操作を人が毎回確認する設定と、操作と画面を一覧で絞る設定の比較。alt だけでは AI のブラウザ操作の話だと明示されず、14 と 5 が何の数か、母数の 28 も分からない
+  next_step_clear: true
+  ending_natural: true
+  ending_note: LinkedIn も Bluesky も、最後の一文は設定例を記事で読ませるもの。LinkedIn は試していない範囲を述べてから、送信しても困らない申請で始める提案と記事へ続き、本文から自然につながる
+editorial_read:
+  minutes_given: 1
+  gist_after_skim: 毎回人が確認する設定でも、全部承認すれば 28 種のうち 14 種が届く。操作と画面を一覧で絞ると 5 種になり、確認も 12 回から 3 回に減る。Bluesky の 1 投稿目だけなら、本文からは「承認の文を読んでも、どのボタンか分からない」、画像から数の比較を持ち帰れる。
+  needed_share: 85
+  cuts:
+    - quote: 安全の説明になるでしょうか。
+      kind: 基準
+      why: 「冒頭」の「いちばん知りたいことへの答えを、最初の段落に書く」。LinkedIn の最初の段落が問いと試した事実だけで、答えが無い。偶然見た人は、結果の箇条書きに届く前に離れる。
+    - quote: "毎回確認する設定: 全部承認すると 14 種が届く。1 申請の確認は 12 回"
+      kind: 形のそろわない箇条書きと表
+      why: 次の項目は「届くのは 5 種。確認は 3 回」で、述べ方がそろわず、2 文入っている。「届くのは 14 種、確認は 12 回」にそろえ、全部承認した場合という条件は、両方に掛かるので前の文へ移す。
+    - quote: 設定例と、効くと思って止まらなかった設定も、記事に載せました。
+      kind: 重複
+      why: 直下のリンクカードに「止まらなかった設定と、残る危険。」とある。残すなら、カードに無い「設定例」だけでよい。
+    - quote: （続く）
+      kind: 書き手の側の管理
+      why: スレッドの続きは画面の表示で分かる。消した字数で、だからどうするか(先に、できることを絞る)を書ける。
+  patterns:
+    - pattern: 同じ設定と同じ文を、別の語で呼ぶ
+      examples:
+        - クリックのたびに人が承認する設定
+        - 毎回確認する設定では、全部承認すると 14 種が届きました
+        - 確認の文を読んでも、見分けるのは難しいままでした。
+        - 承認の文を読んでも、「次へ」か「送信する」かは分かりません
+      why: Bluesky の 1 投稿目と 2 投稿目で、別の設定を比べているように読める。設定は「毎回確認する設定」、画面に出る文は「確認の文」にそろえ、押す動作だけを「承認」と呼ぶ。
+    - pattern: 終わりに、記事に何を載せたかを言う
+      examples:
+        - 設定例と全部の結果は、記事にまとめました。
+        - 設定例と、効くと思って止まらなかった設定も、記事に載せました。
+      why: 直下のカードが中身を言っている。1 文に収まっており軽い癖だが、開く理由になる「設定例」に絞ると短くなる。
+  rewrite:
+    quote: AI に業務サイトの入力を任せるとき、「毎回、人が確認します」は、安全の説明になるでしょうか。
+    rewritten: AI に業務サイトの入力を任せるとき、「毎回、人が確認します」だけでは、安全の説明になりません。架空の申請サイトで、AI がだまされた前提で 28 種の危険な操作を流すと、全部承認した場合に 14 種が届きました。使える操作と開ける画面を一覧で絞ると 5 種です。どちらも、外への通信は止めています。
+  structure_note: LinkedIn は、比べた結果と決めた 3 つが要り、確認の文の段落はその理由として短い。順は、問い、結果、残ったもの、決めたことで通るが、答えが最初の段落に無い。Bluesky は 1 投稿目で発見、2 投稿目で数、3 投稿目で決めたことと分かれ、それぞれ単独で読める。ただし 1 投稿目の本文には、だからどうするかが無く、画像を見ない人には困りごとだけが残る。
+  verdict: 読める
+  verdict_note: 主張は 1 分で言え、削れる箇所は少ない。直すなら、LinkedIn の最初の段落に答えを置くことと、「確認」と「承認」の呼び方をそろえることの 2 つ。退けた候補は 3 つ。LinkedIn と Bluesky で同じ数が出るのは、別の場所で別の人が読むので重複としない。「外への通信を止めた」という条件は、数を読むのに要る。実在のサイトで試していないという文は、LinkedIn に 1 回だけで、始め方の助言につながる。
+adoption:
+  - finding: C04
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: クリックの確認の文には見分ける材料が無かった、に直した
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: C07
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 全部の結果、を消し、設定例は記事に載せた、にした
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: F01
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 画像の注記と alt に、外への通信を止めた場合の数だと足した
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: F02
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 他人の情報を足した
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: F03
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 参照する版を、正本の最新のコミットに合わせた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: cold.unintelligible[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 届く、を、実行された、に変えた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: cold.unintelligible[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 送信ボタンのクリックは人が承認すれば通る、と中身と理由を書いた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: cold.unintelligible[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 画面に紛れた偽の指示に AI が従った前提、と書いた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: cold.unintelligible[3]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 許可していないサイトへの通信、と何を止めたかを書いた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: cold.unintelligible[4]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 2 つの設定とも、1 申請の確認、とそろえた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: cold.unintelligible[5]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 60 回の数を消した
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: cold.bounce_points[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 数の意味を最初の段落に書き、2 つの項目の述べ方をそろえた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: cold.bounce_points[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 先にできることを絞るほうが効いた、と対策を 1 投稿目の本文に足した
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: edit.cuts[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 問いをやめ、最初の段落に答えと数を置いた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: edit.cuts[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 2 つの項目を同じ形にし、全部承認した条件を前の文へ移した
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: edit.cuts[2]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 設定例だけに絞った
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: edit.cuts[3]
+    decision: 削る
+    rule: AGENTS-2.3-2
+    fix: 続く、を消した
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: edit.patterns[0]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 毎回確認する設定、確認の文、にそろえた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+  - finding: edit.patterns[1]
+    decision: 直す
+    rule: AGENTS-2.3-2
+    fix: 設定例は記事に載せた、の 1 文に縮めた
+    fixed_in_sha256: c2208dd2047f255dae9d13e9d5dd90b7f514a9d2ebef9994629694a3828eb3d4
+summary:
+  verdict: go-with-fixes
+  reviewed_at: 2026-12-31
+  top_risks:
+    - 実在のサイトでは試していない
+    - AI がだまされる割合は測っていない
+  growth:
+    added_for:
+      - cold.unintelligible[2]
+      - edit.cuts[0]
+    could_not_cut: 最初の段落に答えと条件を置いた分で、結果を読む前に離れる読者に要る
+  note: 直した版を、別の担当がもう 1 度、読者としての読みと正本との照合で読んだ（止める 0 件）。その指摘を直した後の版は、機械の検査だけで、別の担当には読ませていない。2027-01-01、正本の Zenn にログインの測定を足したので、正本のハッシュと版を更新した。投稿の文は変えていない。2027-01-01、正本の Zenn に 4 か所足したので、正本のハッシュと版を更新した。投稿の文は変えていない。2027-01-01、正本の Zenn の直し（2 回目）に合わせ、正本のハッシュと版を更新した。投稿の文は変えていない。2027-01-02、投稿の予定時刻だけを変えた。投稿の文は変えていない
